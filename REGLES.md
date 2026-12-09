@@ -1,0 +1,40 @@
+# Règles de design décidées
+
+Le carnet des décisions prises en cours de route, pour ne pas les perdre.
+
+## Créatures
+- Toutes les créatures sont **originales** (inspirées du genre, jamais copiées).
+- Évolution à un niveau fixé, déclenchée **à la fin d'une salle**, annulable avec Échap (reproposée au niveau suivant).
+- Sprites ×1,5 en combat. Zone de touche du joueur **fixe (16 px)** quel que soit le stade, montrée en combat.
+- Vol : survole eau, trous et rochers. Les doubles types cumulent les avantages des deux types.
+
+## Combat et pouvoirs
+- Les tirs modifiés sont communs à tous les types et cumulables ; les effets à l'impact ne touchent **qu'un projectile par salve**.
+- Les tirs **ajoutés** par une amélioration prennent le **type de l'amélioration**.
+- N'importe quelle créature peut apprendre n'importe quelle CT, mais hors type : −25 % de puissance, +40 % de recharge (la breloque Joker annule ce malus).
+- **Aucun soin qui remonte avec le temps** : il faut se battre pour se soigner (Bouclier féerique, Baie de secours, petits cœurs du familier Plante).
+
+## Couches et salles
+- Couche 1 : une salle de capture garantie avec une créature **commune non évoluée**.
+- Une **prison** remplace la salle de capture (jamais les deux sur la même couche).
+- Après un boss : 1 chance sur 4 de capturer un garde libéré (1 sur 2 avec l'Encens d'appel).
+- Une salle cachée par couche ; murs fissurés (5 tirs ou une Baie Boum) ; rochers cadeaux **extrêmement rares**.
+- Verrouillés au passe-partout : trésor (dès la couche 2), pension, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
+- Arène façon Isaac : entrée seulement à PV pleins, 3 vagues, une breloque au choix parmi 3.
+- Autel : on perd des PV pour une chance d'œuf mystère ; sinon récompenses variées mais modestes.
+- Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
+
+## Boss et fin
+- 8 lieutenants **tous différents**, un par couche (1 à 8), dans un **ordre aléatoire** à chaque partie.
+- Chaque boss lâche sa clé, **vaincu ou en fuite**, avec une animation de récupération.
+- Couche 9 : la grande porte s'ouvre avec les 8 clés, puis **6 champions un par un**, puis le Grand Croquetteur (3 phases, sans fuite).
+
+## Sauvegarde et anti-triche
+- Reprise à la **dernière salle nettoyée**, devant une porte, jamais coincé.
+- Les créatures capturables sont **fixées à la création de la couche**.
+- Quitter pendant une capture = la créature s'enfuit.
+
+## Présentation
+- Cinématique **uniquement** pour « Nouvelle partie » du menu principal.
+- « Recommencer » ou après une défaite : carte rapide « Nouvelle tentative ». « Continuer » : carte « Reprise ».
+- Police lisible (Rubik) ; Pixelify Sans seulement pour les titres de 24 px et plus.

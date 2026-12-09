@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capture Donjon</title>
+<meta name="claude:search" content="Capture Donjon est un jeu roguelike en pixel art où l'on explore une grotte salle par salle, combat des créatures corrompues, les capture et les fait évoluer. On collecte des breloques, des CT et des clés pour vaincre huit chefs puis le boss final. Inspiré de Binding of Isaac et des jeux de créatures à collectionner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ludique, aventure souterraine
+   IDEA: une borne d'arcade posée dans un donjon, avec son carnet de créatures
+   PICTURE: le jeu lui-même, en grand, puis le bestiaire illustré
+   COLOUR and TYPE: violet nuit, or de capture ; Pixelify Sans
+   LAYOUT: petit titre, jeu pleine largeur, commandes, bestiaire en grille */
+:root{color-scheme:dark;--bg:#120e1a;--panel:#1d1628;--line:#33284a;--ink:#efe9f7;--mut:#b3a6c6;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,system-ui,sans-serif}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]):not([type=range]):not([type=color]){min-height:44px;background:#120e1a;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:16px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,12px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:14px}
+header h1{font-size:clamp(28px,4vw,40px);color:var(--gold);font-weight:700}
+header p{margin:0;color:var(--mut);flex:1 1 280px}
+.cab{background:linear-gradient(#2a1f3b,#16101f);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 20px 50px #0008}
+#game{display:block;width:100%;height:auto;border-radius:10px;background:#0c0912;outline:none}
+#game:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+</style>
+<div class="wrap">
+<header><h1>Capture Donjon</h1><p>Prototype jouable : un roguelike à la Isaac où l'on capture des créatures rares</p><button id="newRun" type="button">Nouvelle partie</button><button id="dataB" type="button">Sauvegardes</button><button id="goDex" type="button">Ouvrir le bestiaire</button></header>
+<div class="cab"><canvas id="game" width="960" height="640" tabindex="0" aria-label="Zone de jeu"></canvas></div>
+
+<style>
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:18px 0}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.k b{display:block;color:var(--gold);font-weight:600}
+.k span{color:var(--mut);font-size:15px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:8px 0 40px}
+.notes h2{font-size:20px;margin-bottom:6px}
+.notes p{margin:0;color:var(--mut);max-width:62ch}
+</style>
+<div class="keys">
+<div class="k"><b>ZQSD (ou WASD)</b><span>Se déplacer</span></div>
+<div class="k"><b>Flèches ou clic gauche</b><span>Tirer</span></div>
+<div class="k"><b>Espace puis une flèche</b><span>Prendre une ball en main, puis la lancer dans cette direction (clic droit : lancer direct vers la souris)</span></div>
+<div class="k"><b>A et E</b><span>Utiliser les capacités de ta créature</span></div>
+<div class="k"><b>X ou 1 à 4</b><span>Changer de créature jouée</span></div>
+<div class="k"><b>C</b><span>Changer de type de ball</span></div>
+<div class="k"><b>F</b><span>Menu des améliorations (pause)</span></div>
+<div class="k"><b>Échap</b><span>Pause : reprendre, règles, menu principal</span></div>
+<div class="k"><b>R</b><span>Nouvelle partie (avec confirmation)</span></div>
+<div class="k"><b>M</b><span>Couper ou remettre la musique</span></div>
+</div>
+<div class="notes">
+<div><h2>L'histoire</h2><p>Ta créature s'aventure seule dans une grotte contrôlée par la Team Croquette, qui a corrompu les créatures qui y vivent. Chaque étage est une couche plus profonde. Les ennemis sont des créatures du bestiaire corrompues (aura violette, yeux rouges) : leur type annonce leur attaque, et chaque attaque dangereuse est signalée avant de partir. Le guide sous le jeu les détaille toutes.</p></div>
+<div><h2>Des trouvailles rares</h2><p>Environ un étage sur trois cache une salle dorée, et une créature peut parfois surgir après un combat. Plus tu descends, plus les espèces rares et légendaires apparaissent.</p></div>
+<div><h2>La capture</h2><p>30 secondes pour baisser ses PV vers la zone verte sans la mettre K.O., puis lancer une ball. Trois secousses réussies et elle rejoint l'équipe. Sinon elle se libère, enragée.</p></div>
+<div><h2>Niveaux</h2><p>Chaque ennemi vaincu donne de l'expérience à ta créature jouée, et un peu aux familiers. Jusqu'à 3 niveaux peuvent être gagnés par étage : l'expérience en plus est gardée et donne un niveau dès l'arrivée à l'étage suivant. Chaque niveau donne un point. Ouvre le menu avec F quand tu veux (le jeu se met en pause) pour le dépenser en vitesse, force, cadence ou vitesse des tirs, 4 % au plus par point. Les points se gardent tant que tu ne les dépenses pas. Les ennemis ont aussi un niveau : gris plus faibles, blancs à ton niveau, orange et rouges plus forts, avec plus d'expérience et de meilleurs butins.</p></div>
+<div><h2>Pouvoirs</h2><p>Chaque espèce apprend des pouvoirs de son type, à des niveaux qui lui sont propres (environ tous les 4 niveaux). Une étoile signale un pouvoir à apprendre : ouvre le menu F, onglet Pouvoirs, et choisis parmi 3 cartes. Les capacités vont dans deux emplacements (touches A et E, avec recharge) ; les passifs sont permanents et s'accumulent. Les tirs modifiés (explosif, rebond, boomerang…) sont communs à toutes les créatures et se combinent entre eux ; quand tu tires plusieurs projectiles, les effets d'impact ne s'appliquent qu'à un seul.</p></div>
+<div><h2>Obstacles et types</h2><p>Un type Vol survole tout : eau, trous et rochers. L'eau se traverse aussi à la nage avec une créature Eau, et un type Roche brise les rochers en tirant dessus. Les doubles types cumulent les avantages de leurs deux types. Certaines salles cachent un bonus sur un îlot : change de créature pour l'atteindre.</p></div>
+<div><h2>L'équipe et les 18 types</h2><p>Une créature jouée, jusqu'à trois en familiers. Les 18 types suivent la table de faiblesses classique, double type compris : un coup super efficace sur toi fait 2 dégâts, une immunité n'en fait aucun. Chaque type tire à sa façon et donne un effet en familier.</p></div>
+</div>
+
+<style>
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 40px}
+.chart summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px;color:var(--gold)}
+.scroll{overflow-x:auto}
+#typeChart{border-collapse:collapse;font-size:13px;margin-top:10px}
+#typeChart th,#typeChart td{width:34px;height:28px;text-align:center;padding:0;border:1px solid #2a2138}
+#typeChart th{font-weight:700;color:#1b1422}
+#typeChart th.rh{width:auto;padding:0 8px;text-align:right;white-space:nowrap}
+.guide{border-collapse:collapse;font-size:14px;margin-top:10px;min-width:640px}.guide th,.guide td{border-bottom:1px solid #2a2138;padding:6px 8px;text-align:left;vertical-align:top}.guide th{color:var(--mut);font-weight:600}.guide td:first-child{font-weight:700;white-space:nowrap}
+#typeChart td.x2{background:#3f8f4a;color:#fff;font-weight:700}#typeChart td.xh{background:#7a3030;color:#ffd0d0}#typeChart td.x0{background:#0b0910;color:#9aa4b0}
+</style>
+<details class="chart"><summary>Guide des créatures corrompues</summary><div class="scroll"><table id="foeGuide" class="guide"></table></div><p class="hint">Le premier type décide de l'attaque, le second du déplacement. Un dernier stade attaque plus souvent, avec plus de projectiles.</p></details>
+<details class="chart"><summary>Table des types (18 types)</summary><div class="scroll"><table id="typeChart" aria-label="Efficacité des types"></table></div><p class="hint">Ligne : type de l'attaque. Colonne : type de la créature touchée. 2 = super efficace, ½ = peu efficace, 0 = aucun effet. Pour un double type, les deux multiplicateurs se combinent.</p></details>
+<style>
+#dex{scroll-margin-top:16px}
+.dexhead{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-bottom:12px}
+.dexhead h2{font-size:clamp(28px,4vw,38px);color:var(--gold)}
+#dexCount{color:var(--ink);font-size:18px}
+#saveState{color:var(--mut);font-size:14px;margin:0}
+.dexintro{color:var(--mut);max-width:70ch;margin:0 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.tools input[type=search]{flex:1 1 200px}
+.chk{display:flex;gap:6px;align-items:center;min-height:44px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.card{position:relative;display:grid;justify-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 6px 10px;text-align:center}
+.card canvas{width:72px;height:72px}
+.card .no{color:var(--mut);font-size:13px}
+.card .nm{font-weight:600;font-size:16px;line-height:1.2}
+.card .tg{font-size:13px}
+.card.caught::after{content:"Capturé";position:absolute;top:6px;right:6px;background:var(--gold);color:#1b1422;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}
+.empty{color:var(--mut);padding:20px 0}
+</style>
+<section id="dex">
+<div class="dexhead"><h2>Bestiaire</h2><span id="dexCount"></span><p id="saveState"></p></div>
+<p class="dexintro">Les 151 créatures de la grotte. Une créature croisée en jeu apparaît en gris avec son type ; capture-la pour découvrir son nom, ses détails et son animation. Une fois capturée, clique sur sa carte pour personnaliser son apparence.</p>
+<div class="tools">
+<input id="q" type="search" placeholder="Nom ou numéro" aria-label="Chercher une créature">
+<select id="fType" aria-label="Filtrer par type"><option value="">Tous les types</option></select>
+<select id="fTier" aria-label="Filtrer par rareté"><option value="">Toutes les raretés</option></select>
+<label class="chk"><input type="checkbox" id="fMod"> Modifiées</label>
+<label class="chk"><input type="checkbox" id="fCaught"> Capturées</label>
+<label class="chk" id="creatorBox" hidden title="Visible seulement par toi : affiche toutes les créatures pour les modifier"><input type="checkbox" id="fCreator"> Mode créateur</label>
+<button id="exp" type="button">Copier l'export</button>
+<button id="imp" type="button">Importer</button>
+</div>
+<div id="grid" class="grid"></div>
+<p id="noRes" class="empty" hidden>Aucune créature ne correspond.</p>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:#08050ce6;z-index:10;overflow:auto;padding:clamp(8px,3vw,28px)}
+.edbox{max-width:1000px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.edtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.edtop h3{font-size:26px;flex:1 1 200px}
+.edgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.edgrid{grid-template-columns:minmax(0,1fr)}}
+.prev{background:radial-gradient(#2c2340,#141019);border:1px solid var(--line);border-radius:12px}
+#edPrev{width:100%;aspect-ratio:1;display:block}.card.locked{cursor:default}.card.locked .nm{color:#6d6380}.card.unseen{opacity:.7}#edAnim{width:100%;display:block}#edAnimBox{margin-top:8px}
+.stats{color:var(--mut);font-size:14px;margin:10px 0 0;display:grid;gap:2px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.fields input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:#120e1a;padding:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.pxwrap{display:grid;grid-template-columns:minmax(0,384px) minmax(0,1fr);gap:14px}
+@media(max-width:620px){.pxwrap{grid-template-columns:minmax(0,1fr)}}
+#px{width:100%;aspect-ratio:1;touch-action:none;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line);cursor:crosshair}
+.pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:8px 0}
+.pal button{min-height:36px;padding:0;border-radius:6px;border:2px solid #0006}
+.pal button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.toolbtns{display:flex;flex-wrap:wrap;gap:6px}
+.toolbtns button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+.skin{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:12px;max-width:340px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;justify-items:center}
+.drop.over{border-color:var(--gold)}
+#imgPrev{width:100%;max-width:240px;aspect-ratio:1;border-radius:8px}
+.save{background:var(--gold);color:#1b1422;border-color:var(--gold);font-weight:700}
+#box textarea{width:100%;min-height:220px;background:#120e1a;border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.4 monospace;color:var(--ink)}
+</style>
+<div id="ed" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="edTitle">
+<div class="edbox">
+<div class="edtop"><h3 id="edTitle"></h3><button id="edPrevB" type="button" aria-label="Créature précédente">◀</button><button id="edNextB" type="button" aria-label="Créature suivante">▶</button><button id="edClose" type="button">Fermer</button></div>
+<div class="edgrid">
+<div><div class="prev"><canvas id="edPrev" width="600" height="600"></canvas></div><div class="prev" id="edAnimBox" hidden><canvas id="edAnim" width="600" height="210"></canvas></div><div class="stats" id="edStats"></div></div>
+<div>
+<label class="skin">Apparence utilisée en jeu<select id="edSkin"><option value="formes">Formes et couleurs</option><option value="pixel">Pixel art</option><option value="image">Image ou GIF importé</option></select></label>
+<div class="tabs" role="tablist"><button id="tabF" type="button" role="tab" aria-selected="true">Formes et couleurs</button><button id="tabP" type="button" role="tab" aria-selected="false">Pixel art</button><button id="tabI" type="button" role="tab" aria-selected="false">Image ou GIF</button></div>
+<div id="pF">
+<div class="fields">
+<label>Nom<input id="edName" maxlength="16"></label>
+<label>Type<select id="edType"></select></label>
+<label>Second type<select id="edType2"></select></label>
+<label>Rareté<select id="edTier"></select></label>
+<label>Couleur principale<input id="edC1" type="color"></label>
+<label>Couleur d'accent<input id="edC2" type="color"></label>
+<label>Taille<input id="edSize" type="range" min="0.75" max="1.35" step="0.05"></label>
+</div>
+<div class="fields" id="shapeFields" style="margin-top:10px"></div>
+<div class="row"><button id="edRand" type="button">Apparence aléatoire</button><button id="edReset" type="button">Revenir à l'original</button></div>
+</div>
+<div id="pP" hidden>
+<div class="pxwrap">
+<canvas id="px" width="768" height="768"></canvas>
+<div>
+<div class="toolbtns" id="tools"><button type="button" data-t="pen" aria-pressed="true">Crayon</button><button type="button" data-t="erase" aria-pressed="false">Gomme</button><button type="button" data-t="fill" aria-pressed="false">Remplir</button><button type="button" data-t="pick" aria-pressed="false">Pipette</button></div>
+<div class="pal" id="pal"></div>
+<label class="fields" style="display:grid"><span style="font-size:14px;color:var(--mut)">Modifier la couleur choisie</span><input id="palC" type="color"></label>
+<div class="row"><button id="pxSym" type="button" aria-pressed="false">Symétrie</button><button id="fromShape" type="button">Partir des formes</button><button id="pxClear" type="button">Effacer</button><button id="pxImgB" type="button">Importer une image</button><input id="pxFile" type="file" accept="image/*" hidden></div>
+<p class="hint">Grille de 32 × 32. « Partir des formes » convertit l'apparence actuelle en pixels pour la retoucher. Une image importée est réduite à 32 × 32 et à 16 couleurs.</p>
+</div></div>
+</div>
+<div id="pI" hidden>
+<div class="drop" id="imgDrop"><canvas id="imgPrev" width="480" height="480"></canvas><p id="imgInfo" class="hint">Aucune image pour cette créature. Choisis un fichier ou dépose-le ici.</p></div>
+<div class="row"><button id="imgPick" type="button">Choisir une image ou un GIF</button><button id="imgDel" type="button">Retirer l'image</button><input id="imgFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
+<p class="hint">PNG, JPEG, WebP ou GIF animé, 20 Mo maximum. Un fond transparent rend mieux en jeu. Les GIF animés tournent en boucle ; un WebP animé n'affiche que sa première image.</p>
+</div>
+<div class="row" style="justify-content:flex-end"><button id="edCancel" type="button">Annuler</button><button id="edSave" class="save" type="button">Enregistrer</button></div>
+</div></div></div></div>
+
+<div id="dataBox" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="dataT">
+<div class="edbox" style="max-width:640px"><h3 id="dataT" style="font-size:24px;margin-bottom:6px">Sauvegardes</h3><p class="hint" style="margin-bottom:12px">Chaque sauvegarde garde ses propres créatures capturées. L'apparence des créatures (éditeur du bestiaire) est commune aux trois.</p>
+<div id="slotRows"></div>
+<div class="row" style="border-top:1px solid var(--line);padding-top:14px"><span style="flex:1;color:var(--mut)" id="lookInfo"></span><button id="resetLooks" type="button">Réinitialiser les apparences</button></div>
+<div class="row" style="justify-content:flex-end"><button id="dataClose" type="button">Fermer</button></div></div></div>
+<div id="box" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="boxT">
+<div class="edbox" style="max-width:700px"><h3 id="boxT" style="font-size:24px;margin-bottom:8px"></h3><p id="boxP" class="hint" style="margin-bottom:10px"></p><textarea id="boxTa" aria-label="Données du bestiaire"></textarea>
+<div class="row" style="justify-content:flex-end"><button id="boxCancel" type="button">Fermer</button><button id="boxOk" class="save" type="button">Appliquer</button></div></div></div>
+
+<script src="data/sprites.js"></script>
+<script src="jeu/regles.js"></script>
+<script src="jeu/rendu-creatures.js"></script>
+<script src="jeu/etat.js"></script>
+<script src="jeu/intro.js"></script>
+<script src="jeu/objets.js"></script>
+<script src="jeu/salles-speciales.js"></script>
+<script src="jeu/couches.js"></script>
+<script src="jeu/boss.js"></script>
+<script src="jeu/dessin.js"></script>
+<script src="jeu/pouvoirs.js"></script>
+<script src="jeu/audio.js"></script>
+<script src="jeu/menus.js"></script>
+<script src="jeu/bestiaire.js"></script>
+<script src="jeu/boucle.js"></script>
+</body>
+</html>
