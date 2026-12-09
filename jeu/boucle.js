@@ -45,6 +45,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(G.mode==='confirm'){if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyO'||e.code==='KeyY')confirmNew(true);else if(e.code==='Escape'||e.code==='KeyN')confirmNew(false);return}
  if(e.code==='KeyR'){askNew();return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
+ if(e.code==='KeyV'&&G.mode==='play'){takeVit();return}
  if(e.code==='KeyF'&&G.mode==='play'){openMenu();return}
  if(G.mode==='release'){if(n>=1&&n<=5)release(n-1);return}
  if(G.mode==='menu'){e.preventDefault();if(e.code==='Escape'&&G.pendCT!=null)G.pendCT=null;else if(e.code==='Escape'&&G.pendCard!=null)G.pendCard=null;else if(e.code==='KeyF'||e.code==='Escape')closeMenu();else if(e.code==='Tab'){G.menuTab={stats:'pow',pow:'bre',bre:'ct',ct:'stats'}[G.menuTab]||'stats';G.pendCard=null;G.pendCT=null}else if(e.code==='ArrowLeft'){G.menuSel=(G.menuSel+G.team.length-1)%G.team.length;G.pendCard=null}else if(e.code==='ArrowRight'){G.menuSel=(G.menuSel+1)%G.team.length;G.pendCard=null}

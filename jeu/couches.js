@@ -63,7 +63,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
  if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],['rapide',8]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
-  for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})}
+  for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}
   msg('Boutique : marche sur un objet pour l\'acheter')}
  if(r.type==='combat'){
   const n=Math.min(3+G.floor+ri(0,1),8);let nests=0;
@@ -159,7 +159,7 @@ function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
  const df=clamp(e.lvl-act().lvl,0,6),bn=df*.04;
  if(e.elite){addPick(r,e.x-10,e.y,Math.random()<.5?'superball':'ball');addPick(r,e.x+10,e.y,'coin5');return}
- if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.07+bn)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(p<.14+bn)addPick(r,e.x,e.y,'heart');else if(p<.68+bn)addPick(r,e.x,e.y,Math.random()<.1+bn*2?'coin5':'coin')}
+ if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.07+bn)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(p<.14+bn)addPick(r,e.x,e.y,'heart');else if(p<.68+bn)addPick(r,e.x,e.y,Math.random()<.1+bn*2?'coin5':'coin')}
 function wildFaint(){const r=R(),w=r.wild;gainXp(10,w.lvl,w.x,w.y);burst(w.x,w.y,TYPES[sp(w.id).type].c,26,180);msg(`Le ${sp(w.id).name} sauvage est K.O. : capture ratée`);
  for(let i=0;i<3;i++)addPick(r,w.x+rnd(-30,30),w.y+rnd(-30,30),'coin');r.wild=null;clearRoom(r)}
 function clearRoom(r){if(!r.cleared&&G.team&&['combat','boss','prison','arene'].includes(r.type)){if(G.egg)eggTick();if(G.pension){const pm=G.pension;addXp(pm,Math.round(xpNeed(pm.lvl)*.4))}}r.cleared=true;r.openT=performance.now();if(G.team&&R()===r)for(const[dx,dy]of DIRS)if(nb(r,dx,dy)){const x=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,y=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY;burst(x+dx*-20,y+dy*-20,'#b8a88a',14,120)}if(G.team&&PS().hydra){const a=act();if(Math.random()<(offType(a,'eau')?.25:1/3)&&a.hp<a.max){a.hp=Math.min(a.max,a.hp+2);txt(P.x,P.y-30,'+2 PV (Hydratation)','#5ce1e6');burst(P.x,P.y,'#5ce1e6',10)}}setTimeout(()=>{if(G.mode==='play'&&R()===r)evoQueue()},900);if(G.team&&PS().roomHeal)healAct(1);if(G.team&&famHas('fee')){const a=act();if(a.hp<a.max){a.hp+=1;txt(P.x,P.y-26,'+1 PV','#ffa8e0')}}if(!G.trap&&r.type==='boss'){G.trap={k:G.cur,arm:1.6};msg('La voie est libre : une trappe mène plus profond')}if(G.team&&R()===r)setTimeout(()=>{if(G.team&&R()===r&&G.mode!=='over')saveRun()},1200)}
@@ -212,7 +212,7 @@ function buy(r,it){
  else if(it.k==='potion'){if(G.team.every(t=>t.ko||t.hp>=t.max)){if(G.sc<=0){msg('Équipe déjà en pleine forme');G.sc=1.5}return}G.team.forEach(t=>{if(!t.ko)t.hp=Math.min(t.max,t.hp+4)})}
  else if(it.k==='charm'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCharm(it.id,it.x,it.y);return}
  else if(it.k==='ct'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCT(it.id,it.x,it.y);return}
- else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
+ else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='vit'){if(G.vitHeld!=null)r.pick.push({x:P.x+rnd(-14,14),y:P.y+26,k:'vit',v:G.vitHeld,np:true});G.vitHeld=it.v;msg(`${vitName(it.v)} achetée. Touche V pour la faire avaler`)}else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
  else G.balls[it.k]++;
  G.coins-=pr;it.dead=true;pickSnd('buy');burst(it.x,it.y,'#ffe27a',14);msg(`Acheté : ${ITEMN[it.k]}`)}
 

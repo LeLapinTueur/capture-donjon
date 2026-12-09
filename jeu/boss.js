@@ -252,7 +252,7 @@ function update(dt){
  if(r.type==='prison'&&!r.cleared&&!r.enemies.length&&r.pz&&r.pz.st==='cage'){clearRoom(r);r.pz.st='open';r.pz.t=0;burst(CX,CY,'#ffffff',24,180);msg('Les gardes sont vaincus : la cage s\'ouvre !')}
  if(r.type==='combat'&&!r.cleared&&!r.wild&&!r.enemies.length){
   if(Math.random()<.06)spawnWild(r);
-  else{clearRoom(r);const q=Math.random();if(q<.1)r.pick.push({x:CX,y:CY+40,k:'chest',t:Math.random()<.3?'iron':'wood'});else if(q<.5)addPick(r,CX,CY+48,pick(['coin5','ball','heart','bomb']));if(r.keyDrop){r.keyDrop=false;addPick(r,CX+50,CY+48,'pkey')}}}
+  else{clearRoom(r);const q=Math.random();if(q<.1)r.pick.push({x:CX,y:CY+40,k:'chest',t:Math.random()<.3?'iron':'wood'});else if(q<.5)addPick(r,CX,CY+48,pick(['coin5','ball','heart','bomb','vit']));if(r.keyDrop){r.keyDrop=false;addPick(r,CX+50,CY+48,'pkey')}}}
  const w=r.wild;
  if(w&&!r.cap){tick(w,true,dt);r.el+=dt;r.timer-=dt;
   if(r.timer<=0){burst(w.x,w.y,'#ccc',20);msg(`Le ${sp(w.id).name} sauvage s'est enfui…`);r.wild=null;clearRoom(r)}
@@ -281,7 +281,7 @@ function update(dt){
   if(v&&!r.cap&&dist(b.x,b.y,v.x,v.y)<v.r+9){b.dead=true;startCap(r,v,b.k)}
   else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);msg('Raté ! La ball est perdue')}}
  G.proj=G.proj.filter(b=>!b.dead);
- {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='chest'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
+ {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='chest'&&p.k!=='vit'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
  for(const p of r.pick){if(dist(p.x,p.y,P.x,P.y)>=P.r+12)continue;
   if(p.k==='coin'){G.coins++;txt(p.x,p.y,'+1','#ffd84a');pickSnd('coin')}else if(p.k==='coin5'){G.coins+=5;txt(p.x,p.y,'+5','#ffd84a');pickSnd('coin5')}
   else if(p.k==='charm'){gainCharm(p.id,p.x,p.y);if(p.grp)for(const q of r.pick)if(q!==p&&q.grp===p.grp){q.dead=true;burst(q.x,q.y,'#9a90a8',10,90)}}
@@ -289,6 +289,7 @@ function update(dt){
   else if(p.k==='chest'){if(!p.open)openChest(r,p);continue}
   else if(p.k==='bomb'){G.bombs=(G.bombs||0)+1;txt(p.x,p.y,'+1 Baie Boum','#ff8a9a');pickSnd('ball')}
   else if(p.k==='pkey'){G.pkeys=(G.pkeys||0)+1;txt(p.x,p.y,'+1 passe-partout','#c8d0dc');pickSnd('coin5')}
+  else if(p.k==='vit'){if(p.np)continue;pickVit(r,p);continue}
   else if(p.k==='ct'){gainCT(p.id,p.x,p.y)}
   else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=pick(pool),T=pasGet(id);a.pas.push(id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
   else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Ball','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Ball','#7aa6ff');pickSnd('superball')}
@@ -297,7 +298,7 @@ function update(dt){
  if(performance.now()-(G.enterT||0)>500)for(const it of r.items)if(dist(it.x,it.y,P.x,P.y)<P.r+18)buy(r,it);
  r.items=r.items.filter(i=>!i.dead);
  if(r.type==='final'&&Math.abs(P.x-CX)<178&&P.y<IY0+110)P.y=IY0+110;
- specialUpd(r,dt);updBombs(r,dt);updFires(r,dt);if(r.grass&&G.haz.length)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(G.haz.some(h=>(h.ty||'feu')==='feu'&&dist(h.x,h.y,cx,cy)<h.r+18)){burst(cx,cy,'#ff9f43',6,80);return false}return true});
+ specialUpd(r,dt);vitUpd(r);updBombs(r,dt);updFires(r,dt);if(r.grass&&G.haz.length)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(G.haz.some(h=>(h.ty||'feu')==='feu'&&dist(h.x,h.y,cx,cy)<h.r+18)){burst(cx,cy,'#ff9f43',6,80);return false}return true});
  if(grassBoost(act(),P)&&!G.grassMsg){G.grassMsg=1;msg('Dans les hautes herbes, les créatures Plante sont plus fortes (+30 % de dégâts, +12 % de vitesse)')}
  if(G.trap&&G.trap.k===G.cur){G.trap.arm-=dt;if(G.trap.arm<=0&&dist(P.x,P.y,CX,CY)<22)nextFloor()}
 }

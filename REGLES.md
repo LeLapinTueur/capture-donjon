@@ -26,6 +26,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Autel : un œuf est enfermé derrière une grille, au bord du vide. Chaque offrande de 1 PV tente d'ouvrir la grille (10 %, 15 %, 20 %, 25 %, 30 %). Au 5ᵉ échec, l'œuf tombe dans le vide. Si on porte déjà un œuf, la niche est vide. Les offrandes ratées donnent des récompenses modestes. L'autel n'a jamais de porte au-dessus de lui.
 - Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
 
+## Vitamines
+- 12 vitamines (6 bonnes, 5 mauvaises, 1 mystère à effet aléatoire). Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
+- On en porte **une seule** (V pour l'avaler, sur la créature jouée) ; en ramasser une autre fait l'échange.
+- Sources : butin rare, coffres, fin de salle, boutique (6 pièces, une fois sur deux).
+
 ## Boss et fin
 - 8 lieutenants **tous différents**, un par couche (1 à 8), dans un **ordre aléatoire** à chaque partie.
 - Chaque boss lâche sa clé, **vaincu ou en fuite**, avec une animation de récupération.

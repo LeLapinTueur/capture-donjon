@@ -1,0 +1,21 @@
+"""Vitamines : ramassage, échange, effet, identification, boutique, sauvegarde."""
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':960,'height':640})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
+    pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
+    pg.evaluate("T.newGame(4)");pg.wait_for_timeout(200);pg.evaluate("T.G.intro=null;T.G.mode='play'")
+    pg.evaluate("(()=>{const G=T.G;const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat');T.enter(k,null);const r=T.R();r.enemies=[];r.cleared=true;r.pick.push({x:300,y:400,k:'vit',v:0},{x:600,y:400,k:'vit',v:7});T.P.x=480;T.P.y=300})()")
+    pg.wait_for_timeout(300);pg.query_selector('canvas').screenshot(path='/tmp/vit0.png')
+    pg.evaluate("T.P.x=300;T.P.y=400");pg.wait_for_timeout(200)
+    print('held',pg.evaluate("T.G.vitHeld"))
+    pg.evaluate("T.P.x=600;T.P.y=400");pg.wait_for_timeout(200)
+    print('swap held',pg.evaluate("T.G.vitHeld"),pg.evaluate("T.R().pick.filter(p=>p.k==='vit').map(p=>p.v+':'+!!p.np).join(',')"))
+    pg.click('canvas',position={'x':5,'y':5});pg.evaluate("T.G.mode='play'")
+    before=pg.evaluate("JSON.stringify(T.act().up)")
+    pg.keyboard.press('KeyV');pg.wait_for_timeout(200)
+    print('up',before,'->',pg.evaluate("JSON.stringify(T.act().up)"),'known',pg.evaluate("T.G.vitKnown"),'held',pg.evaluate("T.G.vitHeld"))
+    pg.query_selector('canvas').screenshot(path='/tmp/vit1.png')
+    pg.evaluate("(()=>{T.saveRun();T.newGame(null,T.Store.runs[T.Store.slot])})()");pg.wait_for_timeout(300)
+    print('restore',pg.evaluate("[T.G.vitLook.length,T.G.vitKnown.join(','),T.G.vitHeld]"))
+    print(errs[:3]);b.close()

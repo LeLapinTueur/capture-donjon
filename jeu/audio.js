@@ -69,6 +69,7 @@ const TRK={
 for(const k in TRK)TRK[k].bars=TRK[k].bars.map(([c,l,m])=>({c,t:l.split(' '),cm:m?m.split(' '):null}));
 const JING={capture:['C5','E5','G5','C6','.','.','G5','C6','.','.','.','.'],level:['G5','B5','D6','G6','.','.'],floor:['E5','G5','B5','E6','.','.'],over:{s:.15,n:['E5','.','D#5','.','D5','.','.','C#5','C5','.','.','B4','.','A#4','.','A4','.','.','.','.','E4','.','A3','.','.','.','.','.']},
  intro:{s:.17,n:['A4','.','C5','E5','A5','.','G5','E5','F5','.','E5','D5','E5','.','.','.','C5','.','D5','E5','G5','.','F5','E5','D5','.','C5','D5','E5','.','.','.','A4','C5','E5','A5','C6','.','B5','.','A5','.','.','.','.','.']},
+ over2:{s:.1,n:['E5','C5','A4','.','.','.']},
  restart:{s:.1,n:['C5','E5','G5','.','C6','.','G5','C6','.','.','.']},
  resume:{s:.11,n:['E5','G5','.','B5','.','A5','G5','E5','.','D5','E5','.','.','.']}};
 function audioInit(){if(SND.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const a=new C();SND.ctx=a;SND.master=a.createGain();SND.master.connect(a.destination);SND.music=a.createGain();SND.music.connect(SND.master);setVol();
