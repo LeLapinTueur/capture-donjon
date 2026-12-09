@@ -4,7 +4,7 @@ function genFloor(){
  const K=(x,y)=>x+','+y,extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('pension');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
  const hasCap=CAP_SURE.includes(G.floor)||Math.random()<.3||pity>=2,prison=hasCap&&G.floor>1&&Math.random()<.4;if(hasCap)pity=0;else pity++;
  const want=['shop',...(hasCap?[prison?'prison':'capture']:[]),'tresor',...extras];let rooms,best=null;
- for(let att=0;att<60;att++){rooms={'0,0':{gx:0,gy:0,type:'start'}};const list=[[0,0]],target=6+Math.min(G.floor,4)+extras.length+(att>20?2:0);let tries=0;
+ for(let att=0;att<120;att++){rooms={'0,0':{gx:0,gy:0,type:'start'}};const list=[[0,0]],target=6+Math.min(G.floor,4)+extras.length+(att>30?2:0)+(att>70?2:0);let tries=0;
   while(Object.keys(rooms).length<target&&tries<6000){tries++;const[bx,by]=pick(list),[dx,dy]=pick(DIRS),nx=bx+dx,ny=by+dy;
    if(rooms[K(nx,ny)])continue;if(DIRS.filter(([a,b])=>rooms[K(nx+a,ny+b)]).length>1&&tries<4000)continue;rooms[K(nx,ny)]={gx:nx,gy:ny,type:'combat'};list.push([nx,ny])}
   const all=Object.values(rooms).filter(r=>r.type!=='start'),nbs=r=>DIRS.map(([a,b])=>rooms[K(r.gx+a,r.gy+b)]).filter(Boolean),deg=r=>nbs(r).length;
@@ -12,7 +12,7 @@ function genFloor(){
   const bo=[...all].sort((a,b)=>(deg(b)===1)-(deg(a)===1)||dd[K(b.gx,b.gy)]-dd[K(a.gx,a.gy)])[0];
   if(nbs(bo).some(n=>n.type==='start'))continue;bo.type='boss';
   // les salles spéciales : jamais collées au boss ni à une autre salle spéciale
-  const ok=r=>r.type==='combat'&&!nbs(r).some(n=>n.type!=='combat'&&n.type!=='start');
+  const ok=r=>r.type==='combat'&&deg(r)===1&&!nbs(r).some(n=>n.type!=='combat'&&n.type!=='start');
   const order=[...all.filter(r=>deg(r)===1),...all.filter(r=>deg(r)!==1)].filter(r=>r!==bo);const pre=order.filter(r=>deg(r)===1).sort(()=>Math.random()-.5),rest=order.filter(r=>deg(r)!==1).sort(()=>Math.random()-.5),cand=[...pre,...rest];
   let placed=0;for(const ty of want){const r=cand.find(r=>ok(r)&&(ty!=='autel'||!rooms[K(r.gx,r.gy-1)]));if(!r)break;r.type=ty;placed++}
   const keep=nbs(bo).every(n=>n.type==='combat');
