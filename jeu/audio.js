@@ -60,12 +60,14 @@ const TRK={
   ['C','C5 . E5 . G5 . C6 . . . G5 . C6 . E6 .'],['F','F6 . . . E6 . . . D6 . . . C6 . . .'],['G','B5 . . . D6 . . . G6 . . . F6 . E6 .'],['C','E6 . . . . . . . C6 . . . . . - -'],
   ['Am','A5 . C6 . E6 . A6 . . . G6 . E6 . . .','A4 . . . . . . . C5 . . . . . . .'],['F','F6 . . . A6 . . . G6 . F6 . E6 . D6 .','F4 . . . . . . . A4 . . . . . . .'],
   ['G','D6 . E6 . F6 . G6 . . . B5 . D6 . . .','G4 . . . . . . . B4 . . . . . . .'],['C','C6 . . . . . . . G5 . . . C6 . . .','E4 . . . . . . . G4 . . . . . . .']]},
- defaite:{bpm:72,drum:'none',lead:'triangle',echo:true,gain:.85,arp:'none',bars:[
-  ['Am','E5 . . . . . . . C5 . . . . . . .'],['Dm','D5 . . . F5 . . . A5 . . . . . . .'],['G','G5 . . . F5 . . . D5 . . . B4 . . .'],['C','C5 . . . . . . . E5 . . . . . . .'],
-  ['F','F5 . . . . . . . A5 . . . C6 . . .'],['Dm','A5 . . . . . . . F5 . . . D5 . . .'],['E','E5 . . . G#4 . . . B4 . . . D5 . . .'],['Am','C5 . . . . . . . A4 . . . - - - -']]}
+ defaite:{bpm:76,drum:'none',lead:.25,echo:true,gain:1,arp:'slow',bars:[
+  ['Am','E5 . . . D5 . C5 . B4 . . . A4 . . .','A3 . . . . . . . E4 . . . . . . .'],['F','A4 . . . C5 . . . F5 . . . E5 . . .','F3 . . . . . . . C4 . . . . . . .'],
+  ['Dm','D5 . . . F5 . . . A5 . . . G5 . F5 .','D4 . . . . . . . F4 . . . . . . .'],['E','E5 . . . . . . . G#4 . . . B4 . . .','E4 . . . . . . . B3 . . . . . . .'],
+  ['Am','C5 . . . E5 . . . A5 . . . G5 . . .','A3 . . . . . . . C4 . . . . . . .'],['F','F5 . . . E5 . . . D5 . . . C5 . . .','F3 . . . . . . . A3 . . . . . . .'],
+  ['Dm','D5 . . . C5 . . . B4 . . . G#4 . . .','D4 . . . . . . . E4 . . . . . . .'],['Am','A4 . . . . . . . - - - - - - - -','A3 . . . . . . . . . . . . . . .']]},
 };
 for(const k in TRK)TRK[k].bars=TRK[k].bars.map(([c,l,m])=>({c,t:l.split(' '),cm:m?m.split(' '):null}));
-const JING={capture:['C5','E5','G5','C6','.','.','G5','C6','.','.','.','.'],level:['G5','B5','D6','G6','.','.'],floor:['E5','G5','B5','E6','.','.'],over:['E5','.','D5','.','C5','.','B4','.','A4','.','.','.','.'],
+const JING={capture:['C5','E5','G5','C6','.','.','G5','C6','.','.','.','.'],level:['G5','B5','D6','G6','.','.'],floor:['E5','G5','B5','E6','.','.'],over:{s:.15,n:['E5','.','D#5','.','D5','.','.','C#5','C5','.','.','B4','.','A#4','.','A4','.','.','.','.','E4','.','A3','.','.','.','.','.']},
  intro:{s:.17,n:['A4','.','C5','E5','A5','.','G5','E5','F5','.','E5','D5','E5','.','.','.','C5','.','D5','E5','G5','.','F5','E5','D5','.','C5','D5','E5','.','.','.','A4','C5','E5','A5','C6','.','B5','.','A5','.','.','.','.','.']},
  restart:{s:.1,n:['C5','E5','G5','.','C6','.','G5','C6','.','.','.']},
  resume:{s:.11,n:['E5','G5','.','B5','.','A5','G5','E5','.','D5','E5','.','.','.']}};
@@ -167,7 +169,7 @@ function cry(d,corrupt,vol){if(!SND.ctx||SND.ctx.state!=='running'||!SND.on||!d)
  if(corrupt){const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=SND.noise;fl.type='bandpass';fl.frequency.value=base*2;g.gain.setValueAtTime(v*.5,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(fl);fl.connect(g);g.connect(SND.master);s.start(t);s.stop(t+dur)}}
 function ambientCry(dt){G.cryT=(G.cryT==null?rnd(2,4):G.cryT)-dt;if(G.cryT>0)return;G.cryT=rnd(5,6.5);const r=R(),c=r.enemies.filter(e=>e.kind==='mon'&&!e.under&&e.hp>0);if(r.wild&&!r.cap)c.push(r.wild);if(!c.length)return;
  const e=pick(c),wild=e===r.wild;cry(sp(e.id),!wild,wild?1:.8);txt(e.x+12,e.y-e.r-12,'♪',wild?'#f2c14e':'#c49bff')}
-function musicWant(){const m=G.mode;SND.bpmK=1;SND.intense=false;if(!G.team)return m==='quit'?null:'menu';if(m==='over')return'defaite';if(m==='win')return'victoire';if(m==='intro')return null;const r=G.rooms&&R();if(!r)return'cave';
+function musicWant(){const m=G.mode;SND.bpmK=1;SND.intense=false;if(!G.team)return m==='quit'?null:'menu';if(m==='over')return performance.now()-(G.overT||0)>4300?'defaite':null;if(m==='win')return'victoire';if(m==='intro')return null;const r=G.rooms&&R();if(!r)return'cave';
  if(m==='cine'||G.floor>=9){if(r.type==='final'&&r.boss&&r.boss.final&&r.boss.ph!=='wait'&&r.boss.ph!=='done'){const tr=r.enemies.find(e=>e.kind==='trainer');SND.bpmK=tr&&tr.cph===3?1.2:tr&&tr.cph===2?1.1:1;return'chef'}return'porte'}
  if(r.type==='boss'&&r.boss&&r.boss.ph!=='done'&&r.boss.ph!=='wait')return'boss:'+(r.boss.bk||'brute');
  if(r.wild)return'battle';if(r.type==='shop')return'shop';if(r.type==='pension')return'pension';if(r.type==='secret'||r.type==='autel')return'secret';if(r.type==='arene'&&r.ar&&r.ar.ph==='fight')return'arene';
