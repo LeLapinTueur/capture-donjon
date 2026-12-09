@@ -22,7 +22,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - La salle du boss n'est collée **qu'à des salles normales**. Aucune salle spéciale n'est collée au boss **ni à une autre salle spéciale**.
 - Verrouillés au passe-partout : trésor (dès la couche 2), pension, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
 - Arène façon Isaac : entrée seulement à PV pleins, 3 vagues, une breloque au choix parmi 3.
-- Autel : on perd des PV pour une chance d'œuf mystère ; sinon récompenses variées mais modestes.
+- Autel : un œuf est enfermé derrière une grille, au bord du vide. Chaque offrande de 1 PV tente d'ouvrir la grille (10 %, 15 %, 20 %, 25 %, 30 %). Au 5ᵉ échec, l'œuf tombe dans le vide. Si on porte déjà un œuf, la niche est vide. Les offrandes ratées donnent des récompenses modestes. L'autel n'a jamais de porte au-dessus de lui.
 - Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
 
 ## Boss et fin

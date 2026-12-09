@@ -14,12 +14,12 @@ function genFloor(){
   // les salles spéciales : jamais collées au boss ni à une autre salle spéciale
   const ok=r=>r.type==='combat'&&!nbs(r).some(n=>n.type!=='combat'&&n.type!=='start');
   const order=[...all.filter(r=>deg(r)===1),...all.filter(r=>deg(r)!==1)].filter(r=>r!==bo);const pre=order.filter(r=>deg(r)===1).sort(()=>Math.random()-.5),rest=order.filter(r=>deg(r)!==1).sort(()=>Math.random()-.5),cand=[...pre,...rest];
-  let placed=0;for(const ty of want){const r=cand.find(ok);if(!r)break;r.type=ty;placed++}
+  let placed=0;for(const ty of want){const r=cand.find(r=>ok(r)&&(ty!=='autel'||!rooms[K(r.gx,r.gy-1)]));if(!r)break;r.type=ty;placed++}
   const keep=nbs(bo).every(n=>n.type==='combat');
   if(placed===want.length&&keep){best=null;break}
   if(!best||placed>best.placed)best={rooms:JSON.parse(JSON.stringify(rooms)),placed}}
  if(best){rooms=best.rooms}
- for(const r of Object.values(rooms)){r.cleared=!['combat','capture','boss','prison'].includes(r.type);if(r.type==='arene'){const l=breList().sort(()=>Math.random()-.5);r.arIds=l.slice(0,3)}if(r.type==='prison')r.wid=pickSpecies();if(r.type==='capture')r.wid=G.floor===1?firstCatch():pickSpecies();if(r.type==='boss'){r.bk=bossOfFloor(G.floor);r.capRand=Math.random();r.guardIds=Array.from({length:5},()=>themedSpecies(BOSSES[r.bk].gt))}}
+ for(const r of Object.values(rooms)){r.cleared=!['combat','capture','boss','prison'].includes(r.type);if(r.type==='arene'){const l=breList().sort(()=>Math.random()-.5);r.arIds=l.slice(0,3)}if(r.type==='prison')r.wid=pickSpecies();if(r.type==='autel')r.eggId=eggSpecies();if(r.type==='capture')r.wid=G.floor===1?firstCatch():pickSpecies();if(r.type==='boss'){r.bk=bossOfFloor(G.floor);r.capRand=Math.random();r.guardIds=Array.from({length:5},()=>themedSpecies(BOSSES[r.bk].gt))}}
  for(const r of Object.values(rooms)){if((r.type==='tresor'&&G.floor>=2)||r.type==='pension'||r.type==='autel')r.locked=true}{const cs=Object.values(rooms).filter(r=>r.type==='combat');if(cs.length)pick(cs).keyDrop=true}
  placeSecret(rooms,K);
  G.rooms=rooms;G.roomsFloor=G.floor;G.trap=null;const capT=Object.values(rooms).find(r=>r.type==='prison'||r.type==='capture');G.rumor=capT?(capT.type==='prison'?'prison':'cap'):false;
@@ -76,7 +76,7 @@ function initRoom(r){
  if(r.type==='combat'&&Math.random()<.04&&!r.grass)r.pick.push({x:CX+pick([-1,1])*180,y:CY+pick([-1,1])*120,k:'chest',t:'wood'});
  if(r.type==='combat'&&Math.random()<.03){const rocks=r.grid.map((v,i)=>v===1?i:-1).filter(i=>i>=0);if(rocks.length){r.gift=pick(rocks);r.giftHp=5}}
  if(r.type==='prison'){const n=Math.min(2+Math.ceil(G.floor/2),6);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200&&dist(x,y,CX,CY)>80),L=rollLvl();r.enemies.push(mkMonEnemy(enemySpecies(),x,y,L.l+1,i===0||L.elite))}r.pz={id:r.wid||pickSpecies(),lvl:lvlRef(),st:'cage',t:0};msg('Prison de la Team Croquette : bats les gardes pour libérer la créature !')}
- if(r.type==='autel')msg('Un autel de sacrifice… Il réclame des PV en échange de ses faveurs');
+ if(r.type==='autel')msg(G.egg?'Un autel d\'offrande… mais sa niche est vide':'Un œuf est enfermé derrière une grille… L\'autel réclame des PV pour l\'ouvrir');
  if(r.type==='pension')msg('Pension : marche sur la zone verte pour confier une créature');
  if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : marche sur le socle pour lancer le défi')}
  if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<4;i++)addPick(r,CX-60+i*40,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}

@@ -38,17 +38,54 @@ function drawHatch(){const h=G.hatch;if(!h)return;const q=(performance.now()-h.t
 function pushOut(x,y,rad){const d=dist(P.x,P.y,x,y);if(d<rad&&d>0.01){P.x=x+(P.x-x)/d*rad;P.y=y+(P.y-y)/d*rad}}
 function specialUpd(r,dt){const t=r.type;r.icd=Math.max(0,(r.icd||0)-dt);
  if(t==='prison'&&r.pz){if(r.pz.st==='cage')pushOut(CX,CY,46);else if(r.pz.st==='open'){r.pz.t+=dt;if(r.pz.t>1.3){r.pz.st='gone';joinTeam(r.pz.id,r.pz.lvl,'est libéré de sa cage');G.rescues=(G.rescues||0)+1;saveRun()}}}
- if(t==='autel'){pushOut(CX,CY-30,30);const on=dist(P.x,P.y,CX,CY-30)<50;if(on&&!r.onA&&r.icd<=0){r.icd=.4;sacrifice(r)}r.onA=on}
+ if(t==='autel')altarUpd(r);
  if(t==='pension'){pushOut(CX,CY-90,44);const on=dist(P.x,P.y,CX,CY-38)<26;if(on&&!r.onM){G.mode='pension';for(const k in keys)keys[k]=false;mouse.down=false}r.onM=on}
  if(t==='arene')arenaUpd(r,dt)}
-function sacrifice(r){const a=act();if(a.hp<=1){msg('Tu es trop faible pour offrir tes PV à l\'autel');return}
- a.hp-=1;P.inv=.7;sfx('hurt');G.shake=.2;burst(P.x,P.y,'#c0303a',16,140);burst(CX,CY-40,'#ff5050',14,120);r.sac=(r.sac||0)+1;txt(P.x,P.y-30,'−1 PV','#ff5050');
- const ch=Math.min(.55,.1+.11*r.sac);if(!G.egg&&!r.egg&&Math.random()<ch){r.egg=true;const id=eggSpecies();G.egg={id,n:4};markSeen&&0;jingle('capture');burst(CX,CY-40,'#fff3c4',34,220);msg('L\'autel accepte ton offrande : un œuf mystère apparaît ! Il éclora dans 4 salles');saveRun();return}
- const x=Math.random(),px=CX+rnd(-40,40),py=CY+20;if(x<.18){msg('L\'autel reste silencieux…')}else if(x<.5)addPick(r,px,py,'coin');else if(x<.68){addPick(r,px,py,'coin');addPick(r,px+20,py,'coin')}else if(x<.82)addPick(r,px,py,'coin5');else if(x<.95)addPick(r,px,py,'ball');else addPick(r,px,py,'superball');saveRun()}
 function arenaUpd(r,dt){const A=r.ar;if(!A)return;
  if(A.ph==='idle'){pushOut(CX,CY,30);if(dist(P.x,P.y,CX,CY)<44&&r.icd<=0){A.ph='fight';A.w=0;A.next=.8;r.cleared=false;G.shake=.3;atkSnd('rumble',CX,CY);msg('Le défi commence ! Les portes se ferment…')}return}
  if(A.ph==='fight'&&!r.enemies.some(e=>e.hp>0)){A.next-=dt;if(A.next<=0){if(A.w<3){A.w++;const n=Math.min(3+Math.ceil(G.floor/2)+A.w,9);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>180),L=rollLvl(),e=mkMonEnemy(enemySpecies(),x,y,L.l+1+A.w,L.elite||(A.w===3&&i===0));r.enemies.push(e);burst(x,y,'#e0524a',12,120)}msg(`Vague ${A.w} / 3`);A.next=1}
   else{A.ph='done';clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
+/* ---- autel d'offrande : œuf derrière une grille au bord du vide ---- */
+const ALT_X=CX,ALT_Y=CY+50,CAGE_Y=IY0+62,VOID_Y=IY0+128,ALT_CH=[.1,.15,.2,.25,.3];
+function altState(r){if(!r.alt)r.alt={eggId:r.eggId||eggSpecies(),tries:0,st:(r.egg||G.egg)?'none':'egg',t0:0};return r.alt}
+function altarUpd(r){const A=altState(r);pushOut(ALT_X,ALT_Y,30);if(Math.abs(P.x-CX)<130&&P.y<VOID_Y+40)P.y=VOID_Y+40;const on=dist(P.x,P.y,ALT_X,ALT_Y)<50;if(on&&!r.onA&&r.icd<=0){r.icd=.4;sacrifice(r)}r.onA=on}
+function altReward(r){const x=Math.random(),px=ALT_X+rnd(-50,50),py=ALT_Y+48;if(x<.2){msg('L\'autel reste silencieux…');return}if(x<.5)addPick(r,px,py,'coin');else if(x<.66){addPick(r,px,py,'coin');addPick(r,px+20,py,'coin')}else if(x<.8)addPick(r,px,py,'coin5');else if(x<.9)addPick(r,px,py,'bomb');else if(x<.97)addPick(r,px,py,'ball');else addPick(r,px,py,'superball')}
+function sacrifice(r){const a=act(),A=altState(r);if(a.hp<=1){msg('Tu es trop faible pour offrir tes PV à l\'autel');return}
+ a.hp-=1;P.inv=.7;sfx('hurt');G.shake=.2;burst(P.x,P.y,'#c0303a',16,140);burst(ALT_X,ALT_Y-10,'#ff5050',14,120);r.sac=(r.sac||0)+1;txt(P.x,P.y-30,'−1 PV','#ff5050');
+ if(A.st==='egg'){A.tries++;const ch=ALT_CH[Math.min(A.tries,5)-1];G.shake=.3;
+  if(Math.random()<ch){A.st='got';A.t0=performance.now();G.egg={id:A.eggId,n:4};jingle('capture');burst(CX,CAGE_Y,'#fff3c4',34,220);msg('La grille se lève : l\'œuf mystère est à toi ! Il éclora dans 4 salles');saveRun();return}
+  if(A.tries>=5){A.st='lost';A.t0=performance.now();atkSnd('rumble',CX,VOID_Y);G.shake=.45;burst(CX,VOID_Y,'#6a5a5a',26,160);msg('Le rebord s\'effondre… l\'œuf tombe dans le vide');saveRun();return}
+  msg(`La grille tremble mais tient bon… (essai ${A.tries} / 5)`)}
+ altReward(r);saveRun()}
+function drawAltar(r,t){const A=altState(r),now=performance.now(),q=A.t0?(now-A.t0)/1000:0;
+ // le vide
+ const vg=ctx.createLinearGradient(0,VOID_Y-14,0,VOID_Y+30);vg.addColorStop(0,'#000');vg.addColorStop(1,'rgba(0,0,0,.0)');ctx.fillStyle='#050308';ctx.beginPath();ctx.moveTo(CX-150,VOID_Y-10);for(let k=0;k<=12;k++){const x=CX-150+k*25;ctx.lineTo(x,VOID_Y-10+Math.sin(k*2.3)*4)}ctx.lineTo(CX+150,VOID_Y+20);for(let k=12;k>=0;k--){const x=CX-150+k*25;ctx.lineTo(x,VOID_Y+20+Math.sin(k*1.7)*5)}ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(120,20,30,.12)';ctx.fillRect(CX-140,VOID_Y-6,280,22);for(let k=0;k<5;k++){const ph=(t*.2+k*.2)%1;ctx.fillStyle=`rgba(180,60,70,${.25*(1-ph)})`;ctx.fillRect(CX-120+k*55,VOID_Y+12-ph*20,2,2)}
+ // niche de pierre
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(CX,VOID_Y-14,92,10,0,0,7);ctx.fill();
+ const ng=ctx.createLinearGradient(CX-80,0,CX+80,0);ng.addColorStop(0,'#2a2028');ng.addColorStop(.5,'#4a3a44');ng.addColorStop(1,'#241a22');ctx.fillStyle=ng;ctx.beginPath();ctx.moveTo(CX-84,VOID_Y-14);ctx.lineTo(CX-84,CAGE_Y-40);ctx.quadraticCurveTo(CX,CAGE_Y-88,CX+84,CAGE_Y-40);ctx.lineTo(CX+84,VOID_Y-14);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#120a10';ctx.beginPath();ctx.moveTo(CX-62,VOID_Y-16);ctx.lineTo(CX-62,CAGE_Y-30);ctx.quadraticCurveTo(CX,CAGE_Y-70,CX+62,CAGE_Y-30);ctx.lineTo(CX+62,VOID_Y-16);ctx.closePath();ctx.fill();
+ glowAt(CX,CAGE_Y,70,'200,40,60',.18+.08*Math.sin(t*2));
+ // rebord fissuré sous l'œuf
+ const crk=Math.min(A.tries,5);if(A.st!=='lost'){ctx.fillStyle='#5a4a52';rr(CX-34,VOID_Y-24,68,10,3);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.7)';ctx.lineWidth=1.2;for(let k=0;k<crk;k++){ctx.beginPath();ctx.moveTo(CX-26+k*13,VOID_Y-24);ctx.lineTo(CX-22+k*13,VOID_Y-19);ctx.lineTo(CX-27+k*13,VOID_Y-14);ctx.stroke()}}
+ else if(q<1.2){for(let k=0;k<4;k++){ctx.fillStyle='#5a4a52';ctx.fillRect(CX-30+k*16,VOID_Y-24+q*q*140+k*6,12,7)}}
+ // l'œuf
+ if(A.st==='egg')drawEgg(CX,VOID_Y-38+Math.sin(t*2)*1.5,2.1,A.tries>=4?.6:.15,t);
+ else if(A.st==='lost'&&q<1.4){ctx.globalAlpha=Math.max(0,1-q/1.4);drawEgg(CX,VOID_Y-38+q*q*160,2.1*(1-q*.4),1,t*3);ctx.globalAlpha=1}
+ else if(A.st==='got'&&q<1.2){const e=Math.min(1,q/1.2);drawEgg(CX+(P.x-CX)*e,VOID_Y-38+(P.y-40-VOID_Y+38)*e-Math.sin(e*Math.PI)*50,2.1-e*.9,.3,t);glowAt(CX+(P.x-CX)*e,VOID_Y-38+(P.y-40-VOID_Y+38)*e,30,'255,243,196',.6*(1-e))}
+ // grille
+ const lift=A.st==='got'?Math.min(1,q/.6)*70:0;ctx.save();ctx.beginPath();ctx.rect(CX-64,CAGE_Y-90,128,VOID_Y-CAGE_Y+70);ctx.clip();ctx.translate(0,-lift);
+ const bg=ctx.createLinearGradient(CX-60,0,CX+60,0);bg.addColorStop(0,'#3a3a44');bg.addColorStop(.5,'#9a9aa8');bg.addColorStop(1,'#34343e');ctx.strokeStyle=bg;ctx.lineWidth=4;for(let k=-4;k<=4;k++){const sh=A.st==='egg'&&r.icd>0?Math.sin(now/20+k)*1.5:0;ctx.beginPath();ctx.moveTo(CX+k*14+sh,CAGE_Y-54);ctx.lineTo(CX+k*14+sh,VOID_Y-18);ctx.stroke()}
+ ctx.fillStyle='#4a4a56';for(const yy of[CAGE_Y-28,VOID_Y-40]){rr(CX-62,yy,124,7,2);ctx.fill();ctx.fillStyle='#8a8a98';for(let k=-4;k<=4;k++){ctx.beginPath();ctx.arc(CX+k*14,yy+3.5,1.5,0,7);ctx.fill()}ctx.fillStyle='#4a4a56'}
+ ctx.fillStyle='#7a2028';ctx.beginPath();ctx.arc(CX,CAGE_Y-24,7,0,7);ctx.fill();ctx.fillStyle='#e0b040';ctx.fillRect(CX-2,CAGE_Y-27,4,6);ctx.restore();
+ // autel
+ const x=ALT_X,y=ALT_Y;glowAt(x,y,70,'200,40,50',.22+.1*Math.sin(t*2));ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x,y+22,46,11,0,0,7);ctx.fill();
+ const g=ctx.createLinearGradient(x-40,0,x+40,0);g.addColorStop(0,'#3a2a2e');g.addColorStop(.5,'#6a4a50');g.addColorStop(1,'#2e2024');ctx.fillStyle=g;rr(x-40,y-8,80,30,4);ctx.fill();ctx.fillStyle='#4a3238';rr(x-46,y-14,92,9,3);ctx.fill();
+ ctx.strokeStyle='rgba(255,80,90,.55)';ctx.lineWidth=1.3;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x+k*14-4,y+4);ctx.lineTo(x+k*14,y-2);ctx.lineTo(x+k*14+4,y+4);ctx.lineTo(x+k*14,y+12);ctx.closePath();ctx.stroke()}
+ ctx.fillStyle='#d8d0d8';for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(x+k*12-4,y-14);ctx.lineTo(x+k*12,y-27-(k%2?0:5));ctx.lineTo(x+k*12+4,y-14);ctx.closePath();ctx.fill()}
+ if(r.sac){ctx.fillStyle='rgba(150,15,25,.75)';ctx.beginPath();ctx.ellipse(x+5,y-16,9,3,0,0,7);ctx.fill();ctx.fillStyle='rgba(150,15,25,.6)';ctx.fillRect(x+9,y-14,2,10)}
+ for(const sx of[-1,1]){const cx=x+sx*70,cy=y+6;ctx.fillStyle='#e8dcc8';ctx.fillRect(cx-3,cy-14,6,16);const fl=Math.sin(t*12+sx)*1.5;ctx.fillStyle='#ffb347';ctx.beginPath();ctx.ellipse(cx,cy-18+fl*.3,3,5+fl,0,0,7);ctx.fill();glowAt(cx,cy-18,20,'255,180,80',.4)}
+ ctx.font=F(12,700);ctx.textAlign='center';ctx.fillStyle='#ff8a8a';ctx.fillText(A.st==='egg'?`Offre 1 PV sur l'autel pour forcer la grille · essai ${A.tries} / 5`:A.st==='none'?'Tu portes déjà un œuf : la niche est vide':A.st==='lost'?'L\'œuf est perdu… l\'autel accepte encore des offrandes':'L\'autel accepte encore des offrandes',x,y+46)}
 /* ---- pension ---- */
 const PC=i=>({x:CX-330+i*225,y:250,w:210,h:190});
 function pensionKey(n){const cands=G.team.map((m,i)=>i).filter(i=>i!==G.act);if(n==='R'){if(!G.pension)return;if(G.team.length>=4){msg('Équipe pleine : choisis plutôt une créature à échanger');return}retrieve();return}const i=cands[n];if(i==null)return;deposit(i)}
@@ -66,10 +103,7 @@ function drawSpecial(r,t){const ty=r.type;
   drawMon(ctx,d,CX,CY+6-(st==='open'?Math.abs(Math.sin(r.pz.t*8))*10:0),1.25*SPR_K,{dir:'front',walk:st==='open'});if(st==='cage'){ctx.globalAlpha=.25+.1*Math.sin(t*3);ctx.fillStyle='#000';ctx.beginPath();ctx.arc(CX,CY,1,0,7);ctx.fill();ctx.globalAlpha=1}
   ctx.save();ctx.translate(0,-lift*120);ctx.globalAlpha=1-lift;const gg=ctx.createLinearGradient(CX-44,0,CX+44,0);gg.addColorStop(0,'#5a5a66');gg.addColorStop(.5,'#b8b8c8');gg.addColorStop(1,'#4a4a56');ctx.strokeStyle=gg;ctx.lineWidth=3.5;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(CX+k*12,CY-52);ctx.lineTo(CX+k*12,CY+22);ctx.stroke()}ctx.fillStyle='#4a4a56';rr(CX-46,CY-58,92,9,3);ctx.fill();ctx.fillStyle='#e0524a';ctx.beginPath();ctx.arc(CX,CY-54,5,0,7);ctx.fill();ctx.fillStyle='#f2c14e';ctx.fillRect(CX-2,CY-56,4,4);ctx.restore();ctx.globalAlpha=1;
   if(st==='cage'){ctx.font=F(12,700);ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.fillText(`${d.name} prisonnier`,CX,CY-66);if(!r.enemies.some(e=>e.hp>0)){}}}
- if(ty==='autel'){const x=CX,y=CY-30,used=r.egg;glowAt(x,y,70,'200,40,50',.25+.1*Math.sin(t*2));ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(x,y+24,40,10,0,0,7);ctx.fill();const g=ctx.createLinearGradient(x-34,0,x+34,0);g.addColorStop(0,'#3a2a2e');g.addColorStop(.5,'#6a4a50');g.addColorStop(1,'#2e2024');ctx.fillStyle=g;rr(x-34,y-6,68,30,5);ctx.fill();ctx.fillStyle='#8a2a34';ctx.fillRect(x-34,y-6,68,5);
-  ctx.fillStyle='#d8d0d8';for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x+k*12-5,y-6);ctx.lineTo(x+k*12,y-20-(k%2?0:4));ctx.lineTo(x+k*12+5,y-6);ctx.closePath();ctx.fill()}ctx.fillStyle='rgba(160,20,30,.7)';ctx.beginPath();ctx.ellipse(x+6,y-10,6,2.5,0,0,7);ctx.fill();
-  for(const sx of[-1,1]){const cx=x+sx*60,cy=y+6;ctx.fillStyle='#e8dcc8';ctx.fillRect(cx-3,cy-12,6,14);const fl=Math.sin(t*12+sx)*1.5;ctx.fillStyle='#ffb347';ctx.beginPath();ctx.ellipse(cx,cy-16+fl*.3,3,5+fl,0,0,7);ctx.fill();glowAt(cx,cy-16,18,'255,180,80',.4)}
-  ctx.font=F(12,700);ctx.textAlign='center';ctx.fillStyle='#ff8a8a';ctx.fillText(r.sac?`Offrandes : ${r.sac}`:'Autel : touche-le pour offrir 1 PV',x,y-34)}
+ if(ty==='autel')drawAltar(r,t);
  if(ty==='pension'){const x=CX,y=CY-90;ctx.fillStyle='rgba(120,90,40,.18)';ctx.beginPath();ctx.ellipse(CX,CY+40,240,120,0,0,7);ctx.fill();for(let k=0;k<26;k++){const a=k*2.4,rr2=60+(k*37)%170;ctx.strokeStyle='rgba(220,190,110,.35)';ctx.lineWidth=1.5;const px=CX+Math.cos(a)*rr2,py=CY+40+Math.sin(a)*rr2*.45;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+6,py-3);ctx.stroke()}
   ctx.fillStyle='#6a4a28';rr(x-70,y-14,140,34,6);ctx.fill();ctx.fillStyle='#8a6234';rr(x-74,y-20,148,10,4);ctx.fill();ctx.fillStyle='#7ad15a';ctx.font=F(13,700);ctx.textAlign='center';ctx.fillText('PENSION',x,y+8);
   const pm=G.pension;if(pm){drawMon(ctx,sp(pm.id),CX+150,CY+40,1.2*SPR_K,{dir:'side',walk:true,flip:Math.sin(t*.5)>0?1:0})}
