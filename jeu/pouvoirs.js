@@ -95,7 +95,7 @@ const TIR={normal:['Tir double','Un tir de type Normal s\'ajoute à côté du ti
  vol:['Tir boomerang','Au bout de sa portée, ton tir revient vers toi et peut retoucher',{boomer:1}],
  psy:['Tir ondulant','Tes tirs ondulent en vague et balaient plus large',{wave:1}],
  insecte:['Tir éventail','2 petits tirs de type Insecte partent en biais (40 % des dégâts)',{fan:1}],
- roche:['Tir éboulis','Tirs plus gros et +20 % de dégâts, mais 10 % plus lents',{big:1}],
+ roche:['Tir éboulis','Tirs plus gros et +20 % de dégâts, mais 10 % plus lents. Ils peuvent fissurer les murs secrets',{big:1}],
  spectre:['Tir fantôme','Tes tirs traversent les rochers et vont 20 % plus loin',{ghost:1}],
  dragon:['Tir croissant','Tes tirs grossissent en volant : jusqu\'à +60 % de dégâts en fin de course',{grow:1}],
  tenebres:['Coup de grâce','Double dégâts sur les ennemis à moins de 30 % de PV',{exec:1}],

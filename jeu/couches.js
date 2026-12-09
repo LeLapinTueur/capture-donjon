@@ -1,20 +1,28 @@
 /* Capture Donjon — jeu/couches.js */
 function genFloor(){
  if(G.floor>=9){G.rooms={'0,0':{gx:0,gy:0,type:'start',cleared:true},'0,-1':{gx:0,gy:-1,type:'final',cleared:false,finIds:finalPool()}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false;return}
- const rooms={},K=(x,y)=>x+','+y,list=[[0,0]];rooms['0,0']={gx:0,gy:0,type:'start'};
- const extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('pension');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
- const target=6+Math.min(G.floor,4)+extras.length;let tries=0;
- while(Object.keys(rooms).length<target&&tries<6000){tries++;const[bx,by]=pick(list),[dx,dy]=pick(DIRS),nx=bx+dx,ny=by+dy;
-  if(rooms[K(nx,ny)])continue;if(DIRS.filter(([a,b])=>rooms[K(nx+a,ny+b)]).length>1&&tries<4000)continue;rooms[K(nx,ny)]={gx:nx,gy:ny,type:'combat'};list.push([nx,ny])}
- const all=Object.values(rooms).filter(r=>r.type!=='start'),deg=r=>DIRS.filter(([a,b])=>rooms[K(r.gx+a,r.gy+b)]).length;
- const order=[...all.filter(r=>deg(r)===1).sort(()=>Math.random()-.5),...all.filter(r=>deg(r)!==1).sort(()=>Math.random()-.5)];
- {const dd={'0,0':0},q=[rooms['0,0']];while(q.length){const c=q.shift();for(const[a,b]of DIRS){const n=rooms[K(c.gx+a,c.gy+b)];if(n&&dd[K(n.gx,n.gy)]==null){dd[K(n.gx,n.gy)]=dd[K(c.gx,c.gy)]+1;q.push(n)}}}
-  const bo=[...all].sort((a,b)=>(deg(b)===1)-(deg(a)===1)||dd[K(b.gx,b.gy)]-dd[K(a.gx,a.gy)])[0];bo.type='boss';order.splice(order.indexOf(bo),1)}
- order[0].type='shop';const hasCap=CAP_SURE.includes(G.floor)||Math.random()<.3||pity>=2;let oi=1,prison=false;if(hasCap){prison=G.floor>1&&Math.random()<.4;if(order[oi])order[oi++].type=prison?'prison':'capture';pity=0}else pity++;{const tr=order[oi++];if(tr)tr.type='tresor'}for(const x of extras){const o=order[oi++];if(o)o.type=x}
+ const K=(x,y)=>x+','+y,extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('pension');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
+ const hasCap=CAP_SURE.includes(G.floor)||Math.random()<.3||pity>=2,prison=hasCap&&G.floor>1&&Math.random()<.4;if(hasCap)pity=0;else pity++;
+ const want=['shop',...(hasCap?[prison?'prison':'capture']:[]),'tresor',...extras];let rooms,best=null;
+ for(let att=0;att<60;att++){rooms={'0,0':{gx:0,gy:0,type:'start'}};const list=[[0,0]],target=6+Math.min(G.floor,4)+extras.length+(att>20?2:0);let tries=0;
+  while(Object.keys(rooms).length<target&&tries<6000){tries++;const[bx,by]=pick(list),[dx,dy]=pick(DIRS),nx=bx+dx,ny=by+dy;
+   if(rooms[K(nx,ny)])continue;if(DIRS.filter(([a,b])=>rooms[K(nx+a,ny+b)]).length>1&&tries<4000)continue;rooms[K(nx,ny)]={gx:nx,gy:ny,type:'combat'};list.push([nx,ny])}
+  const all=Object.values(rooms).filter(r=>r.type!=='start'),nbs=r=>DIRS.map(([a,b])=>rooms[K(r.gx+a,r.gy+b)]).filter(Boolean),deg=r=>nbs(r).length;
+  const dd={'0,0':0},q=[rooms['0,0']];while(q.length){const c=q.shift();for(const n of nbs(c))if(dd[K(n.gx,n.gy)]==null){dd[K(n.gx,n.gy)]=dd[K(c.gx,c.gy)]+1;q.push(n)}}
+  const bo=[...all].sort((a,b)=>(deg(b)===1)-(deg(a)===1)||dd[K(b.gx,b.gy)]-dd[K(a.gx,a.gy)])[0];
+  if(nbs(bo).some(n=>n.type==='start'))continue;bo.type='boss';
+  // les salles spéciales : jamais collées au boss ni à une autre salle spéciale
+  const ok=r=>r.type==='combat'&&!nbs(r).some(n=>n.type!=='combat'&&n.type!=='start');
+  const order=[...all.filter(r=>deg(r)===1),...all.filter(r=>deg(r)!==1)].filter(r=>r!==bo);const pre=order.filter(r=>deg(r)===1).sort(()=>Math.random()-.5),rest=order.filter(r=>deg(r)!==1).sort(()=>Math.random()-.5),cand=[...pre,...rest];
+  let placed=0;for(const ty of want){const r=cand.find(ok);if(!r)break;r.type=ty;placed++}
+  const keep=nbs(bo).every(n=>n.type==='combat');
+  if(placed===want.length&&keep){best=null;break}
+  if(!best||placed>best.placed)best={rooms:JSON.parse(JSON.stringify(rooms)),placed}}
+ if(best){rooms=best.rooms}
  for(const r of Object.values(rooms)){r.cleared=!['combat','capture','boss','prison'].includes(r.type);if(r.type==='arene'){const l=breList().sort(()=>Math.random()-.5);r.arIds=l.slice(0,3)}if(r.type==='prison')r.wid=pickSpecies();if(r.type==='capture')r.wid=G.floor===1?firstCatch():pickSpecies();if(r.type==='boss'){r.bk=bossOfFloor(G.floor);r.capRand=Math.random();r.guardIds=Array.from({length:5},()=>themedSpecies(BOSSES[r.bk].gt))}}
  for(const r of Object.values(rooms)){if((r.type==='tresor'&&G.floor>=2)||r.type==='pension'||r.type==='autel')r.locked=true}{const cs=Object.values(rooms).filter(r=>r.type==='combat');if(cs.length)pick(cs).keyDrop=true}
  placeSecret(rooms,K);
- G.rooms=rooms;G.roomsFloor=G.floor;G.trap=null;G.rumor=hasCap?(prison?'prison':'cap'):false;
+ G.rooms=rooms;G.roomsFloor=G.floor;G.trap=null;const capT=Object.values(rooms).find(r=>r.type==='prison'||r.type==='capture');G.rumor=capT?(capT.type==='prison'?'prison':'cap'):false;
 }
 function enter(k,d){G.enterT=performance.now();
  if(G.cur&&G.rooms[G.cur]&&G.ice)for(const c of G.ice)if(G.rooms[G.cur].grid[c.i]===1)G.rooms[G.cur].grid[c.i]=0;

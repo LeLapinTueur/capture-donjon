@@ -12,7 +12,7 @@ function explode(r,x,y){const R0=78;G.shake=.35;burst(x,y,'#ff9f43',30,260);burs
  // rochers / rochers cadeaux
  let ch=false;for(let i=0;i<COLS*ROWS;i++){if(r.grid[i]!==1)continue;const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(dist(x,y,cx,cy)<R0+10){if(r.gift===i){giftHit(r,i,9);continue}r.grid[i]=0;ch=true;burst(cx,cy,'#8a7fa0',14,150);if(Math.random()<.08)addPick(r,cx,cy,'coin')}}if(ch)connected(r);
  // murs secrets
- for(const[dx,dy]of DIRS){const n=hiddenNb(r,dx,dy);if(!n)continue;const wx=dx?(dx<0?IX0:IX1):CX,wy=dy?(dy<0?IY0:IY1):CY;if(dist(x,y,wx,wy)<R0+30){n.crack=99;crackHit(r,{x:wx+dx*5,y:wy+dy*5})}}
+ for(const[dx,dy]of DIRS){const n=hiddenNb(r,dx,dy);if(!n)continue;const wx=dx?(dx<0?IX0:IX1):CX,wy=dy?(dy<0?IY0:IY1):CY;if(dist(x,y,wx,wy)<R0+30){n.crack=99;crackHit(r,{x:wx+dx*5,y:wy+dy*5},true)}}
  // herbes & feux
  if(r.grass)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(dist(x,y,cx,cy)<R0+14){burst(cx,cy,'#5a8a3a',8,90);return false}return true});
  for(const f of r.fires||[])if(f.lit&&dist(x,y,f.x,f.y)<R0+16)putOut(r,f,true)}

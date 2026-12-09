@@ -18,7 +18,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Couche 1 : une salle de capture garantie avec une créature **commune non évoluée**.
 - Une **prison** remplace la salle de capture (jamais les deux sur la même couche).
 - Après un boss : 1 chance sur 4 de capturer un garde libéré (1 sur 2 avec l'Encens d'appel).
-- Une salle cachée par couche ; murs fissurés (5 tirs ou une Baie Boum) ; rochers cadeaux **extrêmement rares**.
+- Une salle cachée par couche ; les murs fissurés ne cèdent qu'à une **Baie Boum** ou à **5 tirs avec le Tir éboulis** (amélioration Roche) ; rochers cadeaux **extrêmement rares**.
+- La salle du boss n'est collée **qu'à des salles normales**. Aucune salle spéciale n'est collée au boss **ni à une autre salle spéciale**.
 - Verrouillés au passe-partout : trésor (dès la couche 2), pension, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
 - Arène façon Isaac : entrée seulement à PV pleins, 3 vagues, une breloque au choix parmi 3.
 - Autel : on perd des PV pour une chance d'œuf mystère ; sinon récompenses variées mais modestes.

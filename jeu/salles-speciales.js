@@ -2,11 +2,12 @@
 /* ================= salles spéciales : cachée, prison, autel, pension, arène ================= */
 const nbRaw=(r,dx,dy)=>G.rooms[(r.gx+dx)+','+(r.gy+dy)];
 const hiddenNb=(r,dx,dy)=>{const n=nbRaw(r,dx,dy);return n&&n.hidden?n:null};
+const SPECIALS=['shop','capture','prison','tresor','autel','pension','arene','secret'];
 function placeSecret(rooms,K){const cand=[];const xs=Object.values(rooms).map(r=>r.gx),ys=Object.values(rooms).map(r=>r.gy);
- for(let x=Math.min(...xs)-1;x<=Math.max(...xs)+1;x++)for(let y=Math.min(...ys)-1;y<=Math.max(...ys)+1;y++){if(rooms[K(x,y)])continue;const ns=DIRS.map(([a,b])=>rooms[K(x+a,y+b)]).filter(Boolean);if(ns.length<2||ns.some(n=>n.type==='boss'||n.type==='final'))continue;cand.push([x,y,ns.length])}
+ for(let x=Math.min(...xs)-1;x<=Math.max(...xs)+1;x++)for(let y=Math.min(...ys)-1;y<=Math.max(...ys)+1;y++){if(rooms[K(x,y)])continue;const ns=DIRS.map(([a,b])=>rooms[K(x+a,y+b)]).filter(Boolean);if(ns.length<2||ns.some(n=>n.type==='boss'||n.type==='final'))continue;cand.push([x,y,ns.length-(ns.some(n=>SPECIALS.includes(n.type))?10:0)])}
  if(!cand.length)return;const best=Math.max(...cand.map(c=>c[2])),pool=cand.filter(c=>c[2]===best),[x,y]=pick(pool);rooms[K(x,y)]={gx:x,gy:y,type:'secret',hidden:true,cleared:true}}
-function crackHit(r,b){let d=null;const w=DH+10;if(b.x<IX0&&Math.abs(b.y-CY)<w)d=[-1,0];else if(b.x>IX1&&Math.abs(b.y-CY)<w)d=[1,0];else if(b.y<IY0&&Math.abs(b.x-CX)<w)d=[0,-1];else if(b.y>IY1&&Math.abs(b.x-CX)<w)d=[0,1];if(!d)return;
- const n=hiddenNb(r,d[0],d[1]);if(!n)return;n.crack=(n.crack||0)+1;const cx=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,cy=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;burst(cx,cy,'#8a7fa0',7,100);atkSnd('thud',cx,cy);G.shake=Math.max(G.shake,.05);
+function crackHit(r,b,force){let d=null;const w=DH+10;if(b.x<IX0&&Math.abs(b.y-CY)<w)d=[-1,0];else if(b.x>IX1&&Math.abs(b.y-CY)<w)d=[1,0];else if(b.y<IY0&&Math.abs(b.x-CX)<w)d=[0,-1];else if(b.y>IY1&&Math.abs(b.x-CX)<w)d=[0,1];if(!d)return;
+ const n=hiddenNb(r,d[0],d[1]);if(!n)return;if(!force){const ps=PS();if(!(ps.tm&&ps.tm.big)){const cx=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,cy=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;burst(cx,cy,'#6a6070',2,50);return}}n.crack=(n.crack||0)+1;const cx=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,cy=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;burst(cx,cy,'#8a7fa0',7,100);atkSnd('thud',cx,cy);G.shake=Math.max(G.shake,.05);
  if(n.crack>=5){n.hidden=false;n.found=true;G.shake=.35;burst(cx,cy,'#cdb08a',34,220);burst(cx,cy,'#9a7aff',16,160);jingle('level');msg('Un passage secret ! Le mur s\'effondre…');saveRun()}}
 function drawCrack(cx,cy,rot,hits,seek,t){ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);const R0=mulberry(91+Math.round(cx*7+cy*3));
  if(seek){const pu=.5+.5*Math.sin(t*3);ctx.fillStyle=`rgba(154,122,255,${.1+.1*pu})`;ctx.beginPath();ctx.ellipse(0,0,DH+6,WT/2,0,0,7);ctx.fill();ctx.strokeStyle=`rgba(190,170,255,${.35+.3*pu})`;ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(0,0,DH+6,WT/2-2,0,0,7);ctx.stroke();ctx.setLineDash([])}
