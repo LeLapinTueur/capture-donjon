@@ -54,7 +54,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
- if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-100,CY+2,CY+104]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],['rapide',8]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-240+i*160,y:SY[1],row:1}));
+ if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],['rapide',8]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})}
   msg('Boutique : marche sur un objet pour l\'acheter')}
  if(r.type==='combat'){

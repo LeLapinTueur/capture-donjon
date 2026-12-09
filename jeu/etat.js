@@ -14,6 +14,6 @@ function mst(m){const b=sp(m.id).st,u=m.up||{},k=n=>1+UPP[n]*(u[n]||0),ps=PS(m);
 const monDmg=m=>mst(m).dmg;
 let G={mode:'home',msel:0};const P={x:CX,y:CY,r:16,inv:0,cd:0,ax:0,ay:-1,trail:[]};const keys={},mouse={x:0,y:0,down:false};let pity=0;
 const R=()=>G.rooms[G.cur],nb=(r,dx,dy)=>{const n=G.rooms[(r.gx+dx)+','+(r.gy+dy)];return n&&!n.hidden?n:undefined},act=()=>G.team[G.act];
-function msg(t){G.msgs.push({t,l:3.2});if(G.msgs.length>3)G.msgs.shift()}
+function msg(t){const d=G.msgs.find(m=>m.t===t);if(d){d.l=3.2;return}G.msgs.push({t,l:3.2});if(G.msgs.length>3)G.msgs.shift()}
 function txt(x,y,t,c){G.texts.push({x,y,t,c,l:.9})}
 function burst(x,y,c,n=10,s=140){for(let i=0;i<n;i++)G.parts.push({x,y,vx:rnd(-s,s),vy:rnd(-s,s),l:rnd(.3,.7),c,r:rnd(2,4)})}
