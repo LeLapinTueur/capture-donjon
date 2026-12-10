@@ -212,7 +212,7 @@ function buy(r,it){
  else if(it.k==='potion'){if(G.team.every(t=>t.ko||t.hp>=t.max)){if(G.sc<=0){msg('Équipe déjà en pleine forme');G.sc=1.5}return}G.team.forEach(t=>{if(!t.ko)t.hp=Math.min(t.max,t.hp+4)})}
  else if(it.k==='charm'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCharm(it.id,it.x,it.y);return}
  else if(it.k==='ct'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCT(it.id,it.x,it.y);return}
- else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='vit'){if(G.vitHeld!=null)r.pick.push({x:P.x+rnd(-14,14),y:P.y+26,k:'vit',v:G.vitHeld,np:true});G.vitHeld=it.v;msg(`${vitName(it.v)} achetée. Touche V pour la faire avaler`)}else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
+ else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='vit'){(G.vits=G.vits||[]).push(it.v);msg(`${vitName(it.v)} achetée · à avaler depuis la fiche (F)`)}else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
  else G.balls[it.k]++;
  G.coins-=pr;it.dead=true;pickSnd('buy');burst(it.x,it.y,'#ffe27a',14);msg(`Acheté : ${ITEMN[it.k]}`)}
 

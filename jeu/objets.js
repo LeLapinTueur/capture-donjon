@@ -51,27 +51,36 @@ function drawFires(r,t){if(!r.fires)return;for(const f of r.fires){const x=f.x,y
 
 /* ================= vitamines (effet caché, apparence tirée au hasard à chaque partie) ================= */
 const VIT=[
- {n:'Protéine',d:'+3 en Force',e:{up:'dmg',v:3},good:1},{n:'Fer',d:'+3 en Cadence de tir',e:{up:'rate',v:3},good:1},{n:'Zinc',d:'+3 en Vitesse',e:{up:'spd',v:3},good:1},
- {n:'Calcium',d:'+3 en Vitesse des tirs',e:{up:'ss',v:3},good:1},{n:'PV Plus',d:'+2 PV max',e:{pv:2},good:1},{n:'Tonique',d:'Soigne complètement',e:{heal:1},good:1},
- {n:'Vitamine molle',d:'−2 en Force',e:{up:'dmg',v:-2},good:0},{n:'Vitamine lourde',d:'−2 en Cadence de tir',e:{up:'rate',v:-2},good:0},{n:'Vitamine pâteuse',d:'−2 en Vitesse',e:{up:'spd',v:-2},good:0},
- {n:'Vitamine tiède',d:'−2 en Vitesse des tirs',e:{up:'ss',v:-2},good:0},{n:'Vitamine amère',d:'−1 PV max',e:{pv:-1},good:0},{n:'Vitamine mystère',d:'Un effet au hasard à chaque fois',e:{rand:1},good:2}];
-const VLOOK=[['#e84a4a','#ffffff',0],['#4a8ae8','#ffffff',0],['#f2c14e','#e84a4a',1],['#7ad15a','#2e7a3a',0],['#b05ad8','#f2c14e',2],['#ff8fc8','#8a4ad8',1],['#f4f0e8','#2a2a3a',2],['#4ad8d0','#f27a3a',0],['#e8d8a8','#7a5a3a',1],['#3a3a4a','#e84a4a',0],['#f2c14e','#4a8ae8',2],['#9be7ff','#ff6060',1]];
-const rollVit=()=>{const w=VIT.map(v=>v.good===1?1.3:1),s=w.reduce((a,b)=>a+b,0);let x=Math.random()*s;for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i}return 0};
+ {n:'Protéine',d:'+1 en Force',e:{up:'dmg',v:1},good:1},{n:'Fer',d:'+1 en Cadence de tir',e:{up:'rate',v:1},good:1},{n:'Zinc',d:'+1 en Vitesse',e:{up:'spd',v:1},good:1},
+ {n:'Calcium',d:'+1 en Vitesse des tirs',e:{up:'ss',v:1},good:1},{n:'PV Plus',d:'+1 PV max',e:{pv:1},good:1},
+ {n:'Vitamine molle',d:'−1 en Force',e:{up:'dmg',v:-1},good:0},{n:'Vitamine lourde',d:'−1 en Cadence de tir',e:{up:'rate',v:-1},good:0},{n:'Vitamine pâteuse',d:'−1 en Vitesse',e:{up:'spd',v:-1},good:0},
+ {n:'Vitamine tiède',d:'−1 en Vitesse des tirs',e:{up:'ss',v:-1},good:0},{n:'Vitamine amère',d:'−1 PV max',e:{pv:-1},good:0},{n:'Vitamine mystère',d:'Un effet au hasard à chaque fois',e:{rand:1},good:2}];
+const VLOOK=[['#e84a4a','#ffffff',0],['#4a8ae8','#ffffff',0],['#f2c14e','#e84a4a',1],['#7ad15a','#2e7a3a',0],['#b05ad8','#f2c14e',2],['#ff8fc8','#8a4ad8',1],['#f4f0e8','#2a2a3a',2],['#4ad8d0','#f27a3a',0],['#e8d8a8','#7a5a3a',1],['#3a3a4a','#e84a4a',0],['#9be7ff','#ff6060',1]];
+const rollVit=()=>Math.floor(Math.random()*VIT.length);
 const vitLook=v=>VLOOK[(G.vitLook&&G.vitLook[v]!=null?G.vitLook[v]:v)%VLOOK.length];
 const vitName=v=>(G.vitKnown||[]).includes(v)?VIT[v].n:'Vitamine ???';
 function drawVit(x,y,s,v,rot){const[c1,c2,pat]=vitLook(v);ctx.save();ctx.translate(x,y);ctx.rotate(rot==null?-.6:rot);ctx.scale(s,s);ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(1,6,8,2.5,0,0,7);ctx.fill();
- ctx.save();ctx.beginPath();ctx.moveTo(-9,0);ctx.arc(-4.5,0,4.5,Math.PI/2,Math.PI*1.5);ctx.lineTo(0,-4.5);ctx.lineTo(0,4.5);ctx.closePath();ctx.fillStyle=c1;ctx.fill();ctx.beginPath();ctx.moveTo(0,-4.5);ctx.arc(4.5,0,4.5,-Math.PI/2,Math.PI/2);ctx.lineTo(0,4.5);ctx.closePath();ctx.fillStyle=c2;ctx.fill();
- ctx.beginPath();ctx.moveTo(-4.5,-4.5);ctx.lineTo(4.5,-4.5);ctx.arc(4.5,0,4.5,-Math.PI/2,Math.PI/2);ctx.lineTo(-4.5,4.5);ctx.arc(-4.5,0,4.5,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.clip();
+ const cap=()=>{ctx.beginPath();ctx.moveTo(-4.5,-4.5);ctx.lineTo(4.5,-4.5);ctx.arc(4.5,0,4.5,-Math.PI/2,Math.PI/2);ctx.lineTo(-4.5,4.5);ctx.arc(-4.5,0,4.5,Math.PI/2,Math.PI*1.5);ctx.closePath()};
+ ctx.save();cap();ctx.clip();ctx.fillStyle=c1;ctx.fillRect(-10,-6,10,12);ctx.fillStyle=c2;ctx.fillRect(0,-6,10,12);
  if(pat===1){ctx.fillStyle='rgba(255,255,255,.55)';for(const[dx,dy]of[[-6,-1.5],[-3.5,2],[-2,-2.5]]){ctx.beginPath();ctx.arc(dx,dy,1,0,7);ctx.fill()}}
  if(pat===2){ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(2,-5,1.6,10);ctx.fillRect(5,-5,1.6,10)}
  ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-7,-3.2,11,1.6);ctx.restore();
- ctx.strokeStyle='rgba(20,10,20,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-4.5,-4.5);ctx.lineTo(4.5,-4.5);ctx.arc(4.5,0,4.5,-Math.PI/2,Math.PI/2);ctx.lineTo(-4.5,4.5);ctx.arc(-4.5,0,4.5,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(0,4.5);ctx.stroke();ctx.restore()}
-function pickVit(r,p){if(p.v==null)p.v=rollVit();const old=G.vitHeld;G.vitHeld=p.v;p.dead=true;pickSnd('ball');txt(p.x,p.y,vitName(p.v),'#ffd6f5');
- if(old!=null){r.pick.push({x:P.x+rnd(-14,14),y:P.y+26,k:'vit',v:old,np:true});msg(`Tu échanges ta vitamine. V : avaler ${vitName(p.v)}`)}else msg(`${vitName(p.v)} ramassée · V pour l'avaler`)}
-function vitUpd(r){for(const p of r.pick)if(p.k==='vit'&&p.np&&dist(p.x,p.y,P.x,P.y)>P.r+34)p.np=false}
-function takeVit(){if(G.mode!=='play')return;const v=G.vitHeld;if(v==null){if(G.sc<=0){msg('Tu n\'as pas de vitamine');G.sc=1}return}G.vitHeld=null;let k=v;
+ ctx.strokeStyle='rgba(20,10,20,.7)';ctx.lineWidth=1;cap();ctx.stroke();ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(0,4.5);ctx.stroke();ctx.restore()}
+function pickVit(r,p){if(p.v==null)p.v=rollVit();(G.vits=G.vits||[]).push(p.v);p.dead=true;pickSnd('ball');txt(p.x,p.y,vitName(p.v),'#ffd6f5');msg(`${vitName(p.v)} rangée dans ton sac · à avaler depuis la fiche (F)`)}
+function vitUpd(r){}
+// fiche : rangée de vitamines dans le panneau des statistiques
+const VITR=i=>({x:W-30-26-i*26,y:516,w:24,h:22});
+function vitHit(p){const n=Math.min((G.vits||[]).length,10);for(let i=0;i<n;i++)if(inR(p,VITR(i)))return i;return -1}
+function vitClick(i){if(G.vitSel===i){takeVit(i);G.vitSel=-1}else G.vitSel=i}
+function drawVitRow(m){const L=G.vits||[],n=Math.min(L.length,10);if(!n)return false;if(G.vitSel>=n)G.vitSel=-1;
+ for(let i=0;i<n;i++){const c=VITR(i),sel=G.vitSel===i,hv=inR(mouse,c);ctx.fillStyle=sel?'#4a2a52':hv?'#2f2445':'#1d1628';rr(c.x,c.y,c.w,c.h,6);ctx.fill();ctx.strokeStyle=sel?'#ffd6f5':hv?'#9be7ff':'#33284a';ctx.lineWidth=1.4;rr(c.x,c.y,c.w,c.h,6);ctx.stroke();drawVit(c.x+12,c.y+11,1,L[i])}
+ if(L.length>10){ctx.fillStyle='#b3a6c6';ctx.font=F(11,700);ctx.textAlign='right';ctx.fillText(`+${L.length-10}`,VITR(9).x-4,532)}
+ return true}
+function vitHeader(m){const L=G.vits||[];if(!L.length)return null;if(G.vitSel>=0&&G.vitSel<L.length)return`${vitName(L[G.vitSel])} · clique encore pour la faire avaler à ${sp(m.id).name}`;let h=-1;for(let i=0;i<Math.min(L.length,10);i++)if(inR(mouse,VITR(i)))h=i;return h>=0?`${vitName(L[h])} · clique pour la choisir`:`Vitamines (${L.length}) : clique pour en choisir une`}
+function takeVit(i){const L=G.vits||[];if(i==null||i<0||i>=L.length)return;const v=L.splice(i,1)[0];let k=v;
  if(VIT[v].e.rand){k=rollVit();while(VIT[k].e.rand)k=rollVit()}
- const m=act(),d=sp(m.id),V=VIT[k],e=V.e;G.vitKnown=G.vitKnown||[];const first=!G.vitKnown.includes(v);if(first)G.vitKnown.push(v);
- if(e.up){m.up[e.up]=Math.max(-6,(m.up[e.up]||0)+e.v)}if(e.pv){m.max=Math.max(3,m.max+e.pv);m.hp=Math.max(1,Math.min(m.max,m.hp+(e.pv>0?e.pv:0)))}if(e.heal)m.hp=m.max;
- const good=V.good===1;jingle(good?'level':'over2');burst(P.x,P.y-10,good?'#7dff8a':'#b05ad8',22,160);txt(P.x,P.y-44,`${V.n} : ${V.d}`,good?'#7dff8a':'#d08aff');
+ const m=G.team[G.menuSel]||act(),d=sp(m.id),V=VIT[k],e=V.e;G.vitKnown=G.vitKnown||[];const first=!G.vitKnown.includes(v);if(first)G.vitKnown.push(v);
+ if(e.up)m.up[e.up]=Math.max(-6,(m.up[e.up]||0)+e.v);if(e.pv){m.max=Math.max(3,m.max+e.pv);m.hp=Math.max(1,Math.min(m.max,m.hp+(e.pv>0?e.pv:0)))}
+ const good=V.good===1;jingle(good?'level':'over2');G.vitFx={t0:performance.now(),txt:`${V.n} : ${V.d}`,good};
  msg(`${d.name} avale ${VIT[v].e.rand?'la Vitamine mystère… '+V.n:V.n} : ${V.d}${first&&!VIT[v].e.rand?' · identifiée !':''}`);saveRun()}
+function drawVitFx(){const f=G.vitFx;if(!f)return;const q=(performance.now()-f.t0)/1000;if(q>2.2){G.vitFx=null;return}const a=Math.min(1,q*4,(2.2-q)*2);ctx.globalAlpha=a;ctx.font=F(16,700);const w=ctx.measureText(f.txt).width+30;ctx.fillStyle='rgba(12,9,18,.95)';rr(CX-w/2,284,w,34,10);ctx.fill();ctx.strokeStyle=f.good?'#7dff8a':'#d08aff';ctx.lineWidth=2;rr(CX-w/2,284,w,34,10);ctx.stroke();ctx.fillStyle=f.good?'#7dff8a':'#d08aff';ctx.textAlign='center';ctx.fillText(f.txt,CX,307);ctx.globalAlpha=1}

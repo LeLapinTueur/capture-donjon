@@ -296,7 +296,7 @@ function drawFiche(m){const d=sp(m.id),t=performance.now()/1000,tc=TD[d.type].c;
   for(const id of m.pas){const P2=pasGet(id);if(!P2)continue;const lab=(P2.tir?'⟶ ':'')+P2.n,w=ctx.measureText(lab).width+20;if(cx+w>rx+rw-16)break;const c=TD[P2.ty]?TD[P2.ty].c:'#f2c14e',hv=inR(mouse,{x:cx,y:cy-13,w,h:22});ctx.fillStyle=hv?'#3a2c52':'#1d1628';rr(cx,cy-13,w,22,7);ctx.fill();ctx.fillStyle=c;rr(cx,cy-13,4,22,2);ctx.fill();ctx.strokeStyle=hv?c:'#33284a';ctx.lineWidth=1.2;rr(cx,cy-13,w,22,7);ctx.stroke();ctx.fillStyle=P2.tir?'#ff9f68':'#f2c14e';ctx.textAlign='left';ctx.fillText(lab,cx+11,cy+2);if(hv)tip=P2;cx+=w+6}
   ctx.textAlign='left';ctx.font=F(12);ctx.fillStyle='#b3a6c6';if(tip){let s2=`${tip.n} : ${tip.desc}`;while(ctx.measureText(s2).width>rw-32&&s2.length>4)s2=s2.slice(0,-2);ctx.fillText(s2,rx+16,495)}else if(m.pas.length){ctx.fillStyle='#6d6380';ctx.fillText('Survole un passif ou un tir pour voir son effet',rx+16,495)}}
  // statistiques
- mPanel(rx,510,rw,100,m.pts>0?`Statistiques · ${m.pts} point${m.pts>1?'s':''} à dépenser (1 à 4 ou clic)`:'Statistiques · gagne un niveau pour obtenir un point',m.pts>0?'#f2c14e':'#8a7da0');
+ {const vh=vitHeader(m);mPanel(rx,510,rw,100,vh?null:m.pts>0?`Statistiques · ${m.pts} point${m.pts>1?'s':''} à dépenser (1 à 4 ou clic)`:'Statistiques · gagne un niveau pour obtenir un point',m.pts>0?'#f2c14e':'#8a7da0');if(vh){ctx.fillStyle=G.vitSel>=0?'#ffd6f5':'#c8bcd8';ctx.font=F(12,700);ctx.textAlign='left';ctx.fillText(vh,rx+16,532)}drawVitRow(m)}
  UPK.forEach(([k,n,desc,pc],i)=>{const c=UR(i),hov=inR(mouse,c)&&m.pts>0;ctx.fillStyle=hov?'#2f2445':'#1d1628';rr(c.x,c.y,c.w,c.h,8);ctx.fill();ctx.strokeStyle=hov?'#9be7ff':'#33284a';ctx.lineWidth=1.5;rr(c.x,c.y,c.w,c.h,8);ctx.stroke();
   ctx.textAlign='left';ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(`[${i+1}]`,c.x+10,c.y+19);ctx.fillStyle='#fff';ctx.font=F(14,700);ctx.fillText(n,c.x+38,c.y+19);
   const lv=m.up[k]||0;ctx.textAlign='right';ctx.fillStyle=lv>0?'#f2c14e':lv<0?'#d08aff':'#6d6380';ctx.font=F(14,700);const pt=`${lv<0?'−':'+'}${Math.abs(Math.round(lv*pc*100))} %`;ctx.fillText(pt,c.x+c.w-40,c.y+19);const pw=ctx.measureText(pt).width;
@@ -311,6 +311,7 @@ function drawMenu(){{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,
   ctx.textAlign='right';ctx.font=F(11,700);if(i===G.act){ctx.fillStyle='#f2c14e';ctx.fillText('JOUÉE',c.x+c.w-8,c.y+18)}else if(m.ko){ctx.fillStyle='#ff6a6a';ctx.fillText('K.O.',c.x+c.w-8,c.y+18)}if(m.offers.length||m.pts>0){ctx.fillStyle='#f2c14e';ctx.font=F(13,700);ctx.fillText(m.offers.length?'★':'+'+m.pts,c.x+c.w-8,c.y+i*0+52)}});
  const m=mm;if(!m)return;
  if(G.menuTab==='stats')drawFiche(m);else{drawIdBand(m);if(G.menuTab==='pow')drawPowers(m);else if(G.menuTab==='bre')drawBag(m);else if(G.menuTab==='ct')drawCTs(m)}
+ drawVitFx();
  ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.textAlign='center';ctx.fillText('F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature   ·   jeu en pause',CX,H-10)}
 const CB=[{x:CX-190,y:350,w:170,h:52,t:'Oui, recommencer',k:'Entrée'},{x:CX+20,y:350,w:170,h:52,t:'Non, continuer',k:'Échap'}];
 function askNew(){if(!G.team||G.mode==='confirm')return;if(G.mode==='over'||G.mode==='win'){nextIntro='restart';G={mode:'title'};return}if(G.mode!=='play')return;G.prevMode=G.mode;G.mode='confirm';for(const k in keys)keys[k]=false;mouse.down=false}

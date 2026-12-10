@@ -289,7 +289,7 @@ function update(dt){
   else if(p.k==='chest'){if(!p.open)openChest(r,p);continue}
   else if(p.k==='bomb'){G.bombs=(G.bombs||0)+1;txt(p.x,p.y,'+1 Baie Boum','#ff8a9a');pickSnd('ball')}
   else if(p.k==='pkey'){G.pkeys=(G.pkeys||0)+1;txt(p.x,p.y,'+1 passe-partout','#c8d0dc');pickSnd('coin5')}
-  else if(p.k==='vit'){if(p.np)continue;pickVit(r,p);continue}
+  else if(p.k==='vit'){pickVit(r,p);continue}
   else if(p.k==='ct'){gainCT(p.id,p.x,p.y)}
   else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=pick(pool),T=pasGet(id);a.pas.push(id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
   else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Ball','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Ball','#7aa6ff');pickSnd('superball')}

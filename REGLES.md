@@ -27,8 +27,9 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
 
 ## Vitamines
-- 12 vitamines (6 bonnes, 5 mauvaises, 1 mystère à effet aléatoire). Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
-- On en porte **une seule** (V pour l'avaler, sur la créature jouée) ; en ramasser une autre fait l'échange.
+- 11 vitamines (5 bonnes, 5 mauvaises, 1 mystère à effet aléatoire), effet de **±1 sur une seule stat** (Force, Cadence, Vitesse, Vitesse des tirs ou PV max).
+- Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
+- On les **stocke dans le sac** ; on choisit d'en faire avaler une **depuis la fiche** (F), à la créature affichée, sans savoir ce qu'elle fera.
 - Sources : butin rare, coffres, fin de salle, boutique (6 pièces, une fois sur deux).
 
 ## Boss et fin
