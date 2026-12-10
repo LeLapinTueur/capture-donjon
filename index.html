@@ -132,6 +132,16 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 #edPrev{width:100%;aspect-ratio:1;display:block}.card.locked{cursor:default}.card.locked .nm{color:#6d6380}.card.unseen{opacity:.7}#edAnim{width:100%;display:block}#edAnimBox{margin-top:8px}
 .stats{color:var(--mut);font-size:14px;margin:10px 0 0;display:grid;gap:2px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
+.vw{display:grid;gap:14px}.vw h4{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#9be7ff}
+.vsec{background:#160f20;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.chip{border-radius:7px;padding:2px 9px;font-size:13px;font-weight:600;color:#1b1422}
+.chip.o{background:#120e1a;border:1px solid var(--line);color:var(--ink)}
+.st{display:grid;grid-template-columns:130px 1fr 74px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.st span:first-child{color:var(--mut)}.st b{text-align:right;font-weight:600}
+.bar{height:10px;background:#0c0812;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px}
+.evo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.evo button{display:grid;justify-items:center;gap:0;min-height:0;padding:6px 8px;background:#120e1a;font-size:13px}.evo button[aria-current=true]{border-color:var(--gold)}
+.evo canvas{width:72px;height:72px}.evo .ar{color:var(--gold);font-size:13px;text-align:center;line-height:1.2}
+.wk{font-size:14px;color:var(--mut);margin:4px 0}.wk b{color:var(--ink);font-weight:600;margin-right:6px}
+.shtg{display:flex;gap:6px}.shtg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .fields label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
@@ -159,6 +169,8 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <div class="edgrid">
 <div><div class="prev"><canvas id="edPrev" width="600" height="600"></canvas></div><div class="prev" id="edAnimBox" hidden><canvas id="edAnim" width="600" height="210"></canvas></div><div class="stats" id="edStats"></div></div>
 <div>
+<div id="edView" class="vw"></div>
+<div id="edEdit" hidden>
 <label class="skin">Apparence utilisée en jeu<select id="edSkin"><option value="formes">Formes et couleurs</option><option value="pixel">Pixel art</option><option value="image">Image ou GIF importé</option></select></label>
 <div class="tabs" role="tablist"><button id="tabF" type="button" role="tab" aria-selected="true">Formes et couleurs</button><button id="tabP" type="button" role="tab" aria-selected="false">Pixel art</button><button id="tabI" type="button" role="tab" aria-selected="false">Image ou GIF</button></div>
 <div id="pF">
@@ -191,7 +203,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <p class="hint">PNG, JPEG, WebP ou GIF animé, 20 Mo maximum. Un fond transparent rend mieux en jeu. Les GIF animés tournent en boucle ; un WebP animé n'affiche que sa première image.</p>
 </div>
 <div class="row" style="justify-content:flex-end"><button id="edCancel" type="button">Annuler</button><button id="edSave" class="save" type="button">Enregistrer</button></div>
-</div></div></div></div>
+</div></div></div></div></div>
 
 <div id="dataBox" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="dataT">
 <div class="edbox" style="max-width:640px"><h3 id="dataT" style="font-size:24px;margin-bottom:6px">Sauvegardes</h3><p class="hint" style="margin-bottom:12px">Chaque sauvegarde garde ses propres créatures capturées. L'apparence des créatures (éditeur du bestiaire) est commune aux trois.</p>

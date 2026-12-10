@@ -20,7 +20,7 @@ function hueHex(hex,H){if(typeof hex!=='string'||hex[0]!=='#'||hex.length<7)retu
 const shinyLooks=new Map();
 function shinyLook(d){const k=d.id+':'+(d.look&&d.look.c1);let L=shinyLooks.get(k);if(!L){const H=shinyHue(d.id||1);L={...d.look,c1:hueHex(d.look.c1,H),c2:hueHex(d.look.c2,H)};shinyLooks.set(k,L)}return L}
 /* étincelles autour d'une créature chromatique */
-function shinySparkle(x,y,s,t){ctx.save();for(let k=0;k<3;k++){const ph=(t*.9+k/3)%1,a=k*2.1+Math.floor(t*.9+k/3)*1.7,rad=(14+8*k)*s,px=x+Math.cos(a)*rad,py=y-10*s+Math.sin(a)*rad*.8,z=Math.sin(ph*Math.PI)*3.2*s;if(z<=0)continue;
+function shinySparkle(x,y,s,t,g){const ctx=g||window.ctx||cv.getContext('2d');ctx.save();for(let k=0;k<3;k++){const ph=(t*.9+k/3)%1,a=k*2.1+Math.floor(t*.9+k/3)*1.7,rad=(14+8*k)*s,px=x+Math.cos(a)*rad,py=y-10*s+Math.sin(a)*rad*.8,z=Math.sin(ph*Math.PI)*3.2*s;if(z<=0)continue;
   ctx.fillStyle='#fff6c8';ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(px,py-z*1.6);ctx.lineTo(px+z*.35,py-z*.35);ctx.lineTo(px+z*1.6,py);ctx.lineTo(px+z*.35,py+z*.35);ctx.lineTo(px,py+z*1.6);ctx.lineTo(px-z*.35,py+z*.35);ctx.lineTo(px-z*1.6,py);ctx.lineTo(px-z*.35,py-z*.35);ctx.fill()}ctx.restore()}
 function shinyFx(x,y){burst(x,y,'#fff6c8',26,200);burst(x,y,'#ffd6f5',14,140);jingle('chroma')}
 const chromaTag=m=>m&&m.shiny?' ✦':'';
