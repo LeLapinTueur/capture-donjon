@@ -52,7 +52,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Rencontres
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
-- La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est en bas de la salle, comme une barre de boss d'Isaac.
+- La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est dans le mur du bas, hors de la zone de jeu ; les breloques du sac et les clés y sont masquées pendant le combat.
 
 ## Créatures chromatiques ✦
 - 1 chance sur 64 pour chaque créature sauvage ou prisonnière (1 sur 32 si une créature tient le **Prisme**). Pour les salles de capture et les prisons, c'est fixé à la création de la couche (anti-rechargement).
