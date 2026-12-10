@@ -151,9 +151,10 @@ const TELE_SND={normal:'rise',glace:'rise',elec:'buzz',sol:'rumble',roche:'rumbl
 const FIRE_SND={normal:'zap',elec:'ring',sol:'thud',roche:'thud',emerge:'thud',combat:'whoosh',dive:'whoosh',tenebres:'whoosh',dragon:'breath',glace:'zap',acier:'blip',fee:'chime',poison:'spit',psy:'blip',tp:'warble'};
 /* son de tir du joueur : un petit « plop » discret, teinté par le type, jamais deux fois en 45 ms */
 const SHOT_SND={feu:'fwip',eau:'bulle',glace:'tink',elec:'zip',plante:'bois',insecte:'bois',sol:'sourd',roche:'sourd',acier:'tink',poison:'bulle',fee:'clair',psy:'clair',spectre:'clair',dragon:'souffle',tenebres:'souffle',combat:'sourd',vol:'fwip',normal:'plop'};
+const SHOT_GAIN={plop:2.7,bulle:2.9,fwip:6,tink:4.8,zip:8,bois:4.6,sourd:2,clair:3.6,souffle:3.7};
 function shotSnd(ty,big){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const now=performance.now();if(now-(SND.lastShot||0)<45)return;SND.lastShot=now;
- const t=a.currentTime+.003,j=1+(Math.random()-.5)*.12,b=big?.72:1,k=SHOT_SND[ty]||'plop',V=.045;
- const o=(w,f0,f1,d,v)=>{const os=a.createOscillator(),g=a.createGain();if(SND.pw[w])os.setPeriodicWave(SND.pw[w]);else os.type=w;os.frequency.setValueAtTime(f0*j*b,t);os.frequency.exponentialRampToValueAtTime(f1*j*b,t+d);g.gain.setValueAtTime(v*V,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);os.connect(g);g.connect(SND.master);os.start(t);os.stop(t+d+.02)};
+ const t=a.currentTime+.003,j=1+(Math.random()-.5)*.12,b=big?.72:1,k=SHOT_SND[ty]||'plop',V=.045*(SHOT_GAIN[k]||3)*(SND.shotVol??1);
+ const o=(w,f0,f1,d,v)=>{const os=a.createOscillator(),g=a.createGain();if(SND.pw[w])os.setPeriodicWave(SND.pw[w]);else os.type=w;os.frequency.setValueAtTime(f0*j*b,t);os.frequency.exponentialRampToValueAtTime(f1*j*b,t+d);g.gain.setValueAtTime(v*V,t);g.gain.exponentialRampToValueAtTime(.0008,t+d*1.25);os.connect(g);g.connect(SND.master);os.start(t);os.stop(t+d*1.25+.02)};
  const n=(type,f,q,d,v)=>{const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=SND.noise;fl.type=type;fl.frequency.value=f*b;fl.Q.value=q;g.gain.setValueAtTime(v*V,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(fl);fl.connect(g);g.connect(SND.master);s.start(t,Math.random()*.5);s.stop(t+d+.02)};
  switch(k){case'plop':o('sine',620,240,.07,1);n('bandpass',2400,2,.025,.5);break;
   case'bulle':o('sine',340,980,.06,.9);o('sine',700,1400,.04,.4);break;
