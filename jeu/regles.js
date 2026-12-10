@@ -78,13 +78,13 @@ function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2
  for(let k=0;k<24;k++){const a=k*0.26+t*0.6,r=120+((k*53)%90)+Math.sin(t*2+k)*10;ctx.globalAlpha=.25+.25*Math.sin(t*4+k);ctx.fillStyle=k%3?'#9be7ff':'#f2c14e';ctx.fillRect(cx+Math.cos(a)*r,cy-20+Math.sin(a)*r*.7,3,3)}ctx.globalAlpha=1;
  let txt1='',txt2='';
  if(E2.ph==='anim'){
-  if(t<1){drawMon(ctx,A,cx,cy,4,{still:true,dir:'front'});txt1=`Quoi ? ${A.name} évolue !`}
+  if(t<1){drawMon(ctx,A,cx,cy,4,{still:true,dir:'front',sh:E2.m&&E2.m.shiny});txt1=`Quoi ? ${A.name} évolue !`}
   else if(t<4.6){const u=(t-1)/3.6,per=.55*(1-u)+.07,show=Math.floor((t-1)/per)%2===0;const c=silo(show?A:Bn);ctx.globalAlpha=.85+.15*Math.sin(t*20);ctx.drawImage(c,cx-100,cy-140);ctx.globalAlpha=1;
    const gl=ctx.createRadialGradient(cx,cy-30,5,cx,cy-30,140);gl.addColorStop(0,`rgba(255,255,255,${.15+u*.35})`);gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy-30,140,0,7);ctx.fill();txt1=`Quoi ? ${A.name} évolue !`;txt2='Échap : arrêter l\'évolution'}
   else{const f=Math.min(1,(t-4.6)/.35);ctx.fillStyle=`rgba(255,255,255,${1-f*.2})`;ctx.fillRect(0,TOP,W,H-TOP);if(f>=1)finishEvo(false)}}
- else if(E2.ph==='done'){const u=Math.min(1,(performance.now()-E2.t1)/500);drawMon(ctx,Bn,cx,cy,4,{still:true,dir:'front'});if(u<1){ctx.fillStyle=`rgba(255,255,255,${1-u})`;ctx.fillRect(0,TOP,W,H-TOP)}
+ else if(E2.ph==='done'){const u=Math.min(1,(performance.now()-E2.t1)/500);drawMon(ctx,Bn,cx,cy,4,{still:true,dir:'front',sh:E2.m&&E2.m.shiny});if(u<1){ctx.fillStyle=`rgba(255,255,255,${1-u})`;ctx.fillRect(0,TOP,W,H-TOP)}
   txt1=`Félicitations ! ${A.name} a évolué en ${Bn.name} !`;if(u>=1)txt2='Espace ou clic pour continuer'}
- else{drawMon(ctx,A,cx,cy,4,{still:true,dir:'front'});txt1=`Hein ? ${A.name} a arrêté d'évoluer.`;txt2='Espace ou clic pour continuer · il réessaiera au prochain niveau'}
+ else{drawMon(ctx,A,cx,cy,4,{still:true,dir:'front',sh:E2.m&&E2.m.shiny});txt1=`Hein ? ${A.name} a arrêté d'évoluer.`;txt2='Espace ou clic pour continuer · il réessaiera au prochain niveau'}
  ctx.textAlign='center';ctx.fillStyle='rgba(12,9,18,.85)';rr(cx-330,H-118,660,74,12);ctx.fill();ctx.strokeStyle='#8e5bd6';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#efe9f7';ctx.font=F(20,600);ctx.fillText(txt1,cx,H-86);if(txt2){ctx.fillStyle='#9be7ff';ctx.font=F(13,600);ctx.fillText(txt2,cx,H-60)}}
 function evoKey(cancelKey){const E2=G.evo;if(!E2)return;if(E2.ph==='anim'){if(cancelKey){const t=(performance.now()-E2.t0)/1000;if(t>=1&&t<4.6)finishEvo(true)}return}if(performance.now()-(E2.t1||0)>350)endEvo()}
 function evoInfo(m){if(!m)return'';const L=evoLevel(m.id);if(L==null)return'';const nx=m.id===133?null:evoNext(m.id,m);return` · Évolue au Nv ${L}${nx&&Store.caught[nx]?' en '+sp(nx).name:''}${m.evoHold?' (arrêtée : au prochain niveau)':''}`}
@@ -130,7 +130,7 @@ function sanitize(o){if(!o||typeof o!=='object')return null;const b={};
  const sk=o.skin||(o.usePix?'pixel':'formes');b.skin=sk==='pixel'&&b.pix?'pixel':sk==='image'&&b.img?'image':'formes';return b}
 const SPEED=1.2,RATE=.95; /* SPEED : déplacement et vitesse des projectiles ; RATE : cadence de tir */
 function statsOf(d){const r=mulberry(d.id*977+13),tb=TD[d.type],ti=TIERS[d.tier];return{hp:Math.max(tb.hp<=-4?3:4,ti.hp+tb.hp+Math.floor(r()*3)),spd:(185+tb.spd+r()*40)*SPEED,dmg:tb.dmg*(.88+r()*.24)*ti.m,rate:tb.rate/RATE,shot:tb.shot,ss:tb.ss*SPEED,range:tb.range/SPEED}}
-const Store={custom:{},caught:{},slots:{1:{},2:{},3:{}},seenSlots:{1:{},2:{},3:{}},seen:{},runs:{1:null,2:null,3:null},slot:1,col:null,owner:false,creator:false};Store.caught=Store.slots[1];Store.seen=Store.seenSlots[1];
+const Store={custom:{},caught:{},slots:{1:{},2:{},3:{}},seenSlots:{1:{},2:{},3:{}},seen:{},shinySlots:{1:{},2:{},3:{}},shiny:{},runs:{1:null,2:null,3:null},slot:1,col:null,owner:false,creator:false};Store.caught=Store.slots[1];Store.seen=Store.seenSlots[1];Store.shiny=Store.shinySlots[1];
 const revealed=id=>Store.creator||!!Store.caught[id],seenMon=id=>revealed(id)||!!Store.seen[id];
 function markSeen(id){if(!id||Store.seen[id]||Store.caught[id])return;Store.seen[id]=true;Store.seenDirty=true;if(typeof updateCard==='function')updateCard(id);if(typeof updCount==='function')updCount()}
 setInterval(()=>{if(Store.seenDirty){Store.seenDirty=false;Store.saveProgress()}},4000);

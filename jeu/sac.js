@@ -44,8 +44,8 @@ function drawInv(){const t=performance.now()/1000,sel=G.invSel,drag=G.drag&&G.dr
  for(const c of invCards()){const m=G.team[c.i],d=sp(m.id),tc=TD[d.type].c,cur=c.i===G.menuSel,hv=inR(mouse,c),ok=act2&&act2.k!=='held'?invOk(act2,m):act2&&act2.k==='held'&&act2.mi!==c.i;
   ctx.fillStyle=hv&&act2&&ok?'#33264a':cur?'#241b34':'rgba(28,21,40,.92)';rr(c.x,c.y,c.w,c.h,14);ctx.fill();ctx.fillStyle=tc;rr(c.x,c.y,5,c.h,3);ctx.fill();
   ctx.strokeStyle=act2?(ok?`rgba(242,193,78,${.45+.5*pulse})`:'#2a2138'):cur?'#9be7ff':'#33284a';ctx.lineWidth=act2&&ok?2.5:1.5;rr(c.x,c.y,c.w,c.h,14);ctx.stroke();
-  ctx.globalAlpha=m.ko?.4:1;drawMon(ctx,d,c.x+46,c.y+64,1.35,{still:!cur,dir:'front'});ctx.globalAlpha=1;
-  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font=F(16,700);let nm=d.name;while(ctx.measureText(nm).width>c.w-170&&nm.length>3)nm=nm.slice(0,-2)+'…';ctx.fillText(nm,c.x+86,c.y+28);
+  ctx.globalAlpha=m.ko?.4:1;drawMon(ctx,d,c.x+46,c.y+64,1.35,{still:!cur,dir:'front',sh:m.shiny});ctx.globalAlpha=1;
+  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font=F(16,700);let nm=(m.shiny?'✦ ':'')+d.name;while(ctx.measureText(nm).width>c.w-170&&nm.length>3)nm=nm.slice(0,-2)+'…';ctx.fillText(nm,c.x+86,c.y+28);
   ctx.fillStyle='#b3a6c6';ctx.font=F(12,600);ctx.fillText(`Nv ${m.lvl}${m.ko?' · K.O.':c.i===G.act?' · jouée':''}`,c.x+86,c.y+46);mBar(c.x+86,c.y+54,Math.max(40,c.w-170),7,m.hp/m.max,'#ff4d6a','#ff8a9a');
   // breloque tenue
   {const hb=invHeld(c),dr=G.drag&&G.drag.moved&&G.drag.k==='held'&&G.drag.mi===c.i;ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(hb.x+24,hb.y+24,24,0,7);ctx.fill();ctx.strokeStyle=m.held?BRE[m.held][3]:'#4a3d60';ctx.lineWidth=1.5;if(!m.held)ctx.setLineDash([4,3]);ctx.beginPath();ctx.arc(hb.x+24,hb.y+24,24,0,7);ctx.stroke();ctx.setLineDash([]);

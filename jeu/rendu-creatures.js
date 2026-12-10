@@ -38,12 +38,12 @@ function imgFrame(e,t){if(e.frames.length===1)return e.frames[0].c;let m=(t*1000
 
 /* ================= rendu d'une créature ================= */
 function drawMon(g,d,x,y,s,o={}){
- const L=d.look,t=o.still?0:performance.now()/1000,z=L.size||1;
+ const L=o.sh&&d.look?shinyLook(d):d.look,t=o.still?0:performance.now()/1000,z=L.size||1;
  g.save();g.translate(x,y);g.scale(s,s);
  if(!o.noShadow){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,16,14*z,5,0,0,7);g.fill()}
  g.translate(0,o.still?0:Math.sin(t*6+x*.01)*1.5);
- if(d.skin==='image'&&d.img){const e=loadImg(imgSrc(d));if(e.st==='ok'){const fr=imgFrame(e,o.still?0:performance.now()/1000),k=Math.min(46/e.w,46/e.h)*z,w=e.w*k,h=e.h*k;g.imageSmoothingEnabled=Math.max(e.w,e.h)>64;g.drawImage(fr,-w/2,15-h,w,h);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(fr,-w/2,15-h,w,h)}g.restore();return}}
- if(d.skin==='pixel'&&d.pix){g.imageSmoothingEnabled=false;let SPR;if(hasAnim(d)){const an=animPick(o,x,y,performance.now()/1000);SPR=animSprite(d,an.dir,an.i,o.corrupt);if(an.flip)g.scale(-1,1)}else{SPR=o.corrupt?spriteC(d):sprite(d);if(o.lx<-.2)g.scale(-1,1)}g.drawImage(SPR,-20*z,-24*z,40*z,40*z);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(SPR,-20*z,-24*z,40*z,40*z)}g.restore();return}
+ if(d.skin==='image'&&d.img){const e=loadImg(imgSrc(d));if(e.st==='ok'){const fr0=imgFrame(e,o.still?0:performance.now()/1000),fr=o.sh?shinyCv(fr0,d):fr0,k=Math.min(46/e.w,46/e.h)*z,w=e.w*k,h=e.h*k;g.imageSmoothingEnabled=Math.max(e.w,e.h)>64;g.drawImage(fr,-w/2,15-h,w,h);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(fr,-w/2,15-h,w,h)}g.restore();return}}
+ if(d.skin==='pixel'&&d.pix){g.imageSmoothingEnabled=false;let SPR;if(hasAnim(d)){const an=animPick(o,x,y,performance.now()/1000);SPR=animSprite(d,an.dir,an.i,o.corrupt);if(an.flip)g.scale(-1,1)}else{SPR=o.corrupt?spriteC(d):sprite(d);if(o.lx<-.2)g.scale(-1,1)}if(o.sh)SPR=shinyCv(SPR,d);g.drawImage(SPR,-20*z,-24*z,40*z,40*z);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(SPR,-20*z,-24*z,40*z,40*z)}g.restore();return}
  g.translate(0,16-16*z);g.scale(z,z);
  const c1=L.c1,c2=L.c2,dk=shade(c1,-.45),lt=shade(c1,.45);g.lineWidth=2.5;g.strokeStyle=dk;g.lineJoin='round';g.lineCap='round';
  if(L.wings==='ailes'){const f=1+Math.sin(t*14)*.25;for(const sd of[-1,1]){g.save();g.translate(sd*13,-4);g.rotate(sd*.5);g.scale(1,f);g.fillStyle=shade(c2,.25);g.beginPath();g.ellipse(sd*8,0,11,6,0,0,7);g.fill();g.stroke();g.restore()}}

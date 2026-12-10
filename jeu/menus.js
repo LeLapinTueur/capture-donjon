@@ -51,7 +51,7 @@ function drawMenus(){const t=performance.now()/1000,m=G.mode;
  if(m==='slots'){ctx.fillStyle='#f2c14e';ctx.font=F(36,700);ctx.fillText('Choisis ta sauvegarde',CX,120);
   for(let i=0;i<3;i++){const n=i+1,c=SC(i),on=G.msel===i,r=runOf(n),k=Object.keys(Store.slots[n]).length;if(inR(mouse,c)&&mouse.moved)G.msel=i;ctx.fillStyle=on?'#2c2140':'#1a1424';rr(c.x,c.y,c.w,c.h,14);ctx.fill();ctx.strokeStyle=on?'#f2c14e':'#33284a';ctx.lineWidth=on?3:2;ctx.stroke();
    ctx.fillStyle=on?'#f2c14e':'#efe9f7';ctx.font=F(22,700);ctx.fillText(`Sauvegarde ${n}`,c.x+c.w/2,c.y+36);
-   if(r){const mm=r.team[r.act]||r.team[0];drawMon(ctx,sp(mm.id),c.x+c.w/2,c.y+118,2.2,{still:!on});ctx.fillStyle='#fff';ctx.font=F(16,700);ctx.fillText(`${sp(mm.id).name} · Nv ${mm.lvl}`,c.x+c.w/2,c.y+176);ctx.fillStyle='#9be7ff';ctx.font=F(14);ctx.fillText(`Partie en cours · couche ${r.floor}`,c.x+c.w/2,c.y+198)}
+   if(r){const mm=r.team[r.act]||r.team[0];drawMon(ctx,sp(mm.id),c.x+c.w/2,c.y+118,2.2,{still:!on,sh:mm.shiny});ctx.fillStyle='#fff';ctx.font=F(16,700);ctx.fillText(`${sp(mm.id).name} · Nv ${mm.lvl}`,c.x+c.w/2,c.y+176);ctx.fillStyle='#9be7ff';ctx.font=F(14);ctx.fillText(`Partie en cours · couche ${r.floor}`,c.x+c.w/2,c.y+198)}
    else{ctx.fillStyle='#6d6380';ctx.font=F(16);ctx.fillText(k?'Pas de partie en cours':'Nouvelle aventure',c.x+c.w/2,c.y+120)}
    ctx.fillStyle='#b3a6c6';ctx.font=F(14);ctx.fillText(`${k}/151 capturées`,c.x+c.w/2,c.y+c.h-18)}
   ctx.fillStyle='#8a7da0';ctx.font=F(14);ctx.fillText('← → et Entrée, ou clic   ·   Échap : retour',CX,500);return}

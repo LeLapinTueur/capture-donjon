@@ -54,6 +54,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
 - La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est en bas de la salle, comme une barre de boss d'Isaac.
 
+## Créatures chromatiques ✦
+- 1 chance sur 64 pour chaque créature sauvage ou prisonnière (1 sur 32 si une créature tient le **Prisme**). Pour les salles de capture et les prisons, c'est fixé à la création de la couche (anti-rechargement).
+- Palette propre à chaque espèce, étincelles, son et fenêtre de rencontre dorée. **Pas de temps en moins** pour la capturer.
+- Capturée, elle reçoit un **bonus chromatique au hasard** : +1 projectile, +25 % de dégâts, +25 % de vitesse ou +25 % de vitesse des tirs.
+- Le bestiaire retient les espèces capturées en chromatique (✦).
+- Réservé aux créatures capturables : les monstres à tuer n'en ont pas.
+
 ## Transitions
 - Entre deux couches : animation de chute avec la couche de destination, son décor et la jauge de profondeur (Espace pour passer).
 - La mini-carte affiche la couche et son décor.
