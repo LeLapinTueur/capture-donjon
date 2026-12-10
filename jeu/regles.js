@@ -13,7 +13,7 @@ const TD={
  feu:{n:'Feu',c:'#ff7a3d',dmg:1.3,rate:.42,shot:'duo',ss:420,range:.42,hp:0,spd:0,pat:'fan',play:'Tir duo : deux flammes collées, courte portée',fam:'tirs qui brûlent'},
  eau:{n:'Eau',c:'#3fa7ff',dmg:1.6,rate:.5,shot:'bounce',ss:460,range:1.1,hp:1,spd:-10,pat:'ring',play:'Longue portée, tirs qui rebondissent',fam:'tirs qui ralentissent'},
  plante:{n:'Plante',c:'#5ccf63',dmg:2.2,rate:.62,shot:'big',ss:380,range:.8,hp:3,spd:-35,pat:'seeds',play:'Lent mais robuste, gros tirs',fam:'les ennemis vaincus lâchent parfois un petit cœur (+1 PV)'},
- elec:{n:'Électrik',c:'#ffd23f',dmg:.8,rate:.17,shot:'rapid',ss:560,range:.6,hp:-4,spd:45,pat:'dash',play:'Très rapide, tirs en rafale',fam:'tirs qui paralysent'},
+ elec:{n:'Électrik',c:'#ffd23f',dmg:.8,rate:.23,shot:'rapid',ss:560,range:.6,hp:-4,spd:45,pat:'dash',play:'Très rapide, tirs en rafale',fam:'tirs qui paralysent'},
  glace:{n:'Glace',c:'#8fe3f0',dmg:1.4,rate:.48,shot:'single',ss:430,range:.85,hp:0,spd:-5,pat:'ring',onhit:'slow',play:'Tirs qui ralentissent la cible',fam:'tirs qui gèlent'},
  combat:{n:'Combat',c:'#d0533a',dmg:2.8,rate:.45,shot:'punch',ss:520,range:.22,hp:2,spd:20,pat:'dash',play:'Coups puissants au corps à corps',fam:'tirs qui frappent double'},
  poison:{n:'Poison',c:'#b05ad8',dmg:1.1,rate:.4,shot:'single',ss:420,range:.8,hp:0,spd:0,pat:'seeds',onhit:'poison',play:'Tirs qui empoisonnent',fam:'tirs qui empoisonnent'},

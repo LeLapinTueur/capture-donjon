@@ -13,6 +13,9 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Les tirs **ajoutés** par une amélioration prennent le **type de l'amélioration**.
 - N'importe quelle créature peut apprendre n'importe quelle CT, mais hors type : −25 % de puissance, +40 % de recharge (la breloque Joker annule ce malus).
 - **Aucun soin qui remonte avec le temps** : il faut se battre pour se soigner (Bouclier féerique, Baie de secours, petits cœurs du familier Plante).
+- Les capacités de soin (Synthèse, Vœu) se rechargent **en nettoyant des salles**, jamais avec le temps : 3 salles pour une créature de leur type, 5 sinon.
+- Points de stats : Force +4 %, Cadence +3 %, **Vitesse +10 %**, **Vitesse des tirs +10 %** par point.
+- Type Électrik : cadence de base ramenée dans la moyenne des autres types.
 
 ## Couches et salles
 - Couche 1 : une salle de capture garantie avec une créature **commune non évoluée**.
@@ -29,7 +32,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Vitamines
 - 11 vitamines (5 bonnes, 5 mauvaises, 1 mystère à effet aléatoire), effet de **±1 sur une seule stat** (Force, Cadence, Vitesse, Vitesse des tirs ou PV max).
 - Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
-- On les **stocke dans le sac** ; on choisit d'en faire avaler une **depuis la fiche** (F), à la créature affichée, sans savoir ce qu'elle fera.
+- On les **stocke dans le sac** ; dans F → Sac, on en choisit une puis la créature qui l'avale, sans savoir ce qu'elle fera.
 - Sources : butin rare, coffres, fin de salle, boutique (6 pièces, une fois sur deux).
 
 ## Boss et fin
@@ -41,6 +44,16 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Reprise à la **dernière salle nettoyée**, devant une porte, jamais coincé.
 - Les créatures capturables sont **fixées à la création de la couche**.
 - Quitter pendant une capture = la créature s'enfuit.
+
+## Menu F
+- **Fiche** : résumé en lecture seule (évolution, pouvoirs, stats, breloque) avec des rappels vers les autres onglets.
+- **Progression** : points de stats à répartir, pouvoirs à choisir et pouvoirs à venir.
+- **Sac** : inventaire commun à toute l'équipe. Breloque : glisser sur une créature. CT et vitamine : sélectionner puis choisir la créature.
+
+## Transitions
+- Entre deux couches : animation de chute avec la couche de destination, son décor et la jauge de profondeur (Espace pour passer).
+- La mini-carte affiche la couche et son décor.
+- Loupe de spéléo : les murs secrets montrent une vraie lézarde qui s'effrite, pas de marqueur voyant.
 
 ## Présentation
 - Cinématique **uniquement** pour « Nouvelle partie » du menu principal.

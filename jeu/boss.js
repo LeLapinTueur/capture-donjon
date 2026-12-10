@@ -300,7 +300,7 @@ function update(dt){
  if(r.type==='final'&&Math.abs(P.x-CX)<178&&P.y<IY0+110)P.y=IY0+110;
  specialUpd(r,dt);vitUpd(r);updBombs(r,dt);updFires(r,dt);if(r.grass&&G.haz.length)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(G.haz.some(h=>(h.ty||'feu')==='feu'&&dist(h.x,h.y,cx,cy)<h.r+18)){burst(cx,cy,'#ff9f43',6,80);return false}return true});
  if(grassBoost(act(),P)&&!G.grassMsg){G.grassMsg=1;msg('Dans les hautes herbes, les créatures Plante sont plus fortes (+30 % de dégâts, +12 % de vitesse)')}
- if(G.trap&&G.trap.k===G.cur){G.trap.arm-=dt;if(G.trap.arm<=0&&dist(P.x,P.y,CX,CY)<22)nextFloor()}
+ if(G.trap&&G.trap.k===G.cur){G.trap.arm-=dt;if(G.trap.arm<=0&&dist(P.x,P.y,CX,CY)<22)startDescend()}
 }
 function updFx(dt){if(!G.parts)return;for(const k of['beams','fxr','bolts'])if(G[k]){for(const o of G[k]){o.l-=dt;if(o.R!=null)o.R+=(o.max-o.R)*Math.min(1,dt*14)}G[k]=G[k].filter(o=>o.l>0)}for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.92;p.vy*=.92;p.l-=dt}G.parts=G.parts.filter(p=>p.l>0);
  for(const t of G.texts){t.y-=40*dt;t.l-=dt}G.texts=G.texts.filter(t=>t.l>0);for(const m of G.msgs)m.l-=dt;G.msgs=G.msgs.filter(m=>m.l>0)}

@@ -66,20 +66,11 @@ function drawVit(x,y,s,v,rot){const[c1,c2,pat]=vitLook(v);ctx.save();ctx.transla
  if(pat===2){ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(2,-5,1.6,10);ctx.fillRect(5,-5,1.6,10)}
  ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(-7,-3.2,11,1.6);ctx.restore();
  ctx.strokeStyle='rgba(20,10,20,.7)';ctx.lineWidth=1;cap();ctx.stroke();ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(0,4.5);ctx.stroke();ctx.restore()}
-function pickVit(r,p){if(p.v==null)p.v=rollVit();(G.vits=G.vits||[]).push(p.v);p.dead=true;pickSnd('ball');txt(p.x,p.y,vitName(p.v),'#ffd6f5');msg(`${vitName(p.v)} rangée dans ton sac · à avaler depuis la fiche (F)`)}
+function pickVit(r,p){if(p.v==null)p.v=rollVit();(G.vits=G.vits||[]).push(p.v);p.dead=true;pickSnd('ball');txt(p.x,p.y,vitName(p.v),'#ffd6f5');msg(`${vitName(p.v)} rangée dans ton sac · F → Sac pour la donner à une créature`)}
 function vitUpd(r){}
-// fiche : rangée de vitamines dans le panneau des statistiques
-const VITR=i=>({x:W-30-26-i*26,y:516,w:24,h:22});
-function vitHit(p){const n=Math.min((G.vits||[]).length,10);for(let i=0;i<n;i++)if(inR(p,VITR(i)))return i;return -1}
-function vitClick(i){if(G.vitSel===i){takeVit(i);G.vitSel=-1}else G.vitSel=i}
-function drawVitRow(m){const L=G.vits||[],n=Math.min(L.length,10);if(!n)return false;if(G.vitSel>=n)G.vitSel=-1;
- for(let i=0;i<n;i++){const c=VITR(i),sel=G.vitSel===i,hv=inR(mouse,c);ctx.fillStyle=sel?'#4a2a52':hv?'#2f2445':'#1d1628';rr(c.x,c.y,c.w,c.h,6);ctx.fill();ctx.strokeStyle=sel?'#ffd6f5':hv?'#9be7ff':'#33284a';ctx.lineWidth=1.4;rr(c.x,c.y,c.w,c.h,6);ctx.stroke();drawVit(c.x+12,c.y+11,1,L[i])}
- if(L.length>10){ctx.fillStyle='#b3a6c6';ctx.font=F(11,700);ctx.textAlign='right';ctx.fillText(`+${L.length-10}`,VITR(9).x-4,532)}
- return true}
-function vitHeader(m){const L=G.vits||[];if(!L.length)return null;if(G.vitSel>=0&&G.vitSel<L.length)return`${vitName(L[G.vitSel])} · clique encore pour la faire avaler à ${sp(m.id).name}`;let h=-1;for(let i=0;i<Math.min(L.length,10);i++)if(inR(mouse,VITR(i)))h=i;return h>=0?`${vitName(L[h])} · clique pour la choisir`:`Vitamines (${L.length}) : clique pour en choisir une`}
-function takeVit(i){const L=G.vits||[];if(i==null||i<0||i>=L.length)return;const v=L.splice(i,1)[0];let k=v;
+function takeVit(i,mm){const L=G.vits||[];if(i==null||i<0||i>=L.length)return;const v=L.splice(i,1)[0];let k=v;
  if(VIT[v].e.rand){k=rollVit();while(VIT[k].e.rand)k=rollVit()}
- const m=G.team[G.menuSel]||act(),d=sp(m.id),V=VIT[k],e=V.e;G.vitKnown=G.vitKnown||[];const first=!G.vitKnown.includes(v);if(first)G.vitKnown.push(v);
+ const m=mm||G.team[G.menuSel]||act(),d=sp(m.id),V=VIT[k],e=V.e;G.vitKnown=G.vitKnown||[];const first=!G.vitKnown.includes(v);if(first)G.vitKnown.push(v);
  if(e.up)m.up[e.up]=Math.max(-6,(m.up[e.up]||0)+e.v);if(e.pv){m.max=Math.max(3,m.max+e.pv);m.hp=Math.max(1,Math.min(m.max,m.hp+(e.pv>0?e.pv:0)))}
  const good=V.good===1;jingle(good?'level':'over2');G.vitFx={t0:performance.now(),txt:`${V.n} : ${V.d}`,good};
  msg(`${d.name} avale ${VIT[v].e.rand?'la Vitamine mystère… '+V.n:V.n} : ${V.d}${first&&!VIT[v].e.rand?' · identifiée !':''}`);saveRun()}

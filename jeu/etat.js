@@ -5,12 +5,12 @@ const CAP_SURE=[1];
 const SHOPY=[CY-165,CY-62,CY+42];
 const ITEMN={basic:'Ball',super:'Super Ball',rapide:'Rapide Ball',potion:'Potion',rappel:'Rappel',bomb:'Baie Boum',pkey:'Passe-partout'};
 const BALLS={basic:{n:'Ball',c:'#e94444'},super:{n:'Super Ball',c:'#3f7bff'},rapide:{n:'Rapide Ball',c:'#ffcc33'}},BK=['basic','super','rapide'];
-const UPK=[['spd','Vitesse','+2 % de vitesse de déplacement',.02],['dmg','Force','+4 % de dégâts',.04],['rate','Cadence de tir','+3 % de tirs par seconde',.03],['ss','Vitesse des tirs','+3 % de vitesse des projectiles',.03]],UPP=Object.fromEntries(UPK.map(u=>[u[0],u[3]])),LV_CAP=3;
+const UPK=[['spd','Vitesse','+10 % de vitesse de déplacement',.1],['dmg','Force','+4 % de dégâts',.04],['rate','Cadence de tir','+3 % de tirs par seconde',.03],['ss','Vitesse des tirs','+10 % de vitesse des projectiles',.1]],UPP=Object.fromEntries(UPK.map(u=>[u[0],u[3]])),LV_CAP=3;
 const xpNeed=l=>Math.round(10+4*l+.3*l*l);
-function makeMon(id,lvl){const m=sp(id).st.hp+Math.floor((lvl-1)/2),up={spd:0,dmg:0,rate:0,ss:0};const mon={id,lvl,xp:0,up,pts:lvl-1,max:m,hp:m,ko:false,ups:0,fx:CX,fy:CY,fcd:rnd(.3,1),heal:9,ab:[],pas:[],cds:[0,0],offers:[]};
+function makeMon(id,lvl){const m=sp(id).st.hp+Math.floor((lvl-1)/2),up={spd:0,dmg:0,rate:0,ss:0};const mon={id,lvl,xp:0,up,pts:lvl-1,max:m,hp:m,ko:false,ups:0,fx:CX,fy:CY,fcd:rnd(.3,1),heal:9,ab:[],pas:[],cds:[0,0],rcd:[0,0],offers:[]};
  for(const L of learnLevels(sp(id)))if(L<=lvl){const pool=[...(mon.ab.length<2?abList(sp(id)):[]),...pasList(sp(id))].filter(x=>!mon.ab.includes(x)&&!mon.pas.includes(x));if(pool.length)learnCard(mon,pick(pool))}
  return mon}
-function mst(m){const b=sp(m.id).st,u=m.up||{},k=n=>1+UPP[n]*(u[n]||0),ps=PS(m);const gb=G.rooms&&G.cur&&G.team&&m===act()&&hasT(sp(m.id),'plante')&&inGrassAt(R(),P.x,P.y);return{...b,spd:b.spd*k('spd')*ps.spd*(gb?1.12:1),rate:b.rate/k('rate')/ps.rate,ss:b.ss*k('ss')*ps.ss,range:b.range/k('ss'),dmg:b.dmg*(1+.015*(m.lvl-1))*k('dmg')*ps.dmg*(gb?1.3:1)}}
+function mst(m){const b=sp(m.id).st,u=m.up||{},k=n=>Math.max(.5,1+UPP[n]*(u[n]||0)),ps=PS(m);const gb=G.rooms&&G.cur&&G.team&&m===act()&&hasT(sp(m.id),'plante')&&inGrassAt(R(),P.x,P.y);return{...b,spd:b.spd*k('spd')*ps.spd*(gb?1.12:1),rate:b.rate/k('rate')/ps.rate,ss:b.ss*k('ss')*ps.ss,range:b.range/k('ss'),dmg:b.dmg*(1+.015*(m.lvl-1))*k('dmg')*ps.dmg*(gb?1.3:1)}}
 const monDmg=m=>mst(m).dmg;
 let G={mode:'home',msel:0};const P={x:CX,y:CY,r:16,inv:0,cd:0,ax:0,ay:-1,trail:[]};const keys={},mouse={x:0,y:0,down:false};let pity=0;
 const R=()=>G.rooms[G.cur],nb=(r,dx,dy)=>{const n=G.rooms[(r.gx+dx)+','+(r.gy+dy)];return n&&!n.hidden?n:undefined},act=()=>G.team[G.act];

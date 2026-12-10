@@ -10,7 +10,12 @@ function crackHit(r,b,force){let d=null;const w=DH+10;if(b.x<IX0&&Math.abs(b.y-C
  const n=hiddenNb(r,d[0],d[1]);if(!n)return;if(!force){const ps=PS();if(!(ps.tm&&ps.tm.big)){const cx=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,cy=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;burst(cx,cy,'#6a6070',2,50);return}}n.crack=(n.crack||0)+1;const cx=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,cy=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;burst(cx,cy,'#8a7fa0',7,100);atkSnd('thud',cx,cy);G.shake=Math.max(G.shake,.05);
  if(n.crack>=5){n.hidden=false;n.found=true;G.shake=.35;burst(cx,cy,'#cdb08a',34,220);burst(cx,cy,'#9a7aff',16,160);jingle('level');msg('Un passage secret ! Le mur s\'effondre…');saveRun()}}
 function drawCrack(cx,cy,rot,hits,seek,t){ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);const R0=mulberry(91+Math.round(cx*7+cy*3));
- if(seek){const pu=.5+.5*Math.sin(t*3);ctx.fillStyle=`rgba(154,122,255,${.1+.1*pu})`;ctx.beginPath();ctx.ellipse(0,0,DH+6,WT/2,0,0,7);ctx.fill();ctx.strokeStyle=`rgba(190,170,255,${.35+.3*pu})`;ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.ellipse(0,0,DH+6,WT/2-2,0,0,7);ctx.stroke();ctx.setLineDash([])}
+ if(seek){/* Loupe de spéléo : une vraie lézarde, discrète mais lisible, qui s'effrite parfois */
+  const R1=mulberry(7+Math.round(cx*3+cy*11)),pts=[];let x=-DH*.75,y=(R1()-.5)*WT*.3;pts.push([x,y]);while(x<DH*.75){x+=6+R1()*9;y=clamp(y+(R1()-.5)*11,-WT*.36,WT*.36);pts.push([x,y])}
+  const path=(dx,dy)=>{ctx.beginPath();pts.forEach(([px,py],k)=>k?ctx.lineTo(px+dx,py+dy):ctx.moveTo(px+dx,py+dy))};
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;path(0,1.6);ctx.stroke();ctx.strokeStyle='rgba(8,4,14,.9)';ctx.lineWidth=2.4;path(0,0);ctx.stroke();
+  ctx.lineWidth=1.2;for(let b=0;b<3;b++){const[bx,by]=pts[1+Math.floor(R1()*(pts.length-2))];ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+(R1()-.5)*14,by+(R1()<.5?-1:1)*(5+R1()*7));ctx.stroke()}
+  const ph=(t*.4+cx*.01)%1;if(ph<.35){const[dx,dy]=pts[Math.floor(pts.length/2)];ctx.fillStyle=`rgba(190,175,160,${.7*(1-ph/.35)})`;for(let k=0;k<3;k++)ctx.fillRect(dx+(k-1)*3,dy+3+ph*34+k*4,1.6,1.6)}}
  ctx.strokeStyle=seek?'rgba(20,10,30,.85)':'rgba(0,0,0,.32)';ctx.lineWidth=seek?1.6:1.1;const lines=2+Math.min(5,hits)*2;
  for(let k=0;k<lines;k++){let x=(R0()-.5)*DH*1.2,y=(R0()-.5)*WT*.6;ctx.beginPath();ctx.moveTo(x,y);for(let s=0;s<3;s++){x+=(R0()-.5)*16;y+=(R0()-.5)*10;ctx.lineTo(x,y)}ctx.stroke()}
  if(hits>=3){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,2,8+hits*2,4+hits,0,0,7);ctx.fill()}ctx.restore()}
@@ -21,7 +26,7 @@ function giftHit(r,i,pow){r.giftHp=(r.giftHp==null?5:r.giftHp)-(pow||1);const cx
 function drawGift(r,t){if(r.gift==null||!r.grid||r.grid[r.gift]!==1)return;const i=r.gift,cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS,seek=PS().seek,dmg=5-(r.giftHp==null?5:r.giftHp);
  ctx.save();ctx.fillStyle='rgba(255,210,120,.05)';ctx.beginPath();ctx.ellipse(cx,cy+2,19,16,0,0,7);ctx.fill();
  const ph=(t*.23+i*.137)%1;if(ph<.04){const k=1-Math.abs(ph-.02)/.02;ctx.fillStyle=`rgba(255,240,200,${.7*k})`;ctx.fillRect(cx+6,cy-9,1.5,1.5)}
- if(seek){const pu=.5+.5*Math.sin(t*4);ctx.strokeStyle=`rgba(255,224,102,${.4+.4*pu})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(cx,cy+2,22,19,0,0,7);ctx.stroke();for(let k=0;k<3;k++){const a=t*2+k*2.1;ctx.fillStyle='#fff6c0';ctx.fillRect(cx+Math.cos(a)*16,cy+Math.sin(a)*13-4,2,2)}}
+ if(seek){ctx.strokeStyle='rgba(255,214,110,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-9,cy-8);ctx.lineTo(cx-3,cy-2);ctx.lineTo(cx-6,cy+4);ctx.moveTo(cx-3,cy-2);ctx.lineTo(cx+5,cy);ctx.lineTo(cx+9,cy+7);ctx.stroke();const q=(t*.5+i*.3)%1;if(q<.25){ctx.fillStyle=`rgba(255,240,180,${1-q*4})`;ctx.fillRect(cx+4,cy-1,2,2)}}
  if(dmg>0){ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.3;for(let k=0;k<dmg;k++){ctx.beginPath();ctx.moveTo(cx-8+k*4,cy-10+k*3);ctx.lineTo(cx-2+k*3,cy-2);ctx.lineTo(cx+4-k*2,cy+6);ctx.stroke()}}
  ctx.restore()}
 /* ---- rejoindre l'équipe (prison, œuf) ---- */
