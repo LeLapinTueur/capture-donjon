@@ -149,6 +149,21 @@ function atkSnd(k,x,y,dur){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on||
  case'warble':{const o=osc('sine',500,700,.35,.05);const l=a.createOscillator(),lg=a.createGain();l.frequency.value=14;lg.gain.value=120;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+.35);break}}}
 const TELE_SND={normal:'rise',glace:'rise',elec:'buzz',sol:'rumble',roche:'rumble',dragon:'rumble',combat:'wind',poison:'spit',plante:'blip',feu:'wind',tenebres:'wind',acier:'rise',fee:'chime',psy:'warble',spectre:'warble',insecte:'blip'};
 const FIRE_SND={normal:'zap',elec:'ring',sol:'thud',roche:'thud',emerge:'thud',combat:'whoosh',dive:'whoosh',tenebres:'whoosh',dragon:'breath',glace:'zap',acier:'blip',fee:'chime',poison:'spit',psy:'blip',tp:'warble'};
+/* son de tir du joueur : un petit « plop » discret, teinté par le type, jamais deux fois en 45 ms */
+const SHOT_SND={feu:'fwip',eau:'bulle',glace:'tink',elec:'zip',plante:'bois',insecte:'bois',sol:'sourd',roche:'sourd',acier:'tink',poison:'bulle',fee:'clair',psy:'clair',spectre:'clair',dragon:'souffle',tenebres:'souffle',combat:'sourd',vol:'fwip',normal:'plop'};
+function shotSnd(ty,big){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const now=performance.now();if(now-(SND.lastShot||0)<45)return;SND.lastShot=now;
+ const t=a.currentTime+.003,j=1+(Math.random()-.5)*.12,b=big?.72:1,k=SHOT_SND[ty]||'plop',V=.045;
+ const o=(w,f0,f1,d,v)=>{const os=a.createOscillator(),g=a.createGain();if(SND.pw[w])os.setPeriodicWave(SND.pw[w]);else os.type=w;os.frequency.setValueAtTime(f0*j*b,t);os.frequency.exponentialRampToValueAtTime(f1*j*b,t+d);g.gain.setValueAtTime(v*V,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);os.connect(g);g.connect(SND.master);os.start(t);os.stop(t+d+.02)};
+ const n=(type,f,q,d,v)=>{const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=SND.noise;fl.type=type;fl.frequency.value=f*b;fl.Q.value=q;g.gain.setValueAtTime(v*V,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(fl);fl.connect(g);g.connect(SND.master);s.start(t,Math.random()*.5);s.stop(t+d+.02)};
+ switch(k){case'plop':o('sine',620,240,.07,1);n('bandpass',2400,2,.025,.5);break;
+  case'bulle':o('sine',340,980,.06,.9);o('sine',700,1400,.04,.4);break;
+  case'fwip':n('bandpass',1400,1.2,.09,1.3);o('triangle',300,180,.05,.4);break;
+  case'tink':o('triangle',1900,1500,.07,.55);o('sine',2850,2500,.05,.25);break;
+  case'zip':o(.125,1800,700,.045,.35);n('highpass',5000,.7,.03,.4);break;
+  case'bois':o('triangle',520,380,.05,.8);n('bandpass',900,3,.03,.5);break;
+  case'sourd':o('sine',200,90,.08,1.3);n('lowpass',700,.7,.05,.6);break;
+  case'clair':o('sine',1100,820,.08,.6);o('sine',1650,1230,.06,.25);break;
+  case'souffle':n('lowpass',800,1,.1,1.3);o('sine',160,110,.08,.6);break}}
 /* sons de ramassage */
 function pickSnd(k){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const now=performance.now();if(now-(SND.lastPick||0)<60)return;SND.lastPick=now;const t=a.currentTime+.005;
  const n=(w,f,t0,d,v,f1)=>{const o=a.createOscillator(),g=a.createGain();if(SND.pw[w])o.setPeriodicWave(SND.pw[w]);else o.type=w;o.frequency.setValueAtTime(f,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+d*.6);g.gain.linearRampToValueAtTime(0,t0+d);o.connect(g);g.connect(SND.master);o.start(t0);o.stop(t0+d+.02)};

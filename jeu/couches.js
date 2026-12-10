@@ -131,7 +131,7 @@ function fire(){
  function shot(a,nx,ny,c,k,small,main,tyo){const bt=tyo||ty;const v=s.ss*(tm.big?.9:1),l=s.range*(tm.ghost?1.2:1),r0=(s.shot==='big'?10:s.shot==='punch'?13:6)+(tm.big?3:0)+(punch&&!small?8:0);
   G.pb.push({x:P.x+Math.cos(a)*16+nx,y:P.y+Math.sin(a)*16+ny,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l,l0:l,dmg:d*(c?2:1)*k*(tm.twin&&!small?.7:1),crit:c,type:bt,added:!!tyo&&tyo!==ty,pierce,home,brk:hasT(sp(m.id),'roche')||bt==='roche'||!!ps.brk,own:true,pfx:tm.root&&main?[...ps.hitfx,['root',tm.root]]:ps.hitfx,bounce:(s.shot==='bounce'?2:0)+(tm.bnc||0),r:small?4:r0,r0:small?4:r0,hit:new Set(),fx:TD[bt].onhit==='slow'?'slow':TD[bt].onhit==='poison'?'poison':null,col:TD[bt].c,tm:main?tm:null,bnc:!!tm.bnc,kbm:punch&&!small?6:1,pn:tm.ap||0,ap:!!tm.ap,ghost:!!tm.ghost,exec:!!tm.exec,boomer:!!tm.boomer&&!small,wave:tm.wave&&!home?1:0,wb:a,wt:0,grow:!!tm.grow,d0:0})}
  if(tm.fan)for(const o of[-.5,.5])shot(base+o,0,0,false,.4,true,false,'insecte');
- if(punch){burst(P.x+Math.cos(base)*20,P.y+Math.sin(base)*20,'#ffb347',8,90);atkSnd('thud')}
+ if(punch){burst(P.x+Math.cos(base)*20,P.y+Math.sin(base)*20,'#ffb347',8,90);atkSnd('thud')}else shotSnd(ty,s.shot==='big'||!!tm.big);
  P.cd=s.rate/(G.buff.rate>0?G.buff.rateM:1)}
 function placeIce(r,x,y){const c=Math.floor((x-IX0)/TS),w=Math.floor((y-IY0)/TS);if(c<0||w<0||c>=COLS||w>=ROWS)return;const i=w*COLS+c,mc=(COLS-1)/2,mr=(ROWS-1)/2;
  if(r.grid[i]!==0||(w===mr&&(c<=1||c>=COLS-2))||(c===mc&&(w<=1||w>=ROWS-2)))return;r.grid[i]=1;if(blocked(r,P.x,P.y,P.r*.8,M_ROCK)){r.grid[i]=0;return}G.ice.push({i,l:4});burst(IX0+(c+.5)*TS,IY0+(w+.5)*TS,'#cdeffa',8,60)}
