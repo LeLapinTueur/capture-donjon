@@ -173,7 +173,7 @@ function drawBossBar(r){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')retur
 function drawTip(){const tip=G.mode==='play'&&G.tip;if(tip){const B=BRE[tip[0]];ctx.font=F(13,600);const w=Math.max(ctx.measureText(B[0]).width,(ctx.font=F(12),ctx.measureText(B[1]).width))+20,x=clamp(tip[1]-w/2,8,W-w-8),y=tip[2]-58;ctx.fillStyle='rgba(16,11,24,.95)';rr(x,y,w,42,8);ctx.fill();ctx.strokeStyle=B[3];ctx.lineWidth=1.5;ctx.stroke();ctx.textAlign='left';ctx.font=F(13,600);ctx.fillStyle='#f2c14e';ctx.fillText(B[0],x+10,y+17);ctx.font=F(12);ctx.fillStyle='#d8d0e6';ctx.fillText(B[1],x+10,y+34)}}
 function drawTalk(){const T=G.talk;if(!T)return;const n=Math.floor((performance.now()-T.t0)*.045),txtv=T.line.slice(0,n);
  ctx.fillStyle='rgba(8,5,12,.55)';ctx.fillRect(0,TOP,W,H-TOP);const bx=60,by=H-170,bw=W-120,bh=140;
- ctx.fillStyle='#160f20';rr(bx,by,bw,bh,14);ctx.fill();ctx.strokeStyle=BOSSES[T.bk]?BOSSES[T.bk].c:T.admin?'#f2c14e':'#8e5bd6';ctx.lineWidth=3;ctx.stroke();
+ frame(bx,by,bw,bh,BOSSES[T.bk]?BOSSES[T.bk].c:T.admin?'#f2c14e':'#8e5bd6',{r:14,lw:4});
  ctx.fillStyle='#231a33';rr(bx+14,by+14,112,112,10);ctx.fill();ctx.save();ctx.beginPath();ctx.rect(bx+14,by+14,112,112);ctx.clip();drawTrainer({x:bx+70,y:by+96,admin:T.admin,bk:T.bk,face:1,flash:0,wind:0},2.4);ctx.restore();
  ctx.textAlign='left';ctx.fillStyle=BOSSES[T.bk]?BOSSES[T.bk].c:T.admin?'#f2c14e':'#ff9f68';ctx.font=F(18,700);ctx.fillText(T.who+' · Team Croquette',bx+146,by+36);
  ctx.fillStyle='#efe9f7';ctx.font=F(17);wrap(txtv,bx+146,by+68,bw-170,24);

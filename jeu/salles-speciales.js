@@ -13,7 +13,7 @@ function drawCrack(cx,cy,rot,hits,seek,t){ctx.save();ctx.translate(cx,cy);ctx.ro
  if(seek){/* Loupe de spéléo : une vraie lézarde, discrète mais lisible, qui s'effrite parfois */
   const R1=mulberry(7+Math.round(cx*3+cy*11)),pts=[];let x=-DH*.75,y=(R1()-.5)*WT*.3;pts.push([x,y]);while(x<DH*.75){x+=6+R1()*9;y=clamp(y+(R1()-.5)*11,-WT*.36,WT*.36);pts.push([x,y])}
   const path=(dx,dy)=>{ctx.beginPath();pts.forEach(([px,py],k)=>k?ctx.lineTo(px+dx,py+dy):ctx.moveTo(px+dx,py+dy))};
-  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;path(0,1.6);ctx.stroke();ctx.strokeStyle='rgba(8,4,14,.9)';ctx.lineWidth=2.4;path(0,0);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.3;path(0,1.8);ctx.stroke();ctx.strokeStyle='rgba(4,2,8,.95)';ctx.lineWidth=3.2;path(0,0);ctx.stroke();
   ctx.lineWidth=1.2;for(let b=0;b<3;b++){const[bx,by]=pts[1+Math.floor(R1()*(pts.length-2))];ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+(R1()-.5)*14,by+(R1()<.5?-1:1)*(5+R1()*7));ctx.stroke()}
   const ph=(t*.4+cx*.01)%1;if(ph<.35){const[dx,dy]=pts[Math.floor(pts.length/2)];ctx.fillStyle=`rgba(190,175,160,${.7*(1-ph/.35)})`;for(let k=0;k<3;k++)ctx.fillRect(dx+(k-1)*3,dy+3+ph*34+k*4,1.6,1.6)}}
  ctx.strokeStyle=seek?'rgba(20,10,30,.85)':'rgba(0,0,0,.32)';ctx.lineWidth=seek?1.6:1.1;const lines=2+Math.min(5,hits)*2;

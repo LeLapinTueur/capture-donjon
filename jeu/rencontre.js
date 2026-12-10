@@ -12,7 +12,7 @@ function drawEncounter(){const e=G.enc;if(!e)return;const d=sp(e.id),t=(performa
  ctx.fillStyle=`rgba(5,3,10,${.62*ea})`;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.globalAlpha=ea;ctx.translate(CX,c.y+c.h/2);ctx.scale(.85+.15*ea,.85+.15*ea);ctx.translate(-CX,-(c.y+c.h/2));
  // carte
- {const g=ctx.createLinearGradient(0,c.y,0,c.y+c.h);g.addColorStop(0,'#241a36');g.addColorStop(1,'#110c19');ctx.fillStyle=g;rr(c.x,c.y,c.w,c.h,18);ctx.fill();ctx.strokeStyle=e.sh?`hsl(${(t*90)%360},85%,75%)`:pris?'#b8b8c8':tc;ctx.lineWidth=e.sh?3.5:2.5;rr(c.x,c.y,c.w,c.h,18);ctx.stroke()}
+ frame(c.x,c.y,c.w,c.h,e.sh?`hsl(${(t*90)%360},85%,75%)`:pris?'#b8b8c8':tc,{r:18,lw:4});
  ctx.textAlign='center';ctx.fillStyle=e.sh?'#fff6c8':pris?'#c9c3d8':d.tier==='legend'?'#f2c14e':'#9be7ff';ctx.font=F(14,700);
  ctx.fillText(e.sh?(pris?'✦ UN PRISONNIER CHROMATIQUE ! ✦':'✦ UNE CRÉATURE CHROMATIQUE APPARAÎT ! ✦'):pris?'PRISONNIER DE LA TEAM CROQUETTE':d.tier==='legend'?'UNE CRÉATURE LÉGENDAIRE APPARAÎT !':'UNE CRÉATURE SAUVAGE APPARAÎT !',CX,c.y+32);
  // portrait sur halo du type

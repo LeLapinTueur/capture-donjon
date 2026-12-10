@@ -126,11 +126,9 @@ function doorStyle(kind,hw,time,R0,rot){const top=-WT/2;
 function drawCaveDoor(r,cx,cy,rot,mark,time,seed,kind){const RK=BIO().rock,R0=mulberry(Math.abs(seed)*131+(r.gx*31+r.gy*17)|0);ctx.save();ctx.translate(cx,cy);ctx.rotate(rot);
  const hw=DH,arch=()=>{ctx.beginPath();ctx.moveTo(-hw,WT/2+2);ctx.lineTo(-hw,-2);ctx.quadraticCurveTo(-hw,-WT/2-2,0,-WT/2-2);ctx.quadraticCurveTo(hw,-WT/2-2,hw,-2);ctx.lineTo(hw,WT/2+2);ctx.closePath()};
  // creux sombre
- const g=ctx.createLinearGradient(0,-WT/2,0,WT/2);g.addColorStop(0,'#000000');g.addColorStop(.7,'#0a0710');g.addColorStop(1,'#1a1422');ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,0,hw+12,WT/2+12,0,Math.PI,0);ctx.fill();ctx.fillStyle=g;arch();ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(0,0,hw+16,WT/2+16,0,Math.PI,0);ctx.fill();drawTunnel(hw);
  // pierres du pourtour (ou cadre spécial)
- if(doorStyle(kind,hw,time,R0,rot))mark=null;else{const st=[];for(let k=0;k<=12;k++){const a=Math.PI+k*Math.PI/12,rx=hw+7,ry=WT/2+7;st.push([Math.cos(a)*rx,Math.sin(a)*ry*.9+(k===0||k===12?WT/2-4:-1)])}
- st.push([-hw-6,WT/2-6],[hw+6,WT/2-6]);
- for(const[x,y]of st){const q=6.5+R0()*3;ctx.fillStyle=RK[1];ctx.beginPath();ctx.ellipse(x+1,y+1.5,q,q*.8,0,0,7);ctx.fill();ctx.fillStyle=RK[0];ctx.beginPath();ctx.ellipse(x,y,q,q*.78,R0(),0,7);ctx.fill();ctx.fillStyle=RK[2];ctx.beginPath();ctx.ellipse(x-q*.3,y-q*.3,q*.35,q*.22,0,0,7);ctx.fill()}}
+ if(doorStyle(kind,hw,time,R0,rot))mark=null;else drawVoussoirs(hw,RK,R0);
  // repère de salle spéciale
  if(mark){const pul=.6+.4*Math.sin(time*3);ctx.fillStyle=mark;ctx.globalAlpha=.35*pul;ctx.beginPath();ctx.arc(0,-WT/2-5,8,0,7);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(0,-WT/2-10);ctx.lineTo(4,-WT/2-5);ctx.lineTo(0,-WT/2);ctx.lineTo(-4,-WT/2-5);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(-1,-WT/2-8,1.5,2)}
  // éboulis qui bouchent l'entrée pendant le combat, puis s'écartent
@@ -184,11 +182,10 @@ function drawEShot(b,t){const l=Math.hypot(b.vx,b.vy)||1,ang=Math.atan2(b.vy,b.v
  default:{const rgb=hexRgb(b.c);glowAt(b.x,b.y,b.r*2.6,rgb,.45);trail(b,b.r*3.5,b.r*1.3,rgb,.4);const g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,0,b.x,b.y,b.r);g.addColorStop(0,'#ffffff');g.addColorStop(.35,b.c||'#ff6060');g.addColorStop(1,'#1a0a10');ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.strokeStyle='rgba(20,5,10,.8)';ctx.lineWidth=1.5;ctx.stroke()}}}
 function drawRoom(r){const time=performance.now()/1000;
  ctx.fillStyle='#07050a';ctx.fillRect(0,TOP,W,H-TOP);
- const BI=BIO();ctx.fillStyle=BI.wall;ctx.fillRect(IX0-WT,IY0-WT,IX1-IX0+2*WT,IY1-IY0+2*WT);
- ctx.save();ctx.beginPath();ctx.rect(IX0-WT,IY0-WT,IX1-IX0+2*WT,IY1-IY0+2*WT);ctx.clip();ctx.strokeStyle=BI.line;ctx.lineWidth=2;for(let y=IY0-WT+11;y<IY1+WT;y+=22){ctx.beginPath();ctx.moveTo(IX0-WT,y);ctx.lineTo(IX1+WT,y);ctx.stroke()}ctx.restore();
+ const BI=BIO();drawStoneWalls(BI);
  drawBiomeWalls(r,time);ctx.fillStyle=BI.floor;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);{const tint={capture:'rgba(60,120,160,.14)',shop:'rgba(150,100,40,.16)',boss:'rgba(150,40,40,.12)',tresor:'rgba(242,193,78,.07)'}[r.wild&&r.type==='combat'?'capture':r.type];if(tint){ctx.fillStyle=tint;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0)}}
  {const d=roomDeco(r);ctx.save();ctx.beginPath();ctx.rect(IX0,IY0,IX1-IX0,IY1-IY0);ctx.clip();for(const o of d.bl){ctx.fillStyle=o.l?`rgba(255,255,255,${o.a})`:`rgba(0,0,0,${o.a*1.6})`;ctx.beginPath();ctx.ellipse(o.x,o.y,o.rx,o.ry,o.r,0,7);ctx.fill()}for(const o of d.pb){ctx.fillStyle=`rgba(0,0,0,.22)`;ctx.beginPath();ctx.ellipse(o.x+1,o.y+1.5,o.s,o.s*.7,0,0,7);ctx.fill();ctx.fillStyle=`rgba(255,255,255,.09)`;ctx.beginPath();ctx.ellipse(o.x,o.y,o.s,o.s*.7,0,0,7);ctx.fill()}ctx.restore()}
- drawBiomeFloor(r,time);
+ drawBiomeFloor(r,time);drawFloorShade();
  if(r.type==='capture'){ctx.strokeStyle='rgba(242,193,78,.18)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,130,0,7);ctx.stroke();ctx.beginPath();ctx.arc(CX,CY,36,0,7);ctx.stroke()}
  if(r.type==='shop'){[['BALLS',0,600,'#6fa6d6'],['SOINS & OBJETS',1,720,'#ff9ad5'],['RARETÉS',2,700,'#f2c14e']].forEach(([lab,i,w,c])=>{const y=(r.shopY||SHOPY)[i];ctx.fillStyle='rgba(0,0,0,.3)';rr(CX-w/2+4,y+10,w,26,8);ctx.fill();ctx.fillStyle='#5a3c26';rr(CX-w/2,y+6,w,24,8);ctx.fill();ctx.fillStyle='#7a5434';rr(CX-w/2,y+6,w,8,6);ctx.fill();ctx.strokeStyle='#2e1e12';ctx.lineWidth=2;rr(CX-w/2,y+6,w,24,8);ctx.stroke();
   ctx.font=F(12,700);const tw=ctx.measureText(lab).width+18;ctx.fillStyle='#1b1422';rr(CX-w/2+8,y+8,tw,20,6);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=c;ctx.textAlign='left';ctx.fillText(lab,CX-w/2+17,y+22)})}
@@ -319,7 +316,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;
  for(const p of G.parts){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r)}ctx.globalAlpha=1;
  ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.l*2);ctx.font=F(15,700);ctx.fillStyle='#000';ctx.fillText(x.t,x.x+1,x.y+1);ctx.fillStyle=x.c;ctx.fillText(x.t,x.x,x.y)}ctx.globalAlpha=1;
  if(r.wild)drawCapUI(r);
- (R()&&R().type==='shop'?G.msgs.slice(-1):G.msgs).forEach((m,i,L)=>{const y=IY1-22-(L.length-1-i)*30;ctx.globalAlpha=Math.min(1,m.l*1.5);ctx.font=F(16,600);const tw=ctx.measureText(m.t).width;ctx.fillStyle='rgba(10,6,16,.85)';rr(CX-tw/2-14,y-19,tw+28,27,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(m.t,CX,y)});ctx.globalAlpha=1}
+ (R()&&R().type==='shop'?G.msgs.slice(-1):G.msgs).forEach((m,i,L)=>{const y=IY1-22-(L.length-1-i)*30;ctx.globalAlpha=Math.min(1,m.l*1.5);ctx.font=F(16,600);const tw=ctx.measureText(m.t).width;frame(CX-tw/2-16,y-21,tw+32,30,'#9be7ffaa',{r:9,lw:2,noRivets:true,top:'#251c38',bot:'#120d1a'});ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(m.t,CX,y)});ctx.globalAlpha=1}
 function drawRoomMap(mx,my,mw,mh,cw,chh,gp,big){const c=R(),t=performance.now()/1000;ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mh);ctx.clip();
  const cmp=PS().compass,vis=r=>(!r.hidden||cmp)&&(r.visited||DIRS.some(([a,b])=>{const n=nbRaw(r,a,b);return n&&n.visited}));
  const rooms=Object.values(G.rooms).filter(vis);let ox=c.gx,oy=c.gy;

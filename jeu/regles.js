@@ -2,7 +2,7 @@
 /* ================= données ================= */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d');
 const W=960,H=640,TOP=84,WT=44,TS=48,COLS=15,ROWS=9,IX0=(W-COLS*TS)/2,IX1=IX0+COLS*TS,IY0=TOP+(H-TOP-ROWS*TS)/2,IY1=IY0+ROWS*TS,CX=W/2,CY=(IY0+IY1)/2,DH=40;
-const F=(s,w=400)=>s>=24?`${w} ${s}px "Pixelify Sans",Rubik,sans-serif`:`${w>=600?600:w} ${s}px Rubik,"Segoe UI",system-ui,sans-serif`;
+const F=(s,w=400)=>s>=24||(s>=16&&w>=700)?`${w} ${s}px "Pixelify Sans",Rubik,sans-serif`:`${w>=600?600:w} ${s}px Rubik,"Segoe UI",system-ui,sans-serif`;
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const dist=(a,b,c,d)=>Math.hypot(a-c,b-d),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DIRS=[[0,-1],[0,1],[-1,0],[1,0]];
