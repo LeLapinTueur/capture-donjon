@@ -32,6 +32,7 @@ function enter(k,d){G.enterT=performance.now();
  if(first&&r.type==='start'){msg(G.floor===1?'Couche 1 : la Team Croquette a corrompu les créatures de la grotte':`Couche ${G.floor} · ${BIO().n}`);if(G.rumor)msg(G.rumor==='prison'?'Des cris résonnent : la Team Croquette retient une créature prisonnière…':'Une créature saine se cache dans cette couche…');msg('Un membre de la Team Croquette garde la trappe de cette couche')}
  if(r.cleared||(r.type==='capture'&&r.wild))saveRun();
  if(r.fled){r.fled=0;msg('La créature sauvage s\'est enfuie pendant ton absence…')}
+ if(r.type==='capture'&&r.wild&&!r.cleared)openEncounter(r,'wild');if(r.type==='prison'&&!r.cleared)openEncounter(r,'prison');
  if(r.type==='final'&&r.fin&&r.fin.ph==='door'){msg('La grande porte de la Team Croquette…');setTimeout(()=>{if(R()===r&&G.mode==='play')startFinal(r)},700)}
  if(r.type==='boss'&&!r.boss.started){r.boss.started=true;bossTalk(r,r.boss.intro,()=>startBoss(r))}
 }
@@ -50,7 +51,8 @@ function firstCatch(){const own=new Set((G.team||[]).map(m=>m.id)),l=DEX.filter(
 function spawnWild(r,fid){const id=fid||r.wid||(G.floor===1&&r.type==='capture'?firstCatch():pickSpecies()),d=sp(id),lv=Math.max(1,lvlRef()+{commun:ri(-1,1),peu:ri(0,2),rare:ri(1,3),legend:ri(4,6)}[d.tier]),max=Math.round(20*(1+.12*(lv-1))*{commun:1,peu:1.1,rare:1.25,legend:1.6}[d.tier]);
  r.wild={id,lvl:lv,x:CX,y:CY,r:22,hp:max,max,cd:1.6,tx:CX,ty:CY,tt:0,enr:false,burn:0,slow:0,para:0,flash:0,dash:0,dvx:0,dvy:0};r.timer=30;r.el=0;r.cap=null;r.cleared=false;setTimeout(()=>cry(d,false,1.1),250);G.cryT=rnd(4,5);
  msg(d.tier==='legend'?`Un ${d.name} LÉGENDAIRE apparaît !`:`Un ${d.name} sauvage apparaît ! (${TIERS[d.tier].n})`);
- if(G.hint){G.hint=false;msg('Affaiblis-le vers la zone verte sans le mettre K.O.');msg('Puis Espace pour prendre une ball, et une flèche pour la lancer')}}
+ if(G.hint){G.hint=false;msg('Affaiblis-le vers la zone verte sans le mettre K.O.');msg('Puis Espace pour prendre une ball, et une flèche pour la lancer')}
+ if(!fid&&r.type==='combat'&&G.mode==='play')openEncounter(r,'wild')}
 const EK={chaser:{n:3,r:13},shooter:{n:4,r:15},bat:{n:2,r:10,fly:1},slime:{n:6,r:18},slimelet:{n:2,r:11},charger:{n:6,r:16},turret:{n:6,r:16},nest:{n:8,r:18},fly:{n:1,r:7,fly:1},spore:{n:5,r:15}};
 function hpGap(lv){const a=G.team&&act(),base=a?Math.max(a.lvl,lvlRef()-1):lvlRef(),g=Math.max(0,lv-base);return 1+.12*g+.015*g*g}
 function mkEnemy(kind,x,y,lv,elite){const k=EK[kind];lv=lv||1;const hp=k.n*1.15*(1+.18*(lv-1))*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1);return{kind,x,y,r:k.r*(elite?1.2:1),fly:!!k.fly,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(.8,2),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),st:'idle',dx:0,dy:0,flip:0}}

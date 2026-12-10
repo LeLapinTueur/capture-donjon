@@ -9,7 +9,7 @@ with sync_playwright() as p:
     print(pg.evaluate("""(()=>{const c={};for(let f=1;f<=8;f++)for(let k=0;k<20;k++){T.G.floor=f;T.genFloor();for(const r of Object.values(T.G.rooms))c[r.type]=(c[r.type]||0)+1}return JSON.stringify(c)})()"""))
     pg.reload();pg.wait_for_timeout(1200);pg.evaluate("T.newGame(4)");pg.wait_for_timeout(200);pg.keyboard.press('Escape');pg.wait_for_timeout(1500)
     def room(ty,extra=''):
-        return pg.evaluate("""(ty=>{const G=T.G;let k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat'&&k!=='0,0');const r=G.rooms[k];r.type=ty;r.init=false;r.hidden=false;r.cleared=!['prison'].includes(ty);if(ty==='prison')r.wid=25;if(ty==='arene')r.arIds=['loupe','boussole','baie'];T.P.x=480;T.P.y=520;T.enter(k,[0,-1]);return k})('%s')"""%ty)
+        return pg.evaluate("""(ty=>{const G=T.G;let k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat'&&k!=='0,0');const r=G.rooms[k];r.type=ty;r.init=false;r.hidden=false;r.cleared=!['prison'].includes(ty);if(ty==='prison')r.wid=25;if(ty==='arene')r.arIds=['loupe','boussole','baie'];T.P.x=480;T.P.y=520;T.enter(k,[0,-1]);if(T.G.mode==='encounter'){T.G.enc.t0=0;closeEncounter()}return k})('%s')"""%ty)
     G=lambda e:pg.evaluate(e)
     pg.evaluate("(()=>{T.G.floor=3;T.genFloor();T.enter('0,0',null)})()")
     # secret

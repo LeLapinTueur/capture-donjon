@@ -14,7 +14,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - N'importe quelle créature peut apprendre n'importe quelle CT, mais hors type : −25 % de puissance, +40 % de recharge (la breloque Joker annule ce malus).
 - **Aucun soin qui remonte avec le temps** : il faut se battre pour se soigner (Bouclier féerique, Baie de secours, petits cœurs du familier Plante).
 - Les capacités de soin (Synthèse, Vœu) se rechargent **en nettoyant des salles**, jamais avec le temps : 3 salles pour une créature de leur type, 5 sinon.
-- Points de stats : Force +4 %, Cadence +3 %, **Vitesse +10 %**, **Vitesse des tirs +10 %** par point.
+- Points de stats : **Force +10 %, Cadence +10 %** (en test), **Vitesse +10 %**, **Vitesse des tirs +10 %** par point.
 - Type Électrik : cadence de base ramenée dans la moyenne des autres types.
 
 ## Couches et salles
@@ -49,6 +49,10 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Fiche** : résumé en lecture seule (évolution, pouvoirs, stats, breloque) avec des rappels vers les autres onglets.
 - **Progression** : points de stats à répartir, pouvoirs à choisir et pouvoirs à venir.
 - **Sac** : inventaire commun à toute l'équipe. Breloque : glisser sur une créature. CT et vitamine : sélectionner puis choisir la créature.
+
+## Rencontres
+- En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
+- La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est en bas de la salle, comme une barre de boss d'Isaac.
 
 ## Transitions
 - Entre deux couches : animation de chute avec la couche de destination, son décor et la jauge de profondeur (Espace pour passer).
