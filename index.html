@@ -102,6 +102,13 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 .card .tg{font-size:13px}
 .card.caught::after{content:"Capturé";position:absolute;top:6px;right:6px;background:var(--gold);color:#1b1422;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}
 .empty{color:var(--mut);padding:20px 0}
+#encyclo{margin-top:36px;scroll-margin-top:16px}
+.etabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.etabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.ency{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.eitem{display:flex;gap:12px;align-items:center;background:#160f20;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.eitem canvas{width:44px;height:44px;flex:none}.eitem b{display:block;font-size:15px}.eitem p{margin:2px 0 0;font-size:13px;color:var(--mut);line-height:1.35}
+.eitem .etag{display:block;font-size:12px;color:var(--mut);opacity:.85}
+.eitem.unk{opacity:.6}.eitem .eq{width:44px;height:44px;flex:none;border-radius:50%;background:#241c30;display:grid;place-items:center;font:700 22px "Pixelify Sans",Rubik,sans-serif;color:#5d5470}
 </style>
 <section id="dex">
 <div class="dexhead"><h2>Bestiaire</h2><span id="dexCount"></span><p id="saveState"></p></div>
@@ -118,6 +125,12 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 </div>
 <div id="grid" class="grid"></div>
 <p id="noRes" class="empty" hidden>Aucune créature ne correspond.</p>
+</section>
+<section id="encyclo">
+<div class="dexhead"><h2>Encyclopédie</h2><span id="encyCount"></span></div>
+<p class="dexintro">Tous les objets, breloques, pouvoirs et vitamines du donjon, avec leur effet. Une entrée reste cachée (« ? ») tant que tu ne l'as pas obtenue au moins une fois.</p>
+<div id="encyTabs" class="etabs" role="group" aria-label="Catégories"></div>
+<div id="encyList" class="ency"></div>
 </section>
 </div>
 
@@ -234,6 +247,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <script src="jeu/audio.js"></script>
 <script src="jeu/menus.js"></script>
 <script src="jeu/bestiaire.js"></script>
+<script src="jeu/encyclo.js"></script>
 <script src="jeu/boucle.js"></script>
 </body>
 </html>

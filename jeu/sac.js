@@ -7,25 +7,28 @@ function invCards(){const n=G.team.length||1,gap=14,w=Math.min(420,(W-80-(n-1)*g
 const invHeld=c=>({x:c.x+c.w-62,y:c.y+28,w:48,h:48});
 const invPend=(c,k)=>({x:c.x+14+k*((c.w-34)/2+6),y:c.y+c.h-40,w:(c.w-34)/2,h:30});
 const INV_BAG={x:40,y:226,w:W-80,h:290},INV_INFO={x:40,y:524,w:W-80,h:84};
-function invLayout(){const out=[],sec=[],per=Math.floor((INV_BAG.w-32+INV_GAP)/(INV_CELL+INV_GAP));let y=INV_BAG.y+14;
- const add=(k,lab,list,empty,maxRows)=>{sec.push({k,lab,y,n:list.length,empty});y+=20;const cap=per*maxRows,l=list.slice(0,cap);
-  l.forEach((id,i)=>out.push({k,i,id,x:INV_BAG.x+16+(i%per)*(INV_CELL+INV_GAP),y:y+Math.floor(i/per)*(INV_CELL+INV_GAP),w:INV_CELL,h:INV_CELL}));
-  y+=Math.max(1,Math.ceil(l.length/per))*(INV_CELL+INV_GAP)+8};
- add('bre','Breloques',G.charms||[],'aucune breloque en réserve',1);add('ct','CT',G.cts||[],'aucune CT · les salles au trésor ★ en cachent',1);add('vit','Vitamines',G.vits||[],'aucune vitamine',1);
+function invLayout(){const out=[],sec=[],X0=INV_BAG.x+16,FW=INV_BAG.w-32;let y=INV_BAG.y+14;
+ const add=(k,lab,list,empty,x0,w,yy)=>{const per=Math.max(1,Math.floor((w+INV_GAP)/(INV_CELL+INV_GAP)));sec.push({k,lab,y:yy,x:x0,n:list.length,empty});list.slice(0,per).forEach((id,i)=>out.push({k,i,id,x:x0+i*(INV_CELL+INV_GAP),y:yy+20,w:INV_CELL,h:INV_CELL}))};
+ const row=INV_CELL+INV_GAP+28;
+ add('bre','Breloques',G.charms||[],'aucune breloque en réserve',X0,FW,y);y+=row;
+ add('ct','CT',G.cts||[],'aucune CT · les salles au trésor ★ en cachent',X0,FW,y);y+=row;
+ const wv=Math.round(FW*.62);add('vit','Vitamines',G.vits||[],'aucune vitamine',X0,wv,y);add('candy','Super Bonbons',Array(G.candies||0).fill('candy'),'aucun · très rare',X0+wv+16,FW-wv-16,y);
  return{cells:out,sec}}
-function invItem(k,i){return k==='bre'?(G.charms||[])[i]:k==='ct'?(G.cts||[])[i]:k==='vit'?(G.vits||[])[i]:null}
+function invItem(k,i){return k==='candy'?(i<(G.candies||0)?'candy':null):k==='bre'?(G.charms||[])[i]:k==='ct'?(G.cts||[])[i]:k==='vit'?(G.vits||[])[i]:null}
 function invInfo(s){if(!s)return null;if(s.k==='held'){const m=G.team[s.mi],B=m&&m.held&&BRE[m.held];return B?{n:B[0],d:B[1],c:B[3],how:`Tenue par ${sp(m.id).name} · glisse-la sur une autre créature pour l'échanger, ou dans le sac pour la retirer`}:null}
  const id=invItem(s.k,s.i);if(id==null)return null;
  if(s.k==='bre'){const B=BRE[id];return{n:B[0],d:B[1],c:B[3],how:'Glisse-la sur une créature pour l\'équiper (une par créature, l\'ancienne revient dans le sac)'}}
  if(s.k==='ct'){const A=cardGet(id);return{n:'CT · '+A.n,d:A.desc,c:TD[A.ty].c,tag:`${TD[A.ty].n} · ${A.tir?'tir modifié':A.pas?'passif':'capacité'}`,how:'Usage unique · choisis la créature qui l\'apprend · hors de son type : −25 % de puissance, recharge +40 %'}}
+ if(s.k==='candy')return{n:'Super Bonbon',d:'+1 niveau à la créature de ton choix. Une créature K.O. gagne le niveau mais ne se relève pas.',c:'#ffd6f5',how:'Choisis la créature qui le mange'};
  if(s.k==='vit'){const kn=(G.vitKnown||[]).includes(id);return{n:vitName(id),d:kn?VIT[id].d:'Effet inconnu : +1 ou −1 sur une statistique… à tes risques',c:'#ffd6f5',how:'Choisis la créature qui l\'avale (l\'effet est permanent)'}}
  return null}
-const invOk=(s,m)=>{if(!s||!m)return false;if(s.k==='ct'){const id=invItem('ct',s.i);return id&&!m.ab.includes(id)&&!m.pas.includes(id)}return true};
+const invOk=(s,m)=>{if(!s||!m)return false;if(s.k==='candy')return m.lvl<50;if(s.k==='ct'){const id=invItem('ct',s.i);return id&&!m.ab.includes(id)&&!m.pas.includes(id)}return true};
 function invApply(s,mi){const m=G.team[mi];if(!s||!m)return;G.menuSel=mi;
  if(s.k==='bre'){const k=invItem('bre',s.i);if(k)equipCharm(m,k)}
  else if(s.k==='held'){const src=G.team[s.mi];if(!src||!src.held||s.mi===mi)return;const k=src.held;src.held=m.held||null;m.held=k;pickSnd('buy');msg(`${sp(m.id).name} prend ${BRE[k][0]}${src.held?` · ${sp(src.id).name} récupère ${BRE[src.held][0]}`:''}`)}
  else if(s.k==='ct'){teachCT(s.i);if(G.pendCT!=null)G.pendCTm=mi}
  else if(s.k==='vit')takeVit(s.i,m);
+ else if(s.k==='candy')useCandy(m);
  G.invSel=null;saveRun()}
 function invHit(p){const L=invLayout();for(const c of L.cells)if(inR(p,c))return{k:c.k,i:c.i};const cs=invCards();for(const c of cs){const m=G.team[c.i];if(m.held&&inR(p,invHeld(c)))return{k:'held',mi:c.i}}return null}
 function invCardAt(p){const c=invCards().find(c=>inR(p,c));return c?c.i:-1}
@@ -38,7 +41,7 @@ function invUp(p){const d=G.drag;G.drag=null;if(!d)return;const s={k:d.k,i:d.i,m
  const same=G.invSel&&G.invSel.k===s.k&&G.invSel.i===s.i&&G.invSel.mi===s.mi;G.invSel=same?null:s}
 function invKey(code){if(code==='Enter'||code==='NumpadEnter'||code==='Space'){if(G.invSel)invApply(G.invSel,G.menuSel);return true}
  if(G.pendCT!=null&&(code==='KeyQ'||code==='KeyE')){placeCT(code==='KeyQ'?0:1);G.pendCTm=null;return true}return false}
-function invIcon(k,id,x,y,s){if(k==='bre'||k==='held')drawCharm(id,x,y,1.25*s);else if(k==='ct')drawCT(id,x,y,1.35*s);else if(k==='vit')drawVit(x,y,1.9*s,id)}
+function invIcon(k,id,x,y,s){if(k==='bre'||k==='held')drawCharm(id,x,y,1.25*s);else if(k==='ct')drawCT(id,x,y,1.35*s);else if(k==='vit')drawVit(x,y,1.9*s,id);else if(k==='candy')drawCandy(x,y,1.3*s)}
 function drawInv(){const t=performance.now()/1000,sel=G.invSel,drag=G.drag&&G.drag.moved?G.drag:null,act2=drag||sel,pulse=.5+.5*Math.sin(t*6);
  // créatures : cibles
  for(const c of invCards()){const m=G.team[c.i],d=sp(m.id),tc=TD[d.type].c,cur=c.i===G.menuSel,hv=inR(mouse,c),ok=act2&&act2.k!=='held'?invOk(act2,m):act2&&act2.k==='held'&&act2.mi!==c.i;
@@ -58,7 +61,7 @@ function drawInv(){const t=performance.now()/1000,sel=G.invSel,drag=G.drag&&G.dr
    if(act2&&!ok&&act2.k==='ct'){ctx.fillStyle='#ff9f68';ctx.font=F(11,700);ctx.textAlign='right';ctx.fillText('déjà connue',c.x+c.w-14,c.y+c.h-12)}}}
  // sac
  mPanel(INV_BAG.x,INV_BAG.y,INV_BAG.w,INV_BAG.h,null,'#9be7ff');const L=invLayout();
- for(const s of L.sec){ctx.textAlign='left';ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(`${s.lab.toUpperCase()} · ${s.n}`,INV_BAG.x+16,s.y+12);if(!s.n){ctx.fillStyle='#5a4d70';ctx.font=F(12);ctx.fillText(s.empty,INV_BAG.x+16,s.y+20+INV_CELL/2+4)}}
+ for(const s of L.sec){ctx.textAlign='left';ctx.fillStyle=s.k==='candy'?'#ffd6f5':'#9be7ff';ctx.font=F(12,700);ctx.fillText(`${s.lab.toUpperCase()} · ${s.n}`,s.x,s.y+12);if(!s.n){ctx.fillStyle='#5a4d70';ctx.font=F(12);ctx.fillText(s.empty,s.x,s.y+20+INV_CELL/2+4)}}
  let hov=null;for(const c of L.cells){const isSel=sel&&sel.k===c.k&&sel.i===c.i,hv=inR(mouse,c),dr=drag&&drag.k===c.k&&drag.i===c.i;if(hv)hov={k:c.k,i:c.i};
   ctx.fillStyle=isSel?'#4a2f5a':hv?'#2f2445':'#1a1424';rr(c.x,c.y,c.w,c.h,10);ctx.fill();ctx.strokeStyle=isSel?'#f2c14e':hv?'#9be7ff':'#33284a';ctx.lineWidth=isSel?2.5:1.3;rr(c.x,c.y,c.w,c.h,10);ctx.stroke();
   ctx.globalAlpha=dr?.3:1;invIcon(c.k,c.id,c.x+c.w/2,c.y+c.h/2,1);ctx.globalAlpha=1}

@@ -160,6 +160,9 @@ function uiSnd(k){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on||!k)return
   case'back':note(988,0,.07,.6);note(740,.05,.12,.55);break;
   case'open':note(660,0,.07,.6,1);note(990,.05,.13,.55);break;
   case'close':note(990,0,.06,.5);note(660,.045,.12,.5);break}}
+function gongSnd(){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const t=a.currentTime+.01;
+ for(const[f,v,d]of[[98,1,3.2],[154,.7,2.6],[211,.5,2.2],[287,.35,1.8],[402,.25,1.3],[530,.15,.9]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.02,t);o.frequency.exponentialRampToValueAtTime(f,t+.4);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16*v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(SND.master);if(SND.echo)g.connect(SND.echo);o.start(t);o.stop(t+d+.05)}
+ const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=SND.noise;fl.type='bandpass';fl.frequency.value=1800;fl.Q.value=.8;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.25);s.connect(fl);fl.connect(g);g.connect(SND.master);s.start(t);s.stop(t+.3)}
 function uiKeySnd(e){const m=G.mode,c=e.code,arrow=/^Arrow|^Key[WASD]$/.test(c),ok=c==='Enter'||c==='NumpadEnter'||c==='Space',esc=c==='Escape';
  if(['intro','cine','descend','over','win','test'].includes(m)&&!MENUS[m])return;
  if(m==='play'){if(esc)uiSnd('open');return}

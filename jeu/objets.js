@@ -25,8 +25,8 @@ function drawChest(p,t){const iron=p.t==='iron',o=p.open?Math.min(1,(performance
  if(!p.open){ctx.fillStyle=iron?'#e8c84a':'#d8b060';rr(x-4,y-6,8,8,2);ctx.fill();if(iron){ctx.fillStyle='#2a2010';ctx.beginPath();ctx.arc(x,y-3,1.4,0,7);ctx.fill();ctx.fillRect(x-.6,y-3,1.2,3)}const ph=(t*.4+x*.01)%1;if(ph<.1)glowAt(x+8,y-8,10,'255,255,220',.6*(1-ph*10))}
  else{ctx.fillStyle='#120c16';ctx.fillRect(x-14,y-4,28,4);if(o<1)glowAt(x,y-6,30,'255,224,140',.6*(1-o))}ctx.restore()}
 function openChest(r,p){const iron=p.t==='iron';if(iron){if((G.pkeys||0)<=0){if(G.sc<=0){msg('Ce coffre en fer est verrouillé : il faut un passe-partout');G.sc=2}return}G.pkeys--;msg('Le passe-partout ouvre le coffre en fer')}
- p.open=true;p.ot=performance.now();pickSnd('buy');burst(p.x,p.y-6,iron?'#c8d0dc':'#d8b060',16,140);const x=p.x,y=p.y+26,drop=k=>addPick(r,x+rnd(-36,36),y+rnd(-6,14),k);
- if(iron){const q=Math.random();if(q<.45){const c=rollCharm();if(c)r.pick.push({x,y:y+6,k:'charm',id:c});else r.pick.push({x,y:y+6,k:'ct',id:rollCT()})}else if(q<.7)r.pick.push({x,y:y+6,k:'ct',id:rollCT()});else{drop('coin5');drop('coin5');drop('bomb');drop('pkey')}drop('coin5')}
+ p.open=true;know('i:chest');p.ot=performance.now();pickSnd('buy');burst(p.x,p.y-6,iron?'#c8d0dc':'#d8b060',16,140);const x=p.x,y=p.y+26,drop=k=>addPick(r,x+rnd(-36,36),y+rnd(-6,14),k);
+ if(iron){const q=Math.random();if(q<.45){const c=rollCharm();if(c)r.pick.push({x,y:y+6,k:'charm',id:c});else r.pick.push({x,y:y+6,k:'ct',id:rollCT()})}else if(q<.7)r.pick.push({x,y:y+6,k:'ct',id:rollCT()});else if(q<.8){drop('candy');drop('coin5')}else{drop('coin5');drop('coin5');drop('bomb');drop('pkey')}drop('coin5')}
  else{const n=ri(1,3);for(let i=0;i<n;i++){const q=Math.random();drop(q<.32?'coin':q<.5?'coin5':q<.65?'bomb':q<.75?'pkey':q<.86?'vit':q<.94?'heart':'ball')}}saveRun()}
 /* ---- portes verrouillées ---- */
 function drawPadlock(x,y,t){ctx.save();ctx.translate(x,y);ctx.strokeStyle='#c8d0dc';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-4,6,Math.PI,0);ctx.stroke();const g=ctx.createLinearGradient(0,-4,0,8);g.addColorStop(0,'#e8c84a');g.addColorStop(1,'#a07a20');ctx.fillStyle=g;rr(-8,-4,16,13,3);ctx.fill();ctx.strokeStyle='#5a4010';ctx.lineWidth=1.2;rr(-8,-4,16,13,3);ctx.stroke();ctx.fillStyle='#2a2010';ctx.beginPath();ctx.arc(0,1,1.8,0,7);ctx.fill();ctx.fillRect(-.7,1,1.4,4);ctx.restore()}
@@ -75,3 +75,14 @@ function takeVit(i,mm){const L=G.vits||[];if(i==null||i<0||i>=L.length)return;co
  const good=V.good===1;jingle(good?'level':'over2');G.vitFx={t0:performance.now(),txt:`${V.n} : ${V.d}`,good};
  msg(`${d.name} avale ${VIT[v].e.rand?'la Vitamine mystère… '+V.n:V.n} : ${V.d}${first&&!VIT[v].e.rand?' · identifiée !':''}`);saveRun()}
 function drawVitFx(){const f=G.vitFx;if(!f)return;const q=(performance.now()-f.t0)/1000;if(q>2.2){G.vitFx=null;return}const a=Math.min(1,q*4,(2.2-q)*2);ctx.globalAlpha=a;ctx.font=F(16,700);const w=ctx.measureText(f.txt).width+30;ctx.fillStyle='rgba(12,9,18,.95)';rr(CX-w/2,284,w,34,10);ctx.fill();ctx.strokeStyle=f.good?'#7dff8a':'#d08aff';ctx.lineWidth=2;rr(CX-w/2,284,w,34,10);ctx.stroke();ctx.fillStyle=f.good?'#7dff8a':'#d08aff';ctx.textAlign='center';ctx.fillText(f.txt,CX,307);ctx.globalAlpha=1}
+
+/* ================= Super Bonbon : +1 niveau à la créature choisie (rangé dans le sac) ================= */
+function drawCandy(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ for(const sd of[-1,1]){ctx.fillStyle='#ff9ad5';ctx.beginPath();ctx.moveTo(sd*7,0);ctx.lineTo(sd*15,-6);ctx.lineTo(sd*13,0);ctx.lineTo(sd*15,6);ctx.closePath();ctx.fill();ctx.strokeStyle='#b0457e';ctx.lineWidth=1;ctx.stroke()}
+ const g=ctx.createRadialGradient(-2,-3,1,0,0,9);g.addColorStop(0,'#fff6fb');g.addColorStop(1,'#9b6bff');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,8.5,0,7);ctx.fill();
+ ctx.strokeStyle='#ffe066';ctx.lineWidth=2;ctx.beginPath();for(let a=0;a<4.2;a+=.25){const r=a*1.9;ctx.lineTo(Math.cos(a*2.2)*r*.9,Math.sin(a*2.2)*r*.9)}ctx.stroke();
+ ctx.strokeStyle='#5a3aa0';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,8.5,0,7);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(-3,-4,2.4,1.4,-.5,0,7);ctx.fill();ctx.restore()}
+function pickCandy(p){G.candies=(G.candies||0)+1;p.dead=true;know('i:candy');pickSnd('superball');burst(p.x,p.y,'#ffd6f5',20,160);txt(p.x,p.y-10,'Super Bonbon !','#ffd6f5');msg('Super Bonbon rangé dans le sac · F → Sac pour le donner à une créature')}
+function useCandy(m){if(!m||(G.candies||0)<=0)return false;if(m.lvl>=50){msg(`${sp(m.id).name} est déjà au niveau maximum`);return false}
+ G.candies--;levelUp(m);jingle('level');msg(m.ko?`${sp(m.id).name} gagne un niveau (Nv ${m.lvl}) mais reste K.O.`:`${sp(m.id).name} passe au niveau ${m.lvl} grâce au Super Bonbon !`);
+ G.vitFx={txt:`${sp(m.id).name} : niveau ${m.lvl} !`,good:1,t0:performance.now()};return true}

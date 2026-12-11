@@ -50,6 +50,20 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Progression** : points de stats à répartir, pouvoirs à choisir et pouvoirs à venir.
 - **Sac** : inventaire commun à toute l'équipe. Breloque : glisser sur une créature. CT et vitamine : sélectionner puis choisir la créature.
 
+## Super Bonbon
+- Très rare : butin d'ennemi (~0,6 %), fin de salle, coffre en fer, boutique (1 fois sur 5, emplacement des raretés).
+- Rangé dans le Sac ; donné à la créature choisie : **+1 niveau**. Une créature K.O. gagne le niveau mais **ne se relève pas**.
+
+## Créatures Acier
+- Leur bouclier ne protège que **leur face** (environ ±50°) et **pivote lentement** (1,1 rad/s contre 2 pour les autres) : on peut les contourner. Le Tir perforant passe à travers.
+
+## Arène
+- Le défi se lance en frappant le **gong** au centre (au contact ou d'un tir) : il résonne, l'onde part, les portes se ferment, 3 vagues.
+
+## Encyclopédie
+- Sous le bestiaire : objets, breloques, capacités, passifs et tirs, vitamines, avec leur description.
+- Une entrée reste « ? » tant qu'elle n'a pas été obtenue au moins une fois dans cet emplacement de sauvegarde ; les parties en mode test ne révèlent rien.
+
 ## Rencontres
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
 - La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est dans le mur du bas, hors de la zone de jeu ; les breloques du sac et les clés y sont masquées pendant le combat.

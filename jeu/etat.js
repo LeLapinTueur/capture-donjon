@@ -3,7 +3,7 @@
 /* couches où une salle de capture est garantie (ex. [1,4,6]) */
 const CAP_SURE=[1];
 const SHOPY=[CY-165,CY-62,CY+42];
-const ITEMN={basic:'Ball',super:'Super Ball',rapide:'Rapide Ball',potion:'Potion',rappel:'Rappel',bomb:'Baie Boum',pkey:'Passe-partout'};
+const ITEMN={basic:'Ball',super:'Super Ball',rapide:'Rapide Ball',potion:'Potion',rappel:'Rappel',bomb:'Baie Boum',pkey:'Passe-partout',candy:'Super Bonbon'};
 const BALLS={basic:{n:'Ball',c:'#e94444'},super:{n:'Super Ball',c:'#3f7bff'},rapide:{n:'Rapide Ball',c:'#ffcc33'}},BK=['basic','super','rapide'];
 const UPK=[['spd','Vitesse','+10 % de vitesse de déplacement',.1],['dmg','Force','+10 % de dégâts',.1],['rate','Cadence de tir','+10 % de tirs par seconde',.1],['ss','Vitesse des tirs','+10 % de vitesse des projectiles',.1]],UPP=Object.fromEntries(UPK.map(u=>[u[0],u[3]])),LV_CAP=3;
 const xpNeed=l=>Math.round(10+4*l+.3*l*l);

@@ -65,7 +65,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
  if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],['rapide',8]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
-  for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}
+  for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : marche sur un objet pour l\'acheter')}
  if(r.type==='combat'){
   const n=Math.min(3+G.floor+ri(0,1),8);let nests=0;
@@ -80,7 +80,7 @@ function initRoom(r){
  if(r.type==='prison'){const n=Math.min(2+Math.ceil(G.floor/2),6);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200&&dist(x,y,CX,CY)>80),L=rollLvl();r.enemies.push(mkMonEnemy(enemySpecies(),x,y,L.l+1,i===0||L.elite))}r.pz={id:r.wid||pickSpecies(),lvl:lvlRef(),st:'cage',t:0};msg('Prison de la Team Croquette : bats les gardes pour libérer la créature !')}
  if(r.type==='autel')msg(G.egg?'Un autel d\'offrande… mais sa niche est vide':'Un œuf est enfermé derrière une grille… L\'autel réclame des PV pour l\'ouvrir');
  if(r.type==='pension')msg('Pension : marche sur la zone verte pour confier une créature');
- if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : marche sur le socle pour lancer le défi')}
+ if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : frappe le gong pour lancer le défi')}
  if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<4;i++)addPick(r,CX-60+i*40,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}
  if(r.type==='tresor'){r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}
 }
@@ -162,7 +162,7 @@ function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
  const df=clamp(e.lvl-act().lvl,0,6),bn=df*.04;
  if(e.elite){addPick(r,e.x-10,e.y,Math.random()<.5?'superball':'ball');addPick(r,e.x+10,e.y,'coin5');return}
- if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.07+bn)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(p<.14+bn)addPick(r,e.x,e.y,'heart');else if(p<.68+bn)addPick(r,e.x,e.y,Math.random()<.1+bn*2?'coin5':'coin')}
+ if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.064)addPick(r,e.x,e.y,'candy');else if(p<.07+bn)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(p<.14+bn)addPick(r,e.x,e.y,'heart');else if(p<.68+bn)addPick(r,e.x,e.y,Math.random()<.1+bn*2?'coin5':'coin')}
 function wildFaint(){const r=R(),w=r.wild;gainXp(10,w.lvl,w.x,w.y);burst(w.x,w.y,TYPES[sp(w.id).type].c,26,180);msg(`Le ${sp(w.id).name} sauvage est K.O. : capture ratée`);
  for(let i=0;i<3;i++)addPick(r,w.x+rnd(-30,30),w.y+rnd(-30,30),'coin');r.wild=null;clearRoom(r)}
 function clearRoom(r){if(!r.cleared&&G.team&&['combat','boss','prison','arene'].includes(r.type)){if(G.egg)eggTick();if(G.pension){const pm=G.pension;addXp(pm,Math.round(xpNeed(pm.lvl)*.4))}}r.cleared=true;r.openT=performance.now();if(G.team&&R()===r)for(const[dx,dy]of DIRS)if(nb(r,dx,dy)){const x=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,y=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY;burst(x+dx*-20,y+dy*-20,'#b8a88a',14,120)}if(G.team&&PS().hydra){const a=act();if(Math.random()<(offType(a,'eau')?.25:1/3)&&a.hp<a.max){a.hp=Math.min(a.max,a.hp+2);txt(P.x,P.y-30,'+2 PV (Hydratation)','#5ce1e6');burst(P.x,P.y,'#5ce1e6',10)}}setTimeout(()=>{if(G.mode==='play'&&R()===r)evoQueue()},900);if(G.team)G.team.forEach(m=>{if(m.rcd)m.rcd=m.rcd.map(v=>Math.max(0,v-1))});if(G.team&&PS().roomHeal)healAct(1);if(G.team&&famHas('fee')){const a=act();if(a.hp<a.max){a.hp+=1;txt(P.x,P.y-26,'+1 PV','#ffa8e0')}}if(!G.trap&&r.type==='boss')openStairs(r,G.cur);if(G.team&&R()===r)setTimeout(()=>{if(G.team&&R()===r&&G.mode!=='over')saveRun()},1200)}
@@ -210,12 +210,12 @@ function throwBall(dx,dy){if(G.mode!=='play')return;const r=R();G.hold=false;
 function release(i){const arr=[...G.team,G.pending],cur=G.team[G.act],gone=arr.splice(i,1)[0];if(gone&&gone.held){G.charms.push(gone.held);gone.held=null}G.team=arr;G.pending=null;let a=G.team.indexOf(cur);if(a<0||G.team[a].ko)a=G.team.findIndex(t=>!t.ko);G.act=a;resumePlay();msg(`${sp(gone.id).name} a été relâché`)}
 function nextFloor(){if(G.pension){G.pension.ups=0;if(G.team.length<4){const m=G.pension;G.pension=null;m.hp=m.max;m.ko=false;G.team.push(m);msg(`La pension te rend ${sp(m.id).name} (Nv ${m.lvl})`)}}for(const k in G.rooms)for(const p of G.rooms[k].pick||[])if(p.k==='key'&&!(G.keys||[]).includes(p.id)){(G.keys=G.keys||[]).push(p.id);p.dead=true;msg(`Clé de ${BOSSES[p.id].n} récupérée en passant`)}jingle('floor');G.floor++;G.team.forEach(m=>{m.endured=false;m.berried=false;if(!m.ko)m.hp=Math.min(m.max,m.hp+2);m.ups=0;m.capMsg=false;if(xpFull(m)){m.xp=0;levelUp(m)}});saveRun();genFloor();enter('0,0',null)}
 function buy(r,it){
- const pr=price(it);if(G.coins<pr){if(G.sc<=0){msg(`Il faut ${pr} pièces`);G.sc=1.5}return}
+ const pr=price(it);if(G.coins>=pr&&it.k!=='charm'&&it.k!=='ct')know('i:'+it.k);if(G.coins<pr){if(G.sc<=0){msg(`Il faut ${pr} pièces`);G.sc=1.5}return}
  if(it.k==='rappel'){const k=G.team.find(t=>t.ko);if(!k){if(G.sc<=0){msg('Personne à ranimer');G.sc=1.5}return}k.ko=false;k.hp=Math.ceil(k.max/2)}
  else if(it.k==='potion'){if(G.team.every(t=>t.ko||t.hp>=t.max)){if(G.sc<=0){msg('Équipe déjà en pleine forme');G.sc=1.5}return}G.team.forEach(t=>{if(!t.ko)t.hp=Math.min(t.max,t.hp+4)})}
  else if(it.k==='charm'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCharm(it.id,it.x,it.y);return}
  else if(it.k==='ct'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCT(it.id,it.x,it.y);return}
- else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='vit'){(G.vits=G.vits||[]).push(it.v);msg(`${vitName(it.v)} achetée · à avaler depuis la fiche (F)`)}else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
+ else if(it.k==='candy'){G.candies=(G.candies||0)+1;msg('Super Bonbon acheté · F → Sac pour le donner')}else if(it.k==='bomb')G.bombs=(G.bombs||0)+1;else if(it.k==='vit'){(G.vits=G.vits||[]).push(it.v);msg(`${vitName(it.v)} achetée · à avaler depuis la fiche (F)`)}else if(it.k==='pkey')G.pkeys=(G.pkeys||0)+1;
  else G.balls[it.k]++;
  G.coins-=pr;it.dead=true;pickSnd('buy');burst(it.x,it.y,'#ffe27a',14);msg(`Acheté : ${ITEMN[it.k]}`)}
 
@@ -233,7 +233,7 @@ function steer(r,e,tx,ty,rad,mask){const direct=Math.atan2(ty-e.y,tx-e.x);if(!r.
  if(best<0)return direct;return Math.atan2(IY0+((best/COLS|0)+.5)*TS-e.y,IX0+(best%COLS+.5)*TS-e.x)}
 function mkShot(e,ang,spd,rad,kind,l){return{x:e.x+Math.cos(ang)*e.r*.8,y:e.y+Math.sin(ang)*e.r*.8,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:rad,l,c:TD[e.t1].c,ty:e.t1,lv:e.lvl,kind,t2:0}}
 function updMon(r,e,dt,cd,a,mv,wander){const dP=dist(e.x,e.y,P.x,P.y),big=e.st>=3,sl=(e.para>0?.4:1)*(e.frz>0?.5:1);
- if(e.face==null)e.face=a;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;e.face+=clamp(df,-2*dt,2*dt)}
+ if(e.face==null)e.face=a;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const tr=(e.t1==='acier'||e.mt==='acier')?STEEL_TURN:2;e.face+=clamp(df,-tr*dt,tr*dt)}
  if(e.mt==='spectre'||e.t1==='spectre'){if(e.ghost>0)e.ghost-=dt;else{e.gc=(e.gc==null?rnd(2,4):e.gc)-dt;if(e.gc<=0){e.ghost=1.5;e.gc=rnd(3.5,5)}}}
  if(e.mt==='poison'&&!e.under){e.trail=(e.trail||0)-dt;if(e.trail<=0){e.trail=.9;G.haz.push({x:e.x,y:e.y+6,r:11,l:2.5,lv:e.lvl,ty:'poison'})}}
  if(e.dive>0){e.dive-=dt;e.x+=e.dvx*dt;e.y+=e.dvy*dt;if(!e.fly){const mk=e.mask||M_GROUND;if(blocked(r,e.x,e.y,e.r*.8,mk&M_ROCK)){e.x-=e.dvx*dt;e.y-=e.dvy*dt;e.dive=0;e.stun=.8;G.shake=.1;burst(e.x,e.y,'#cdb08a',8)}else if(blocked(r,e.x,e.y,e.r*.8,mk&~M_ROCK)){e.x-=e.dvx*dt;e.y-=e.dvy*dt;e.dive=0;e.cd=Math.max(e.cd||0,.6)}}return}

@@ -47,7 +47,9 @@ function specialUpd(r,dt){const t=r.type;r.icd=Math.max(0,(r.icd||0)-dt);
  if(t==='pension'){pushOut(CX,CY-90,44);const on=dist(P.x,P.y,CX,CY-38)<26;if(on&&!r.onM){G.mode='pension';for(const k in keys)keys[k]=false;mouse.down=false}r.onM=on}
  if(t==='arene')arenaUpd(r,dt)}
 function arenaUpd(r,dt){const A=r.ar;if(!A)return;
- if(A.ph==='idle'){pushOut(CX,CY,30);if(dist(P.x,P.y,CX,CY)<44&&r.icd<=0){A.ph='fight';A.w=0;A.next=.8;r.cleared=false;G.shake=.3;atkSnd('rumble',CX,CY);msg('Le défi commence ! Les portes se ferment…')}return}
+ if(A.ph==='idle'){pushOut(GONG_X,GONG_Y+20,34);let hitG=dist(P.x,P.y,GONG_X,GONG_Y+20)<50&&r.icd<=0;for(const b of G.pb||[])if(b.l>0&&dist(b.x,b.y,GONG_X,GONG_Y)<30){b.l=0;hitG=true}
+  if(hitG){A.ph='fight';A.w=0;A.next=1.1;A.gt=performance.now();r.cleared=false;G.shake=.35;gongSnd();burst(GONG_X,GONG_Y,'#ffcf6a',26,220);msg('Le gong résonne : le défi commence ! Les portes se ferment…')}return}
+ if(A.ph==='fight')pushOut(GONG_X,GONG_Y+20,34);
  if(A.ph==='fight'&&!r.enemies.some(e=>e.hp>0)){A.next-=dt;if(A.next<=0){if(A.w<3){A.w++;const n=Math.min(3+Math.ceil(G.floor/2)+A.w,9);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>180),L=rollLvl(),e=mkMonEnemy(enemySpecies(),x,y,L.l+1+A.w,L.elite||(A.w===3&&i===0));r.enemies.push(e);burst(x,y,'#e0524a',12,120)}msg(`Vague ${A.w} / 3`);A.next=1}
   else{A.ph='done';clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
 /* ---- autel d'offrande : œuf derrière une grille au bord du vide ---- */
@@ -113,10 +115,7 @@ function drawSpecial(r,t){const ty=r.type;
   ctx.fillStyle='#6a4a28';rr(x-70,y-14,140,34,6);ctx.fill();ctx.fillStyle='#8a6234';rr(x-74,y-20,148,10,4);ctx.fill();ctx.fillStyle='#7ad15a';ctx.font=F(13,700);ctx.textAlign='center';ctx.fillText('PENSION',x,y+8);
   const pm=G.pension;if(pm){drawMon(ctx,sp(pm.id),CX+150,CY+40,1.2*SPR_K,{sh:pm.shiny,dir:'side',walk:true,flip:Math.sin(t*.5)>0?1:0})}
   ctx.fillStyle=`rgba(122,209,90,${.25+.15*Math.sin(t*3)})`;rr(CX-24,CY-50,48,24,6);ctx.fill();ctx.strokeStyle='#7ad15a';ctx.lineWidth=1.5;rr(CX-24,CY-50,48,24,6);ctx.stroke();ctx.fillStyle='#dff6d0';ctx.font=F(11,700);ctx.fillText('ici',CX,CY-34)}
- if(ty==='arene'){const A=r.ar||{};ctx.strokeStyle='rgba(224,82,74,.25)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,150,0,7);ctx.stroke();ctx.beginPath();ctx.arc(CX,CY,60,0,7);ctx.stroke();
-  if(A.ph==='idle'){const pu=.5+.5*Math.sin(t*3);ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(CX,CY+14,30,9,0,0,7);ctx.fill();ctx.fillStyle='#4a3a44';rr(CX-26,CY-10,52,24,5);ctx.fill();ctx.fillStyle='#e0524a';rr(CX-26,CY-10,52,5,2);ctx.fill();
-   ctx.strokeStyle='#d8d0d8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(CX-12,CY-30);ctx.lineTo(CX+12,CY-6);ctx.moveTo(CX+12,CY-30);ctx.lineTo(CX-12,CY-6);ctx.stroke();glowAt(CX,CY-18,40,'224,82,74',.3*pu);ctx.font=F(12,700);ctx.textAlign='center';ctx.fillStyle='#ff9f68';ctx.fillText('Arène : marche sur le socle pour lancer 3 vagues',CX,CY-44)}
-  else if(A.ph==='fight'){ctx.font=F(14,700);ctx.textAlign='center';ctx.fillStyle='#ff9f68';ctx.fillText(`Vague ${A.w} / 3`,CX,IY0+22)}}}
+ if(ty==='arene')drawArena(r,t)}
 /* ---- styles de porte supplémentaires ---- */
 function doorStyle2(kind,hw,time,R0,rot){const top=-WT/2,icon=fn=>{ctx.save();ctx.translate(0,top-7);ctx.rotate(-rot);fn();ctx.restore()};
  if(kind==='prison'){for(let k=0;k<=10;k++){const a=Math.PI+k*Math.PI/10,x=Math.cos(a)*(hw+7),y=Math.sin(a)*(WT/2+7)*.92+(k===0||k===10?WT/2-4:-1);ctx.fillStyle='#4a4a56';ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI/2);rr(-7,-5,14,10,2);ctx.fill();ctx.fillStyle='#8a8a98';ctx.beginPath();ctx.arc(0,0,1.6,0,7);ctx.fill();ctx.restore()}
@@ -137,3 +136,30 @@ function mapIcon(r,ix,iy,sz,big){const t=r.type;
  if(t==='autel'){ctx.fillStyle='#e0303a';ctx.beginPath();ctx.moveTo(ix,iy-4.5*sz);ctx.quadraticCurveTo(ix+4*sz,iy+.5*sz,ix,iy+4*sz);ctx.quadraticCurveTo(ix-4*sz,iy+.5*sz,ix,iy-4.5*sz);ctx.fill()}
  if(t==='pension'){ctx.fillStyle='#7ad15a';ctx.beginPath();ctx.moveTo(ix-4.5*sz,iy);ctx.lineTo(ix,iy-4.5*sz);ctx.lineTo(ix+4.5*sz,iy);ctx.closePath();ctx.fill();ctx.fillRect(ix-3*sz,iy,6*sz,3.5*sz)}
  if(t==='arene'){ctx.strokeStyle='#ff9f68';ctx.lineWidth=big?2.5:1.3;ctx.beginPath();ctx.moveTo(ix-3.5*sz,iy-3.5*sz);ctx.lineTo(ix+3.5*sz,iy+3.5*sz);ctx.moveTo(ix+3.5*sz,iy-3.5*sz);ctx.lineTo(ix-3.5*sz,iy+3.5*sz);ctx.stroke()}}
+
+/* ---- arène : gong de défi en bronze, sur une estrade, entre deux poteaux à bannières ---- */
+const GONG_X=CX,GONG_Y=CY-14;
+function drawArena(r,t){const A=r.ar||{},gx=GONG_X,gy=GONG_Y,since=A.gt?(performance.now()-A.gt)/1000:9,sw=since<3?Math.sin(since*14)*Math.exp(-since*1.6)*.22:Math.sin(t*1.3)*.025;
+ // piste de sable et cercles de l'arène
+ ctx.save();const sg=ctx.createRadialGradient(CX,CY,30,CX,CY,170);sg.addColorStop(0,'rgba(196,140,90,.16)');sg.addColorStop(1,'rgba(196,140,90,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(CX,CY,170,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(224,82,74,.28)';ctx.lineWidth=3;ctx.setLineDash([14,10]);ctx.beginPath();ctx.arc(CX,CY,156,t*.05,t*.05+7);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='rgba(224,82,74,.18)';ctx.beginPath();ctx.arc(CX,CY,92,0,7);ctx.stroke();
+ for(let k=0;k<8;k++){const a=k*Math.PI/4;ctx.fillStyle='rgba(224,82,74,.22)';ctx.beginPath();ctx.arc(CX+Math.cos(a)*156,CY+Math.sin(a)*156,4,0,7);ctx.fill()}
+ if(since<1.6){const q=since/1.6;ctx.strokeStyle=`rgba(255,207,106,${.6*(1-q)})`;ctx.lineWidth=4*(1-q)+1;for(const d of[0,.25]){const qq=Math.max(0,q-d);ctx.beginPath();ctx.arc(gx,gy,30+qq*220,0,7);ctx.stroke()}}
+ // estrade
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(gx,gy+44,62,14,0,0,7);ctx.fill();
+ ctx.fillStyle='#4a3a44';rr(gx-58,gy+26,116,18,6);ctx.fill();ctx.fillStyle='#6a5560';rr(gx-58,gy+26,116,6,4);ctx.fill();ctx.fillStyle='#e0524a';ctx.fillRect(gx-50,gy+33,100,2);
+ // poteaux et bannières
+ for(const sd of[-1,1]){const px=gx+sd*44;ctx.fillStyle='#3a2a22';ctx.fillRect(px-4,gy-46,8,74);ctx.fillStyle='#5a4232';ctx.fillRect(px-4,gy-46,3,74);ctx.fillStyle='#c8a040';ctx.beginPath();ctx.arc(px,gy-48,5,0,7);ctx.fill();
+  const wv=Math.sin(t*2+sd)*2;ctx.fillStyle='#b0303a';ctx.beginPath();ctx.moveTo(px+sd*4,gy-40);ctx.lineTo(px+sd*18,gy-40);ctx.lineTo(px+sd*(18+wv),gy-4);ctx.lineTo(px+sd*11,gy-10);ctx.lineTo(px+sd*(4+wv*.5),gy-4);ctx.closePath();ctx.fill();ctx.fillStyle='#ffcf6a';ctx.beginPath();ctx.arc(px+sd*11,gy-27,3,0,7);ctx.fill()}
+ ctx.fillStyle='#3a2a22';ctx.fillRect(gx-48,gy-46,96,7);ctx.fillStyle='#5a4232';ctx.fillRect(gx-48,gy-46,96,2);
+ // gong suspendu qui se balance
+ ctx.save();ctx.translate(gx,gy-40);ctx.rotate(sw);ctx.strokeStyle='#2a1e18';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-8,14);ctx.moveTo(10,0);ctx.lineTo(8,14);ctx.stroke();
+ const R=24,cy2=38,g=ctx.createRadialGradient(-7,cy2-8,3,0,cy2,R);g.addColorStop(0,'#ffe9a8');g.addColorStop(.45,'#d9a441');g.addColorStop(1,'#8a5a1a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,cy2,R,0,7);ctx.fill();
+ ctx.strokeStyle='#6a4210';ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='rgba(106,66,16,.6)';ctx.lineWidth=1;for(const rr2 of[8,15])ctx.beginPath(),ctx.arc(0,cy2,rr2,0,7),ctx.stroke();
+ ctx.fillStyle='#b0303a';ctx.beginPath();ctx.arc(0,cy2,4,0,7);ctx.fill();
+ const sh=(t*.6)%2.4;if(sh<1){ctx.save();ctx.beginPath();ctx.arc(0,cy2,R-1,0,7);ctx.clip();ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.moveTo(-R+sh*2*R,cy2-R);ctx.lineTo(-R+sh*2*R+8,cy2-R);ctx.lineTo(-R+sh*2*R-6,cy2+R);ctx.lineTo(-R+sh*2*R-14,cy2+R);ctx.closePath();ctx.fill();ctx.restore()}
+ ctx.restore();
+ // invitation ou compteur de vagues
+ if(A.ph==='idle'){const pu=.5+.5*Math.sin(t*3);glowAt(gx,gy-2,46,'255,207,106',.18+.12*pu);ctx.font=F(12,700);ctx.textAlign='center';const msgT='Frappe le gong (contact ou tir) pour lancer 3 vagues';const w=ctx.measureText(msgT).width+24;frame(gx-w/2,gy-84,w,24,'#e0524a',{r:8,lw:2,noRivets:true});ctx.fillStyle='#ffcf9a';ctx.fillText(msgT,gx,gy-67.5)}
+ else if(A.ph==='fight'){ctx.font=F(14,700);ctx.textAlign='center';ctx.fillStyle='#ff9f68';ctx.fillText(`Vague ${A.w} / 3`,CX,IY0+22)}
+ ctx.restore()}

@@ -26,6 +26,7 @@ const TST_ACTS=[
   ['Créature sauvage ici',()=>{G.tstSpawn='n';tstSay('Elle apparaît en fermant ce menu')}],
   ['Chromatique sauvage ✦',()=>{G.tstSpawn='s';tstSay('Elle apparaît en fermant ce menu')}],
   ['Créature dans l\'équipe',()=>{if(G.team.length>=4){tstSay('Équipe pleine (4)');return}const id=pickSpecies();joinTeam(id,act().lvl,'test');tstSay(`${sp(id).name} rejoint l'équipe`)}],
+  ['+1 Super Bonbon',()=>{G.candies=(G.candies||0)+1;tstSay('Super Bonbon rangé dans le sac')}],
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
 function tstButtons(){const out=[],cw=(TST_W-48-24)/3;TST_ACTS.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*42,w:cw,h:34,lab,fn,st})));
  for(let f=1;f<=9;f++)out.push({x:TST_X+24+(f-1)*((TST_W-48)/9),y:TST_Y+TST_H-86,w:(TST_W-48)/9-8,h:40,lab:f===9?'★':String(f),fl:f});return out}
