@@ -1,7 +1,16 @@
 /* Capture Donjon — jeu/boucle.js */
 /* ================= boucle & commandes ================= */
 let last=performance.now();
-function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;SND.want=musicWant();if(G.mode==='play'&&!overlayOpen())update(dt);else if(G.mode==='cine')updCine(dt);else if(G.mode==='descend'&&!overlayOpen())updDescend(dt);updFx(dt);draw();requestAnimationFrame(loop)}
+/* la boucle ne s'arrête jamais sur une erreur : elle est notée (journal pour Claude) et le jeu continue */
+const ERRLOG=[];let errSaveT=null;
+function logErr(where,e){if(!ERRLOG.some(x=>x.k===where+':'+String(e&&e.message||e)))setTimeout(()=>{throw e},0);const m=String(e&&e.message||e),st=String(e&&e.stack||'').split('\n').slice(0,6).join(' | ');const k=where+':'+m;const r=G&&G.rooms&&G.cur?G.rooms[G.cur]:null;
+ const old=ERRLOG.find(x=>x.k===k);if(old){old.n++;old.at=new Date().toISOString();}else{ERRLOG.push({k,where,m,st,mode:G&&G.mode,floor:G&&G.floor,cur:G&&G.cur,room:r&&r.type,n:1,at:new Date().toISOString()});if(ERRLOG.length>12)ERRLOG.shift();try{msg('Petit souci technique : noté pour Claude, le jeu continue')}catch(_){}}
+ try{localStorage.setItem('cd_errlog',JSON.stringify(ERRLOG))}catch(_){}
+ clearTimeout(errSaveT);errSaveT=setTimeout(()=>{try{if(Store.col)Store.col.doc('errlog').set({list:ERRLOG.slice(-12),ua:navigator.userAgent.slice(0,120)})}catch(_){}},1500)}
+function ctxReset(){try{for(let i=0;i<24;i++)ctx.restore();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.setLineDash([]);ctx.shadowBlur=0}catch(_){}}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;
+ try{SND.want=musicWant();if(G.mode==='play'&&!overlayOpen())update(dt);else if(G.mode==='cine')updCine(dt);else if(G.mode==='descend'&&!overlayOpen())updDescend(dt);updFx(dt)}catch(e){logErr('update',e)}
+ try{draw()}catch(e){ctxReset();logErr('draw',e)}}
 const pos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}};
 const inR=(p,c)=>p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h;
 cv.addEventListener('mousemove',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;mouse.moved=true;if(G.mode==='menu'&&G.drag)invMove(p)});

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     print(pg.evaluate("""(()=>{const G=T.G;const s=Object.values(G.rooms).find(r=>r.type==='secret');const k=Object.keys(G.rooms).find(k=>{const r=G.rooms[k];return !r.hidden&&Math.abs(r.gx-s.gx)+Math.abs(r.gy-s.gy)===1});const r=G.rooms[k];T.enter(k,null);r.cleared=true;r.enemies=[];T.act().pas.push('T:roche:0');const before=(()=>{const q={...s};return 0})();const dx=s.gx-r.gx,dy=s.gy-r.gy;for(let i=0;i<5;i++)T.crackHit(r,{x:dx?(dx<0?100:860):480,y:dy?(dy<0?120:600):362});return [s.hidden,!!T.nb(r,dx,dy),k]})()"""))
     pg.wait_for_timeout(300);pg.query_selector('canvas').screenshot(path='/tmp/sr_secret.png')
     # prison
-    print('ERR',len(errs));k=room('prison');pg.wait_for_timeout(500);print('ERR2',len(errs),errs[-1][:300]);pg.query_selector('canvas').screenshot(path='/tmp/sr_prison.png')
+    print('ERR',len(errs));k=room('prison');pg.wait_for_timeout(500);print('ERR2',len(errs),(errs[-1][:300] if errs else ''));pg.query_selector('canvas').screenshot(path='/tmp/sr_prison.png')
     pg.evaluate("(()=>{T.act().hp=99;T.act().max=99;T.R().enemies.forEach(e=>T.killEnemy(e))})()");pg.wait_for_timeout(2200)
     print('prison',pg.evaluate("[T.R().pz.st,T.G.team.length,T.G.mode]"))
     # autel
