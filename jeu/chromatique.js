@@ -5,7 +5,7 @@
    Une fois capturée, elle reçoit un bonus chromatique tiré au hasard (voir CHROMA). */
 const SHINY_P=1/64;
 const CHROMA={tir:{n:'Tir chromatique',d:'+1 projectile à chaque tir'},dmg:{n:'Force chromatique',d:'+25 % de dégâts',e:{dmg:1.25}},spd:{n:'Vitesse chromatique',d:'+25 % de vitesse de déplacement',e:{spd:1.25}},ss:{n:'Tirs chromatiques',d:'+25 % de vitesse des tirs',e:{ss:1.25}}};
-const rollShiny=()=>Math.random()<SHINY_P*((G.team||[]).some(m=>m.held==='prisme')?2:1);
+const rollShiny=()=>!!G.forceShiny||Math.random()<SHINY_P*((G.team||[]).some(m=>m.held==='prisme')?2:1);
 const rollChroma=()=>pick(Object.keys(CHROMA));
 const shinyHue=id=>70+((id*97)%220);
 function hsl2rgb(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0)*255,f(8)*255,f(4)*255]}

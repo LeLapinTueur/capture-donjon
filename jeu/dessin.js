@@ -315,7 +315,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;
  for(const b of G.proj)drawBall(b.x,b.y,10,b.k,b.rot);
  for(const p of G.parts){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r)}ctx.globalAlpha=1;
  ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.l*2);ctx.font=F(15,700);ctx.fillStyle='#000';ctx.fillText(x.t,x.x+1,x.y+1);ctx.fillStyle=x.c;ctx.fillText(x.t,x.x,x.y)}ctx.globalAlpha=1;
- if(r.wild)drawCapUI(r);
+ if(r.wild)drawCapUI(r);drawTestBadge();
  (R()&&R().type==='shop'?G.msgs.slice(-1):G.msgs).forEach((m,i,L)=>{const y=IY1-22-(L.length-1-i)*30;ctx.globalAlpha=Math.min(1,m.l*1.5);ctx.font=F(16,600);const tw=ctx.measureText(m.t).width;frame(CX-tw/2-16,y-21,tw+32,30,'#9be7ffaa',{r:9,lw:2,noRivets:true,top:'#251c38',bot:'#120d1a'});ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(m.t,CX,y)});ctx.globalAlpha=1}
 function drawRoomMap(mx,my,mw,mh,cw,chh,gp,big){const c=R(),t=performance.now()/1000;ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mh);ctx.clip();
  const cmp=PS().compass,vis=r=>(!r.hidden||cmp)&&(r.visited||DIRS.some(([a,b])=>{const n=nbRaw(r,a,b);return n&&n.visited}));

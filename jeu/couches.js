@@ -178,10 +178,10 @@ function wildAttack(w){shotLv=w.lvl;const a=Math.atan2(P.y-w.y,P.x-w.x),d=sp(w.i
  else{burst(w.x,w.y,c,14);const[x,y]=freeCell(R(),(x,y)=>dist(x,y,P.x,P.y)>200);w.x=w.tx=x;w.y=w.ty=y;const b=Math.atan2(P.y-y,P.x-x);for(const v of[200,240,280])sh(b,v);w.cd=2}}
 function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=k==='super'?2:k==='rapide'?(R().el<8?3.5:1):1,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap)}
 function startCap(r,w,k){r.cap={x:w.x,y:w.y,k,p:Math.cbrt(chance(w,k)),sh:0,t:0,next:.7,wob:0,ok:false,end:0};burst(w.x,w.y,'#fff',16);G.eb=[]}
-function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
- if(isNew){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
+function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
+ if(isNew&&!G.test){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
  if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
-function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play')return;if(G.buff&&G.buff.shield>0){P.inv=.3;txt(P.x,P.y-30,'Protégé','#cdeffa');return}const m=act(),e=ty?effOn(ty,sp(m.id)):1;
+function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.buff.shield>0){P.inv=.3;txt(P.x,P.y-30,'Protégé','#cdeffa');return}const m=act(),e=ty?effOn(ty,sp(m.id)):1;
  if(e===0){P.inv=.5;txt(P.x,P.y-30,'Aucun effet','#9aa4b0');return}
  if(e<1&&Math.random()<.5){P.inv=.5;txt(P.x,P.y-30,'Résisté','#9aa4b0');return}
  if(famHas('sol')&&G.shieldCd<=0){G.shieldCd=12;P.inv=.8;txt(P.x,P.y-30,'Bouclier !','#d8b25a');burst(P.x,P.y,'#d8b25a',12);return}

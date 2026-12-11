@@ -161,7 +161,7 @@ function uiSnd(k){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on||!k)return
   case'open':note(660,0,.07,.6,1);note(990,.05,.13,.55);break;
   case'close':note(990,0,.06,.5);note(660,.045,.12,.5);break}}
 function uiKeySnd(e){const m=G.mode,c=e.code,arrow=/^Arrow|^Key[WASD]$/.test(c),ok=c==='Enter'||c==='NumpadEnter'||c==='Space',esc=c==='Escape';
- if(['intro','cine','descend','over','win'].includes(m)&&!MENUS[m])return;
+ if(['intro','cine','descend','over','win','test'].includes(m)&&!MENUS[m])return;
  if(m==='play'){if(esc)uiSnd('open');return}
  if(m==='menu'){if(c==='Tab')uiSnd('tab');else if(c==='ArrowLeft'||c==='ArrowRight')uiSnd('move');else if(esc&&(G.pendCT!=null||G.pendCard!=null||G.invSel))uiSnd('back');else if(ok&&G.invSel)uiSnd('ok');return}
  if(m==='encounter'){if(ok||esc)uiSnd('ok');return}

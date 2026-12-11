@@ -1,0 +1,21 @@
+"""Mode test : ouverture par ², actions, changement de couche, invincibilité, captures hors bestiaire."""
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':1200})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
+    pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
+    pg.evaluate("T.newGame(4)");pg.wait_for_timeout(200);pg.evaluate("T.G.intro=null;T.G.mode='play'")
+    pg.evaluate("document.querySelector('canvas').focus()");pg.keyboard.press('F9');pg.wait_for_timeout(200)
+    print('ouvert',pg.evaluate("T.G.mode"))
+    pg.query_selector('canvas').screenshot(path='/tmp/modetest.png')
+    def btn(lab):return pg.evaluate(f"(()=>{{const b=tstButtons().find(b=>b.lab.startsWith({lab!r}));const c=document.querySelector('canvas').getBoundingClientRect();window.scrollTo(0,0);return[c.x+(b.x+b.w/2)*c.width/960,c.y+(b.y+b.h/2)*c.height/640]}})()")
+    lv=pg.evaluate("T.act().lvl");pg.mouse.click(*btn('+5 niveaux'));pg.mouse.click(*btn('Invincible'));pg.mouse.click(*btn('Rendre chromatique'))
+    print('niveaux',lv,'->',pg.evaluate("T.act().lvl"),'god',pg.evaluate("T.G.god"),'shiny',pg.evaluate("T.act().shiny"))
+    pg.mouse.click(*btn('5'));pg.wait_for_timeout(200);print('couche',pg.evaluate("[T.G.floor,T.G.mode]"))
+    pg.mouse.click(*btn('Chromatique sauvage'));pg.keyboard.press('Escape');pg.wait_for_timeout(300)
+    print('apparition',pg.evaluate("[T.G.mode,T.R().wild&&T.R().wild.sh]"))
+    pg.evaluate("(()=>{T.G.enc.t0=0;closeEncounter();const hp=T.act().hp;hurt(null,5);window.__hp=[hp,T.act().hp]})()");print('invincible',pg.evaluate("window.__hp"))
+    c0=pg.evaluate("Object.keys(T.Store.caught).length");pg.evaluate("(()=>{const r=T.R();r.wild.hp=1;startCap(r,r.wild,'basic');r.cap.ok=true;r.cap.end=0})()");pg.wait_for_timeout(1500)
+    print('bestiaire inchangé',c0==pg.evaluate("Object.keys(T.Store.caught).length"),'chromas',pg.evaluate("Object.keys(T.Store.shiny).length"))
+    pg.evaluate("(()=>{T.saveRun();T.newGame(null,T.Store.runs[T.Store.slot])})()");pg.wait_for_timeout(300);print('reprise test',pg.evaluate("[T.G.test,T.G.god]"))
+    print(errs[:3]);b.close()

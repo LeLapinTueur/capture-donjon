@@ -11,6 +11,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{if(inR(p,LI(i,G.mode))&&!o.dis)o.a()});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
  if(G.mode==='encounter'){encClick(p);return}
+ if(G.mode==='test'){tstClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
  if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
@@ -34,6 +35,8 @@ window.addEventListener('keydown',e=>{
  if(BLOCK.has(e.code))e.preventDefault();if(G.mode==='play')keys[e.code]=true;if(e.repeat)return;try{uiKeySnd(e)}catch(_){}
   if(G.mode==='pension'){const n=e.code.match(/^(Digit|Numpad)(\d)$/);if(e.code==='Escape')resumePlay();else if(e.code==='KeyR')pensionKey('R');else if(n&&+n[2]>=1&&+n[2]<=3)pensionKey(+n[2]-1);return}
   if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight')introNext();return}
+ if(e.code==='Backquote'||e.code==='F9'||e.key==='²'){e.preventDefault();if(G.mode==='play')openTest();else if(G.mode==='test')closeTest();return}
+ if(G.mode==='test'){if(e.code==='Escape')closeTest();return}
  if(e.key==='m'||e.key==='M'){toggleMusic();return}
  if(MENUS[G.mode]){const it=MENUS[G.mode](),mv=d=>{for(let k=0;k<it.length;k++){G.msel=((G.msel||0)+d+it.length)%it.length;if(!it[G.msel].dis)break}};
   if(e.code==='ArrowUp'||e.code==='KeyW')mv(-1);else if(e.code==='ArrowDown'||e.code==='KeyS')mv(1);else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){const o=it[G.msel||0];if(o&&!o.dis)o.a()}else if(e.code==='Escape'&&BACK[G.mode])BACK[G.mode]();return}

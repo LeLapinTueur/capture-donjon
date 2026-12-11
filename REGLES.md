@@ -61,6 +61,10 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Le bestiaire retient les espèces capturées en chromatique (✦).
 - Réservé aux créatures capturables : les monstres à tuer n'en ont pas.
 
+## Mode test
+- Touche **²** (ou **F9**) en jeu : panneau pour monter de niveau, donner objets, CT, breloques, vitamines, clés, rendre chromatique, être invincible, vaincre la salle, faire apparaître une créature (chromatique ou non) et aller directement à n'importe quelle couche.
+- Une partie où il a servi est marquée « MODE TEST » et ses captures ne s'inscrivent pas au bestiaire.
+
 ## Transitions
 - Entre deux couches : animation de chute avec la couche de destination, son décor et la jauge de profondeur (Espace pour passer).
 - La mini-carte affiche la couche et son décor.

@@ -30,7 +30,7 @@ function drawGift(r,t){if(r.gift==null||!r.grid||r.grid[r.gift]!==1)return;const
  if(dmg>0){ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.3;for(let k=0;k<dmg;k++){ctx.beginPath();ctx.moveTo(cx-8+k*4,cy-10+k*3);ctx.lineTo(cx-2+k*3,cy-2);ctx.lineTo(cx+4-k*2,cy+6);ctx.stroke()}}
  ctx.restore()}
 /* ---- rejoindre l'équipe (prison, œuf) ---- */
-function joinTeam(id,lvl,how){const nm=makeMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}}
+function joinTeam(id,lvl,how){const nm=makeMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew&&!G.test){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}}
  jingle('capture');msg(`${sp(id).name} ${how} et rejoint l'équipe !${isNew?' (nouveau dans le bestiaire)':''}`);if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
 /* ---- œuf mystère ---- */
 function eggSpecies(){const x=Math.random(),tier=x<.05?'legend':x<.75?'rare':'peu';let pool=DEX.filter(d=>d.tier===tier&&(d.stage||1)===1);if(!pool.length)pool=DEX.filter(d=>d.tier===tier);return pick(pool.length?pool:DEX).id}
