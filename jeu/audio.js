@@ -149,6 +149,24 @@ function atkSnd(k,x,y,dur){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on||
  case'warble':{const o=osc('sine',500,700,.35,.05);const l=a.createOscillator(),lg=a.createGain();l.frequency.value=14;lg.gain.value=120;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+.35);break}}}
 const TELE_SND={normal:'rise',glace:'rise',elec:'buzz',sol:'rumble',roche:'rumble',dragon:'rumble',combat:'wind',poison:'spit',plante:'blip',feu:'wind',tenebres:'wind',acier:'rise',fee:'chime',psy:'warble',spectre:'warble',insecte:'blip'};
 const FIRE_SND={normal:'zap',elec:'ring',sol:'thud',roche:'thud',emerge:'thud',combat:'whoosh',dive:'whoosh',tenebres:'whoosh',dragon:'breath',glace:'zap',acier:'blip',fee:'chime',poison:'spit',psy:'blip',tp:'warble'};
+/* sons d'interface : petits « bloups » ronds façon marimba, doux et discrets */
+function uiSnd(k){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on||!k)return;const now=performance.now();if(now-(SND.lastUi||0)<35)return;SND.lastUi=now;
+ const V=.08*(SND.uiVol??1),t0=a.currentTime+.004;
+ const note=(f,dt,d,v,bend)=>{const t=t0+dt;for(const[m,g0,dd]of[[1,1,d],[4.01,.18,d*.35]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f*m*(bend?.86:1),t);if(bend)o.frequency.exponentialRampToValueAtTime(f*m,t+.035);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*g0*V,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(SND.master);o.start(t);o.stop(t+dd+.02)}};
+ switch(k){case'tap':note(1320,0,.06,.5,1);break;
+  case'move':note(1046,0,.08,.75,1);break;
+  case'tab':note(784,0,.08,.7,1);note(1175,.05,.1,.6);break;
+  case'ok':note(880,0,.07,.7,1);note(1109,.045,.07,.6);note(1319,.09,.14,.6);break;
+  case'back':note(988,0,.07,.6);note(740,.05,.12,.55);break;
+  case'open':note(660,0,.07,.6,1);note(990,.05,.13,.55);break;
+  case'close':note(990,0,.06,.5);note(660,.045,.12,.5);break}}
+function uiKeySnd(e){const m=G.mode,c=e.code,arrow=/^Arrow|^Key[WASD]$/.test(c),ok=c==='Enter'||c==='NumpadEnter'||c==='Space',esc=c==='Escape';
+ if(['intro','cine','descend','over','win'].includes(m)&&!MENUS[m])return;
+ if(m==='play'){if(esc)uiSnd('open');return}
+ if(m==='menu'){if(c==='Tab')uiSnd('tab');else if(c==='ArrowLeft'||c==='ArrowRight')uiSnd('move');else if(esc&&(G.pendCT!=null||G.pendCard!=null||G.invSel))uiSnd('back');else if(ok&&G.invSel)uiSnd('ok');return}
+ if(m==='encounter'){if(ok||esc)uiSnd('ok');return}
+ if(m==='talk'){if(ok||esc)uiSnd('tap');return}
+ if(arrow)uiSnd('move');else if(ok)uiSnd('ok');else if(esc)uiSnd('back')}
 /* son de tir du joueur : un petit « plop » discret, teinté par le type, jamais deux fois en 45 ms */
 const SHOT_SND={feu:'fwip',eau:'bulle',glace:'tink',elec:'zip',plante:'bois',insecte:'bois',sol:'sourd',roche:'sourd',acier:'tink',poison:'bulle',fee:'clair',psy:'clair',spectre:'clair',dragon:'souffle',tenebres:'souffle',combat:'sourd',vol:'fwip',normal:'plop'};
 const SHOT_GAIN={plop:2.7,bulle:2.9,fwip:6,tink:4.8,zip:8,bois:4.6,sourd:2,clair:3.6,souffle:3.7};

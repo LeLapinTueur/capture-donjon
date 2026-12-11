@@ -5,7 +5,7 @@ function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;SND.want=mus
 const pos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}};
 const inR=(p,c)=>p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h;
 cv.addEventListener('mousemove',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;mouse.moved=true;if(G.mode==='menu'&&G.drag)invMove(p)});
-cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.focus();
+cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.focus();if(!['play','intro','cine','descend'].includes(G.mode))uiSnd('tap');
  if(G.mode==='intro'){introNext();return}
  if(G.mode==='pension'){if(G.pension&&p.x>CX-230&&p.x<CX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{if(inR(p,LI(i,G.mode))&&!o.dis)o.a()});return}
@@ -31,7 +31,7 @@ const BLOCK=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Tab
 window.addEventListener('keyup',e=>{keys[e.code]=false});
 window.addEventListener('keydown',e=>{
  if(overlayOpen()||(e.target&&e.target.closest&&e.target.closest('input,textarea,select,button')))return;
- if(BLOCK.has(e.code))e.preventDefault();if(G.mode==='play')keys[e.code]=true;if(e.repeat)return;
+ if(BLOCK.has(e.code))e.preventDefault();if(G.mode==='play')keys[e.code]=true;if(e.repeat)return;try{uiKeySnd(e)}catch(_){}
   if(G.mode==='pension'){const n=e.code.match(/^(Digit|Numpad)(\d)$/);if(e.code==='Escape')resumePlay();else if(e.code==='KeyR')pensionKey('R');else if(n&&+n[2]>=1&&+n[2]<=3)pensionKey(+n[2]-1);return}
   if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight')introNext();return}
  if(e.key==='m'||e.key==='M'){toggleMusic();return}
