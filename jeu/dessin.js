@@ -198,7 +198,7 @@ function drawRoom(r){const time=performance.now()/1000;
  if(r.type==='start'&&G.floor===1){ctx.fillStyle='rgba(255,255,255,.13)';ctx.font=F(18,600);ctx.textAlign='center';
   ['ZQSD : bouger    Flèches / clic : tirer','Espace + flèche : ball   A/E : capacités   B : Baie Boum   F : menu'].forEach((l,i)=>ctx.fillText(l,CX,CY-60+i*28))}
  if(r.type==='final')drawFinalDoor(r,performance.now()/1000);
- if(G.trap&&G.trap.k===G.cur){ctx.fillStyle='#07050a';rr(CX-26,CY-26,52,52,6);ctx.fill();ctx.strokeStyle='#6d5a8a';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#4a3d5e';for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(CX-14,CY-16+i*11);ctx.lineTo(CX+14,CY-16+i*11);ctx.stroke()}}
+ if(G.trap&&G.trap.k===G.cur)drawStairs(G.trap,performance.now()/1000);
 }
 function eyes(x,y,sp,c,a){ctx.fillStyle=c;for(const o of[-sp,sp]){ctx.beginPath();ctx.arc(x+o,y,2.6,0,7);ctx.fill()}}
 function drawCorrupt(e){markSeen(e.id);const t=performance.now()/1000,d=sp(e.id),a=Math.atan2(P.y-e.y,P.x-e.x),s=e.r/14,fy=e.fly?-10:0,dP=dist(e.x,e.y,P.x,P.y);
@@ -292,7 +292,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;
  G.team.forEach((f,i)=>{if(i!==G.act&&!f.ko)drawMon(ctx,sp(f.id),f.fx,f.fy,.72*SPR_K,{sh:f.shiny,lx:P.ax,ly:P.ay,ent:f})});
  ctx.strokeStyle='rgba(242,193,78,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(P.x,P.y+17,17,6,0,0,7);ctx.stroke();
  if(PS().roomShield&&!G.roomShieldUsed&&r.enemies&&r.enemies.length&&!r.cleared){const pu=.5+.5*Math.sin(t*3);ctx.save();ctx.strokeStyle=`rgba(185,168,255,${.35+.25*pu})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(P.x,P.y-6,P.r+12+pu*2,0,7);ctx.stroke();ctx.fillStyle=`rgba(185,168,255,${.06+.04*pu})`;ctx.fill();ctx.restore()}
- if(!(P.inv>0&&Math.floor(t*18)%2))drawMon(ctx,sp(act().id),P.x,P.y,1.1*SPR_K,{sh:act().shiny,lx:P.ax,ly:P.ay,ent:P});
+ if(!(P.inv>0&&Math.floor(t*18)%2)&&!(G.desc&&G.desc.hideP))drawMon(ctx,sp(act().id),P.x,P.y,1.1*SPR_K,{sh:act().shiny,lx:P.ax,ly:P.ay,ent:P});
  {const fight=(r.enemies&&r.enemies.some(e=>e.hp>0))||G.eb.length||(r.wild&&!r.cleared);G.hbA=clamp((G.hbA||0)+(fight?.06:-.06),0,1);if(G.hbA>0){const a=G.hbA,pu=.5+.5*Math.sin(t*5);ctx.save();ctx.strokeStyle=`rgba(255,255,255,${.38*a})`;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.lineDashOffset=-t*12;ctx.beginPath();ctx.arc(P.x,P.y,P.r,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=`rgba(255,80,110,${(.75+.25*pu)*a})`;ctx.strokeStyle=`rgba(255,255,255,${.9*a})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(P.x,P.y,3,0,7);ctx.fill();ctx.stroke();ctx.restore()}}
  if(G.hold){const by=P.y-38+Math.sin(t*6)*3;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(P.x,by,15,0,7);ctx.stroke();drawBall(P.x,by,10,G.sel,Math.sin(t*4)*.3)}
  r.enemies.filter(e=>e.fly).forEach(drawEnemy);

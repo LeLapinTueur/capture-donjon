@@ -1,27 +1,54 @@
 /* Capture Donjon — jeu/descente.js */
-/* ================= transition entre deux couches =================
-   0 → 0,7 s : le cercle se referme sur le joueur · la couche suivante est générée dans le noir
-   0,7 → 3,0 s : chute, avec la couche de destination, son décor et la profondeur
-   3,0 → 3,6 s : le cercle se rouvre sur la nouvelle salle de départ (Espace / Entrée : passer) */
-const DESC_CLOSE=.7,DESC_OPEN=3,DESC_END=3.6,DESC_MAX=9;
-function startDescend(){if(G.mode!=='play'||G.desc)return;G.mode='descend';G.desc={t:0,from:G.floor,to:G.floor+1,gen:false,px:P.x,py:P.y,streaks:Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,v:rnd(500,1300),l:rnd(20,70)}))};for(const k in keys)keys[k]=false;mouse.down=false;atkSnd('whoosh')}
+/* ================= escalier et transition entre deux couches =================
+   Après le boss, un escalier s'ouvre dans un coin de la salle (le plus loin du joueur).
+   En y entrant : 0 → 1,1 s la créature descend les marches · 1,1 → 1,5 s fondu au noir (la couche suivante est générée)
+   1,5 → 3,8 s écran de la couche de destination · 3,8 → 4,3 s fondu vers la nouvelle salle (Espace / Entrée : passer) */
+const DESC_WALK=1.1,DESC_GEN=1.5,DESC_OPEN=3.8,DESC_END=4.3,DESC_MAX=9,STW=84,STH=68;
+function trapSpot(r){const cs=[[0,0],[COLS-2,0],[0,ROWS-2],[COLS-2,ROWS-2]].map(([c,w])=>({c,w,x:IX0+(c+1)*TS,y:IY0+(w+1)*TS,side:c===0?-1:1}));
+ cs.sort((a,b)=>dist(b.x,b.y,P.x,P.y)-dist(a.x,a.y,P.x,P.y));const s=cs[0];
+ if(r&&r.grid)for(const[dc,dw]of[[0,0],[1,0],[0,1],[1,1]])r.grid[(s.w+dw)*COLS+s.c+dc]=0;return{x:s.x,y:s.y,side:s.side}}
+function openStairs(r,k){const s=trapSpot(r);G.trap={k,arm:1.4,...s,t0:performance.now()};G.shake=.35;atkSnd('thud');setTimeout(()=>{if(G.trap)burst(s.x,s.y,'#b8a890',26,170)},120);msg('La voie est libre : un escalier s\'ouvre dans un coin de la salle')}
+function stairsFix(){const T=G.trap;if(T&&T.x==null){const r=G.rooms[T.k];Object.assign(T,trapSpot(r));T.t0=0}}
+function stairsUpd(dt){const T=G.trap;if(!T||T.k!==G.cur)return;stairsFix();T.arm-=dt;if(T.arm<=0&&Math.abs(P.x-T.x)<STW/2-8&&Math.abs(P.y-T.y)<STH/2-6)startDescend()}
+function drawStairs(T,time){stairsFix();const RK=BIO().rock,ap=T.t0?Math.min(1,(performance.now()-T.t0)/900):1,e=1-Math.pow(1-ap,3),w=STW,h=STH*e,sd=T.side;if(h<2)return;
+ ctx.save();ctx.translate(T.x,T.y);
+ ctx.fillStyle='rgba(0,0,0,.35)';rr(-w/2-12,-h/2-8,w+24,h+22,10);ctx.fill();
+ // cadre de pierres taillées
+ ctx.fillStyle=shadeC(RK[0],-.1);rr(-w/2-9,-h/2-9,w+18,h+18,8);ctx.fill();
+ const R0=mulberry(T.x*7+T.y*13|0);for(let k=0;k<10;k++){const tx=-w/2-9+k*(w+18)/10;ctx.fillStyle=shadeC(RK[0],(R0()-.5)*.3);ctx.fillRect(tx+1,-h/2-9+1,(w+18)/10-2,7);ctx.fillStyle=shadeC(RK[0],(R0()-.5)*.3-.1);ctx.fillRect(tx+1,h/2+2,(w+18)/10-2,7)}
+ ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(-w/2-8,-h/2-9,w+16,2);
+ // ouverture et marches qui s'enfoncent vers le mur
+ ctx.fillStyle='#040207';ctx.fillRect(-w/2,-h/2,w,h);const N=5,sw=w/N;
+ for(let i=0;i<N;i++){const x=sd>0?-w/2+i*sw:w/2-(i+1)*sw,ins=i*3.2*e,lum=-.15-i*.17,y0=-h/2+ins,hh=h-2*ins;if(hh<=0)break;
+  ctx.fillStyle=shadeC(RK[0],lum);ctx.fillRect(x,y0,sw,hh);ctx.fillStyle=`rgba(255,255,255,${.16-i*.03})`;ctx.fillRect(sd>0?x:x+sw-3,y0,3,hh);ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(sd>0?x+sw-2:x,y0,2,hh)}
+ {const g=ctx.createLinearGradient(sd>0?-w/2:w/2,0,sd>0?w/2:-w/2,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=g;ctx.fillRect(-w/2,-h/2,w,h)}
+ ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;ctx.strokeRect(-w/2,-h/2,w,h);
+ // repère doré qui invite à descendre
+ if(ap>=1){const b=Math.sin(time*4)*3;ctx.fillStyle='rgba(242,193,78,.9)';ctx.beginPath();ctx.moveTo(-8,-h/2-26+b);ctx.lineTo(8,-h/2-26+b);ctx.lineTo(0,-h/2-16+b);ctx.closePath();ctx.fill();
+  ctx.save();ctx.globalCompositeOperation='lighter';const lg=ctx.createRadialGradient(0,0,4,0,0,w*.8);lg.addColorStop(0,`rgba(242,193,78,${.10+.05*Math.sin(time*3)})`);lg.addColorStop(1,'rgba(242,193,78,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.arc(0,0,w*.8,0,7);ctx.fill();ctx.restore()}
+ ctx.restore()}
+function startDescend(){if(G.mode!=='play'||G.desc)return;const T=G.trap||{x:P.x,y:P.y,side:1};G.mode='descend';
+ G.desc={t:0,from:G.floor,to:G.floor+1,gen:false,hideP:true,px:P.x,py:P.y,tx:T.x+T.side*STW*.32,ty:T.y+4,step:-1,id:act().id,sh:act().shiny,streaks:Array.from({length:46},()=>({x:Math.random()*W,y:Math.random()*H,v:rnd(500,1300),l:rnd(20,70)}))};for(const k in keys)keys[k]=false;mouse.down=false}
 function updDescend(dt){const d=G.desc;if(!d){G.mode='play';return}d.t+=dt;
- if(!d.gen&&d.t>=DESC_CLOSE){d.gen=true;G.mode='play';nextFloor();G.mode='descend';d.bio=G.floor>=DESC_MAX?null:BIO();d.px=P.x;d.py=P.y}
+ if(d.t<DESC_WALK){const st=Math.floor(d.t/DESC_WALK*5);if(st!==d.step){d.step=st;if(st>0)uiSnd('tap')}}
+ if(!d.gen&&d.t>=DESC_GEN){d.gen=true;d.hideP=false;G.mode='play';nextFloor();G.mode='descend';d.bio=G.floor>=DESC_MAX?null:BIO()}
  for(const s of d.streaks){s.y-=s.v*dt;if(s.y<-s.l){s.y=H+rnd(0,60);s.x=Math.random()*W}}
  if(d.t>=DESC_END){G.desc=null;resumePlay()}}
 function skipDescend(){const d=G.desc;if(d&&d.gen&&d.t<DESC_OPEN)d.t=DESC_OPEN}
-function irisMask(x,y,r){ctx.save();ctx.fillStyle='#05030a';ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(x,y,Math.max(0,r),0,7,true);ctx.fill('evenodd');ctx.restore()}
 function drawDescend(){const d=G.desc;if(!d)return;const t=d.t,ease=q=>q*q*(3-2*q);
- if(t<DESC_CLOSE){irisMask(d.px,d.py,(1-ease(t/DESC_CLOSE))*760);return}
- if(t>=DESC_OPEN){irisMask(d.px,d.py,ease((t-DESC_OPEN)/(DESC_END-DESC_OPEN))*760);return}
- const q=(t-DESC_CLOSE)/(DESC_OPEN-DESC_CLOSE),a=Math.min(1,q*5,(1-q)*6),fin=d.to>=DESC_MAX,bio=d.bio,acc=fin?'#f2c14e':bio?bio.door:'#9be7ff';
+ if(t<DESC_GEN){// la créature descend les marches, puis fondu au noir
+  if(t<DESC_WALK){const q=t/DESC_WALK,e=ease(q),x=d.px+(d.tx-d.px)*e,st=Math.min(4,Math.floor(q*5)),y=d.py+(d.ty-d.py)*e+st*4+Math.abs(Math.sin(q*5*Math.PI))*-3,sc=1.1*SPR_K*(1-.42*e);
+   ctx.save();try{ctx.filter=`brightness(${1-.7*e})`}catch(_){}ctx.globalAlpha=q<.65?1:Math.max(0,1-(q-.65)/.35);drawMon(ctx,sp(d.id),x,y,sc,{sh:d.sh,lx:d.tx-d.px,ly:0,walk:true});ctx.restore()}
+  const f=Math.max(0,(t-DESC_WALK*.75)/(DESC_GEN-DESC_WALK*.75));ctx.fillStyle=`rgba(5,3,10,${Math.min(1,f)})`;ctx.fillRect(0,0,W,H);return}
+ if(t>=DESC_OPEN){ctx.fillStyle=`rgba(5,3,10,${1-ease((t-DESC_OPEN)/(DESC_END-DESC_OPEN))})`;ctx.fillRect(0,0,W,H);return}
+ const q=(t-DESC_GEN)/(DESC_OPEN-DESC_GEN),a=Math.min(1,q*5,(1-q)*6),fin=d.to>=DESC_MAX,bio=d.bio,acc=fin?'#f2c14e':bio?bio.door:'#9be7ff';
  // fond : puits et traînées de chute
  {const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05030a');g.addColorStop(1,bio?bio.wall:'#1a1206');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  ctx.strokeStyle=acc;ctx.lineCap='round';for(const s of d.streaks){ctx.globalAlpha=.08+.12*(s.v/1300);ctx.lineWidth=s.v>1000?2:1;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x,s.y+s.l);ctx.stroke()}ctx.globalAlpha=1;ctx.lineCap='butt';
  // parois du puits
  for(const sd of[-1,1]){const x=CX+sd*300;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(sd<0?0:x,0,sd<0?x:W-x,H);ctx.strokeStyle=acc+'55';ctx.lineWidth=2;ctx.beginPath();for(let y=-40;y<H+40;y+=40){const o=((y+t*900)%80+80)%80<40?6:-6;ctx.lineTo(x+sd*o,y+((t*900)%40))}ctx.stroke()}
  ctx.globalAlpha=a;ctx.textAlign='center';
- ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends dans la trappe…',CX,190);
+ ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends l\'escalier…',CX,190);
  ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(fin?'COUCHE FINALE':`COUCHE ${d.to}`,CX,250);
  ctx.fillStyle='#fff';ctx.font=F(40,700);ctx.fillText(fin?'La Grande Porte':bio.n,CX,298);
  ctx.fillStyle='#b3a6c6';ctx.font=F(14);const nk=(G.keys||[]).length;ctx.fillText(fin?`${nk} clé${nk>1?'s':''} sur 8 · la Team Croquette t'attend derrière`:biomeOf(d.from)!==biomeOf(d.to)?'Un nouveau décor : les créatures du coin changent':'Le même décor, mais des créatures plus coriaces',CX,330);

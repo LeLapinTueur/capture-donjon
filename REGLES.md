@@ -66,7 +66,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Une partie où il a servi est marquée « MODE TEST » et ses captures ne s'inscrivent pas au bestiaire.
 
 ## Transitions
-- Entre deux couches : animation de chute avec la couche de destination, son décor et la jauge de profondeur (Espace pour passer).
+- Après le boss, un escalier s'ouvre dans le coin de la salle le plus éloigné du joueur. En y entrant, la créature descend les marches, fondu au noir, puis écran de la couche de destination (décor, jauge de profondeur ; Espace pour passer) et fondu vers la nouvelle salle.
 - La mini-carte affiche la couche et son décor.
 - Loupe de spéléo : les murs secrets montrent une vraie lézarde qui s'effrite, pas de marqueur voyant.
 
