@@ -64,6 +64,10 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Sous le bestiaire : objets, breloques, capacités, passifs et tirs, vitamines, avec leur description.
 - Une entrée reste « ? » tant qu'elle n'a pas été obtenue au moins une fois dans cet emplacement de sauvegarde ; les parties en mode test ne révèlent rien.
 
+## Couche finale
+- Salle de départ avec une **dernière boutique** à droite, puis la Grande Porte au nord.
+- Une fois ouverte avec les 8 clés, la porte **s'effondre et disparaît** : le combat contre le Grand Croquetteur se fait dans toute la salle.
+
 ## Rencontres
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
 - La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est dans le mur du bas, hors de la zone de jeu ; les breloques du sac et les clés y sont masquées pendant le combat.

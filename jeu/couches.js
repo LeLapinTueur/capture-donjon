@@ -1,6 +1,6 @@
 /* Capture Donjon — jeu/couches.js */
 function genFloor(){
- if(G.floor>=9){G.rooms={'0,0':{gx:0,gy:0,type:'start',cleared:true},'0,-1':{gx:0,gy:-1,type:'final',cleared:false,finIds:finalPool()}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false;return}
+ if(G.floor>=9){G.rooms={'0,0':{gx:0,gy:0,type:'start',cleared:true},'1,0':{gx:1,gy:0,type:'shop',cleared:true},'0,-1':{gx:0,gy:-1,type:'final',cleared:false,finIds:finalPool()}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false;return}
  const K=(x,y)=>x+','+y,extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('pension');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
  const hasCap=CAP_SURE.includes(G.floor)||Math.random()<.3||pity>=2,prison=hasCap&&G.floor>1&&Math.random()<.4;if(hasCap)pity=0;else pity++;
  const want=['shop',...(hasCap?[prison?'prison':'capture']:[]),'tresor',...extras];let rooms,best=null;
@@ -33,6 +33,7 @@ function enter(k,d){G.enterT=performance.now();
  if(r.cleared||(r.type==='capture'&&r.wild))saveRun();
  if(r.fled){r.fled=0;msg('La créature sauvage s\'est enfuie pendant ton absence…')}
  if(r.type==='capture'&&r.wild&&!r.cleared)openEncounter(r,'wild');if(r.type==='prison'&&!r.cleared)openEncounter(r,'prison');
+ if(r.type==='start'&&G.floor>=9&&!r.shopHint){r.shopHint=1;msg('Une dernière boutique t\'attend à droite : prépare-toi avant la Grande Porte')}
  if(r.type==='final'&&r.fin&&r.fin.ph==='door'){msg('La grande porte de la Team Croquette…');setTimeout(()=>{if(R()===r&&G.mode==='play')startFinal(r)},700)}
  if(r.type==='boss'&&!r.boss.started){r.boss.started=true;bossTalk(r,r.boss.intro,()=>startBoss(r))}
 }
@@ -95,7 +96,7 @@ function settle(e,ox,oy,rad,mask){const r=R();if(!blocked(r,e.x,e.y,rad,mask))re
 const isRock=(r,x,y)=>cellAt(r,x,y)===1,inWater=(r,x,y)=>cellAt(r,x,y)===3;
 function freeCell(r,pred){const cs=[];for(let i=0;i<COLS*ROWS;i++)if(r.grid[i]===0&&(!r.reach||r.reach[i])){const x=IX0+(i%COLS+.5)*TS,y=IY0+((i/COLS|0)+.5)*TS;if(!pred||pred(x,y))cs.push([x,y])}return cs.length?pick(cs):[CX,CY]}
 function snapWalk(r,x,y){const t=cellAt(r,x,y);if(t===0)return[x,y];let best=[CX,CY],bd=1e9;for(let i=0;i<COLS*ROWS;i++){if(r.grid[i]!==0||(r.reach&&!r.reach[i]))continue;const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS,d=dist(x,y,cx,cy);if(d<bd){bd=d;best=[cx,cy]}}return best}
-function addPick(r,x,y,k){if(r.type==='final'&&Math.abs(x-CX)<190)y=Math.max(y,IY0+122);[x,y]=snapWalk(r,x,y);r.pick.push({x,y,k,t0:performance.now()})}
+function addPick(r,x,y,k){if(r.type==='final'&&!(r.fin&&r.fin.gone)&&Math.abs(x-CX)<190)y=Math.max(y,IY0+122);[x,y]=snapWalk(r,x,y);r.pick.push({x,y,k,t0:performance.now()})}
 function connected(r){const g=r.grid,N=COLS*ROWS,seen=new Uint8Array(N),st=[4*COLS+7];seen[st[0]]=1;
  while(st.length){const i=st.pop(),c=i%COLS,w=i/COLS|0;for(const[a,b]of DIRS){const cc=c+a,ww=w+b;if(cc<0||ww<0||cc>=COLS||ww>=ROWS)continue;const j=ww*COLS+cc;if(seen[j]||g[j])continue;seen[j]=1;st.push(j)}}
  r.reach=seen;let free=0,isl=[];for(let i=0;i<N;i++){if(g[i]===0&&!seen[i])isl.push(i);if(g[i]===0&&seen[i])free++}r.islands=isl;const mc=(COLS-1)/2,mr=(ROWS-1)/2,doors=[mr*COLS,mr*COLS+COLS-1,mc,(ROWS-1)*COLS+mc,mr*COLS+1,mr*COLS+COLS-2,COLS+mc,(ROWS-2)*COLS+mc];return free>=45&&isl.length<=8&&doors.every(i=>g[i]===0&&seen[i])}

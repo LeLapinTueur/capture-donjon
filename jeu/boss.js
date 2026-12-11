@@ -56,7 +56,8 @@ function drawKeyFx(){const fx=G.keyFx;if(!fx)return;const ft=(performance.now()-
   ctx.textAlign='center';ctx.font=F(16,700);ctx.fillStyle=`rgba(242,193,78,${e})`;ctx.fillText('Clé obtenue !',x,y-44)}
  else if(ft<1.5){const q=(ft-1)/.5,ease=q*q*(3-2*q),x0=P.x,y0=P.y-66,x=x0+(sx-x0)*ease,y=y0+(sy-y0)*ease-Math.sin(q*Math.PI)*60;for(let k=1;k<6;k++){const qq=Math.max(0,ease-k*.05);glowAt(x0+(sx-x0)*qq,y0+(sy-y0)*qq-Math.sin(Math.max(0,q-k*.05)*Math.PI)*60,10,'255,224,102',.35/k)}drawKey(x,y,2.6-1.85*ease,c,ft*12)}}
 /* ---- couche 9 : la grande porte ---- */
-function drawFinalDoor(r,t){const f=r.fin;if(!f)return;const op=f.open||0,cx=CX,top=TOP+2,bot=IY0+112,hw=150,ct=G.cine&&G.cine.t||0;
+function drawFinalDoor(r,t){const f=r.fin;if(!f)return;const ga=f.gone?1-(performance.now()-f.gone)/1400:1;if(ga<=0)return;ctx.save();ctx.globalAlpha=Math.max(0,ga);if(f.gone)ctx.translate((Math.random()-.5)*4*ga,(1-ga)*36);drawFinalDoor0(r,t,f);ctx.restore()}
+function drawFinalDoor0(r,t,f){const op=f.open||0,cx=CX,top=TOP+2,bot=IY0+112,hw=150,ct=G.cine&&G.cine.t||0;
  ctx.save();ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(cx,bot+6,hw+20,14,0,0,7);ctx.fill();
  // arche de pierre
  ctx.fillStyle='#2a2430';ctx.beginPath();ctx.moveTo(cx-hw-28,bot+4);ctx.lineTo(cx-hw-28,top+60);ctx.quadraticCurveTo(cx,top-40,cx+hw+28,top+60);ctx.lineTo(cx+hw+28,bot+4);ctx.closePath();ctx.fill();
@@ -81,7 +82,7 @@ function updCine(dt){const c=G.cine;if(!c){G.mode='play';return}const r=c.r,f=r.
  for(let i=0;i<8;i++){const tt=.6+i*.35;if(c.t-dt<tt&&c.t>=tt){atkSnd('blip',CX,IY0);G.shake=.08}}
  if(c.t>3.6&&c.t<6){G.shake=Math.max(G.shake,.15);f.open=Math.min(1,(c.t-3.8)/2)}
  if(c.t>=3.6&&c.t-dt<3.6)atkSnd('rumble',CX,IY0);
- if(c.t>=6.3){f.open=1;f.ph='open';G.cine=null;G.mode='play';const D=BOSSES.chef,lv=lvlRef()+6,hp=4*1.15*(1+.18*(lv-1))*28*(1+.08*(G.floor-1));
+ if(c.t>=6.3){f.open=1;f.ph='open';f.gone=performance.now();G.cine=null;G.mode='play';G.shake=.4;atkSnd('rumble',CX,IY0);for(let k=0;k<6;k++)burst(CX-140+k*56,IY0+40+Math.random()*50,'#5a4a62',14,180);msg('La Grande Porte s\'effondre : place au combat !');const D=BOSSES.chef,lv=lvlRef()+6,hp=4*1.15*(1+.18*(lv-1))*28*(1+.08*(G.floor-1));
   r.boss={ph:'wait',admin:true,bk:'chef',final:true,name:D.n,intro:D.intro};r.enemies.push({kind:'trainer',bk:'chef',x:CX,y:IY0+90,r:22,hp,max:hp,lvl:lv,shield:true,admin:true,cd:2,n:0,sum:1e9,tm:1e9,tx:CX,ty:IY0+90,tt:0,t:0,burn:0,slow:0,para:0,flash:0,frz:0,wind:0,face:1});burst(CX,IY0+90,'#f2c14e',40,240);
   bossTalk(r,D.intro,()=>{r.boss.ph='mons';f.ph='waves';f.w=0;f.next=.8;atkSnd('rumble')})}
 }
@@ -298,7 +299,7 @@ function update(dt){
  r.pick=r.pick.filter(p=>!p.dead);
  if(performance.now()-(G.enterT||0)>500)for(const it of r.items)if(dist(it.x,it.y,P.x,P.y)<P.r+18)buy(r,it);
  r.items=r.items.filter(i=>!i.dead);
- if(r.type==='final'&&Math.abs(P.x-CX)<178&&P.y<IY0+110)P.y=IY0+110;
+ if(r.type==='final'&&!(r.fin&&r.fin.gone)&&Math.abs(P.x-CX)<178&&P.y<IY0+110)P.y=IY0+110;
  specialUpd(r,dt);vitUpd(r);updBombs(r,dt);updFires(r,dt);if(r.grass&&G.haz.length)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(G.haz.some(h=>(h.ty||'feu')==='feu'&&dist(h.x,h.y,cx,cy)<h.r+18)){burst(cx,cy,'#ff9f43',6,80);return false}return true});
  if(grassBoost(act(),P)&&!G.grassMsg){G.grassMsg=1;msg('Dans les hautes herbes, les créatures Plante sont plus fortes (+30 % de dégâts, +12 % de vitesse)')}
  stairsUpd(dt)
