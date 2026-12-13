@@ -19,12 +19,13 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='pension'){if(G.pension&&p.x>CX-230&&p.x<CX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{const c=LI(i,G.mode);if(inR(p,c)&&!o.dis){if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a()}});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
+ if(G.mode==='ach'){G={mode:'home',msel:3};return}
  if(G.mode==='encounter'){encClick(p);return}
  if(G.mode==='test'){tstClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
- if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
- if(G.mode==='title'){for(let i=0;i<3;i++)if(inR(p,DBTN(i))){setDiffPick(DKEYS[i]);return}const c=CARDS.find(c=>inR(p,c));if(c)newGame(c.id);return}
+ if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:4};return}
+ if(G.mode==='title'){for(let i=0;i<3;i++)if(inR(p,DBTN(i))){setDiffPick(DKEYS[i]);return}const c=CARDS.find(c=>inR(p,c))||XCARDS.find(c=>inR(p,c)&&!isLockedU('starter',c.id));if(c)newGame(c.id);return}
  if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
   if(G.menuTab==='inv'){invDown(p);return}
@@ -50,16 +51,17 @@ window.addEventListener('keydown',e=>{
  if(MENUS[G.mode]){const it=MENUS[G.mode](),mv=d=>{for(let k=0;k<it.length;k++){G.msel=((G.msel||0)+d+it.length)%it.length;if(!it[G.msel].dis)break}};
   if(e.code==='ArrowUp'||e.code==='KeyW')mv(-1);else if(e.code==='ArrowDown'||e.code==='KeyS')mv(1);else if((e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='KeyA'||e.code==='KeyD')&&it[G.msel||0]&&it[G.msel||0].adj)it[G.msel||0].adj(e.code==='ArrowLeft'||e.code==='KeyA'?-1:1);else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){const o=it[G.msel||0];if(o&&!o.dis)o.a()}else if(e.code==='Escape'&&BACK[G.mode])BACK[G.mode]();return}
  if(G.mode==='slots'){if(e.code==='ArrowLeft'||e.code==='KeyA')G.msel=(G.msel+2)%3;else if(e.code==='ArrowRight'||e.code==='KeyD')G.msel=(G.msel+1)%3;else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')pickSlot(G.msel+1);else if(e.code==='Escape')G={mode:'home',msel:0};return}
- if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
+ if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:4};return}
 if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(G.mode==='talk'){if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Escape'||ARROW[e.code])advanceTalk();return}
  const m=e.code.match(/^(Digit|Numpad)(\d)$/),n=m?+m[2]:0;
- if(G.mode==='title'){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){const i=DKEYS.indexOf(diffPick);setDiffPick(DKEYS[(i+(e.code==='ArrowLeft'?2:1))%3]);return}if(n>=1&&n<=3)newGame(CARDS[n-1].id);else if(e.code==='Escape')G={mode:'slotmenu',msel:Store.runs[Store.slot]?0:1};else if(e.code==='KeyB')$('dex').scrollIntoView({behavior:'smooth'});return}
+ if(G.mode==='title'){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){const i=DKEYS.indexOf(diffPick);setDiffPick(DKEYS[(i+(e.code==='ArrowLeft'?2:1))%3]);return}if(n>=1&&n<=3)newGame(CARDS[n-1].id);else if(n>=4&&n<=9){const c=XCARDS[n-4];if(c&&!isLockedU('starter',c.id))newGame(c.id)}else if(e.code==='Escape')G={mode:'slotmenu',msel:Store.runs[Store.slot]?0:1};else if(e.code==='KeyB')$('dex').scrollIntoView({behavior:'smooth'});return}
  if(G.mode==='confirm'){if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyO'||e.code==='KeyY')confirmNew(true);else if(e.code==='Escape'||e.code==='KeyN')confirmNew(false);return}
  if(e.code==='KeyR'){askNew();return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
  if(e.code==='KeyF'&&G.mode==='play'){openMenu();return}
  if(G.mode==='release'){if(n>=1&&n<=5)release(n-1);return}
+ if(G.mode==='ach'){if(['Escape','Enter','Space','NumpadEnter'].includes(e.code))G={mode:'home',msel:3};return}
  if(G.mode==='encounter'){if(['Space','Enter','NumpadEnter','Escape'].includes(e.code))closeEncounter();e.preventDefault();return}
  if(G.mode==='descend'){if(e.code==='Space'||e.code==='Enter'||e.code==='Escape')skipDescend();return}
  if(G.mode==='menu'){e.preventDefault();const clr=()=>{G.pendCard=null;G.pendCT=null;G.pendCTm=null;G.invSel=null;G.drag=null};

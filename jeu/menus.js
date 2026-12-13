@@ -2,12 +2,12 @@
 /* ================= menu d'accueil ================= */
 const runOf=n=>Store.runs[n];
 const MENUS={
- home:()=>[{t:'Jouer',a:()=>{G={mode:'slots',msel:Store.slot-1}}},{t:'Règles',a:()=>{G={mode:'rules',back:'home'}}},{t:'Options',a:()=>{G={mode:'options',msel:0}}},{t:'Quitter',a:()=>{G={mode:'quit'}}}],
+ home:()=>[{t:'Jouer',a:()=>{G={mode:'slots',msel:Store.slot-1}}},{t:'Règles',a:()=>{G={mode:'rules',back:'home'}}},{t:'Options',a:()=>{G={mode:'options',msel:0}}},{t:'Succès',sub:`${ACH.filter(a=>Store.ach[a.id]).length} / ${ACH.length} · déblocages`,a:()=>{G={mode:'ach'}}},{t:'Quitter',a:()=>{G={mode:'quit'}}}],
  slotmenu:()=>{const r=runOf(Store.slot);return[{t:'Continuer',dis:!r,sub:r?`Couche ${r.floor} · ${sp(r.team[r.act]?r.team[r.act].id:r.team[0].id).name} Nv ${(r.team[r.act]||r.team[0]).lvl}`:'Aucune partie en cours',a:()=>newGame(null,r)},{t:'Nouvelle partie',sub:r?'Remplace la partie en cours':'',a:()=>{nextIntro='new';G={mode:'title'}}},{t:'Retour',a:()=>{G={mode:'slots',msel:Store.slot-1}}}]},
  options:()=>optItems(),
  pause:()=>[{t:'Reprendre',sub:`Difficulté : ${DF().n}`,a:()=>resumePlay()},{t:'Options',sub:'Volumes, tremblements',a:()=>{G.optBack='pause';G.mode='options';G.msel=0}},{t:'Règles',a:()=>{G.mode='rules';G.back='pause'}},{t:'Menu principal',sub:'La partie reprendra à la dernière salle nettoyée',a:()=>{G={mode:'home',msel:0}}}]};
 const BACK={home:null,slotmenu:()=>{G={mode:'slots',msel:Store.slot-1}},options:()=>optBack(),pause:()=>resumePlay()};
-const LI=(i,mode)=>({x:CX-190,y:(mode==='home'?262:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
+const LI=(i,mode)=>({x:CX-190,y:(mode==='home'?236:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
 const SC=i=>({x:CX-370+i*250,y:196,w:240,h:250});
 function pickSlot(n){switchSlot(n);G={mode:'slotmenu',msel:runOf(n)?0:1}}
 function backRules(){if(G.back==='pause'&&G.team)G.mode='pause';else G={mode:'home',msel:1}}
@@ -45,7 +45,7 @@ function homeBg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#
  for(const[x0,y0,p,s]of HBG.ff){const x=x0+Math.sin(t*s+p)*30,y=y0+Math.cos(t*s*.8+p)*18;ctx.globalAlpha=.4+.5*Math.abs(Math.sin(t*2+p));ctx.fillStyle='#d8ff8a';ctx.beginPath();ctx.arc(x,y,2,0,7);ctx.fill();ctx.globalAlpha=.15;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill()}ctx.globalAlpha=1}
 function homeDeco(t){drawMon(ctx,sp(1),150,470,2.6);drawMon(ctx,sp(4),255,505,2.2);drawMon(ctx,sp(7),95,540,2);
  const e={x:810,y:470,r:30,id:92};const g=ctx.createRadialGradient(e.x,e.y,4,e.x,e.y,90);g.addColorStop(0,'rgba(110,20,140,.6)');g.addColorStop(1,'rgba(110,20,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(e.x,e.y,90,0,7);ctx.fill();drawMon(ctx,sp(92),810,470,2.8,{corrupt:true,angry:true,lx:-1,ly:.2});drawMon(ctx,sp(25),720,520,1.9,{corrupt:true,angry:true,lx:-1,ly:0})}
-function drawMenus(){const t=performance.now()/1000,m=G.mode;
+function drawMenus(){const t=performance.now()/1000,m=G.mode;if(m==='ach'){drawAchScreen();return}
  if(m==='pause'||(m==='rules'&&G.team)||(m==='options'&&G.team)){ctx.fillStyle='rgba(8,5,12,.9)';ctx.fillRect(0,0,W,H)}else{homeBg(t);if(m!=='home'){ctx.fillStyle='rgba(8,5,12,.72)';ctx.fillRect(0,0,W,H)}}
  ctx.textAlign='center';
  if(m==='home'){ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=12;ctx.fillStyle='#f2c14e';ctx.font=F(62,700);ctx.fillText('CAPTURE DONJON',CX,120);ctx.fillStyle='#e8def5';ctx.font=F(18);ctx.fillText('La Team Croquette a corrompu les créatures de la grotte.',CX,160);ctx.fillText('Descends, purifie, capture.',CX,186);ctx.shadowBlur=0;homeDeco(t);drawList('home');ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.fillText('↑ ↓ et Entrée, ou la souris',CX,H-18);return}
@@ -67,4 +67,4 @@ function drawMenus(){const t=performance.now()/1000,m=G.mode;
   ctx.textAlign='center';ctx.fillStyle='#8a7da0';ctx.font=F(14);ctx.fillText('Appuie sur une touche ou clique pour revenir',CX,H-22)}}
 function draw(){ctx.clearRect(0,0,W,H);if(!G.team&&G.mode!=='title'){drawMenus();return}if(G.mode==='title'){drawTitle();return}if(G.mode==='intro'){drawIntro();return}
  ctx.save();if(G.shake>0&&OPT.shake)ctx.translate(rnd(-4,4),rnd(-4,4));ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,H-TOP);ctx.clip();drawPlay();ctx.restore();ctx.restore();drawHUD();
- if(G.mode==='play'&&G.team)drawTip();if(G.mode==='talk')drawTalk();if(G.mode==='evolve')drawEvolve();if(G.mode==='release')drawRelease();if(G.mode==='pension')drawPension();if(G.mode==='play'&&keys.Tab)drawBigMap();if(G.mode==='menu')drawMenu();if(G.mode==='pause'||G.mode==='rules'||G.mode==='options')drawMenus();if(G.mode==='descend')drawDescend();if(G.mode==='encounter')drawEncounter();if(G.mode==='test')drawTest();if(G.mode==='confirm')drawConfirm();if(G.mode==='over')drawEnd(false);if(G.mode==='win')drawEnd(true);drawFadeIn()}
+ if(G.mode==='play'&&G.team)drawTip();if(G.mode==='talk')drawTalk();if(G.mode==='evolve')drawEvolve();if(G.mode==='release')drawRelease();if(G.mode==='pension')drawPension();if(G.mode==='play'&&keys.Tab)drawBigMap();if(G.mode==='menu')drawMenu();if(G.mode==='pause'||G.mode==='rules'||G.mode==='options')drawMenus();if(G.mode==='descend')drawDescend();if(G.mode==='encounter')drawEncounter();if(G.mode==='test')drawTest();if(G.mode==='confirm')drawConfirm();if(G.mode==='over')drawEnd(false);if(G.mode==='win')drawEnd(true);drawFadeIn();drawAchToast()}

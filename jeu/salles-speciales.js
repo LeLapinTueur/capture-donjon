@@ -30,11 +30,11 @@ function drawGift(r,t){if(r.gift==null||!r.grid||r.grid[r.gift]!==1)return;const
  if(dmg>0){ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.3;for(let k=0;k<dmg;k++){ctx.beginPath();ctx.moveTo(cx-8+k*4,cy-10+k*3);ctx.lineTo(cx-2+k*3,cy-2);ctx.lineTo(cx+4-k*2,cy+6);ctx.stroke()}}
  ctx.restore()}
 /* ---- rejoindre l'équipe (prison, œuf) ---- */
-function joinTeam(id,lvl,how){const nm=makeMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew&&!G.test){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}}
+function joinTeam(id,lvl,how){const nm=makeMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew&&!G.test){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}achDex();}
  jingle('capture');msg(`${sp(id).name} ${how} et rejoint l'équipe !${isNew?' (nouveau dans le bestiaire)':''}`);if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
 /* ---- œuf mystère ---- */
 function eggSpecies(){const x=Math.random(),tier=x<.05?'legend':x<.75?'rare':'peu';let pool=DEX.filter(d=>d.tier===tier&&(d.stage||1)===1);if(!pool.length)pool=DEX.filter(d=>d.tier===tier);return pick(pool.length?pool:DEX).id}
-function eggTick(){const e=G.egg;if(!e)return;e.n--;if(e.n>0){txt(P.x,P.y-50,e.n===1?'L\'œuf bouge beaucoup !':'L\'œuf a bougé…','#fff3c4');return}G.egg=null;G.hatch={t0:performance.now(),id:e.id};burst(P.x,P.y-30,'#fff3c4',36,220);setTimeout(()=>{if(G.team)joinTeam(e.id,lvlRef(),'sort de l\'œuf mystère')},1400)}
+function eggTick(){const e=G.egg;if(!e)return;e.n--;if(e.n>0){txt(P.x,P.y-50,e.n===1?'L\'œuf bouge beaucoup !':'L\'œuf a bougé…','#fff3c4');return}G.egg=null;G.hatch={t0:performance.now(),id:e.id};burst(P.x,P.y-30,'#fff3c4',36,220);setTimeout(()=>{if(G.team)ach('oeuf');if(G.team)joinTeam(e.id,lvlRef(),'sort de l\'œuf mystère')},1400)}
 function drawEgg(x,y,s,wob,t){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*14)*.18*wob);ctx.scale(s,s);ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,10,8,2.5,0,0,7);ctx.fill();const g=ctx.createRadialGradient(-3,-5,1,0,0,12);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#e8dcc0');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,8,10.5,0,0,7);ctx.fill();ctx.strokeStyle='#a89870';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#7ad1a0';ctx.beginPath();ctx.arc(-3,-3,2.2,0,7);ctx.arc(3.5,2,2.6,0,7);ctx.arc(-1,6,1.6,0,7);ctx.fill();ctx.fillStyle='#ff9fc8';ctx.beginPath();ctx.arc(3,-5,1.5,0,7);ctx.fill();ctx.restore()}
 function drawEggHud(t){if(!G.egg)return;const x=IX1-8*24-90,y=IY1+WT/2+2;drawEgg(x,y,1,G.egg.n<=1?1:.3,t);ctx.font=F(11,700);ctx.textAlign='left';ctx.fillStyle='#fff3c4';ctx.fillText(`${G.egg.n}`,x+11,y+5);
  if(Math.abs(mouse.x-x)<12&&Math.abs(mouse.y-y)<14){ctx.fillStyle='rgba(12,9,18,.9)';rr(x-90,y-46,180,26,6);ctx.fill();ctx.fillStyle='#fff3c4';ctx.textAlign='center';ctx.fillText(`Œuf mystère : éclot dans ${G.egg.n} salle${G.egg.n>1?'s':''}`,x,y-29)}}
@@ -42,7 +42,7 @@ function drawHatch(){const h=G.hatch;if(!h)return;const q=(performance.now()-h.t
 /* ---- interactions des salles ---- */
 function pushOut(x,y,rad){const d=dist(P.x,P.y,x,y);if(d<rad&&d>0.01){P.x=x+(P.x-x)/d*rad;P.y=y+(P.y-y)/d*rad}}
 function specialUpd(r,dt){const t=r.type;r.icd=Math.max(0,(r.icd||0)-dt);
- if(t==='prison'&&r.pz){if(r.pz.st==='cage')pushOut(CX,CY,46);else if(r.pz.st==='open'){r.pz.t+=dt;if(r.pz.t>1.3){r.pz.st='gone';joinTeam(r.pz.id,r.pz.lvl,'est libéré de sa cage');G.rescues=(G.rescues||0)+1;saveRun()}}}
+ if(t==='prison'&&r.pz){if(r.pz.st==='cage')pushOut(CX,CY,46);else if(r.pz.st==='open'){r.pz.t+=dt;if(r.pz.t>1.3){r.pz.st='gone';(ach('prison'),joinTeam(r.pz.id,r.pz.lvl,'est libéré de sa cage'));G.rescues=(G.rescues||0)+1;saveRun()}}}
  if(t==='autel')altarUpd(r);
  if(t==='pension'){pushOut(CX,CY-90,44);const on=dist(P.x,P.y,CX,CY-38)<26;if(on&&!r.onM){G.mode='pension';for(const k in keys)keys[k]=false;mouse.down=false}r.onM=on}
  if(t==='arene')arenaUpd(r,dt)}
@@ -51,7 +51,7 @@ function arenaUpd(r,dt){const A=r.ar;if(!A)return;
   if(hitG){A.ph='fight';A.w=0;A.next=1.1;A.gt=performance.now();r.cleared=false;G.shake=.35;gongSnd();burst(GONG_X,GONG_Y,'#ffcf6a',26,220);msg('Le gong résonne : le défi commence ! Les portes se ferment…')}return}
  if(A.ph==='fight')pushOut(GONG_X,GONG_Y+20,34);
  if(A.ph==='fight'&&!r.enemies.some(e=>e.hp>0)){A.next-=dt;if(A.next<=0){if(A.w<3){A.w++;const n=Math.min(3+Math.ceil(G.floor/2)+A.w,9);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>180),L=rollLvl(),e=mkMonEnemy(enemySpecies(),x,y,L.l+1+A.w,L.elite||(A.w===3&&i===0));r.enemies.push(e);burst(x,y,'#e0524a',12,120)}msg(`Vague ${A.w} / 3`);A.next=1}
-  else{A.ph='done';clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
+  else{A.ph='done';ach('arene');clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
 /* ---- autel d'offrande : œuf derrière une grille au bord du vide ---- */
 const ALT_X=CX,ALT_Y=CY+50,CAGE_Y=IY0+62,VOID_Y=IY0+128,ALT_CH=[.1,.15,.2,.25,.3];
 function altState(r){if(!r.alt)r.alt={eggId:r.eggId||eggSpecies(),tries:0,st:(r.egg||G.egg)?'none':'egg',t0:0};return r.alt}

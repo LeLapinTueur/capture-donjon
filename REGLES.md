@@ -112,3 +112,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Cinématique **uniquement** pour « Nouvelle partie » du menu principal.
 - « Recommencer » ou après une défaite : carte rapide « Nouvelle tentative ». « Continuer » : carte « Reprise ».
 - Police lisible (Rubik) ; Pixelify Sans seulement pour les titres de 24 px et plus.
+
+## Succès et déblocages
+- 15 succès par sauvegarde (menu d'accueil « Succès »). Rien ne compte en mode test.
+- Chaque succès débloque un ajout pour les parties suivantes : 6 starters (touches 4 à 9 sur l'écran de choix), 3 CT, 3 breloques, 3 modifications de tir.
+- Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.

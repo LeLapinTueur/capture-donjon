@@ -25,7 +25,7 @@ const ENCY_ITEMS=[
  ['candy','Super Bonbon','+1 niveau à la créature de ton choix, même K.O. (sans la ranimer)',()=>drawCandy(32,32,1.6)],
  ['egg','Œuf mystère','Gagné à l\'autel d\'offrande : il éclot après 4 salles',()=>{ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.ellipse(32,33,11,14,0,0,7);ctx.fill();ctx.fillStyle='#e0b8ff';ctx.beginPath();ctx.arc(28,30,3,0,7);ctx.arc(36,38,2.5,0,7);ctx.fill()}],
  ['key','Clé de boss','Chaque boss la lâche en tombant ou en fuyant : il en faut 8 pour la Grande Porte',()=>{ctx.fillStyle='#ffe066';ctx.beginPath();ctx.arc(26,32,7,0,7);ctx.fill();ctx.fillRect(30,30,16,4);ctx.fillRect(40,34,3,5);ctx.fillRect(44,34,3,4);ctx.fillStyle='#1b1422';ctx.beginPath();ctx.arc(26,32,3,0,7);ctx.fill()}]];
-function encyCats(){const ab=[],pa=[];for(const t in AB)AB[t].forEach((a,i)=>ab.push(`${t}:${i}`));for(const t in TIR)pa.push(`T:${t}:0`);for(const t in PAS)PAS[t].forEach((a,i)=>pa.push(`P:${t}:${i}`));
+function encyCats(){const ab=[],pa=[];for(const t in AB)AB[t].forEach((a,i)=>ab.push(`${t}:${i}`));for(const t in TIR)pa.push(`T:${t}:0`);if(typeof TIRX!=='undefined')for(const k in TIRX)pa.push(k);for(const t in PAS)PAS[t].forEach((a,i)=>pa.push(`P:${t}:${i}`));
  return[
  {k:'obj',n:'Objets',list:ENCY_ITEMS.map(([id,n,d,ic])=>({key:'i:'+id,n,d,ic}))},
  {k:'bre',n:'Breloques',list:Object.keys(BRE).map(k=>({key:'b:'+k,n:BRE[k][0],d:BRE[k][1],ic:()=>drawCharm(k,32,32,1.9),c:BRE[k][3]}))},
@@ -38,6 +38,7 @@ function encyIcon(e){let c=encyIcons.get(e.key);if(c)return c;c=document.createE
  try{ctx.save();ctx.setTransform(1,0,0,1,0,0);const keep=ctx.getImageData(0,0,64,64);ctx.clearRect(0,0,64,64);ctx.textAlign='left';e.ic();c.getContext('2d').drawImage(cv,0,0,64,64,0,0,64,64);ctx.putImageData(keep,0,0);ctx.restore()}catch(_){try{ctx.restore()}catch(__){}}
  encyIcons.set(e.key,c);return c}
 let encyTab='obj';
+function encyLock(key){if(typeof ACH==='undefined')return'';let a=null;if(key.startsWith('c:')){const id=key.slice(2);a=achOf(id.startsWith('T:')?'tir':'ct',id)}else if(key.startsWith('b:'))a=achOf('bre',key.slice(2));return a&&!Store.ach[a.id]?`🔒 À débloquer : succès « ${a.n} » (${a.d.toLowerCase()})`:''}
 function encyRender(){const box=document.getElementById('encyList');if(!box)return;const cats=encyCats(),kn=Store.know||{},tabs=document.getElementById('encyTabs');
  tabs.textContent='';let tot=0,got=0;for(const c of cats){const n=c.list.filter(e=>kn[e.key]).length;tot+=c.list.length;got+=n;const b=document.createElement('button');b.type='button';b.textContent=`${c.n} · ${n}/${c.list.length}`;b.setAttribute('aria-pressed',c.k===encyTab);b.addEventListener('click',()=>{encyTab=c.k;encyRender()});tabs.append(b)}
  document.getElementById('encyCount').textContent=`${got} / ${tot} découverts`;
@@ -46,4 +47,4 @@ function encyRender(){const box=document.getElementById('encyList');if(!box)retu
   if(ok){const ic=encyIcon(e);const cc=document.createElement('canvas');cc.width=cc.height=64;cc.getContext('2d').drawImage(ic,0,0);it.append(cc)}else{const q=document.createElement('div');q.className='eq';q.textContent='?';it.append(q)}
   const tx=document.createElement('div'),nm=document.createElement('b');nm.textContent=ok?e.n:'???';if(ok&&e.c)nm.style.color=e.c;tx.append(nm);
   if(ok&&e.tag){const tg=document.createElement('span');tg.className='etag';tg.textContent=e.tag;tx.append(tg)}
-  const d=document.createElement('p');d.textContent=ok?e.d:'Pas encore découvert : obtiens-le une fois pour le voir ici.';tx.append(d);it.append(tx);box.append(it)}}
+  const d=document.createElement('p');d.textContent=ok?e.d:(encyLock(e.key)||'Pas encore découvert : obtiens-le une fois pour le voir ici.');tx.append(d);it.append(tx);box.append(it)}}

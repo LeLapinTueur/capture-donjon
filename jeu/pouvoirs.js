@@ -23,7 +23,7 @@ const KIND={dash:'Ruée',beam:'Rayon',nova:'Onde',stream:'Souffle',proj:'Project
 /* soins : rechargés par les salles nettoyées (3 pour son type, 5 hors type), jamais par le temps */
 const isHealAb=A=>!!(A&&A.k==='buff'&&A.p&&A.p.heal),healRooms=(m,A)=>offType(m,A.ty)?5:3,abCdTxt=(m,A)=>isHealAb(A)?(m?`${healRooms(m,A)} salles`:'3 salles (5 hors type)'):`${m?abCd(m,A):A.cd} s`;
 const abGet=id=>{const[t,i]=id.split(':');const a=AB[t]&&AB[t][+i];return a?{id,ty:t,n:a[0],k:a[1],p:a[2],cd:a[3],desc:a[4]}:null};
-function abList(d){const l=[];for(const t of[d.type,d.type2])if(t&&AB[t])AB[t].forEach((a,i)=>l.push(t+':'+i));return l}
+function abList(d){const l=[];for(const t of[d.type,d.type2])if(t&&AB[t])AB[t].forEach((a,i)=>{const id=t+':'+i;if(!(typeof lockedId==='function'&&lockedId(id)))l.push(id)});return l}
 function learnLevels(d){const r=mulberry(d.id*131+7),L=[];for(let l=2+Math.floor(r()*3);l<=50;l+=4+(r()<.3?1:0))L.push(l);return L}
 function makeOffer(m){const d=sp(m.id),sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const caps=sh(abList(d).filter(id=>!m.ab.includes(id))),pas=sh(pasList(d).filter(id=>!m.pas.includes(id))),tir=sh(tirList().filter(id=>!m.pas.includes(id)));
  const out=[];for(const l of sh([caps,pas,tir]))if(l.length)out.push(l.shift());return sh([...out.slice(0,3),...sh([...caps,...pas,...tir]).slice(0,Math.max(0,3-out.length))])}
@@ -129,11 +129,11 @@ const BRE={loupe:['Loupe de spéléo','Les fissures des murs secrets et les roch
 const ownedCharms=()=>[...(G.charms||[]),...(G.team||[]).map(m=>m.held).filter(Boolean)];
 const TYB={normal:'Foulard soyeux',feu:'Charbon ardent',eau:'Perle marine',plante:'Graine vivace',elec:'Pile foudre',glace:'Glaçon éternel',combat:'Gant de boxe',poison:'Fiole toxique',sol:'Motte d\'argile',vol:'Plume de faucon',psy:'Prisme mental',insecte:'Élytre brillant',roche:'Galet runique',spectre:'Rune spectrale',dragon:'Griffe de wyverne',tenebres:'Masque d\'ombre',acier:'Écrou d\'acier',fee:'Poussière d\'étoile'};
 for(const t in TYB)BRE['t_'+t]=[TYB[t],`+20 % aux attaques ${TD[t].n}`,{ty:t},TD[t].c];
-function breList(){const o=ownedCharms();return Object.keys(BRE).filter(k=>!o.includes(k)&&!(G.charmSeen||[]).includes(k))}
+function breList(){const o=ownedCharms();return Object.keys(BRE).filter(k=>!o.includes(k)&&!(G.charmSeen||[]).includes(k)&&!(typeof isLockedU==='function'&&isLockedU('bre',k)))}
 function equipCharm(m,k){const i=G.charms.indexOf(k);if(!m||i<0)return;G.charms.splice(i,1);if(m.held)G.charms.push(m.held);m.held=k;pickSnd('buy');msg(`${sp(m.id).name} s'équipe : ${BRE[k][0]}`)}
 function unequipCharm(m){if(!m||!m.held)return;G.charms.push(m.held);msg(`${BRE[m.held][0]} retirée et rangée dans le sac`);m.held=null}
 /* CT : une capacité ou un passif de n'importe quel type, à usage unique */
-function rollCT(){const all=[];for(const t in AB)AB[t].forEach((a,i)=>all.push(t+':'+i));for(const t in PAS)PAS[t].forEach((a,i)=>all.push('P:'+t+':'+i));for(const t in TIR)all.push('T:'+t+':0');const l=all.filter(id=>!(G.cts||[]).includes(id)&&!(G.ctSeen||[]).includes(id));const k=pick(l.length?l:all);(G.ctSeen=G.ctSeen||[]).push(k);return k}
+function rollCT(){const all=[];for(const t in AB)AB[t].forEach((a,i)=>all.push(t+':'+i));for(const t in PAS)PAS[t].forEach((a,i)=>all.push('P:'+t+':'+i));for(const t in TIR)all.push('T:'+t+':0');if(typeof TIRX!=='undefined')for(const k in TIRX)all.push(k);const free=all.filter(id=>!(typeof lockedId==='function'&&lockedId(id)));const l=free.filter(id=>!(G.cts||[]).includes(id)&&!(G.ctSeen||[]).includes(id));const k=pick(l.length?l:free);(G.ctSeen=G.ctSeen||[]).push(k);return k}
 function gainCT(id,x,y){know('c:'+id);const A=cardGet(id);if(!A)return;(G.cts=G.cts||[]).push(id);burst(x,y,TD[A.ty].c,24,180);jingle('level');txt(x,y-26,'CT : '+A.n,'#9be7ff');msg(`CT obtenue : ${A.n} (${TD[A.ty].n}, ${A.pas?'passif':'capacité'}) — F → Sac pour l'apprendre`)}
 function teachCT(i){const m=G.team[G.menuSel],id=(G.cts||[])[i];if(!m||!id)return;const A=cardGet(id);if(m.ab.includes(id)||m.pas.includes(id)){msg(`${sp(m.id).name} connaît déjà ${A.n}`);return}
  if(A.pas){learnCard(m,id);G.cts.splice(i,1);G.pendCT=null;burst(P.x,P.y,'#f2c14e',14);pickSnd('buy');msg(`${sp(m.id).name} apprend ${A.n} !`);return}
@@ -165,6 +165,9 @@ function typeSym(g,t,r,col){g.save();g.fillStyle=col;g.strokeStyle=col;g.lineWid
 function charmIcon(k,r){const g=ctx,c=BRE[k][3];g.save();g.lineCap='round';g.lineJoin='round';
  const dark='#2a1f33',hi='rgba(255,255,255,.55)',circ=(x,y,q,f)=>{g.fillStyle=f;g.beginPath();g.arc(x*r,y*r,q*r,0,7);g.fill()};
  switch(k){
+ case'etoile':{g.fillStyle='#ffe066';g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr=k%2?r*.42:r*.95;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();g.strokeStyle='rgba(255,224,102,.6)';g.lineWidth=r*.12;g.beginPath();g.moveTo(-r*.4,r*.35);g.lineTo(-r*1.1,r*1.05);g.stroke();break}
+ case'plume':{g.fillStyle='#cdeffa';g.beginPath();g.moveTo(r*.7,-r*.9);g.quadraticCurveTo(-r*.2,-r*.4,-r*.7,r*.8);g.quadraticCurveTo(r*.5,r*.1,r*.7,-r*.9);g.fill();g.strokeStyle='#6fa8c8';g.lineWidth=r*.1;g.beginPath();g.moveTo(r*.6,-r*.75);g.lineTo(-r*.75,r*.95);g.stroke();break}
+ case'oeil':{g.fillStyle='#fff3e0';g.beginPath();g.ellipse(0,0,r*.95,r*.55,0,0,7);g.fill();g.fillStyle='#ff9f68';g.beginPath();g.arc(0,0,r*.42,0,7);g.fill();g.fillStyle='#1b1422';g.beginPath();g.arc(0,0,r*.2,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-r*.12,-r*.12,r*.08,0,7);g.fill();break}
  case'prisme':{g.fillStyle='#e8e0ff';g.beginPath();g.moveTo(0,-r*.9);g.lineTo(r*.8,r*.6);g.lineTo(-r*.8,r*.6);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.moveTo(0,-r*.9);g.lineTo(r*.15,r*.6);g.lineTo(-r*.8,r*.6);g.closePath();g.fill();const cs=['#ff6b6b','#f2c14e','#7dff8a','#4fa3ff','#b98cff'];cs.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=r*.12;g.beginPath();g.moveTo(r*.45,r*.05);g.lineTo(r*1.05,-r*.35+i*r*.2);g.stroke()});break}
  case'baie':circ(-.25,.2,.55,'#ff5e8a');circ(.3,.25,.5,'#e0436f');circ(-.1,-.15,.5,'#ff7aa0');g.fillStyle='#5dbb4e';g.beginPath();g.ellipse(r*.25,-r*.7,r*.35,r*.15,-.5,0,7);g.fill();circ(-.25,-.3,.13,hi);break;
  case'bandeau':g.fillStyle='#e0524a';rr(-r*.95,-r*.35,r*1.9,r*.6,r*.2);g.fill();g.beginPath();g.moveTo(r*.5,r*.15);g.lineTo(r*.95,r*.95);g.lineTo(r*.65,r*.95);g.lineTo(r*.25,r*.2);g.fill();g.fillStyle='#fff';g.font=`700 ${r*.55}px sans-serif`;g.textAlign='center';g.fillText('✦',0,r*.15);break;
@@ -198,7 +201,7 @@ function gainCharm(k,x,y){know('b:'+k);if(!k||!BRE[k])return;if(ownedCharms().in
  if(k==='aimant'){} }
 const price=it=>Math.max(1,Math.round(it.p*PS().disc));
 const isPas=id=>id.startsWith('P:')||id.startsWith('T:'),isTir=id=>id.startsWith('T:');
-function pasGet(id){const[k,t,i]=id.split(':');if(k==='T'){const a=+i===0&&TIR[t];return a?{id,ty:t,tt:t,n:a[0],desc:a[1],e:{tm:a[2]},pas:true,tir:true}:null}const a=PAS[t]&&PAS[t][+i];return a?{id,ty:t,n:a[0],desc:a[1],e:a[2],pas:true}:null}
+function pasGet(id){const[k,t,i]=id.split(':');if(k==='T'&&+i===1){const x=typeof TIRX!=='undefined'&&TIRX[id];return x?{id,ty:t,tt:t,n:x[0],desc:x[1],e:{tm:x[2]},pas:true,tir:true}:null}if(k==='T'){const a=+i===0&&TIR[t];return a?{id,ty:t,tt:t,n:a[0],desc:a[1],e:{tm:a[2]},pas:true,tir:true}:null}const a=PAS[t]&&PAS[t][+i];return a?{id,ty:t,n:a[0],desc:a[1],e:a[2],pas:true}:null}
 const cardGet=id=>isPas(id)?pasGet(id):abGet(id);
 function pasList(d){const l=[];for(const t of[d.type,d.type2])if(t&&PAS[t])PAS[t].forEach((a,i)=>l.push('P:'+t+':'+i));return l}
 function tirList(){return Object.keys(TIR).map(t=>'T:'+t+':0')}

@@ -32,6 +32,7 @@ function enter(k,d){G.enterT=performance.now();
  if(first&&r.type==='start'){msg(G.floor===1?'Couche 1 : la Team Croquette a corrompu les créatures de la grotte':`Couche ${G.floor} · ${BIO().n}`);if(G.rumor)msg(G.rumor==='prison'?'Des cris résonnent : la Team Croquette retient une créature prisonnière…':'Une créature saine se cache dans cette couche…');msg('Un membre de la Team Croquette garde l\'escalier de cette couche')}
  if(r.cleared||(r.type==='capture'&&r.wild))saveRun();
  if(r.fled){r.fled=0;msg('La créature sauvage s\'est enfuie pendant ton absence…')}
+ if(r.type==='secret'&&!r.achSeen){r.achSeen=1;statAdd('secret')}
  if(r.type==='capture'&&r.wild&&!r.cleared)openEncounter(r,'wild');if(r.type==='prison'&&!r.cleared)openEncounter(r,'prison');
  if(r.type==='start'&&G.floor>=9&&!r.shopHint){r.shopHint=1;msg('Une dernière boutique t\'attend à droite : prépare-toi avant la Grande Porte')}
  if(r.type==='final'&&r.fin&&r.fin.ph==='door'){msg('La grande porte de la Team Croquette…');setTimeout(()=>{if(R()===r&&G.mode==='play')startFinal(r)},700)}
@@ -158,7 +159,7 @@ function hit(t,b,wild){if(t.shield){if(!(t.sht>0)){txt(t.x,t.y-40,'Protégé','#
 
 
 const ECOL={chaser:'#e0524a',shooter:'#b06bff',bat:'#8a6bd8',slime:'#7dd87d',slimelet:'#7dd87d',charger:'#b07a4a',turret:'#9aa4b0',nest:'#8a5a3c',fly:'#555',spore:'#e94444'};
-function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1),e.lvl,e.x,e.y);if(e.champ){champDeath(r,e);return}
+function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1),e.lvl,e.x,e.y);if(e.champ){champDeath(r,e);statAdd('champ');return}
  if(e.elite&&Math.random()<.08){const k=rollCharm();if(k){r.pick.push({x:e.x,y:e.y,k:'charm',id:k});msg('Un élite a lâché une breloque !')}}
  if(e.kind==='slime')for(const o of[-1,1]){const s=mkEnemy('slimelet',e.x+o*14,e.y,e.lvl);s.cd=0;r.enemies.push(s)}
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
@@ -182,6 +183,7 @@ function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=k==='super'?2:k==='
 function startCap(r,w,k){r.cap={x:w.x,y:w.y,k,p:Math.cbrt(chance(w,k)),sh:0,t:0,next:.7,wob:0,ok:false,end:0};burst(w.x,w.y,'#fff',16);G.eb=[]}
 function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
  if(isNew&&!G.test){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
+ achCapture(w.id,w.sh);
  if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
 function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.buff.shield>0){P.inv=.3;txt(P.x,P.y-30,'Protégé','#cdeffa');return}const m=act(),e=ty?effOn(ty,sp(m.id)):1;
  if(e===0){P.inv=.5;txt(P.x,P.y-30,'Aucun effet','#9aa4b0');return}
@@ -194,7 +196,7 @@ function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.
  if(ps.shield&&(G.pshT||0)<=0){G.pshT=ps.shield;P.inv=.8;txt(P.x,P.y-30,'Paré !','#d8b25a');burst(P.x,P.y,'#d8b25a',12);return}
  if(ps.dodge&&Math.random()<ps.dodge){P.inv=.5;txt(P.x,P.y-30,'Esquive','#cdeffa');return}
  if(ps.block&&Math.random()<ps.block){P.inv=.6;txt(P.x,P.y-30,'Bloqué','#aab4c4');return}
- const dmg=Math.max(1,Math.round(((G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0))*DF().dmg));m.hp-=dmg;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
+ const dmg=Math.max(1,Math.round(((G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0))*DF().dmg));m.hp-=dmg;G.bossHits=(G.bossHits||0)+1;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
  if(m.hp<=0&&ps.endure&&!m.endured){m.hp=1;m.endured=true;txt(P.x,P.y-44,'Ténacité !','#fff');burst(P.x,P.y,'#ffffff',16)}if(m.hp>0&&m.hp<=1&&ps.berry&&!m.berried){m.berried=true;m.hp=Math.min(m.max,m.hp+ps.berry);txt(P.x,P.y-58,`Baie de secours ! +${ps.berry} PV`,'#ff8aa8');burst(P.x,P.y,'#ff6b8a',18,140)}G.shake=.25;burst(P.x,P.y,'#ff5566',10);
  if(m.hp<=0){m.hp=0;m.ko=true;const n=G.team.findIndex(t=>!t.ko);if(n<0){G.mode='over';G.overT=performance.now();clearRun();jingle('over');return}msg(`${sp(m.id).name} est K.O. ! ${sp(G.team[n].id).name} prend le relais`);G.act=n;P.inv=1.6;fixPos()}}
 function canStand(id){const d=sp(id),mask=hasT(d,'vol')?0:M_ROCK|M_PIT|(hasT(d,'eau')?0:M_WATER);return!blocked(R(),P.x,P.y,P.r*.8,mask)}
@@ -210,7 +212,7 @@ function throwBall(dx,dy){if(G.mode!=='play')return;const r=R();G.hold=false;
  if(G.balls[G.sel]<=0){const alt=BK.find(k=>G.balls[k]>0);if(!alt){msg('Plus de balls ! Passe à la boutique');return}G.sel=alt}
  G.balls[G.sel]--;const l=Math.hypot(dx,dy)||1;G.proj.push({x:P.x,y:P.y,vx:dx/l*520,vy:dy/l*520,t:0,rot:0,k:G.sel})}
 function release(i){const arr=[...G.team,G.pending],cur=G.team[G.act],gone=arr.splice(i,1)[0];if(gone&&gone.held){G.charms.push(gone.held);gone.held=null}G.team=arr;G.pending=null;let a=G.team.indexOf(cur);if(a<0||G.team[a].ko)a=G.team.findIndex(t=>!t.ko);G.act=a;resumePlay();msg(`${sp(gone.id).name} a été relâché`)}
-function nextFloor(){if(G.pension){G.pension.ups=0;if(G.team.length<4){const m=G.pension;G.pension=null;m.hp=m.max;m.ko=false;G.team.push(m);msg(`La pension te rend ${sp(m.id).name} (Nv ${m.lvl})`)}}for(const k in G.rooms)for(const p of G.rooms[k].pick||[])if(p.k==='key'&&!(G.keys||[]).includes(p.id)){(G.keys=G.keys||[]).push(p.id);p.dead=true;msg(`Clé de ${BOSSES[p.id].n} récupérée en passant`)}jingle('floor');G.floor++;G.team.forEach(m=>{m.endured=false;m.berried=false;if(!m.ko)m.hp=Math.min(m.max,m.hp+2);m.ups=0;m.capMsg=false;if(xpFull(m)){m.xp=0;levelUp(m)}});saveRun();genFloor();enter('0,0',null)}
+function nextFloor(){if(G.pension){G.pension.ups=0;if(G.team.length<4){const m=G.pension;G.pension=null;m.hp=m.max;m.ko=false;G.team.push(m);msg(`La pension te rend ${sp(m.id).name} (Nv ${m.lvl})`)}}for(const k in G.rooms)for(const p of G.rooms[k].pick||[])if(p.k==='key'&&!(G.keys||[]).includes(p.id)){(G.keys=G.keys||[]).push(p.id);p.dead=true;msg(`Clé de ${BOSSES[p.id].n} récupérée en passant`)}jingle('floor');G.floor++;achFloor(G.floor);G.team.forEach(m=>{m.endured=false;m.berried=false;if(!m.ko)m.hp=Math.min(m.max,m.hp+2);m.ups=0;m.capMsg=false;if(xpFull(m)){m.xp=0;levelUp(m)}});saveRun();genFloor();enter('0,0',null)}
 function buy(r,it){
  const pr=price(it);if(G.coins>=pr&&it.k!=='charm'&&it.k!=='ct')know('i:'+it.k);if(G.coins<pr){if(G.sc<=0){msg(`Il faut ${pr} pièces`);G.sc=1.5}return}
  if(it.k==='rappel'){const k=G.team.find(t=>t.ko);if(!k){if(G.sc<=0){msg('Personne à ranimer');G.sc=1.5}return}k.ko=false;k.hp=Math.ceil(k.max/2)}
