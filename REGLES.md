@@ -65,7 +65,9 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Une entrée reste « ? » tant qu'elle n'a pas été obtenue au moins une fois dans cet emplacement de sauvegarde ; les parties en mode test ne révèlent rien.
 
 ## Starters
-- Goutto (Eau) démarre avec **Bulles d'O** sur A (6 bulles en éventail qui ralentissent, recharge 5 s), pour compenser un début plus faible.
+- Goutto (Eau) démarre avec **Bulles d'O** sur A (6 bulles en éventail qui ralentissent, recharge 5 s).
+- Feuillon (Plante) démarre avec **Synthèse** sur A (rend 2 PV, se recharge en nettoyant 3 salles).
+- Braisou (Feu) démarre sans compétence.
 
 ## Couche finale
 - Salle de départ avec une **dernière boutique** à droite, puis la Grande Porte au nord.
