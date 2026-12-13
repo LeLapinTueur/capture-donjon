@@ -59,7 +59,7 @@ function drawVoussoirs(hw,RK,R0){const N=9,ri=[hw+1,WT/2+1],ro=[hw+14,WT/2+14],p
 
 /* ---------- bouclier frontal des créatures Acier : ne protège que la face, tourne lentement avec elles ---------- */
 const STEEL_ARC=.85,STEEL_TURN=1.1;
-function drawSteelShield(e,fy){const x=e.x,y=e.y+fy,r0=e.r+3,r1=e.r+11,a0=e.face-STEEL_ARC,a1=e.face+STEEL_ARC,gl=e.shT?Math.max(0,1-(performance.now()-e.shT)/220):0,hot=e.atk==='acier';
+function drawSteelShield(e,fy){if(!Number.isFinite(e.face))e.face=Math.atan2(P.y-e.y,P.x-e.x)||0;if(!Number.isFinite(e.x+e.y+e.r))return;const x=e.x,y=e.y+fy,r0=e.r+3,r1=e.r+11,a0=e.face-STEEL_ARC,a1=e.face+STEEL_ARC,gl=e.shT?Math.max(0,1-(performance.now()-e.shT)/220):0,hot=e.atk==='acier';
  ctx.save();ctx.beginPath();ctx.arc(x,y,r1,a0,a1);ctx.arc(x,y,r0,a1,a0,true);ctx.closePath();
  const g=ctx.createLinearGradient(x+Math.cos(e.face-1.2)*r1,y+Math.sin(e.face-1.2)*r1,x+Math.cos(e.face+1.2)*r1,y+Math.sin(e.face+1.2)*r1);g.addColorStop(0,'#6f7a8a');g.addColorStop(.45,hot?'#ffffff':'#e6ecf4');g.addColorStop(1,'#596272');
  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#363c48';ctx.lineWidth=1.6;ctx.stroke();

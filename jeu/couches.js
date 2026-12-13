@@ -234,7 +234,7 @@ function steer(r,e,tx,ty,rad,mask){const direct=Math.atan2(ty-e.y,tx-e.x);if(!r.
  if(best<0)return direct;return Math.atan2(IY0+((best/COLS|0)+.5)*TS-e.y,IX0+(best%COLS+.5)*TS-e.x)}
 function mkShot(e,ang,spd,rad,kind,l){return{x:e.x+Math.cos(ang)*e.r*.8,y:e.y+Math.sin(ang)*e.r*.8,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:rad,l,c:TD[e.t1].c,ty:e.t1,lv:e.lvl,kind,t2:0}}
 function updMon(r,e,dt,cd,a,mv,wander){const dP=dist(e.x,e.y,P.x,P.y),big=e.st>=3,sl=(e.para>0?.4:1)*(e.frz>0?.5:1);
- if(e.face==null)e.face=a;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const tr=(e.t1==='acier'||e.mt==='acier')?STEEL_TURN:2;e.face+=clamp(df,-tr*dt,tr*dt)}
+ if(!Number.isFinite(e.face))e.face=Number.isFinite(a)?a:0;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const tr=(e.t1==='acier'||e.mt==='acier')?STEEL_TURN:2;e.face+=clamp(df,-tr*dt,tr*dt)}
  if(e.mt==='spectre'||e.t1==='spectre'){if(e.ghost>0)e.ghost-=dt;else{e.gc=(e.gc==null?rnd(2,4):e.gc)-dt;if(e.gc<=0){e.ghost=1.5;e.gc=rnd(3.5,5)}}}
  if(e.mt==='poison'&&!e.under){e.trail=(e.trail||0)-dt;if(e.trail<=0){e.trail=.9;G.haz.push({x:e.x,y:e.y+6,r:11,l:2.5,lv:e.lvl,ty:'poison'})}}
  if(e.dive>0){e.dive-=dt;e.x+=e.dvx*dt;e.y+=e.dvy*dt;if(!e.fly){const mk=e.mask||M_GROUND;if(blocked(r,e.x,e.y,e.r*.8,mk&M_ROCK)){e.x-=e.dvx*dt;e.y-=e.dvy*dt;e.dive=0;e.stun=.8;G.shake=.1;burst(e.x,e.y,'#cdb08a',8)}else if(blocked(r,e.x,e.y,e.r*.8,mk&~M_ROCK)){e.x-=e.dvx*dt;e.y-=e.dvy*dt;e.dive=0;e.cd=Math.max(e.cd||0,.6)}}return}
