@@ -37,7 +37,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 #game:focus-visible{box-shadow:0 0 0 3px var(--gold)}
 </style>
 <div class="wrap">
-<header><h1>Capture Donjon</h1><p>Prototype jouable : un roguelike à la Isaac où l'on capture des créatures rares</p><button id="newRun" type="button">Nouvelle partie</button><button id="dataB" type="button">Sauvegardes</button><button id="goDex" type="button">Ouvrir le bestiaire</button></header>
+<header><h1>Capture Donjon</h1><p>Prototype jouable : un roguelike à la Isaac où l'on capture des créatures rares</p><button id="newRun" type="button">Nouvelle partie</button><button id="dataB" type="button">Sauvegardes</button></header>
 <div class="cab"><canvas id="game" width="960" height="640" tabindex="0" aria-label="Zone de jeu"></canvas></div>
 
 <style>
@@ -102,7 +102,8 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 .card .tg{font-size:13px}
 .card.caught::after{content:"Capturé";position:absolute;top:6px;right:6px;background:var(--gold);color:#1b1422;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px}
 .empty{color:var(--mut);padding:20px 0}
-#encyclo{margin-top:36px;scroll-margin-top:16px}
+#encyclo{margin-top:0}
+.spbox{max-width:1040px}.sptop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:-16px -16px 14px;padding:14px 16px;position:sticky;top:calc(-1 * clamp(8px,3vw,28px));background:var(--panel);border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;z-index:2}.sptop h3{font-size:22px;margin:0;flex:1}.sptop .etabs{margin:0}
 .etabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.etabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .ency{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .eitem{display:flex;gap:12px;align-items:center;background:#160f20;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -110,6 +111,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 .eitem .etag{display:block;font-size:12px;color:var(--mut);opacity:.85}
 .eitem.unk{opacity:.6}.eitem .eq{width:44px;height:44px;flex:none;border-radius:50%;background:#241c30;display:grid;place-items:center;font:700 22px "Pixelify Sans",Rubik,sans-serif;color:#5d5470}
 </style>
+<div id="savePanel" class="ov" tabindex="-1" hidden role="dialog" aria-modal="true" aria-labelledby="spT"><div class="edbox spbox"><div class="sptop"><h3 id="spT">Sauvegarde</h3><div class="etabs" role="group" aria-label="Rubriques de la sauvegarde"><button id="spDex" type="button" aria-pressed="true">Bestiaire</button><button id="spEncy" type="button" aria-pressed="false">Encyclopédie</button></div><button id="spClose" type="button">Fermer (Échap)</button></div>
 <section id="dex">
 <div class="dexhead"><h2>Bestiaire</h2><span id="dexCount"></span><p id="saveState"></p></div>
 <p class="dexintro">Les 151 créatures de la grotte. Une créature croisée en jeu apparaît en gris avec son type ; capture-la pour découvrir son nom, ses détails et son animation. Une fois capturée, clique sur sa carte pour personnaliser son apparence.</p>
@@ -132,6 +134,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <div id="encyTabs" class="etabs" role="group" aria-label="Catégories"></div>
 <div id="encyList" class="ency"></div>
 </section>
+</div></div>
 </div>
 
 <style>

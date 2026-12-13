@@ -61,7 +61,7 @@ function titleKey(e,n){const c=e.code;
  if(c==='ArrowUp'||c==='ArrowDown'||c==='KeyW'||c==='KeyS'){const i=DKEYS.indexOf(diffPick),up=c==='ArrowUp'||c==='KeyW';setDiffPick(DKEYS[(i+(up?2:1))%3]);return}
  if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.preventDefault&&e.preventDefault();tStart();return}
  if(n>=1&&n<=STARTERS.length){if(!stLocked(n-1)){tSel=n-1;tStart()}else{tSel=n-1;tSlide={d:0,at:performance.now()}}return}
- if(c==='Escape')G={mode:'slotmenu',msel:Store.runs[Store.slot]?0:1};else if(c==='KeyB')$('dex').scrollIntoView({behavior:'smooth'})}
+ if(c==='Escape')G={mode:'slotmenu',msel:Store.runs[Store.slot]?0:1}}
 function titleClick(p){for(let i=0;i<3;i++)if(inR(p,DBTN(i))){setDiffPick(DKEYS[i]);return}
  if(inR(p,TARR[0])){tMove(-1);return}if(inR(p,TARR[1])){tMove(1);return}
  for(let i=0;i<STARTERS.length;i++)if(inR(p,TDOT(i))){if(i!==tSel){tSlide={d:i>tSel?1:-1,at:performance.now()};tSel=i}return}

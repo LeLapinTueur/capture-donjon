@@ -118,3 +118,4 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Chaque succès débloque un ajout pour les parties suivantes : 6 starters (touches 4 à 9 sur l'écran de choix), 3 CT, 3 breloques, 3 modifications de tir.
 - Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.
 - Écran de choix du starter : une créature à la fois (← → ou flèches à l'écran), avec style de jeu, stats de base, capacités à apprendre et évolutions. ↑ ↓ changent la difficulté, Entrée lance la partie, 1 à 9 lancent directement. Les starters verrouillés montrent une silhouette et le succès qui les débloque.
+- Bestiaire, Encyclopédie et Succès appartiennent à une sauvegarde : on les ouvre depuis le menu de la sauvegarde (Jouer → Sauvegarde N), plus depuis l'accueil ni sous le jeu.

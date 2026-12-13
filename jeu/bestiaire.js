@@ -2,7 +2,7 @@
 /* ================= bestiaire & éditeur ================= */
 const $=id=>document.getElementById(id);
 const edEl=$('ed'),boxEl=$('box'),grid=$('grid');
-const overlayOpen=()=>!edEl.hidden||!boxEl.hidden||!$('dataBox').hidden;
+const overlayOpen=()=>!edEl.hidden||!boxEl.hidden||!$('dataBox').hidden||!$('savePanel').hidden;
 function setState(t){$('saveState').textContent=t}
 Store.loadLocal=function(){try{const c=JSON.parse(localStorage.getItem('cd.custom')||'{}');for(const k in c){const s=sanitize(c[k]);if(s&&+k>=1&&+k<=151)this.custom[+k]=s}const sv=JSON.parse(localStorage.getItem('cd.slots')||'null');if(sv&&sv.s)this.readSlots(sv);else{const p=JSON.parse(localStorage.getItem('cd.caught')||'[]');if(Array.isArray(p))p.forEach(i=>{if(+i>=1&&+i<=151)this.slots[1][+i]=true})}}catch(e){}};
 Store.readSlots=function(v){for(const n of[1,2,3]){const a=v.s&&v.s[n];this.slots[n]={};if(Array.isArray(a))a.forEach(i=>{if(+i>=1&&+i<=151)this.slots[n][+i]=true})}for(const n of[1,2,3]){const a=v.seen&&v.seen[n];this.seenSlots[n]={};if(Array.isArray(a))a.forEach(i=>{if(+i>=1&&+i<=151)this.seenSlots[n][+i]=true})}for(const n of[1,2,3]){const a=v.sh&&v.sh[n];this.shinySlots[n]={};if(Array.isArray(a))a.forEach(i=>{if(+i>=1&&+i<=151)this.shinySlots[n][+i]=true})}this.slot=[1,2,3].includes(+v.slot)?+v.slot:1;this.caught=this.slots[this.slot];this.seen=this.seenSlots[this.slot];this.shiny=this.shinySlots[this.slot];for(const n of[1,2,3]){const a=v.kn&&v.kn[n];this.knowSlots[n]={};if(Array.isArray(a))a.forEach(k=>{if(typeof k==='string'&&k.length<40)this.knowSlots[n][k]=true})}this.know=this.knowSlots[this.slot];achSlotLoad(v,this.slot);for(const n of[1,2,3])this.runs[n]=sanitizeRun(v.runs&&v.runs[n])};
@@ -202,5 +202,9 @@ $('dataB').addEventListener('click',()=>{renderData();$('dataBox').hidden=false;
 $('dataClose').addEventListener('click',()=>{$('dataBox').hidden=true});
 $('resetLooks').addEventListener('click',e=>confirmBtn(e.currentTarget,'Confirmer : tout réinitialiser ?',async()=>{await resetLooks();renderData()}));
 $('newRun').addEventListener('click',()=>{askNew();cv.focus()});
-$('goDex').addEventListener('click',()=>$('dex').scrollIntoView({behavior:'smooth'}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('dataBox').hidden)$('dataBox').hidden=true;else if(!boxEl.hidden)boxEl.hidden=true;else if(!edEl.hidden)closeEd()}});
+/* panneau de la sauvegarde : bestiaire et encyclopédie, ouverts depuis le menu de la sauvegarde */
+function spTab(t){$('dex').hidden=t!=='dex';$('encyclo').hidden=t!=='ency';$('spDex').setAttribute('aria-pressed',t==='dex');$('spEncy').setAttribute('aria-pressed',t==='ency')}
+function openPanel(t){$('spT').textContent=`Sauvegarde ${Store.slot}`;spTab(t);try{if(t==='ency')encyRender()}catch(_){}const P=$('savePanel');P.hidden=false;P.scrollTop=0;P.focus()}
+function closePanel(){$('savePanel').hidden=true;try{$('game').focus()}catch(_){}}
+$('spDex').addEventListener('click',()=>spTab('dex'));$('spEncy').addEventListener('click',()=>{spTab('ency');try{encyRender()}catch(_){}});$('spClose').addEventListener('click',closePanel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('dataBox').hidden)$('dataBox').hidden=true;else if(!boxEl.hidden)boxEl.hidden=true;else if(!edEl.hidden)closeEd();else if(!$('savePanel').hidden){closePanel();e.stopPropagation()}}});

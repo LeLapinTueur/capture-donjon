@@ -2,12 +2,12 @@
 /* ================= menu d'accueil ================= */
 const runOf=n=>Store.runs[n];
 const MENUS={
- home:()=>[{t:'Jouer',a:()=>{G={mode:'slots',msel:Store.slot-1}}},{t:'Règles',a:()=>{G={mode:'rules',back:'home'}}},{t:'Options',a:()=>{G={mode:'options',msel:0}}},{t:'Succès',sub:`${ACH.filter(a=>Store.ach[a.id]).length} / ${ACH.length} · déblocages`,a:()=>{G={mode:'ach'}}},{t:'Quitter',a:()=>{G={mode:'quit'}}}],
- slotmenu:()=>{const r=runOf(Store.slot);return[{t:'Continuer',dis:!r,sub:r?`Couche ${r.floor} · ${sp(r.team[r.act]?r.team[r.act].id:r.team[0].id).name} Nv ${(r.team[r.act]||r.team[0]).lvl}`:'Aucune partie en cours',a:()=>newGame(null,r)},{t:'Nouvelle partie',sub:r?'Remplace la partie en cours':'',a:()=>{nextIntro='new';G={mode:'title'}}},{t:'Retour',a:()=>{G={mode:'slots',msel:Store.slot-1}}}]},
+ home:()=>[{t:'Jouer',a:()=>{G={mode:'slots',msel:Store.slot-1}}},{t:'Règles',a:()=>{G={mode:'rules',back:'home'}}},{t:'Options',a:()=>{G={mode:'options',msel:0}}},{t:'Quitter',a:()=>{G={mode:'quit'}}}],
+ slotmenu:()=>{const r=runOf(Store.slot);return[{t:'Continuer',dis:!r,sub:r?`Couche ${r.floor} · ${sp(r.team[r.act]?r.team[r.act].id:r.team[0].id).name} Nv ${(r.team[r.act]||r.team[0]).lvl}`:'Aucune partie en cours',a:()=>newGame(null,r)},{t:'Nouvelle partie',sub:r?'Remplace la partie en cours':'',a:()=>{nextIntro='new';G={mode:'title'}}},{t:'Bestiaire',sub:`${Object.keys(Store.caught).length} espèces capturées · apparences`,a:()=>openPanel('dex')},{t:'Encyclopédie',sub:'Objets, pouvoirs, breloques, tirs',a:()=>openPanel('ency')},{t:'Succès',sub:`${ACH.filter(a=>Store.ach[a.id]).length} / ${ACH.length} · déblocages`,a:()=>{G={mode:'ach'}}},{t:'Retour',a:()=>{G={mode:'slots',msel:Store.slot-1}}}]},
  options:()=>optItems(),
  pause:()=>[{t:'Reprendre',sub:`Difficulté : ${DF().n}`,a:()=>resumePlay()},{t:'Options',sub:'Volumes, tremblements',a:()=>{G.optBack='pause';G.mode='options';G.msel=0}},{t:'Règles',a:()=>{G.mode='rules';G.back='pause'}},{t:'Menu principal',sub:'La partie reprendra à la dernière salle nettoyée',a:()=>{G={mode:'home',msel:0}}}]};
 const BACK={home:null,slotmenu:()=>{G={mode:'slots',msel:Store.slot-1}},options:()=>optBack(),pause:()=>resumePlay()};
-const LI=(i,mode)=>({x:CX-190,y:(mode==='home'?236:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
+const LI=(i,mode)=>mode==='slotmenu'?{x:CX-190,y:178+i*64,w:380,h:54}:({x:CX-190,y:(mode==='home'?236:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
 const SC=i=>({x:CX-370+i*250,y:196,w:240,h:250});
 function pickSlot(n){switchSlot(n);G={mode:'slotmenu',msel:runOf(n)?0:1}}
 function backRules(){if(G.back==='pause'&&G.team)G.mode='pause';else G={mode:'home',msel:1}}
