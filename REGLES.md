@@ -74,6 +74,20 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Salle de départ avec une **dernière boutique** à droite, puis la Grande Porte au nord.
 - Une fois ouverte avec les 8 clés, la porte **s'effondre et disparaît** : le combat contre le Grand Croquetteur se fait dans toute la salle.
 
+## Options
+- Accueil → Options, ou Pause → Options en pleine partie : volume général, musique, effets sonores, sons d'interface (← → par pas de 10 %), tremblements d'écran on/off. Gardées sur l'appareil. La touche M coupe ou remet la musique seule.
+
+## Difficulté
+- Choisie sur l'écran du starter (← → ou clic), gardée pour la partie (rappel dans la pause).
+- **Exploratrice** : dégâts reçus ×0,6, PV ennemis ×0,8, 40 s pour capturer, chances ×1,15, 15 pièces et 5 balls au départ.
+- **Normale** : réglage de référence (30 s, 5 pièces, 3 balls).
+- **Aguerrie** : dégâts reçus ×1,35, PV ennemis ×1,25, 25 s pour capturer, chances ×0,9, 2 balls au départ.
+
+## Champions
+- Dans les salles de combat, un monstre corrompu peut être un champion (environ 4 % par monstre en couche 1, 9 % ensuite, au plus un par salle) : aura colorée, couronne, +30 % de PV.
+- **Rapide** (jaune) ×1,6 de vitesse · **Colosse** (rouge) encore plus de PV et plus gros · **Diviseur** (vert) se scinde en deux en mourant · **Explosif** (orange) projette 10 tirs de feu en mourant · **Régénérant** (rose) se soigne s'il n'est pas touché pendant 1,5 s.
+- Récompense : grosse pièce, souvent une ball ou un cœur, et de l'XP en plus.
+
 ## Rencontres
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
 - La barre de la créature sauvage (vie, zone de capture, chance de la ball, chrono) est dans le mur du bas, hors de la zone de jeu ; les breloques du sac et les clés y sont masquées pendant le combat.

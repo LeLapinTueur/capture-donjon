@@ -26,6 +26,7 @@ const TST_ACTS=[
   ['Créature sauvage ici',()=>{G.tstSpawn='n';tstSay('Elle apparaît en fermant ce menu')}],
   ['Chromatique sauvage ✦',()=>{G.tstSpawn='s';tstSay('Elle apparaît en fermant ce menu')}],
   ['Créature dans l\'équipe',()=>{if(G.team.length>=4){tstSay('Équipe pleine (4)');return}const id=pickSpecies();joinTeam(id,act().lvl,'test');tstSay(`${sp(id).name} rejoint l'équipe`)}],
+  ['Champion dans la salle',()=>{const r=R(),c=(r.enemies||[]).filter(e=>e.kind==='mon'&&!e.boss&&!e.champ);let e=c[0];if(!e){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>160);e=mkMonEnemy(enemySpecies(),x,y,act().lvl);r.enemies.push(e);r.cleared=false}makeChampion(e,pick(Object.keys(CHAMP)));tstSay(`Champion ${CHAMP[e.champ].n} !`)}],
   ['+1 Super Bonbon',()=>{G.candies=(G.candies||0)+1;tstSay('Super Bonbon rangé dans le sac')}],
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
 function tstButtons(){const out=[],cw=(TST_W-48-24)/3;TST_ACTS.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*42,w:cw,h:34,lab,fn,st})));

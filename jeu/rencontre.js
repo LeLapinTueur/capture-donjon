@@ -6,7 +6,7 @@ const ENC_BTN={x:CX-120,y:0,w:240,h:44};
 function openEncounter(r,kind){const id=kind==='prison'?r.wid:r.wild&&r.wild.id;if(!id||r.encSeen)return;
  const sh=kind==='prison'?!!r.wsh:!!r.wild.sh;G.enc={r,id,kind,sh,lvl:kind==='prison'?null:r.wild.lvl,caught:!!Store.caught[id],seen:!!Store.seen[id],shc:!!Store.shiny[id],t0:performance.now()};markSeen(id);
  G.mode='encounter';for(const k in keys)keys[k]=false;mouse.down=false;G.noFire=true;if(sh){const c=encCard();burst(CX,c.y+124,'#fff6c8',30,220);jingle('chroma')}else sfx('blip')}
-function closeEncounter(){const e=G.enc;if(!e||performance.now()-e.t0<350)return;e.r.encSeen=true;G.enc=null;resumePlay();if(e.r.wild){e.r.timer=30;e.r.el=0;cry(sp(e.id),false,1.1)}}
+function closeEncounter(){const e=G.enc;if(!e||performance.now()-e.t0<350)return;e.r.encSeen=true;G.enc=null;resumePlay();if(e.r.wild){e.r.timer=capTime();e.r.el=0;cry(sp(e.id),false,1.1)}}
 function encCard(){const w=460,h=G.enc&&G.enc.sh?398:372;return{x:CX-w/2,y:TOP+(H-TOP-h)/2,w,h}}
 function drawEncounter(){const e=G.enc;if(!e)return;const d=sp(e.id),t=(performance.now()-e.t0)/1000,ap=Math.min(1,t/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison';
  ctx.fillStyle=`rgba(5,3,10,${.62*ea})`;ctx.fillRect(0,0,W,H);

@@ -229,7 +229,7 @@ function drawCorrupt(e){markSeen(e.id);const t=performance.now()/1000,d=sp(e.id)
  if(e.atk==='spectre'||e.atk==='psy'){ctx.strokeStyle=e.atk==='psy'?'rgba(255,111,168,.7)':'rgba(167,123,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y+fy,e.r+6+Math.sin(t*20)*3,0,7);ctx.stroke()}
  if(e.stun>0){ctx.fillStyle='#ffe066';ctx.font=F(14,700);ctx.textAlign='center';ctx.fillText('★',e.x+Math.cos(t*8)*10,e.y+fy-e.r-8)}
  if(e.atk==='dive'||e.atk==='tenebres'){ctx.fillStyle='#ff5050';ctx.font=F(18,700);ctx.textAlign='center';ctx.fillText('!',e.x,e.y+fy-e.r-12)}}
-function drawEnemy(e){const t=performance.now()/1000;if(e.kind==='trainer'){drawTrainer(e);return}if(e.kind==='mon'){if(e.boss){ctx.strokeStyle=`rgba(176,122,60,${.5+.3*Math.sin(t*6)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.r+8,0,7);ctx.stroke();if(e.bring>0){ctx.strokeStyle=TD[e.mt].c;ctx.globalAlpha=.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+8+(.7-e.bring)*50,0,7);ctx.stroke();ctx.globalAlpha=1}}drawCorrupt(e);enemyTags(e);return}ctx.save();ctx.translate(e.x,e.y);
+function drawEnemy(e){const t=performance.now()/1000;if(e.kind==='trainer'){drawTrainer(e);return}if(e.kind==='mon'){drawChampAura(e);if(e.boss){ctx.strokeStyle=`rgba(176,122,60,${.5+.3*Math.sin(t*6)})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y,e.r+8,0,7);ctx.stroke();if(e.bring>0){ctx.strokeStyle=TD[e.mt].c;ctx.globalAlpha=.8;ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+8+(.7-e.bring)*50,0,7);ctx.stroke();ctx.globalAlpha=1}}drawCorrupt(e);enemyTags(e);drawChampTag(e);return}ctx.save();ctx.translate(e.x,e.y);
  if(!e.fly){ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(0,e.r,e.r,4,0,0,7);ctx.fill()}else{ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(0,e.r+12,e.r*.8,3,0,0,7);ctx.fill()}
  const a=Math.atan2(P.y-e.y,P.x-e.x);ctx.lineWidth=2.5;
  switch(e.kind){
@@ -271,7 +271,7 @@ function drawCapUI(r){const w=r.wild;if(!w)return;const d=sp(w.id),bw=500,bh=40,
  ctx.fillStyle=p<=.25?'#5adc78':p<.5?'#f2c14e':'#e0524a';rr(lx,by,Math.max(0,tw*p),bh2,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(lx+2,by+2,Math.max(0,tw*p-4),3);
  ctx.strokeStyle=p<=.25?`rgba(90,220,120,${.6+.4*Math.sin(t*8)})`:'#5adc78';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(lx+tw*.25,by-2);ctx.lineTo(lx+tw*.25,by+bh2+2);ctx.stroke();
  const tx=x+bw-24,ty=y+bh/2,tt=Math.max(0,r.timer);ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(tx,ty,17,0,7);ctx.fill();ctx.strokeStyle='#2c2140';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(tx,ty,14,0,7);ctx.stroke();
- ctx.strokeStyle=tt<8?'#ff5050':'#f2c14e';ctx.beginPath();ctx.arc(tx,ty,14,-Math.PI/2,-Math.PI/2+Math.PI*2*tt/30);ctx.stroke();ctx.fillStyle=tt<8?'#ff8080':'#fff';ctx.font=F(12,700);ctx.textAlign='center';ctx.fillText(Math.ceil(tt),tx,ty+4)}
+ ctx.strokeStyle=tt<8?'#ff5050':'#f2c14e';ctx.beginPath();ctx.arc(tx,ty,14,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,tt/capTime()));ctx.stroke();ctx.fillStyle=tt<8?'#ff8080':'#fff';ctx.font=F(12,700);ctx.textAlign='center';ctx.fillText(Math.ceil(tt),tx,ty+4)}
 function drawPlay(){const r=R(),t=performance.now()/1000;
  drawRoom(r);drawSpecial(r,t);drawGift(r,t);
  drawGrass(r,t);drawFires(r,t);
@@ -384,7 +384,7 @@ function drawTitle(){for(const c of CARDS)markSeen(c.id);bg();ctx.textAlign='cen
  CARDS.forEach((c,i)=>{const d=sp(c.id),hov=mouse.x>c.x&&mouse.x<c.x+c.w&&mouse.y>c.y&&mouse.y<c.y+c.h;ctx.fillStyle=hov?'#2f2445':'#1d1628';rr(c.x,c.y,c.w,c.h,14);ctx.fill();ctx.strokeStyle=hov?'#f2c14e':'#33284a';ctx.lineWidth=2;ctx.stroke();
   drawMon(ctx,d,c.x+c.w/2,c.y+86,2.5);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(22,700);ctx.fillText(d.name,c.x+c.w/2,c.y+162);ctx.fillStyle=TYPES[d.type].c;ctx.font=F(15,600);ctx.fillText(tname(d)+`  ·  ${d.st.hp} PV`,c.x+c.w/2,c.y+186);
   ctx.fillStyle='#b3a6c6';ctx.font=F(14);wrap(PLAY[d.type],c.x+c.w/2,c.y+214,c.w-30,19);ctx.fillStyle='#f2c14e';ctx.font=F(16,700);ctx.fillText(`[ ${i+1} ]`,c.x+c.w/2,c.y+c.h-18)});
- ctx.fillStyle='#8a7da0';ctx.font=F(15);ctx.textAlign='center';ctx.fillText(`Sauvegarde ${Store.slot}   ·   Échap : retour   ·   B : bestiaire`,CX,550)}
+ drawDiffPick();ctx.fillStyle='#8a7da0';ctx.font=F(14);ctx.textAlign='center';ctx.fillText(`Sauvegarde ${Store.slot}   ·   Échap : retour   ·   B : bestiaire`,CX,606)}
 const RC=i=>({x:40+i*180,y:250,w:160,h:200});
 function drawRelease(){ctx.fillStyle='rgba(8,5,12,.88)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(30,700);ctx.fillText('Équipe pleine : qui relâcher ?',CX,170);
  ctx.fillStyle='#d8cde8';ctx.font=F(16);ctx.fillText('Touche 1 à 5 ou clic. La créature choisie quitte l\'équipe.',CX,205);

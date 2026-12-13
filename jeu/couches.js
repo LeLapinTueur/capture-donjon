@@ -50,18 +50,18 @@ function pickSpecies(){const f=G.floor,w={commun:60-4*f,peu:28,rare:8+3*f,legend
  const pool=DEX.filter(d=>d.tier===tier);return pick(pool.length?pool:DEX).id}
 function firstCatch(){const own=new Set((G.team||[]).map(m=>m.id)),l=DEX.filter(d=>d.tier==='commun'&&d.stage===1&&!own.has(d.id));return pick(l.length?l:DEX.filter(d=>d.tier==='commun'&&d.stage===1)).id}
 function spawnWild(r,fid){const id=fid||r.wid||(G.floor===1&&r.type==='capture'?firstCatch():pickSpecies()),d=sp(id),lv=Math.max(1,lvlRef()+{commun:ri(-1,1),peu:ri(0,2),rare:ri(1,3),legend:ri(4,6)}[d.tier]),max=Math.round(20*(1+.12*(lv-1))*{commun:1,peu:1.1,rare:1.25,legend:1.6}[d.tier]);
- r.wild={id,lvl:lv,sh:(fid||r.type!=='combat')?!!r.wsh:rollShiny(),x:CX,y:CY,r:22,hp:max,max,cd:1.6,tx:CX,ty:CY,tt:0,enr:false,burn:0,slow:0,para:0,flash:0,dash:0,dvx:0,dvy:0};r.timer=30;r.el=0;r.cap=null;r.cleared=false;setTimeout(()=>cry(d,false,1.1),250);G.cryT=rnd(4,5);
+ r.wild={id,lvl:lv,sh:(fid||r.type!=='combat')?!!r.wsh:rollShiny(),x:CX,y:CY,r:22,hp:max,max,cd:1.6,tx:CX,ty:CY,tt:0,enr:false,burn:0,slow:0,para:0,flash:0,dash:0,dvx:0,dvy:0};r.timer=capTime();r.el=0;r.cap=null;r.cleared=false;setTimeout(()=>cry(d,false,1.1),250);G.cryT=rnd(4,5);
  if(r.wild.sh)msg(`✦ Un ${d.name} CHROMATIQUE apparaît !`);else msg(d.tier==='legend'?`Un ${d.name} LÉGENDAIRE apparaît !`:`Un ${d.name} sauvage apparaît ! (${TIERS[d.tier].n})`);
  if(G.hint){G.hint=false;msg('Affaiblis-le vers la zone verte sans le mettre K.O.');msg('Puis Espace pour prendre une ball, et une flèche pour la lancer')}
  if(!fid&&r.type==='combat'&&G.mode==='play')openEncounter(r,'wild')}
 const EK={chaser:{n:3,r:13},shooter:{n:4,r:15},bat:{n:2,r:10,fly:1},slime:{n:6,r:18},slimelet:{n:2,r:11},charger:{n:6,r:16},turret:{n:6,r:16},nest:{n:8,r:18},fly:{n:1,r:7,fly:1},spore:{n:5,r:15}};
 function hpGap(lv){const a=G.team&&act(),base=a?Math.max(a.lvl,lvlRef()-1):lvlRef(),g=Math.max(0,lv-base);return 1+.12*g+.015*g*g}
-function mkEnemy(kind,x,y,lv,elite){const k=EK[kind];lv=lv||1;const hp=k.n*1.15*(1+.18*(lv-1))*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1);return{kind,x,y,r:k.r*(elite?1.2:1),fly:!!k.fly,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(.8,2),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),st:'idle',dx:0,dy:0,flip:0}}
+function mkEnemy(kind,x,y,lv,elite){const k=EK[kind];lv=lv||1;const hp=k.n*1.15*(1+.18*(lv-1))*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1)*DF().ehp;return{kind,x,y,r:k.r*(elite?1.2:1),fly:!!k.fly,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(.8,2),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),st:'idle',dx:0,dy:0,flip:0}}
 const SIX=TK,FLYT=['vol','spectre','fee'];
 const CDB={normal:3.2,plante:2.4,eau:2.2,feu:2.6,elec:3.2,vol:3,glace:2.6,combat:3.4,poison:3,sol:3.2,psy:2.8,insecte:1.8,roche:3.4,spectre:2.6,dragon:4,tenebres:3,acier:2.8,fee:3.6};
 const TELE={normal:1,plante:.55,feu:.45,elec:1,eau:.01,glace:.4,combat:.6,poison:.7,sol:.6,psy:.4,insecte:.25,roche:.9,spectre:.3,dragon:.5,tenebres:.3,acier:.4,fee:.4};
 function enemySpecies(){const f=G.floor,x=Math.random(),ms=f<=1?1:f<=3?(x<.3?2:1):f<=5?(x<.25?3:2):(x<.45?3:2);const pool=DEX.filter(d=>d.tier!=='legend'&&SIX.includes(d.type)&&d.stage<=ms);return pick(pool.length?pool:DEX.filter(d=>SIX.includes(d.type))).id}
-function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.type;lv=lv||1;const hp=(4+2*(st-1))*1.15*(1+.18*(lv-1))*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1)*(hasT(d,'roche')?1.5:hasT(d,'acier')?1.3:1);
+function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.type;lv=lv||1;const hp=(4+2*(st-1))*1.15*(1+.18*(lv-1))*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1)*(hasT(d,'roche')?1.5:hasT(d,'acier')?1.3:1)*DF().ehp;
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
@@ -72,6 +72,7 @@ function initRoom(r){
   const n=Math.min(3+G.floor+ri(0,1),8);let nests=0;
   for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();
    if(G.floor>=2&&q<.12)r.enemies.push(mkEnemy('turret',x,y,L.l,L.elite));else if(G.floor>=3&&q<.2&&!nests++)r.enemies.push(mkEnemy('nest',x,y,L.l,L.elite));else{const id=enemySpecies(),dd=sp(id);r.enemies.push(mkMonEnemy(id,x+rnd(-8,8),y+rnd(-8,8),L.l,L.elite));if(dd.type==='insecte'&&dd.stage===1)for(let k=0;k<2;k++){const[sx,sy]=snapWalk(r,x+rnd(-40,40),y+rnd(-40,40));r.enemies.push(mkMonEnemy(id,sx,sy,Math.max(1,L.l-1)))}}}}
+ rollChampions(r);
  if(r.type==='capture')spawnWild(r);
  if(r.type==='boss')initBoss(r);
  if(r.type==='final'){r.fin={ph:'door',open:0,ids:r.finIds||finalPool()}}
@@ -157,7 +158,7 @@ function hit(t,b,wild){if(t.shield){if(!(t.sht>0)){txt(t.x,t.y-40,'Protégé','#
 
 
 const ECOL={chaser:'#e0524a',shooter:'#b06bff',bat:'#8a6bd8',slime:'#7dd87d',slimelet:'#7dd87d',charger:'#b07a4a',turret:'#9aa4b0',nest:'#8a5a3c',fly:'#555',spore:'#e94444'};
-function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1),e.lvl,e.x,e.y);
+function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1),e.lvl,e.x,e.y);if(e.champ){champDeath(r,e);return}
  if(e.elite&&Math.random()<.08){const k=rollCharm();if(k){r.pick.push({x:e.x,y:e.y,k:'charm',id:k});msg('Un élite a lâché une breloque !')}}
  if(e.kind==='slime')for(const o of[-1,1]){const s=mkEnemy('slimelet',e.x+o*14,e.y,e.lvl);s.cd=0;r.enemies.push(s)}
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
@@ -177,7 +178,7 @@ function wildAttack(w){shotLv=w.lvl;const a=Math.atan2(P.y-w.y,P.x-w.x),d=sp(w.i
  else if(pat==='dash'){w.dash=.38;w.dvx=Math.cos(a)*430;w.dvy=Math.sin(a)*430;for(let i=0;i<6;i++)sh(i*Math.PI/3,200);w.cd=2}
  else if(pat==='boulder'){for(const o of[-.2,0,.2])sh(a+o,150,false,12);w.cd=1.9}
  else{burst(w.x,w.y,c,14);const[x,y]=freeCell(R(),(x,y)=>dist(x,y,P.x,P.y)>200);w.x=w.tx=x;w.y=w.ty=y;const b=Math.atan2(P.y-y,P.x-x);for(const v of[200,240,280])sh(b,v);w.cd=2}}
-function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=k==='super'?2:k==='rapide'?(R().el<8?3.5:1):1,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap)}
+function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=k==='super'?2:k==='rapide'?(R().el<8?3.5:1):1,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap*DF().cap)}
 function startCap(r,w,k){r.cap={x:w.x,y:w.y,k,p:Math.cbrt(chance(w,k)),sh:0,t:0,next:.7,wob:0,ok:false,end:0};burst(w.x,w.y,'#fff',16);G.eb=[]}
 function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
  if(isNew&&!G.test){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
@@ -193,7 +194,7 @@ function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.
  if(ps.shield&&(G.pshT||0)<=0){G.pshT=ps.shield;P.inv=.8;txt(P.x,P.y-30,'Paré !','#d8b25a');burst(P.x,P.y,'#d8b25a',12);return}
  if(ps.dodge&&Math.random()<ps.dodge){P.inv=.5;txt(P.x,P.y-30,'Esquive','#cdeffa');return}
  if(ps.block&&Math.random()<ps.block){P.inv=.6;txt(P.x,P.y-30,'Bloqué','#aab4c4');return}
- const dmg=(G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0);m.hp-=dmg;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
+ const dmg=Math.max(1,Math.round(((G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0))*DF().dmg));m.hp-=dmg;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
  if(m.hp<=0&&ps.endure&&!m.endured){m.hp=1;m.endured=true;txt(P.x,P.y-44,'Ténacité !','#fff');burst(P.x,P.y,'#ffffff',16)}if(m.hp>0&&m.hp<=1&&ps.berry&&!m.berried){m.berried=true;m.hp=Math.min(m.max,m.hp+ps.berry);txt(P.x,P.y-58,`Baie de secours ! +${ps.berry} PV`,'#ff8aa8');burst(P.x,P.y,'#ff6b8a',18,140)}G.shake=.25;burst(P.x,P.y,'#ff5566',10);
  if(m.hp<=0){m.hp=0;m.ko=true;const n=G.team.findIndex(t=>!t.ko);if(n<0){G.mode='over';G.overT=performance.now();clearRun();jingle('over');return}msg(`${sp(m.id).name} est K.O. ! ${sp(G.team[n].id).name} prend le relais`);G.act=n;P.inv=1.6;fixPos()}}
 function canStand(id){const d=sp(id),mask=hasT(d,'vol')?0:M_ROCK|M_PIT|(hasT(d,'eau')?0:M_WATER);return!blocked(R(),P.x,P.y,P.r*.8,mask)}
@@ -233,7 +234,7 @@ function steer(r,e,tx,ty,rad,mask){const direct=Math.atan2(ty-e.y,tx-e.x);if(!r.
   if(a&&b&&(d[w*COLS+cc]<0||d[ww*COLS+c]<0))continue;const v=d[j]+(a&&b?.4:0);if(v<bv){bv=v;best=j}}
  if(best<0)return direct;return Math.atan2(IY0+((best/COLS|0)+.5)*TS-e.y,IX0+(best%COLS+.5)*TS-e.x)}
 function mkShot(e,ang,spd,rad,kind,l){return{x:e.x+Math.cos(ang)*e.r*.8,y:e.y+Math.sin(ang)*e.r*.8,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:rad,l,c:TD[e.t1].c,ty:e.t1,lv:e.lvl,kind,t2:0}}
-function updMon(r,e,dt,cd,a,mv,wander){const dP=dist(e.x,e.y,P.x,P.y),big=e.st>=3,sl=(e.para>0?.4:1)*(e.frz>0?.5:1);
+function updMon(r,e,dt,cd,a,mv,wander){champUpd(e,dt);const dP=dist(e.x,e.y,P.x,P.y),big=e.st>=3,sl=(e.para>0?.4:1)*(e.frz>0?.5:1);
  if(!Number.isFinite(e.face))e.face=Number.isFinite(a)?a:0;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const tr=(e.t1==='acier'||e.mt==='acier')?STEEL_TURN:2;e.face+=clamp(df,-tr*dt,tr*dt)}
  if(e.mt==='spectre'||e.t1==='spectre'){if(e.ghost>0)e.ghost-=dt;else{e.gc=(e.gc==null?rnd(2,4):e.gc)-dt;if(e.gc<=0){e.ghost=1.5;e.gc=rnd(3.5,5)}}}
  if(e.mt==='poison'&&!e.under){e.trail=(e.trail||0)-dt;if(e.trail<=0){e.trail=.9;G.haz.push({x:e.x,y:e.y+6,r:11,l:2.5,lv:e.lvl,ty:'poison'})}}
