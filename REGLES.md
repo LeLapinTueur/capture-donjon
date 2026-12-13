@@ -119,3 +119,4 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.
 - Écran de choix du starter : une créature à la fois (← → ou flèches à l'écran), avec style de jeu, stats de base, capacités à apprendre et évolutions. ↑ ↓ changent la difficulté, Entrée lance la partie, 1 à 9 lancent directement. Les starters verrouillés montrent une silhouette et le succès qui les débloque.
 - Bestiaire, Encyclopédie et Succès appartiennent à une sauvegarde : on les ouvre depuis le menu de la sauvegarde (Jouer → Sauvegarde N), plus depuis l'accueil ni sous le jeu.
+- Animations des sprites pixel (style Donjon Mystère, générées au pixel près depuis les images de marche) : respiration au repos, élan à chaque tir, recul et rougeur quand la créature est touchée. Valable pour les 151 créatures.

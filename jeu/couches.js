@@ -126,7 +126,7 @@ function moveP(dx,dy){
  if(P.y<IY0-WT+6)go(0,-1);else if(P.y>IY1+WT-6)go(0,1);else if(P.x<IX0-WT+6)go(-1,0);else if(P.x>IX1+WT-6)go(1,0);
 }
 const famHas=t=>G.team.some((m,i)=>i!==G.act&&!m.ko&&(sp(m.id).type===t||sp(m.id).type2===t));
-function fire(){
+function fire(){P.atkT=performance.now();
  const m=act(),ps=PS(m),tm=ps.tm,s=mst(m),ty=sp(m.id).type,punch=tm.punch&&(G.shotN=(G.shotN||0)+1)%4===0,d=monDmg(m)*(G.buff.dmg>0?G.buff.dmgM:1)*(tm.big?1.2:1)*(punch?2.5:1),pierce=s.shot==='pierce'||famHas('spectre')||!!ps.pierce,home=s.shot==='home'?3.2:Math.max(famHas('psy')?1.2:0,ps.home);
  const base=Math.atan2(P.ay,P.ax),offs=s.shot==='spread'?[-.22,0,.22]:s.shot==='rapid'?[rnd(-.08,.08)]:[0],N='normal',par=s.shot==='duo'?(tm.twin?[[-15,N],[-5],[5],[15,N]]:[[-5.5],[5.5]]):s.shot==='twin'?(tm.twin?[[-11],[0,N],[11]]:[[-7],[7]]):tm.twin?[[-7],[7,N]]:[[0]];const offT=offs.map(()=>null);for(let k=0;k<ps.extra;k++){offs.push((k%2?-1:1)*(.3+.1*(k>>1)));offT.push('insecte')}
  const crit=(TD[ty].onhit==='crit'?.25:famHas('tenebres')?.15:0)+ps.crit;
@@ -196,7 +196,7 @@ function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.
  if(ps.shield&&(G.pshT||0)<=0){G.pshT=ps.shield;P.inv=.8;txt(P.x,P.y-30,'Paré !','#d8b25a');burst(P.x,P.y,'#d8b25a',12);return}
  if(ps.dodge&&Math.random()<ps.dodge){P.inv=.5;txt(P.x,P.y-30,'Esquive','#cdeffa');return}
  if(ps.block&&Math.random()<ps.block){P.inv=.6;txt(P.x,P.y-30,'Bloqué','#aab4c4');return}
- const dmg=Math.max(1,Math.round(((G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0))*DF().dmg));m.hp-=dmg;G.bossHits=(G.bossHits||0)+1;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
+ const dmg=Math.max(1,Math.round(((G.floor<=2?1:G.floor<=5?2:3)+(e>1?1:0)+((lv||0)>=m.lvl+5?1:0))*DF().dmg));m.hp-=dmg;P.hurtT=performance.now();G.bossHits=(G.bossHits||0)+1;sfx('hurt');if(e>1)txt(P.x,P.y-30,'Super efficace !','#ffb347');P.inv=1+(ps.inv||0);
  if(m.hp<=0&&ps.endure&&!m.endured){m.hp=1;m.endured=true;txt(P.x,P.y-44,'Ténacité !','#fff');burst(P.x,P.y,'#ffffff',16)}if(m.hp>0&&m.hp<=1&&ps.berry&&!m.berried){m.berried=true;m.hp=Math.min(m.max,m.hp+ps.berry);txt(P.x,P.y-58,`Baie de secours ! +${ps.berry} PV`,'#ff8aa8');burst(P.x,P.y,'#ff6b8a',18,140)}G.shake=.25;burst(P.x,P.y,'#ff5566',10);
  if(m.hp<=0){m.hp=0;m.ko=true;const n=G.team.findIndex(t=>!t.ko);if(n<0){G.mode='over';G.overT=performance.now();clearRun();jingle('over');return}msg(`${sp(m.id).name} est K.O. ! ${sp(G.team[n].id).name} prend le relais`);G.act=n;P.inv=1.6;fixPos()}}
 function canStand(id){const d=sp(id),mask=hasT(d,'vol')?0:M_ROCK|M_PIT|(hasT(d,'eau')?0:M_WATER);return!blocked(R(),P.x,P.y,P.r*.8,mask)}
@@ -235,7 +235,7 @@ function steer(r,e,tx,ty,rad,mask){const direct=Math.atan2(ty-e.y,tx-e.x);if(!r.
  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!a&&!b)continue;const cc=c+a,ww=w+b;if(cc<0||ww<0||cc>=COLS||ww>=ROWS)continue;const j=ww*COLS+cc;if(d[j]<0)continue;
   if(a&&b&&(d[w*COLS+cc]<0||d[ww*COLS+c]<0))continue;const v=d[j]+(a&&b?.4:0);if(v<bv){bv=v;best=j}}
  if(best<0)return direct;return Math.atan2(IY0+((best/COLS|0)+.5)*TS-e.y,IX0+(best%COLS+.5)*TS-e.x)}
-function mkShot(e,ang,spd,rad,kind,l){return{x:e.x+Math.cos(ang)*e.r*.8,y:e.y+Math.sin(ang)*e.r*.8,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:rad,l,c:TD[e.t1].c,ty:e.t1,lv:e.lvl,kind,t2:0}}
+function mkShot(e,ang,spd,rad,kind,l){e.atkT=performance.now();return{x:e.x+Math.cos(ang)*e.r*.8,y:e.y+Math.sin(ang)*e.r*.8,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,r:rad,l,c:TD[e.t1].c,ty:e.t1,lv:e.lvl,kind,t2:0}}
 function updMon(r,e,dt,cd,a,mv,wander){champUpd(e,dt);const dP=dist(e.x,e.y,P.x,P.y),big=e.st>=3,sl=(e.para>0?.4:1)*(e.frz>0?.5:1);
  if(!Number.isFinite(e.face))e.face=Number.isFinite(a)?a:0;{let df=a-e.face;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;const tr=(e.t1==='acier'||e.mt==='acier')?STEEL_TURN:2;e.face+=clamp(df,-tr*dt,tr*dt)}
  if(e.mt==='spectre'||e.t1==='spectre'){if(e.ghost>0)e.ghost-=dt;else{e.gc=(e.gc==null?rnd(2,4):e.gc)-dt;if(e.gc<=0){e.ghost=1.5;e.gc=rnd(3.5,5)}}}
