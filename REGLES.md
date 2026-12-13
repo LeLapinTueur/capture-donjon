@@ -64,6 +64,9 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Sous le bestiaire : objets, breloques, capacités, passifs et tirs, vitamines, avec leur description.
 - Une entrée reste « ? » tant qu'elle n'a pas été obtenue au moins une fois dans cet emplacement de sauvegarde ; les parties en mode test ne révèlent rien.
 
+## Starters
+- Goutto (Eau) démarre avec **Bulles d'O** sur A (6 bulles en éventail qui ralentissent, recharge 5 s), pour compenser un début plus faible.
+
 ## Couche finale
 - Salle de départ avec une **dernière boutique** à droite, puis la Grande Porte au nord.
 - Une fois ouverte avec les 8 clés, la porte **s'effondre et disparaît** : le combat contre le Grand Croquetteur se fait dans toute la salle.
