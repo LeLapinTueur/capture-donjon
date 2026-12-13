@@ -9,7 +9,7 @@ const ACH=[
  {id:'couche8',n:'Grandes profondeurs',d:'Atteindre la couche 8',u:{k:'ct',id:'feu:3'}},
  {id:'final',n:'Libératrice',d:'Vaincre le Grand Croquetteur',u:{k:'starter',id:147}},
  {id:'finalhard',n:'Légende du donjon',d:'Vaincre le Grand Croquetteur en Aguerrie',u:{k:'tir',id:'T:fee:1'}},
- {id:'dex10',n:'Collectionneuse',d:'Avoir 10 espèces dans le bestiaire',u:{k:'starter',id:124}},
+ {id:'dex10',n:'Collectionneuse',d:'Avoir 50 espèces dans le bestiaire',u:{k:'starter',id:124}},
  {id:'dex40',n:'Encyclopédiste',d:'Avoir 40 espèces dans le bestiaire',u:{k:'ct',id:'glace:3'}},
  {id:'legend',n:'Mythe vivant',d:'Capturer une créature légendaire',u:{k:'bre',id:'etoile'}},
  {id:'shiny',n:'Éclat rare',d:'Capturer une créature chromatique',u:{k:'bre',id:'plume'}},
@@ -41,7 +41,7 @@ function achSlotData(){return{ach:{1:Object.keys(Store.achSlots[1]),2:Object.key
 const ACH_Q=[];
 function ach(id){if(typeof G==='undefined'||G.test)return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
 function statAdd(k,n=1){if(G.test)return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
-function achDex(){const n=Object.keys(Store.caught||{}).length;if(n>=10)ach('dex10');if(n>=40)ach('dex40')}
+function achDex(){const n=Object.keys(Store.caught||{}).length;if(n>=50)ach('dex10');if(n>=40)ach('dex40')}
 function achCapture(id,sh){achDex();if(sp(id).tier==='legend')ach('legend');if(sh)ach('shiny')}
 function achFloor(f){if(f>=2)ach('couche2');if(f>=5)ach('couche5');if(f>=8)ach('couche8')}
 /* bannière */
