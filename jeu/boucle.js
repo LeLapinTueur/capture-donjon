@@ -25,7 +25,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
  if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:4};return}
- if(G.mode==='title'){for(let i=0;i<3;i++)if(inR(p,DBTN(i))){setDiffPick(DKEYS[i]);return}const c=CARDS.find(c=>inR(p,c))||XCARDS.find(c=>inR(p,c)&&!isLockedU('starter',c.id));if(c)newGame(c.id);return}
+ if(G.mode==='title'){titleClick(p);return}
  if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
   if(G.menuTab==='inv'){invDown(p);return}
@@ -55,7 +55,7 @@ window.addEventListener('keydown',e=>{
 if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(G.mode==='talk'){if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Escape'||ARROW[e.code])advanceTalk();return}
  const m=e.code.match(/^(Digit|Numpad)(\d)$/),n=m?+m[2]:0;
- if(G.mode==='title'){if(e.code==='ArrowLeft'||e.code==='ArrowRight'){const i=DKEYS.indexOf(diffPick);setDiffPick(DKEYS[(i+(e.code==='ArrowLeft'?2:1))%3]);return}if(n>=1&&n<=3)newGame(CARDS[n-1].id);else if(n>=4&&n<=9){const c=XCARDS[n-4];if(c&&!isLockedU('starter',c.id))newGame(c.id)}else if(e.code==='Escape')G={mode:'slotmenu',msel:Store.runs[Store.slot]?0:1};else if(e.code==='KeyB')$('dex').scrollIntoView({behavior:'smooth'});return}
+ if(G.mode==='title'){titleKey(e,n);return}
  if(G.mode==='confirm'){if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyO'||e.code==='KeyY')confirmNew(true);else if(e.code==='Escape'||e.code==='KeyN')confirmNew(false);return}
  if(e.code==='KeyR'){askNew();return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
