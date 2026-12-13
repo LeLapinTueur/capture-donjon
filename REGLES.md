@@ -46,6 +46,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Quitter pendant une capture = la créature s'enfuit.
 
 ## Menu F
+- **Statistiques** : pour chaque stat (PV, Force, Cadence, Vitesse, Vitesse des tirs, Portée), la base de l'espèce, les gains détaillés (niveau, points, vitamines, passifs, breloque, chromatique) et la valeur actuelle ; à droite, les moyens de renforcer la créature (points, niveaux, évolution et ses nouvelles stats, vitamines, bonbons, breloques, CT, hautes herbes).
 - **Fiche** : résumé en lecture seule (évolution, pouvoirs, stats, breloque) avec des rappels vers les autres onglets.
 - **Progression** : points de stats à répartir, pouvoirs à choisir et pouvoirs à venir.
 - **Sac** : inventaire commun à toute l'équipe. Breloque : glisser sur une créature. CT et vitamine : sélectionner puis choisir la créature.
