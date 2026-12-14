@@ -183,8 +183,8 @@ function drawEShot(b,t){const l=Math.hypot(b.vx,b.vy)||1,ang=Math.atan2(b.vy,b.v
 function drawRoom(r){const time=performance.now()/1000;
  ctx.fillStyle='#07050a';ctx.fillRect(0,TOP,W,H-TOP);
  const BI=BIO();drawStoneWalls(BI);
- drawBiomeWalls(r,time);ctx.fillStyle=BI.floor;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);{const tint={capture:'rgba(60,120,160,.14)',shop:'rgba(150,100,40,.16)',boss:'rgba(150,40,40,.12)',tresor:'rgba(242,193,78,.07)'}[r.wild&&r.type==='combat'?'capture':r.type];if(tint){ctx.fillStyle=tint;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0)}}
- {const d=roomDeco(r);ctx.save();ctx.beginPath();ctx.rect(IX0,IY0,IX1-IX0,IY1-IY0);ctx.clip();for(const o of d.bl){ctx.fillStyle=o.l?`rgba(255,255,255,${o.a})`:`rgba(0,0,0,${o.a*1.6})`;ctx.beginPath();ctx.ellipse(o.x,o.y,o.rx,o.ry,o.r,0,7);ctx.fill()}for(const o of d.pb){ctx.fillStyle=`rgba(0,0,0,.22)`;ctx.beginPath();ctx.ellipse(o.x+1,o.y+1.5,o.s,o.s*.7,0,0,7);ctx.fill();ctx.fillStyle=`rgba(255,255,255,.09)`;ctx.beginPath();ctx.ellipse(o.x,o.y,o.s,o.s*.7,0,0,7);ctx.fill()}ctx.restore()}
+ drawBiomeWalls(r,time);drawTorches(time);drawFloorTex(r);{const tint={capture:'rgba(60,120,160,.14)',shop:'rgba(150,100,40,.16)',boss:'rgba(150,40,40,.12)',tresor:'rgba(242,193,78,.07)'}[r.wild&&r.type==='combat'?'capture':r.type];if(tint){ctx.fillStyle=tint;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0)}}
+ /* ancien voile de taches remplacé par le sol pixel art (ambiance.js) */
  drawBiomeFloor(r,time);drawFloorShade();
  if(r.type==='capture'){ctx.strokeStyle='rgba(242,193,78,.18)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(CX,CY,130,0,7);ctx.stroke();ctx.beginPath();ctx.arc(CX,CY,36,0,7);ctx.stroke()}
  if(r.type==='shop'){[['BALLS',0,600,'#6fa6d6'],['SOINS & OBJETS',1,720,'#ff9ad5'],['RARETÉS',2,700,'#f2c14e']].forEach(([lab,i,w,c])=>{const y=(r.shopY||SHOPY)[i];ctx.fillStyle='rgba(0,0,0,.3)';rr(CX-w/2+4,y+10,w,26,8);ctx.fill();ctx.fillStyle='#5a3c26';rr(CX-w/2,y+6,w,24,8);ctx.fill();ctx.fillStyle='#7a5434';rr(CX-w/2,y+6,w,8,6);ctx.fill();ctx.strokeStyle='#2e1e12';ctx.lineWidth=2;rr(CX-w/2,y+6,w,24,8);ctx.stroke();
@@ -315,6 +315,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;
  for(const b of G.proj)drawBall(b.x,b.y,10,b.k,b.rot);
  if(G.kos&&G.kos.length){const now=performance.now();G.kos=G.kos.filter(k=>now-k.t0<950&&k.room===G.cur);for(const k of G.kos)drawMon(ctx,sp(k.id),k.x,k.y,k.s,{ko:{p:(now-k.t0)/900},lx:k.lx,ly:k.ly,corrupt:k.corrupt,sh:k.sh})}
  for(const p of G.parts){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r)}ctx.globalAlpha=1;
+ drawAmbiance(r,t);
  ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.l*2);ctx.font=F(15,700);ctx.fillStyle='#000';ctx.fillText(x.t,x.x+1,x.y+1);ctx.fillStyle=x.c;ctx.fillText(x.t,x.x,x.y)}ctx.globalAlpha=1;
  if(r.wild)drawCapUI(r);drawTestBadge();
  (R()&&R().type==='shop'?G.msgs.slice(-1):G.msgs).forEach((m,i,L)=>{const y=IY1-22-(L.length-1-i)*30;ctx.globalAlpha=Math.min(1,m.l*1.5);ctx.font=F(16,600);const tw=ctx.measureText(m.t).width;frame(CX-tw/2-16,y-21,tw+32,30,'#9be7ffaa',{r:9,lw:2,noRivets:true,top:'#251c38',bot:'#120d1a'});ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(m.t,CX,y)});ctx.globalAlpha=1}
