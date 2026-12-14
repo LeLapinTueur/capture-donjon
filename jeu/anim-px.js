@@ -37,11 +37,13 @@ function pxState(o,an,t,x){const now=performance.now(),en=o.ent;
 /* ================= attaques et K.O. propres à chaque famille (créatures redessinées) =================
    MFAM : numéro → famille ; FSTY : famille → [effet d'attaque, couleur 1, couleur 2, façon de tomber K.O.] */
 const MFAM={};[[[1,2,3],'mandra'],[[4,5,6],'braise'],[[7,8,9],'goutte'],[[10,11,12],'luciole'],[[13,14,15],'mante'],[[16,17,18],'chouette'],[[19,20],'tatou'],[[21,22],'ecureuil'],[[23,24],'grenouille'],[[25,26],'escargot'],
- [[27,28],'bousier'],[[29,30,31],'gila'],[[32,33,34],'limace'],[[35,36],'poulain'],[[37,38],'brasero'],[[39,40],'alpaga'],[[41,42],'meduse'],[[43,44,45],'amanite'],[[46,47],'phasme'],[[48,49],'araignee'],[[50,51],'taupe'],[[52],'raton']].forEach(([L,f])=>L.forEach(i=>MFAM[i]=f));
+ [[27,28],'bousier'],[[29,30,31],'gila'],[[32,33,34],'limace'],[[35,36],'poulain'],[[37,38],'brasero'],[[39,40],'alpaga'],[[41,42],'meduse'],[[43,44,45],'amanite'],[[46,47],'phasme'],[[48,49],'araignee'],[[50,51],'taupe'],[[52,53],'raton'],[[54,55],'lamantin'],[[56,57],'pangolin'],[[58,59],'bouquetin'],[[60,61,62],'crevette'],[[63,64,65],'poulpe'],[[66,67,68],'kangourou'],[[69,70,71],'chardon'],[[72,73],'rascasse'],[[74,75,76],'geode'],[[77,78],'caracal']].forEach(([L,f])=>L.forEach(i=>MFAM[i]=f));
 const FSTY={mandra:['spores','#b06ae0','#e0b0ff','fane'],braise:['braise','#ffd166','#ff8a3d','eteint'],goutte:['splash','#a8e4ff','#e8fbff','flaque'],luciole:['ring','#fff27a','#ffffe8','lumiere'],
  mante:['slash','#ffffff','#d8c8f0','tombe:#ff9ad5:#ffd0ea'],chouette:['gust','#ffffff','#d9b285','plumes:#d9b285:#f2dcb8'],tatou:['ball','',''],ecureuil:['throw','#a8703a','#4e2c12','tombe:#a8703a:gland'],grenouille:['tongue','#ff7aa8','#e8d0ff','dos'],escargot:['arcs','#7af0ff','#e8ffff','grisaille'],
  bousier:['dirt','#a8744a','#d4a070','dos'],gila:['spit','#a6e05a','#5aa02a','tombe'],limace:['spores','#3ad0c0','#b05ae8','flaque:#3ad0c0:#a0fff0'],poulain:['stars','#fff1a8','#ffc8e6','plumes:#fff6fb:#e6cfe6'],brasero:['braise','#ffd84a','#ff7a2a','eteint'],
- alpaga:['spit','#ffffff','#e8e8f0','tombe'],meduse:['spores','#a6e05a','#d8ffa0','flaque:#c07af0:#f0d0ff'],amanite:['spores','#d08af0','#ffe680','fane'],phasme:['slash','#b8f08a','#7acb4a','tombe:#7acb4a:#b8f08a'],araignee:['web','#e8e8f0','#a6e05a','dos'],taupe:['dirt','#a8744a','#7a4e2e','terre'],raton:['claws','#ffffff','#c8c8d4','tombe']};
+ alpaga:['spit','#ffffff','#e8e8f0','tombe'],meduse:['spores','#a6e05a','#d8ffa0','flaque:#c07af0:#f0d0ff'],amanite:['spores','#d08af0','#ffe680','fane'],phasme:['slash','#b8f08a','#7acb4a','tombe:#7acb4a:#b8f08a'],araignee:['web','#e8e8f0','#a6e05a','dos'],taupe:['dirt','#a8744a','#7a4e2e','terre'],raton:['claws','#ffffff','#c8c8d4','tombe'],
+ lamantin:['splash','#a8e4ff','#e8fbff','dos'],pangolin:['punch','#ffffff','#ffd84a','tombe:etoiles'],bouquetin:['braise','#ffd166','#ff8a3d','eteint'],crevette:['punch','#ffd84a','#ff5a5a','dos'],poulpe:['psy','#ff8ae0','#7af0ff','lumiere'],
+ kangourou:['punch','#ffffff','#ff5a5a','tombe:etoiles'],chardon:['spores','#c07af0','#e8f0c8','fane'],rascasse:['spores','#a6e05a','#fff4ec','dos'],geode:['dirt','#b06aff','#8a7a66','tombe:#b06aff:#e8c8ff'],caracal:['braise','#ffd84a','#ff7a2a','eteint']};
 /* repères dans la grille 32×32 : vers où frappe la créature selon la vue */
 const AIM={front:{x:16,y:29,fx:0,fy:1},side:{x:29,y:18,fx:1,fy:0},back:{x:16,y:3,fx:0,fy:-1}};
 function atkFx(g,fam,dir,k,base,pal){const S=FSTY[fam];if(!S)return;const[sty,c1,c2]=S,P=(x,y,c,w=1,h=1)=>{g.fillStyle=c;g.fillRect(PXPAD+Math.round(x),PXPAD+Math.round(y),w,h)},A=AIM[dir],cx=16,cy=17;
@@ -65,6 +67,8 @@ function atkFx(g,fam,dir,k,base,pal){const S=FSTY[fam];if(!S)return;const[sty,c1
   case'spit':if(k>=1){const d0=k===1?3:8,o=front(d0);P(o.x-1,o.y-1,c1,3,3);P(o.x,o.y-2,c2);if(dir==='side')P(o.x-5,o.y,c1,2,1);else P(o.x,o.y-A.fy*4,c1,1,2)}else{const o=front(-1);P(o.x,o.y,c1)}break;
   case'stars':{const r=k===0?8:k===1?13:16,n=k===1?6:4;for(let i=0;i<n;i++){const a=i*6.283/n+k*.4,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;P(x,y,c1);if(k===1){P(x-1,y,c1);P(x+1,y,c1);P(x,y-1,c1);P(x,y+1,c1);P(x,y,'#ffffff')}else P(x+1,y,c2)}}break;
   case'claws':if(k>=1){const o=front(k===1?1:4);for(let i=0;i<3;i++){const ox=(i-1)*3;for(let s=0;s<5;s++)P(o.x+ox+(dir==='side'?s-2:s-2)*.6+(dir==='side'?-2:0),o.y-4+s+(dir==='side'?ox*.3:0),k===1?c1:c2)}}break;
+  case'punch':if(k===0){const o=front(-2);P(o.x,o.y,c2)}else{const o=front(k===1?2:5),r=k===1?4:6;for(let i=0;i<8;i++){const a=i*.785+(k===2?.39:0),L=i%2?r:r*.55;P(o.x+Math.cos(a)*L,o.y+Math.sin(a)*L,i%2?c1:c2)}if(k===1){P(o.x-1,o.y-1,c1,3,3);if(dir==='side')for(let i=0;i<3;i++)P(o.x-9,o.y-3+i*3,c1,3,1)}}break;
+  case'psy':{const r=k===0?7:k===1?11:15;for(let w=0;w<(k===1?2:1);w++)ring(cx,cy-2,r-w*4,w?c2:c1,18+w*4);if(k>0)P(cx-1,cy-12,c2,3,2)}break;
   case'web':if(k>=1){const o=front(k===1?2:6),L=k===1?6:9;for(let i=-2;i<=2;i++){const a=(dir==='side'?0:dir==='front'?1.57:-1.57)+i*.35;for(let s=1;s<=L;s++)if(s%2||k===1)P(o.x+Math.cos(a)*s-(dir==='side'?4:0),o.y+Math.sin(a)*s,c1)}ring(o.x-(dir==='side'?4:0)+Math.cos(dir==='side'?0:dir==='front'?1.57:-1.57)*L*.6,o.y+(dir==='side'?0:A.fy*L*.6),L*.4,c1,10,0,6.28)}else P(16,24,c2)}}
 /* K.O. : chaque famille s'écroule à sa façon ; les autres créatures tombent sur le côté */
 function koDraw(g,d,o,z){const p=Math.min(1,o.ko.p),an=animPick(o,0,0,0),u=1.25*z,G0=13.5*z,side=an.flip?-1:1,fam=MFAM[d.id],spec=((FSTY[fam]||[])[3]||'tombe').split(':'),ko=spec[0],k1=spec[1],k2=spec[2];
@@ -93,5 +97,6 @@ function koDraw(g,d,o,z){const p=Math.min(1,o.ko.p),an=animPick(o,0,0,0),u=1.25*
    /* tombe sur le côté */
    g.save();g.translate(0,G0);if(an.dir==='side'){const t=Math.min(1,q/.25);g.rotate(-.4*t);g.scale(1+.08*t,1-.3*t)}else g.rotate(side*Math.PI/2*Math.min(1,q/.22));g.translate(0,-G0);dr(fr('still',0));g.restore();
    if(k2==='gland'){const t=Math.min(1,q*1.5);R(side*(4+t*14),-10+t*t*22,3,2,k1,A0);R(side*(4+t*14),-11+t*t*22,3,1,'#4e2c12',A0)}
+   else if(k1==='etoiles'){for(let i=0;i<3;i++){const a=q*9+i*2.09;R(Math.cos(a)*7-side*6,-18+Math.sin(a)*2.5,2,2,'#ffd84a',A0)}}
    else if(k1)for(let i=0;i<5;i++){const t=Math.min(1,q*1.2);R(-8+i*4+Math.sin(t*5+i)*2,-16+t*26+(i%2)*3,2,1,i%2?k1:k2,A0*(1-q))}}
  g.globalAlpha=A0}
