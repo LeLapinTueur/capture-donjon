@@ -101,3 +101,11 @@ function koDraw(g,d,o,z){const p=Math.min(1,o.ko.p),an=animPick(o,0,0,0),u=1.25*
    else if(k1==='etoiles'){for(let i=0;i<3;i++){const a=q*9+i*2.09;R(Math.cos(a)*7-side*6,-18+Math.sin(a)*2.5,2,2,'#ffd84a',A0)}}
    else if(k1)for(let i=0;i<5;i++){const t=Math.min(1,q*1.2);R(-8+i*4+Math.sin(t*5+i)*2,-16+t*26+(i%2)*3,2,1,i%2?k1:k2,A0*(1-q))}}
  g.globalAlpha=A0}
+/* ================= aura des légendaires : anneau de runes dorées qui tourne, halo et étincelles qui montent ================= */
+function legendAura(g,z,cor){const t=performance.now()/1000,R=27*z,cy=-4*z,gold=cor?'200,90,255':'255,216,74';g.save();
+ const hg=g.createRadialGradient(0,cy,R*.2,0,cy,R*1.25);hg.addColorStop(0,`rgba(${gold},.22)`);hg.addColorStop(1,`rgba(${gold},0)`);g.fillStyle=hg;g.beginPath();g.arc(0,cy,R*1.25,0,7);g.fill();
+ g.strokeStyle=`rgba(${gold},${.35+.15*Math.sin(t*2)})`;g.lineWidth=1.2;g.beginPath();g.ellipse(0,cy,R,R*.92,0,0,7);g.stroke();
+ for(let i=0;i<12;i++){const a=t*.35+i*Math.PI/6,x=Math.cos(a)*R,y=cy+Math.sin(a)*R*.92;g.fillStyle=`rgba(${gold},.9)`;g.save();g.translate(x,y);g.rotate(a);
+  if(i%3===0){g.fillRect(-1.6,-1.6,3.2,3.2)}else{g.fillRect(-1.6,-.5,3.2,1);g.fillRect(-.5,-1.6,1,3.2)}g.restore()}
+ for(let i=0;i<6;i++){const ph=(t*.45+i/6)%1,x=Math.sin(i*2.3+t*.7)*R*.7,y=14*z-ph*R*1.8;g.globalAlpha=Math.sin(ph*Math.PI)*.9;g.fillStyle=i%2?'#fff4b0':`rgb(${gold})`;g.fillRect(x-1,y-1,2,2)}
+ g.restore()}
