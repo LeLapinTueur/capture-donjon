@@ -35,32 +35,6 @@ function hudTeam(t){for(let i=0;i<4;i++){const m=G.team[i],x=8+i*81,y=6,w=75,h=7
 /* noms des couches (le décor suit biomeOf) */
 const COUCHES=['La Gueule de la Grotte','Les Galeries Suintantes','Le Bois Englouti','Les Racines Mortes','L\'Avant-poste Croquette','La Veine de Cristal','Les Échos Gelés','La Forge Noire','La Grande Porte'];
 const coucheNom=f=>COUCHES[Math.max(1,Math.min(9,f||1))-1];
-/* icône d'une capacité : un pictogramme par genre (et par effet pour les renforts) */
-function abIcon(A,x,y,s,col){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';const p=A.p||{};
- const L=(...q)=>{ctx.beginPath();ctx.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)ctx.lineTo(q[i],q[i+1]);ctx.stroke()},O=(a,b,r,f)=>{ctx.beginPath();ctx.arc(a,b,r,0,7);f?ctx.fill():ctx.stroke()};
- switch(A.k){
- case'dash':L(-9,-8,-1,0,-9,8);L(0,-8,8,0,0,8);if(p.ghost){ctx.globalAlpha=.5;L(-10,11,10,11)}break;
- case'beam':O(-8,0,4,1);ctx.lineWidth=5;L(-4,0,11,0);ctx.lineWidth=1.6;L(-8,-8,-8,-6);L(-8,6,-8,8);L(-14,0,-13,0);break;
- case'nova':O(0,0,3,1);ctx.lineWidth=2;O(0,0,7.5);ctx.globalAlpha=.6;O(0,0,11.5);break;
- case'stream':L(-10,0,10,-8);L(-10,0,11,0);L(-10,0,10,8);O(-10,0,2.6,1);break;
- case'proj':if(p.dirs){for(const a of[.785,2.356,3.927,5.498]){ctx.save();ctx.rotate(a);L(3,0,10,0);L(7,-3,10,0,7,3);ctx.restore()}}
-  else if(p.home){O(-7,6,3,1);O(1,-1,3,1);O(8,-8,3,1);ctx.lineWidth=1.4;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(-11,10);ctx.quadraticCurveTo(-3,9,1,-1);ctx.quadraticCurveTo(4,-6,8,-8);ctx.stroke()}
-  else if((p.n||1)>1){for(const a of[-.45,0,.45]){ctx.save();ctx.rotate(a);O(8,0,2.8,1);ctx.lineWidth=1.4;ctx.globalAlpha=.55;L(-8,0,4,0);ctx.restore()}}
-  else{O(3,0,6,1);ctx.lineWidth=1.6;ctx.globalAlpha=.6;L(-11,-4,-5,-2);L(-12,1,-5,1);L(-10,5,-5,4)}break;
- case'orbit':ctx.lineWidth=1.4;ctx.globalAlpha=.55;O(0,0,9);ctx.globalAlpha=1;O(0,0,3,1);O(9,0,3.4,1);O(-9,0,3.4,1);break;
- case'strike':ctx.beginPath();ctx.moveTo(2,-12);ctx.lineTo(-6,1);ctx.lineTo(0,1);ctx.lineTo(-3,12);ctx.lineTo(7,-3);ctx.lineTo(1,-3);ctx.closePath();ctx.fill();break;
- case'blast':for(const[a,b,r]of[[-5,-8,3.6],[4,-6,3],[0,-1,3.4]]){ctx.beginPath();ctx.moveTo(a-r,b);ctx.lineTo(a-r*.3,b-r);ctx.lineTo(a+r,b-r*.4);ctx.lineTo(a+r*.6,b+r);ctx.lineTo(a-r*.7,b+r*.8);ctx.closePath();ctx.fill()}ctx.lineWidth=1.8;L(-11,9,11,9);L(-8,5,-11,2);L(8,5,11,2);break;
- case'zone':ctx.lineWidth=2;ctx.setLineDash([3.5,3]);O(0,0,10);ctx.setLineDash([]);ctx.beginPath();ctx.arc(0,0,5,0,4.4);ctx.stroke();O(0,0,1.8,1);break;
- case'blink':ctx.lineWidth=1.8;ctx.setLineDash([1,4]);L(-11,8,-2,-1);ctx.setLineDash([]);ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2.4:7.5;ctx.lineTo(5+Math.cos(a)*r,-4+Math.sin(a)*r)}ctx.closePath();ctx.fill();break;
- case'buff':
-  if(p.heal){ctx.fillRect(-3,-10,6,20);ctx.fillRect(-10,-3,20,6)}
-  else if(p.shield){ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(9,-7);ctx.quadraticCurveTo(9,5,0,11);ctx.quadraticCurveTo(-9,5,-9,-7);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1.5;L(0,-7,0,7)}
-  else if(p.dmg){ctx.lineWidth=3;L(-8,8,6,-6);ctx.lineWidth=2.2;L(-10,2,-2,10);L(5,-9,9,-5);ctx.lineWidth=1.6;L(10,-10,12,-12)}
-  else if(p.rate){for(const o of[-6,0,6]){L(o-2,4,o+3,-1);L(o,-3,o+3,-1,o+1,2)}ctx.lineWidth=1.6;L(-10,9,10,9)}
-  else if(p.spd){ctx.beginPath();ctx.moveTo(-10,6);ctx.quadraticCurveTo(-2,-12,11,-8);ctx.quadraticCurveTo(4,-4,6,1);ctx.quadraticCurveTo(0,-1,-2,4);ctx.closePath();ctx.fill();ctx.lineWidth=1.5;L(-12,10,-4,10);L(-10,13,0,13)}
-  else{O(0,0,4,1);for(let i=0;i<8;i++){const a=i*Math.PI/4;L(Math.cos(a)*7,Math.sin(a)*7,Math.cos(a)*10,Math.sin(a)*10)}}break;
- default:O(0,0,5,1)}
- ctx.restore()}
 /* capacités A / E : deux médaillons ronds qui se remplissent pendant la recharge */
 function hudAbilities(t){const m=act(),cx0=551,cy=38,R0=29;
  /* dalle sculptée qui relie les deux médaillons */
@@ -77,12 +51,13 @@ function hudAbilities(t){const m=act(),cx0=551,cy=38,R0=29;
   ctx.fillStyle='#07050b';ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();
   /* puits intérieur : rempli de la couleur du type à mesure qu'il se recharge */
   ctx.save();ctx.beginPath();ctx.arc(x,y,R0-2,0,7);ctx.clip();ctx.fillStyle='#120d1a';ctx.fillRect(x-R0,y-R0,R0*2,R0*2);
-  if(A&&fr>0){const top=y+R0-2-(2*R0-4)*fr,wv=ready?0:2.2;const lg=ctx.createLinearGradient(0,y-R0,0,y+R0);lg.addColorStop(0,tc);lg.addColorStop(1,shade(tc,-.45));ctx.fillStyle=lg;ctx.globalAlpha=ready?1:.62;ctx.beginPath();ctx.moveTo(x-R0,y+R0);for(let i=0;i<=24;i++){const xx=x-R0+i*(2*R0)/24;ctx.lineTo(xx,top+Math.sin(i*.7+t*4)*wv)}ctx.lineTo(x+R0,y+R0);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  if(A&&ready){const rg2=ctx.createRadialGradient(x,y-4,2,x,y,R0);rg2.addColorStop(0,tc+'66');rg2.addColorStop(1,tc+'10');ctx.fillStyle=rg2;ctx.fillRect(x-R0,y-R0,R0*2,R0*2)}
+  if(A&&fr>0&&!ready){const top=y+R0-2-(2*R0-4)*fr,wv=ready?0:2.2;const lg=ctx.createLinearGradient(0,y-R0,0,y+R0);lg.addColorStop(0,tc);lg.addColorStop(1,shade(tc,-.45));ctx.fillStyle=lg;ctx.globalAlpha=ready?1:.62;ctx.beginPath();ctx.moveTo(x-R0,y+R0);for(let i=0;i<=24;i++){const xx=x-R0+i*(2*R0)/24;ctx.lineTo(xx,top+Math.sin(i*.7+t*4)*wv)}ctx.lineTo(x+R0,y+R0);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
    if(!ready){ctx.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<3;i++){const bx=x-10+i*10,by=y+R0-4-((t*16+i*9)%((2*R0-4)*fr+1));if(by>top+3)ctx.fillRect(bx,by,1.6,1.6)}}}
   /* reflet de verre */
   const hl=ctx.createLinearGradient(x,y-R0,x,y);hl.addColorStop(0,'rgba(255,255,255,.18)');hl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=hl;ctx.beginPath();ctx.ellipse(x,y-R0*.45,R0*.72,R0*.42,0,0,7);ctx.fill();ctx.restore();
   /* pictogramme */
-  if(A){ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=4;abIcon(A,x,y-1,1.15,ready?'#ffffff':'rgba(225,215,240,.6)');ctx.shadowBlur=0}
+  if(A)abIcon(A,x,y-1,50,!ready);
   else{ctx.fillStyle='#4a3d62';ctx.font=F(16,700);ctx.textAlign='center';ctx.fillText('—',x,y+5)}
   ctx.strokeStyle=ready?'#f2c14e':'rgba(0,0,0,.6)';ctx.lineWidth=ready?1.6:1;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.stroke();
   /* touche */
