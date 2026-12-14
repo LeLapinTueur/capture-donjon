@@ -69,15 +69,17 @@ function drawAmbParts(t){for(const p of AMB.parts){const a=Math.min(1,p.l/1.5)*M
   else{ctx.fillStyle=`rgba(180,170,170,${.3*a})`;ctx.fillRect(p.x,p.y,2,2)}}}
 /* ---------- éclairage : couche d'ombre percée par les lumières ---------- */
 const LQ=4,lightCv=document.createElement('canvas');lightCv.width=W/LQ;lightCv.height=(H-TOP)/LQ;const lg=lightCv.getContext('2d');
-function eyesInDark(t,dk){if(dk<.55)return;const R=mulberry(((G.floor||1)*911+(G.cur||'').length*31)|0);
+function eyesInDark(t,dk){if(dk<.4)return;const R=mulberry(((G.floor||1)*911+(G.cur||'').length*31)|0);
  for(let i=0;i<3;i++){const side=Math.floor(R()*4),u=R(),per=5+R()*6,ph=R()*per,on=((t+ph)%per)<1.6;if(!on)continue;
-  let x=side<2?IX0+40+u*(IX1-IX0-80):(side===2?IX0+14:IX1-14),y=side<2?(side?IY1-12:IY0+14):IY0+40+u*(IY1-IY0-80);if(Math.hypot(x-P.x,y-P.y)<170)continue;
+  let x=side<2?IX0+40+u*(IX1-IX0-80):(side===2?IX0-WT*.5:IX1+WT*.5),y=side<2?(side?IY1+WT*.5:IY0-WT*.5):IY0+40+u*(IY1-IY0-80);if(Math.abs(x-CX)<70&&side<2||Math.abs(y-CY)<70&&side>=2)continue;
   const bl=((t+ph)%per)>.8&&((t+ph)%per)<.92;ctx.fillStyle=`rgba(255,${60+dk*20|0},60,${.75*dk})`;if(!bl){ctx.fillRect(x-6,y,3,2);ctx.fillRect(x+3,y,3,2)}}}
-function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),dark=r.type==='shop'?Math.min(.25,.12+dk*.2):.05+dk*.57;if(dark<.02)return;
+function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),shop=r.type==='shop',dark=shop?.1+dk*.1:.12+dk*.6,din=shop?.02:.02+dk*.16;
  const w=lightCv.width,h=lightCv.height,L=(x,y,rad,str=1)=>{const X=x/LQ,Y=(y-TOP)/LQ,RR=rad/LQ,gr=lg.createRadialGradient(X,Y,0,X,Y,RR);gr.addColorStop(0,`rgba(0,0,0,${str})`);gr.addColorStop(.55,`rgba(0,0,0,${str*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');lg.fillStyle=gr;lg.beginPath();lg.arc(X,Y,RR,0,7);lg.fill()};
  lg.globalCompositeOperation='source-over';lg.clearRect(0,0,w,h);const tint=b==='volcan'?'14,4,2':b==='mousse'?'2,8,6':b==='cristal'?'2,4,14':b==='base'?'10,4,6':'6,3,10';lg.fillStyle=`rgba(${tint},${dark})`;lg.fillRect(0,0,w,h);
+ /* l'aire de jeu reste claire : on y remplace le noir par un voile léger, avec un fondu vers les murs */
+ {const x0=IX0/LQ,y0=(IY0-TOP)/LQ,x1=IX1/LQ,y1=(IY1-TOP)/LQ,m=26/LQ;lg.globalCompositeOperation='destination-out';for(let i=0;i<6;i++){const k=i/6;lg.fillStyle=`rgba(0,0,0,${(1-din/dark)*(1/6)})`;lg.fillRect(x0-m+m*k*2,y0-m+m*k*2,(x1-x0)+2*m-4*m*k,(y1-y0)+2*m-4*m*k)}}
  lg.globalCompositeOperation='destination-out';
- L(P.x,P.y-6,230-dk*50,1);
+ L(P.x,P.y-6,230-dk*30,1);
  for(const[i,[x,y]]of torchSpots().entries()){const fl=.85+.15*Math.sin(t*11+i*3);L(x,y,(170-dk*40)*fl,f>=8&&i===1?(Math.sin(t*23)>.3?.9:.1):.9)}
  if(r.wild&&!r.cap)L(r.wild.x,r.wild.y,90,.6);
  for(const s of G.pb||[])L(s.x,s.y,44,.45);
@@ -93,8 +95,14 @@ function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),dark=r.t
  if(b==='volcan'){const gr=ctx.createLinearGradient(0,IY1,0,IY1-200);gr.addColorStop(0,`rgba(255,80,20,${.12+.04*Math.sin(t*1.3)})`);gr.addColorStop(1,'rgba(255,80,20,0)');ctx.fillStyle=gr;ctx.fillRect(IX0,IY1-200,IX1-IX0,200)}
  if(b==='base'&&f>=9){ctx.fillStyle=`rgba(255,30,30,${.04+.04*Math.sin(t*2)})`;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0)}
  ctx.globalCompositeOperation='source-over';
- /* vignette qui se resserre avec la profondeur */
- const vg=ctx.createRadialGradient(CX,CY,180-dk*40,CX,CY,560);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.25+dk*.45})`);ctx.fillStyle=vg;ctx.fillRect(0,TOP,W,H-TOP);
+ /* étalonnage inquiétant : en profondeur, couleurs plus ternes et plus froides, sans assombrir */
+ if(dk>0&&!shop){ctx.save();ctx.beginPath();ctx.rect(IX0,IY0,IX1-IX0,IY1-IY0);ctx.clip();ctx.globalCompositeOperation='saturation';ctx.fillStyle=`rgba(128,128,128,${dk*.42})`;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);
+  ctx.globalCompositeOperation='soft-light';ctx.fillStyle=b==='volcan'?`rgba(120,20,20,${dk*.5})`:b==='base'?`rgba(110,20,30,${dk*.45})`:`rgba(40,70,90,${dk*.55})`;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);
+  /* brume qui rampe au sol */
+  ctx.globalCompositeOperation='source-over';for(let i=0;i<5;i++){const y=IY0+60+i*90+Math.sin(t*.3+i)*20,x=IX0+((t*(12+i*3)+i*170)%(IX1-IX0+400))-200,gr=ctx.createRadialGradient(x,y,10,x,y,190);const mc=b==='volcan'?'90,60,60':b==='mousse'?'120,160,130':b==='base'?'90,50,55':'150,150,175';gr.addColorStop(0,`rgba(${mc},${b==='base'?.05:.06+dk*.07})`);gr.addColorStop(1,`rgba(${mc},0)`);ctx.fillStyle=gr;ctx.fillRect(x-200,y-80,400,160)}
+  ctx.restore()}
+ /* vignette : surtout sur le pourtour du donjon */
+ const vg=ctx.createRadialGradient(CX,CY,330,CX,CY,600);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.3+dk*.45})`);ctx.fillStyle=vg;ctx.fillRect(0,TOP,W,H-TOP);
  eyesInDark(t,dk);ctx.restore()}
 let ambT=performance.now();
 function drawAmbiance(r,t){const now=performance.now(),dt=Math.min(.05,(now-ambT)/1000);ambT=now;ambParts(dt);drawAmbParts(t);drawLighting(r,t)}
