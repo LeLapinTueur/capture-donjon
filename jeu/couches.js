@@ -19,6 +19,8 @@ function genFloor(){
   if(placed===want.length&&keep){best=null;break}
   if(!best||placed>best.placed)best={rooms:JSON.parse(JSON.stringify(rooms)),placed}}
  if(best){rooms=best.rooms}
+ /* grandes salles à la Isaac : de temps en temps une salle de combat plus large, plus haute, ou les deux (au plus 2 par couche) */
+ {const cs=Object.values(rooms).filter(r=>r.type==='combat'&&Math.abs(r.gx)+Math.abs(r.gy)>1).sort(()=>Math.random()-.5);let nbig=0;for(const r of cs){if(nbig>=2)break;if(Math.random()<.24){r.sz=pick(['wide','wide','tall','tall','big']);nbig++}}}
  for(const r of Object.values(rooms)){r.cleared=!['combat','capture','boss','prison'].includes(r.type);if(r.type==='arene'){const l=breList().sort(()=>Math.random()-.5);r.arIds=l.slice(0,3)}if(r.type==='prison'){r.wid=pickSpecies();r.wsh=rollShiny()}if(r.type==='autel')r.eggId=eggSpecies();if(r.type==='capture'){r.wid=G.floor===1?firstCatch():pickSpecies();r.wsh=rollShiny()}if(r.type==='boss'){r.bk=bossOfFloor(G.floor);r.capRand=Math.random();r.guardIds=Array.from({length:5},()=>themedSpecies(BOSSES[r.bk].gt))}}
  for(const r of Object.values(rooms)){if((r.type==='tresor'&&G.floor>=2)||r.type==='pension'||r.type==='autel')r.locked=true}{const cs=Object.values(rooms).filter(r=>r.type==='combat');if(cs.length)pick(cs).keyDrop=true}
  placeSecret(rooms,K);
@@ -26,9 +28,9 @@ function genFloor(){
 }
 function enter(k,d){G.enterT=performance.now();
  if(G.cur&&G.rooms[G.cur]&&G.ice)for(const c of G.ice)if(G.rooms[G.cur].grid[c.i]===1)G.rooms[G.cur].grid[c.i]=0;
- G.cur=k;const r=R();G.pb=[];G.eb=[];G.proj=[];G.haz=[];G.rings=[];G.lobs=[];G.ice=[];G.roomShieldUsed=false;G.roomKills=0;G.strikes=[];G.streams=[];G.orbs=[];G.azones=[];G.blasts=[];G.beams=[];G.fxr=[];G.bolts=[];G.arcs=[];P.dash=null;P.trail=[];
+ G.cur=k;const r=R();setGeo(r);G.pb=[];G.eb=[];G.proj=[];G.haz=[];G.rings=[];G.lobs=[];G.ice=[];G.roomShieldUsed=false;G.roomKills=0;G.strikes=[];G.streams=[];G.orbs=[];G.azones=[];G.blasts=[];G.beams=[];G.fxr=[];G.bolts=[];G.arcs=[];P.dash=null;P.trail=[];
  if(!d){P.x=CX;P.y=CY+70}else{const[dx,dy]=d;if(dx===1){P.x=IX0+P.r+6;P.y=CY}if(dx===-1){P.x=IX1-P.r-6;P.y=CY}if(dy===1){P.x=CX;P.y=IY0+P.r+6}if(dy===-1){P.x=CX;P.y=IY1-P.r-6}}
- G.team.forEach(m=>{m.fx=P.x;m.fy=P.y});const first=!r.visited;r.visited=true;if(!r.init)initRoom(r);
+ updCam(true);G.team.forEach(m=>{m.fx=P.x;m.fy=P.y});const first=!r.visited;r.visited=true;if(!r.init)initRoom(r);
  if(first&&r.type==='start'){msg(G.floor===1?'Couche 1 : la Team Croquette a corrompu les créatures de la grotte':`Couche ${G.floor} · ${BIO().n}`);if(G.rumor)msg(G.rumor==='prison'?'Des cris résonnent : la Team Croquette retient une créature prisonnière…':'Une créature saine se cache dans cette couche…');msg('Un membre de la Team Croquette garde l\'escalier de cette couche')}
  if(r.cleared||(r.type==='capture'&&r.wild))saveRun();
  if(r.fled){r.fled=0;msg('La créature sauvage s\'est enfuie pendant ton absence…')}
@@ -70,7 +72,7 @@ function initRoom(r){
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : marche sur un objet pour l\'acheter')}
  if(r.type==='combat'){
-  const n=Math.min(3+G.floor+ri(0,1),8);let nests=0;
+  const n=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?1.8:r.sz?1.4:1)),r.sz?13:8);let nests=0;
   for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();
    if(G.floor>=2&&q<.12)r.enemies.push(mkEnemy('turret',x,y,L.l,L.elite));else if(G.floor>=3&&q<.2&&!nests++)r.enemies.push(mkEnemy('nest',x,y,L.l,L.elite));else{const id=enemySpecies(),dd=sp(id);r.enemies.push(mkMonEnemy(id,x+rnd(-8,8),y+rnd(-8,8),L.l,L.elite));if(dd.type==='insecte'&&dd.stage===1)for(let k=0;k<2;k++){const[sx,sy]=snapWalk(r,x+rnd(-40,40),y+rnd(-40,40));r.enemies.push(mkMonEnemy(id,sx,sy,Math.max(1,L.l-1)))}}}}
  rollChampions(r);

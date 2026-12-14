@@ -18,8 +18,8 @@ function frameTag(x,y,txt,acc){ctx.save();ctx.font=F(12,700);const w=ctx.measure
 
 /* ---------- murs en pierres taillées (cache par décor) ---------- */
 const wallCache=new Map();
-function wallLayer(BI){const key=BI.n;let c=wallCache.get(key);if(c)return c;
- const S=.5;c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);
+function wallLayer(BI){const key=BI.n+':'+COLS+'x'+ROWS;let c=wallCache.get(key);if(c)return c;
+ const S=.5;c=document.createElement('canvas');c.width=worldW()*S;c.height=worldH()*S;const g=c.getContext('2d');g.scale(S,S);
  const R=mulberry(key.length*7919+key.charCodeAt(0)*131),X0=IX0-WT,Y0=IY0-WT,X1=IX1+WT,Y1=IY1+WT,base=BI.wall,RK=BI.rock;
  g.fillStyle=shadeC(base,-.5);g.fillRect(X0,Y0,X1-X0,Y1-Y0);
  const inInner=(x,y,w,h)=>x+w>IX0+2&&x<IX1-2&&y+h>IY0+2&&y<IY1-2;
@@ -35,7 +35,7 @@ function wallLayer(BI){const key=BI.n;let c=wallCache.get(key);if(c)return c;
  const vg=g.createRadialGradient(CX,(Y0+Y1)/2,Math.min(IX1-IX0,IY1-IY0)*.45,CX,(Y0+Y1)/2,(X1-X0)*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(X0,Y0,X1-X0,Y1-Y0);
  wallCache.set(key,c);return c}
 function rr2(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function drawStoneWalls(BI){const c=wallLayer(BI);ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(c,0,0,W,H);ctx.restore()}
+function drawStoneWalls(BI){const c=wallLayer(BI);ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(c,0,0,worldW(),worldH());ctx.restore()}
 /* ombre des murs sur le sol */
 function drawFloorShade(){ctx.save();let g=ctx.createLinearGradient(0,IY0,0,IY0+34);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(IX0,IY0,IX1-IX0,34);
  g=ctx.createLinearGradient(IX0,0,IX0+20,0);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(IX0,IY0,20,IY1-IY0);

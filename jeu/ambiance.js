@@ -6,12 +6,12 @@
    - couches profondes : noir épais, seule la lueur autour de ta créature, braises, yeux qui s'allument dans les coins.
    Le sol est un dallage de roche en pixel art (cellules irrégulières, fissures, cailloux, décor du biome),
    calculé une fois par salle. L'éclairage est une couche d'ombre percée par les sources de lumière. */
-const FLOORPX=2,FLW=(IX1-IX0)/FLOORPX,FLH=(IY1-IY0)/FLOORPX,floorCache=new Map();
+const FLOORPX=2,floorCache=new Map();
 const depthOf=()=>{const f=G.floor||1;return f>=9?1:Math.min(1,(f-1)/7)};
 const hexA=(h)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mixC=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 /* ---------- sol pixel art ---------- */
-function floorLayer(r){const key=G.floor+':'+r.gx+','+r.gy;let c=floorCache.get(key);if(c)return c;if(floorCache.size>40)floorCache.clear();
+function floorLayer(r){const FLW=(IX1-IX0)/FLOORPX,FLH=(IY1-IY0)/FLOORPX,key=G.floor+':'+r.gx+','+r.gy+':'+COLS+'x'+ROWS;let c=floorCache.get(key);if(c)return c;if(floorCache.size>40)floorCache.clear();
  const b=biomeOf(G.floor||1),BI=BIOMES[b],R=mulberry((r.gx*73856+r.gy*19349+(G.floor||1)*83492)|0),dk=depthOf();
  c=document.createElement('canvas');c.width=FLW;c.height=FLH;const g=c.getContext('2d'),im=g.createImageData(FLW,FLH),D=im.data;
  let base=hexA(BI.floor);base=mixC(base,[88,78,92],.35*(1-dk));if(b==='grotte'&&(G.floor||1)<=2)base=mixC(base,[96,84,80],.25);
@@ -69,12 +69,13 @@ function drawAmbParts(t){for(const p of AMB.parts){const a=Math.min(1,p.l/1.5)*M
   else{ctx.fillStyle=`rgba(180,170,170,${.3*a})`;ctx.fillRect(p.x,p.y,2,2)}}}
 /* ---------- éclairage : couche d'ombre percée par les lumières ---------- */
 const LQ=4,lightCv=document.createElement('canvas');lightCv.width=W/LQ;lightCv.height=(H-TOP)/LQ;const lg=lightCv.getContext('2d');
+function lightSize(){const w=Math.ceil(worldW()/LQ),h=Math.ceil((worldH()-TOP)/LQ);if(lightCv.width!==w||lightCv.height!==h){lightCv.width=w;lightCv.height=h}}
 function eyesInDark(t,dk){if(dk<.4)return;const R=mulberry(((G.floor||1)*911+(G.cur||'').length*31)|0);
  for(let i=0;i<3;i++){const side=Math.floor(R()*4),u=R(),per=5+R()*6,ph=R()*per,on=((t+ph)%per)<1.6;if(!on)continue;
   let x=side<2?IX0+40+u*(IX1-IX0-80):(side===2?IX0-WT*.5:IX1+WT*.5),y=side<2?(side?IY1+WT*.5:IY0-WT*.5):IY0+40+u*(IY1-IY0-80);if(Math.abs(x-CX)<70&&side<2||Math.abs(y-CY)<70&&side>=2)continue;
   const bl=((t+ph)%per)>.8&&((t+ph)%per)<.92;ctx.fillStyle=`rgba(255,${60+dk*20|0},60,${.75*dk})`;if(!bl){ctx.fillRect(x-6,y,3,2);ctx.fillRect(x+3,y,3,2)}}}
 function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),shop=r.type==='shop',dark=shop?.1+dk*.1:.12+dk*.6,din=shop?.02:.02+dk*.16;
- const w=lightCv.width,h=lightCv.height,L=(x,y,rad,str=1)=>{const X=x/LQ,Y=(y-TOP)/LQ,RR=rad/LQ,gr=lg.createRadialGradient(X,Y,0,X,Y,RR);gr.addColorStop(0,`rgba(0,0,0,${str})`);gr.addColorStop(.55,`rgba(0,0,0,${str*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');lg.fillStyle=gr;lg.beginPath();lg.arc(X,Y,RR,0,7);lg.fill()};
+ lightSize();const w=lightCv.width,h=lightCv.height,L=(x,y,rad,str=1)=>{const X=x/LQ,Y=(y-TOP)/LQ,RR=rad/LQ,gr=lg.createRadialGradient(X,Y,0,X,Y,RR);gr.addColorStop(0,`rgba(0,0,0,${str})`);gr.addColorStop(.55,`rgba(0,0,0,${str*.6})`);gr.addColorStop(1,'rgba(0,0,0,0)');lg.fillStyle=gr;lg.beginPath();lg.arc(X,Y,RR,0,7);lg.fill()};
  lg.globalCompositeOperation='source-over';lg.clearRect(0,0,w,h);const tint=b==='volcan'?'14,4,2':b==='mousse'?'2,8,6':b==='cristal'?'2,4,14':b==='base'?'10,4,6':'6,3,10';lg.fillStyle=`rgba(${tint},${dark})`;lg.fillRect(0,0,w,h);
  /* l'aire de jeu reste claire : on y remplace le noir par un voile léger, avec un fondu vers les murs */
  {const x0=IX0/LQ,y0=(IY0-TOP)/LQ,x1=IX1/LQ,y1=(IY1-TOP)/LQ,m=26/LQ;lg.globalCompositeOperation='destination-out';for(let i=0;i<6;i++){const k=i/6;lg.fillStyle=`rgba(0,0,0,${(1-din/dark)*(1/6)})`;lg.fillRect(x0-m+m*k*2,y0-m+m*k*2,(x1-x0)+2*m-4*m*k,(y1-y0)+2*m-4*m*k)}}
@@ -87,7 +88,7 @@ function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),shop=r.t
  if(f<=2&&b==='grotte'){for(let i=0;i<2;i++){const x=IX0+180+i*360;L(x+40,IY0+200,150,.8)}}
  for(const e of r.enemies||[])if(e.kind==='trainer')L(e.x,e.y,90,.5);
  lg.globalCompositeOperation='source-over';
- ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(lightCv,0,TOP,W,H-TOP);
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(lightCv,0,TOP,lightCv.width*LQ,lightCv.height*LQ);
  /* lumières colorées */
  ctx.globalCompositeOperation='lighter';
  for(const[i,[x,y]]of torchSpots().entries()){const fl=.8+.2*Math.sin(t*11+i*3),col=b==='base'?'255,60,40':'255,150,60',gr=ctx.createRadialGradient(x,y,4,x,y,140);gr.addColorStop(0,`rgba(${col},${.22*fl})`);gr.addColorStop(1,`rgba(${col},0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,140,0,7);ctx.fill()}
@@ -102,7 +103,7 @@ function drawLighting(r,t){const dk=depthOf(),f=G.floor||1,b=biomeOf(f),shop=r.t
   ctx.globalCompositeOperation='source-over';for(let i=0;i<5;i++){const y=IY0+60+i*90+Math.sin(t*.3+i)*20,x=IX0+((t*(12+i*3)+i*170)%(IX1-IX0+400))-200,gr=ctx.createRadialGradient(x,y,10,x,y,190);const mc=b==='volcan'?'90,60,60':b==='mousse'?'120,160,130':b==='base'?'90,50,55':'150,150,175';gr.addColorStop(0,`rgba(${mc},${b==='base'?.05:.06+dk*.07})`);gr.addColorStop(1,`rgba(${mc},0)`);ctx.fillStyle=gr;ctx.fillRect(x-200,y-80,400,160)}
   ctx.restore()}
  /* vignette : surtout sur le pourtour du donjon */
- const vg=ctx.createRadialGradient(CX,CY,330,CX,CY,600);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.3+dk*.45})`);ctx.fillStyle=vg;ctx.fillRect(0,TOP,W,H-TOP);
+ const vx=CAM.x+W/2,vy=CAM.y+SCY,vg=ctx.createRadialGradient(vx,vy,330,vx,vy,600);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.3+dk*.45})`);ctx.fillStyle=vg;ctx.fillRect(CAM.x,CAM.y+TOP,W,H-TOP);
  eyesInDark(t,dk);ctx.restore()}
 let ambT=performance.now();
 function drawAmbiance(r,t){const now=performance.now(),dt=Math.min(.05,(now-ambT)/1000);ambT=now;ambParts(dt);drawAmbParts(t);drawLighting(r,t)}

@@ -9,7 +9,7 @@ const stLocked=i=>i>=3&&isLockedU('starter',STARTERS[i]);
 function tMove(dir){let i=tSel;i=(i+dir+STARTERS.length)%STARTERS.length;tSel=i;tSlide={d:dir,at:performance.now()};try{localStorage.setItem('cd.tsel',i)}catch(e){}uiSnd('move')}
 function tStart(i=tSel){if(stLocked(i)){uiSnd('back');return}newGame(STARTERS[i])}
 /* zones cliquables */
-const TPANEL={x:64,y:110,w:832,h:368},TARR=[{x:72,y:262,w:46,h:64},{x:842,y:262,w:46,h:64}],TGO={x:190,y:404,w:190,h:44},TDOT=i=>({x:CX-(STARTERS.length*26)/2+i*26,y:484,w:22,h:22});
+const TPANEL={x:64,y:110,w:832,h:368},TARR=[{x:72,y:262,w:46,h:64},{x:842,y:262,w:46,h:64}],TGO={x:190,y:404,w:190,h:44},TDOT=i=>({x:SCX-(STARTERS.length*26)/2+i*26,y:484,w:22,h:22});
 /* échelle des barres : la meilleure valeur parmi les starters remplit ~90 % */
 const TSTATS=[['PV','#ff6b7a',s=>s.hp,v=>`${v}`],['Force','#ff6b5a',s=>s.dmg,v=>v.toFixed(2)],['Cadence','#f2c14e',s=>1/s.rate,v=>`${v.toFixed(1)} /s`],['Vitesse','#7dff8a',s=>s.spd,v=>`${Math.round(v)}`],['Vitesse des tirs','#9be7ff',s=>s.ss,v=>`${Math.round(v)}`],['Portée','#b98cff',s=>s.ss*s.range,v=>`${Math.round(v)}`]];
 let TMAX=null;const tMax=()=>TMAX||(TMAX=TSTATS.map(([,,f])=>Math.max(...STARTERS.map(id=>f(sp(id).st)))/.9));
@@ -54,7 +54,7 @@ function drawTitle(){for(const id of[1,4,7])markSeen(id);const now=performance.n
  /* points de navigation */
  STARTERS.forEach((sid,i)=>{const b=TDOT(i),on=i===tSel,l=stLocked(i),hv=inR(mouse,b),cx=b.x+b.w/2,cy=b.y+b.h/2;if(on){drawBall(cx,cy+Math.sin(now/220)*1.5,8,'basic',Math.sin(now/300)*.4);return}ctx.fillStyle=l?'#2a2138':hv?'#8a7da0':'#4a3d62';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
   if(l&&!on){ctx.fillStyle='#5a4d70';ctx.font=F(8,700);ctx.textAlign='center';ctx.fillText('🔒',cx,cy+3)}});
- ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText(`${tSel+1} / ${STARTERS.length}`,CX,522);
+ ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText(`${tSel+1} / ${STARTERS.length}`,SCX,522);
  drawDiffPick();keyHints(628,[['← →','créature'],['↑ ↓','difficulté'],['Entrée','commencer'],['Échap','retour']])}
 function titleKey(e,n){const c=e.code;
  if(c==='ArrowLeft'||c==='KeyA'){tMove(-1);return}if(c==='ArrowRight'||c==='KeyD'){tMove(1);return}

@@ -3,7 +3,7 @@
    Breloque : on la fait glisser sur une créature (ou clic puis clic sur la créature).
    CT et vitamine : on la sélectionne puis on choisit la créature (clic, glisser, ou Entrée). */
 const INV_Y0=64,INV_CH=150,INV_CELL=52,INV_GAP=6;
-function invCards(){const n=G.team.length||1,gap=14,w=Math.min(420,(W-80-(n-1)*gap)/n),x0=CX-(n*w+(n-1)*gap)/2;return G.team.map((m,i)=>({x:x0+i*(w+gap),y:INV_Y0,w,h:INV_CH,i}))}
+function invCards(){const n=G.team.length||1,gap=14,w=Math.min(420,(W-80-(n-1)*gap)/n),x0=SCX-(n*w+(n-1)*gap)/2;return G.team.map((m,i)=>({x:x0+i*(w+gap),y:INV_Y0,w,h:INV_CH,i}))}
 const invHeld=c=>({x:c.x+c.w-62,y:c.y+28,w:48,h:48});
 const invPend=(c,k)=>({x:c.x+14+k*((c.w-34)/2+6),y:c.y+c.h-40,w:(c.w-34)/2,h:30});
 const INV_BAG={x:40,y:226,w:W-80,h:290},INV_INFO={x:40,y:524,w:W-80,h:84};

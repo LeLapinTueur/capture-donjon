@@ -22,8 +22,8 @@ let diffPick=(()=>{try{const v=localStorage.getItem('cd.diff');return DIFF[v]?v:
 const DF=()=>DIFF[(G&&G.diff)||'normal']||DIFF.normal;
 const capTime=()=>DF().timer;
 function setDiffPick(k){if(!DIFF[k])return;diffPick=k;try{localStorage.setItem('cd.diff',k)}catch(e){}}
-const DBTN=i=>({x:CX-330+i*226,y:550,w:208,h:46});
-function drawDiffPick(){ctx.textAlign='center';ctx.fillStyle='#d8cde8';ctx.font=F(13,700);ctx.fillText('DIFFICULTÉ',CX,541);
+const DBTN=i=>({x:SCX-330+i*226,y:550,w:208,h:46});
+function drawDiffPick(){ctx.textAlign='center';ctx.fillStyle='#d8cde8';ctx.font=F(13,700);ctx.fillText('DIFFICULTÉ',SCX,541);
  DKEYS.forEach((k,i)=>{const b=DBTN(i),D=DIFF[k],on=diffPick===k,hv=inR(mouse,b);drawPlate(b.x,b.y+(on?-2:0),b.w,b.h,on,false,performance.now()/1000,10,500+i*31);if(hv&&!on){ctx.strokeStyle='rgba(242,193,78,.5)';ctx.lineWidth=1.5;rr(b.x+3,b.y+3,b.w-6,b.h-6,6);ctx.stroke()}ctx.textAlign='center';
   ctx.fillStyle=on?D.c:'#b3a6c6';ctx.font=F(16,700);ctx.fillText(D.n,b.x+b.w/2,b.y+20);ctx.fillStyle=on?'#d8cde8':'#6d6380';ctx.font=F(10.5);let s=D.d;while(ctx.measureText(s).width>b.w-14&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,b.x+b.w/2,b.y+37)})}
 

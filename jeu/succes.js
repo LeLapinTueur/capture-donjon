@@ -46,15 +46,15 @@ function achCapture(id,sh){achDex();if(sp(id).tier==='legend')ach('legend');if(s
 function achFloor(f){if(f>=2)ach('couche2');if(f>=5)ach('couche5');if(f>=8)ach('couche8')}
 /* bannière */
 function drawAchToast(){const q=ACH_Q[0];if(!q)return;const now=performance.now();if(!q.t0)q.t0=now;const t=(now-q.t0)/1000;if(t>4.2){ACH_Q.shift();return}
- const a=Math.min(1,t*4,(4.2-t)*3),w=440,h=62,x=CX-w/2,y=TOP+10-(1-Math.min(1,t*4))*30;ctx.save();ctx.globalAlpha=Math.max(0,a);frame(x,y,w,h,'#f2c14e',{r:12,lw:3,top:'#3a2a18',bot:'#1a120c'});
+ const a=Math.min(1,t*4,(4.2-t)*3),w=440,h=62,x=SCX-w/2,y=TOP+10-(1-Math.min(1,t*4))*30;ctx.save();ctx.globalAlpha=Math.max(0,a);frame(x,y,w,h,'#f2c14e',{r:12,lw:3,top:'#3a2a18',bot:'#1a120c'});
  ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(x+34,y+31,17,0,7);ctx.fill();ctx.fillStyle='#3a2a18';ctx.font=F(18,700);ctx.textAlign='center';ctx.fillText('★',x+34,y+38);
  ctx.textAlign='left';ctx.fillStyle='#f2c14e';ctx.font=F(12,700);ctx.fillText('SUCCÈS OBTENU',x+62,y+20);ctx.fillStyle='#fff';ctx.font=F(16,700);ctx.fillText(q.a.n,x+62,y+38);ctx.fillStyle='#d8cde8';ctx.font=F(12);let s='Débloqué · '+unlockName(q.a.u);while(ctx.measureText(s).width>w-80&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,x+62,y+54);ctx.restore()}
 /* écran des succès (menu d'accueil) */
 const ACR=i=>({x:40+(i%3)*298,y:118+Math.floor(i/3)*96,w:286,h:86});
 function drawAchScreen(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle='rgba(8,5,12,.8)';ctx.fillRect(0,0,W,H);const got=ACH.filter(a=>Store.ach[a.id]).length;
- ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(32,700);ctx.fillText(`Succès · ${got} / ${ACH.length}`,CX,62);ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,CX,88);
+ ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(32,700);ctx.fillText(`Succès · ${got} / ${ACH.length}`,SCX,62);ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,SCX,88);
  ACH.forEach((a,i)=>{const c=ACR(i),ok=!!Store.ach[a.id];frame(c.x,c.y,c.w,c.h,ok?'#f2c14e':'#4a3d60',{r:10,lw:2,noRivets:true,top:ok?'#2e2418':'#1d1628',bot:ok?'#17110c':'#120d1a'});
   ctx.fillStyle=ok?'#f2c14e':'#33284a';ctx.beginPath();ctx.arc(c.x+28,c.y+30,15,0,7);ctx.fill();ctx.fillStyle=ok?'#3a2a18':'#6d6380';ctx.font=F(16,700);ctx.textAlign='center';ctx.fillText(ok?'★':'?',c.x+28,c.y+36);
   ctx.textAlign='left';ctx.fillStyle=ok?'#fff':'#b3a6c6';ctx.font=F(14,700);ctx.fillText(a.n,c.x+52,c.y+26);ctx.fillStyle=ok?'#d8cde8':'#8a7da0';ctx.font=F(11.5);ctx.fillText(a.d,c.x+52,c.y+44);
   ctx.fillStyle=ok?'#7dff8a':'#6d6380';ctx.font=F(11,700);let s=(ok?'✓ ':'🔒 ')+unlockName(a.u);while(ctx.measureText(s).width>c.w-60&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,c.x+52,c.y+68)});
- ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.fillText('Échap ou clic : retour',CX,H-14)}
+ ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.fillText('Échap ou clic : retour',SCX,H-14)}

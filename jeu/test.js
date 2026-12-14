@@ -2,7 +2,7 @@
 /* ================= mode test (touche ² ou F9 en jeu) =================
    Pour essayer tout le contenu sans devoir tout réussir. Une partie où il a servi est marquée « MODE TEST » :
    ses captures ne s'inscrivent pas au bestiaire, pour garder la vraie collection propre. */
-const TST_W=780,TST_H=500,TST_X=CX-TST_W/2,TST_Y=TOP+(H-TOP-TST_H)/2;
+const TST_W=780,TST_H=500,TST_X=SCX-TST_W/2,TST_Y=TOP+(H-TOP-TST_H)/2;
 function tstMon(){return act()}
 function tstSay(t){G.tstMsg={t,t0:performance.now()}}
 const TST_ACTS=[
@@ -41,5 +41,5 @@ function drawTest(){ctx.fillStyle='rgba(5,3,10,.72)';ctx.fillRect(0,0,W,H);frame
  ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(`ALLER À LA COUCHE (actuelle : ${G.floor>=9?'finale':G.floor})`,TST_X+24,TST_Y+TST_H-96);
  for(const b of tstButtons()){const hv=inR(mouse,b),cur=b.fl&&b.fl===G.floor;ctx.fillStyle=hv?'#3a2c52':cur?'#2c2140':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=hv?'#ff9f68':cur?'#f2c14e':'#33284a';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();
   ctx.fillStyle=b.fl?(cur?'#f2c14e':'#fff'):'#e8dff5';ctx.font=b.fl?F(16,700):F(13,600);ctx.textAlign=b.fl?'center':'left';const lab=b.lab+(b.st?b.st():'');ctx.fillText(lab,b.fl?b.x+b.w/2:b.x+12,b.y+(b.fl?26:22))}
- if(G.tstMsg&&performance.now()-G.tstMsg.t0<2500){ctx.textAlign='center';ctx.fillStyle='#7dff8a';ctx.font=F(14,700);ctx.fillText(G.tstMsg.t,CX,TST_Y+TST_H-18)}}
+ if(G.tstMsg&&performance.now()-G.tstMsg.t0<2500){ctx.textAlign='center';ctx.fillStyle='#7dff8a';ctx.font=F(14,700);ctx.fillText(G.tstMsg.t,SCX,TST_Y+TST_H-18)}}
 function drawTestBadge(){if(!G.test)return;ctx.save();ctx.font=F(10,700);const t=G.god?'MODE TEST · INVINCIBLE':'MODE TEST',w=ctx.measureText(t).width+14;ctx.fillStyle='rgba(255,159,104,.9)';rr(IX0-WT+6,IY0-WT+6,w,16,5);ctx.fill();ctx.fillStyle='#1b1422';ctx.textAlign='left';ctx.fillText(t,IX0-WT+13,IY0-WT+17.5);ctx.restore()}

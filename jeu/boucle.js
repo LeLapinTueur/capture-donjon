@@ -16,7 +16,7 @@ const inR=(p,c)=>p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h;
 cv.addEventListener('mousemove',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;mouse.moved=true;if(G.mode==='menu'&&G.drag)invMove(p)});
 cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.focus();if(!['play','intro','cine','descend'].includes(G.mode))uiSnd('tap');
  if(G.mode==='intro'){introNext();return}
- if(G.mode==='pension'){if(G.pension&&p.x>CX-230&&p.x<CX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
+ if(G.mode==='pension'){if(G.pension&&p.x>SCX-230&&p.x<SCX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{const c=LI(i,G.mode);if(inR(p,c)&&!o.dis){if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a()}});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
  if(G.mode==='ach'){G={mode:'slotmenu',msel:4};return}
@@ -33,7 +33,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
   if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<4;i++)if(inR(p,UR(i)))spend(i)}return}
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}
  if(G.mode==='over'||G.mode==='win'){if(G.mode==='win'&&performance.now()-(G.endT||0)<1500)return;G={mode:'home',msel:0};return}
- if(e.button===2)throwBall(p.x-P.x,p.y-P.y);else if(e.button===0)mouse.down=true});
+ if(e.button===2)throwBall(p.x+CAM.x-P.x,p.y+CAM.y-P.y);else if(e.button===0)mouse.down=true});
 window.addEventListener('mouseup',e=>{mouse.down=false;if(G.mode==='menu'&&G.drag){const b=cv.getBoundingClientRect();invUp({x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height})}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.down=false});
