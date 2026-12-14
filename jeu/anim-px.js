@@ -109,3 +109,12 @@ function legendAura(g,z,cor){const t=performance.now()/1000,R=27*z,cy=-4*z,gold=
   if(i%3===0){g.fillRect(-1.6,-1.6,3.2,3.2)}else{g.fillRect(-1.6,-.5,3.2,1);g.fillRect(-.5,-1.6,1,3.2)}g.restore()}
  for(let i=0;i<6;i++){const ph=(t*.45+i/6)%1,x=Math.sin(i*2.3+t*.7)*R*.7,y=14*z-ph*R*1.8;g.globalAlpha=Math.sin(ph*Math.PI)*.9;g.fillStyle=i%2?'#fff4b0':`rgb(${gold})`;g.fillRect(x-1,y-1,2,2)}
  g.restore()}
+/* ================= chromatiques : de temps en temps, une petite étoile brille sur la créature ================= */
+function shinyTwinkle(g,d,x,y,s,o){const t=performance.now()/1000,per=2.4,ph=(d.id*.37)%per,cyc=Math.floor((t+ph)/per),u=((t+ph)%per)/.5;if(u>=1)return;
+ const z=((d.look&&d.look.size)||1)*s,h=n=>{const v=Math.sin((d.id*12.9898+cyc*78.233+n*37.7)*1)*43758.5453;return v-Math.floor(v)};
+ const px=x+(h(1)-.5)*28*z,py=y+(-6-h(2)*16)*z,k=Math.sin(u*Math.PI),r=(4+7*k)*Math.max(.7,s*.6);
+ g.save();g.globalCompositeOperation='lighter';g.globalAlpha=k;g.translate(px,py);g.rotate(u*.6);
+ const star=(R,w,c)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?R*w:R;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill()};
+ star(r,.22,'rgba(255,236,150,.85)');star(r*.55,.3,'#ffffff');
+ g.globalAlpha=k*.8;g.fillStyle='#fff6c8';const q=r*1.6;g.fillRect(q*.9-1,-q*.7-1,2,2);g.restore()}
+{const drawMonBase=drawMon;drawMon=function(g,d,x,y,s,o={}){drawMonBase(g,d,x,y,s,o);if(o&&o.sh&&!o.ko)shinyTwinkle(g,d,x,y,s,o)}}
