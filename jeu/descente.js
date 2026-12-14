@@ -46,17 +46,17 @@ function drawDescend(){const d=G.desc;if(!d)return;const t=d.t,ease=q=>q*q*(3-2*
  {const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05030a');g.addColorStop(1,bio?bio.wall:'#1a1206');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  ctx.strokeStyle=acc;ctx.lineCap='round';for(const s of d.streaks){ctx.globalAlpha=.08+.12*(s.v/1300);ctx.lineWidth=s.v>1000?2:1;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x,s.y+s.l);ctx.stroke()}ctx.globalAlpha=1;ctx.lineCap='butt';
  // parois du puits
- for(const sd of[-1,1]){const x=CX+sd*300;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(sd<0?0:x,0,sd<0?x:W-x,H);ctx.strokeStyle=acc+'55';ctx.lineWidth=2;ctx.beginPath();for(let y=-40;y<H+40;y+=40){const o=((y+t*900)%80+80)%80<40?6:-6;ctx.lineTo(x+sd*o,y+((t*900)%40))}ctx.stroke()}
+ for(const sd of[-1,1]){const x=SCX+sd*300;ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(sd<0?0:x,0,sd<0?x:W-x,H);ctx.strokeStyle=acc+'55';ctx.lineWidth=2;ctx.beginPath();for(let y=-40;y<H+40;y+=40){const o=((y+t*900)%80+80)%80<40?6:-6;ctx.lineTo(x+sd*o,y+((t*900)%40))}ctx.stroke()}
  ctx.globalAlpha=a;ctx.textAlign='center';
- ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends l\'escalier…',CX,190);
- ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(fin?'COUCHE FINALE':`COUCHE ${d.to}`,CX,250);
- ctx.fillStyle='#fff';ctx.font=F(40,700);ctx.fillText(fin?'La Grande Porte':coucheNom(d.to),CX,298);
- ctx.fillStyle='#b3a6c6';ctx.font=F(14);const nk=(G.keys||[]).length;ctx.fillText(fin?`${nk} clé${nk>1?'s':''} sur 8 · la Team Croquette t'attend derrière`:biomeOf(d.from)!==biomeOf(d.to)?'Un nouveau décor : les créatures du coin changent':'Le même décor, mais des créatures plus coriaces',CX,330);
+ ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends l\'escalier…',SCX,190);
+ ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(fin?'COUCHE FINALE':`COUCHE ${d.to}`,SCX,250);
+ ctx.fillStyle='#fff';ctx.font=F(40,700);ctx.fillText(fin?'La Grande Porte':coucheNom(d.to),SCX,298);
+ ctx.fillStyle='#b3a6c6';ctx.font=F(14);const nk=(G.keys||[]).length;ctx.fillText(fin?`${nk} clé${nk>1?'s':''} sur 8 · la Team Croquette t'attend derrière`:biomeOf(d.from)!==biomeOf(d.to)?'Un nouveau décor : les créatures du coin changent':'Le même décor, mais des créatures plus coriaces',SCX,330);
  // jauge de profondeur
- {const y0=400,x0=CX-200,w=400,cur=d.from+ease(Math.min(1,q*1.6))*(d.to-d.from);ctx.strokeStyle='#33284a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+w,y0);ctx.stroke();
+ {const y0=400,x0=SCX-200,w=400,cur=d.from+ease(Math.min(1,q*1.6))*(d.to-d.from);ctx.strokeStyle='#33284a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+w,y0);ctx.stroke();
   ctx.strokeStyle=acc;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+w*(cur-1)/(DESC_MAX-1),y0);ctx.stroke();
   for(let f=1;f<=DESC_MAX;f++){const x=x0+w*(f-1)/(DESC_MAX-1),done=f<=d.from,dest=f===d.to;ctx.fillStyle=dest?acc:done?'#8a7da0':'#1d1628';ctx.beginPath();ctx.arc(x,y0,dest?8:6,0,7);ctx.fill();ctx.strokeStyle=done||dest?'#d8cde8':'#4a3d60';ctx.lineWidth=1.5;ctx.stroke();
    ctx.fillStyle=dest?'#fff':'#6d6380';ctx.font=F(11,700);ctx.fillText(f===DESC_MAX?'★':f,x,y0+26)}
   const mx=x0+w*(cur-1)/(DESC_MAX-1);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(mx,y0-12);ctx.lineTo(mx-7,y0-22);ctx.lineTo(mx+7,y0-22);ctx.fill()}
- if(t>1.3){ctx.fillStyle='#5a4d70';ctx.font=F(12);ctx.fillText('Espace : passer',CX,H-40)}
+ if(t>1.3){ctx.fillStyle='#5a4d70';ctx.font=F(12);ctx.fillText('Espace : passer',SCX,H-40)}
  ctx.globalAlpha=1}

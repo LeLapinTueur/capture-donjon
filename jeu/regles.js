@@ -81,7 +81,7 @@ function finishEvo(cancel){const E2=G.evo;if(!E2)return;const m=E2.m;if(cancel){
  E2.ph='done';E2.t1=performance.now();jingle('capture');burst(P.x,P.y,'#ffffff',30,200)}
 function endEvo(){G.evo=null;resumePlay();if(G.evoQ&&G.evoQ.length)startEvo()}
 const siloCache=new Map();function silo(d){let c=siloCache.get(d.id);if(c)return c;c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');drawMon(g,d,100,140,4,{still:true,dir:'front',noShadow:true});g.globalCompositeOperation='source-atop';g.fillStyle='#ffffff';g.fillRect(0,0,200,200);siloCache.set(d.id,c);return c}
-function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2.t0)/1000,A=sp(E2.from),Bn=sp(E2.to),cx=CX,cy=CY+30;
+function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2.t0)/1000,A=sp(E2.from),Bn=sp(E2.to),cx=SCX,cy=SCY+30;
  const g0=ctx.createRadialGradient(cx,cy-20,10,cx,cy-20,420);g0.addColorStop(0,'#3a2a5a');g0.addColorStop(1,'#07050c');ctx.fillStyle=g0;ctx.fillRect(0,TOP,W,H-TOP);
  for(let k=0;k<24;k++){const a=k*0.26+t*0.6,r=120+((k*53)%90)+Math.sin(t*2+k)*10;ctx.globalAlpha=.25+.25*Math.sin(t*4+k);ctx.fillStyle=k%3?'#9be7ff':'#f2c14e';ctx.fillRect(cx+Math.cos(a)*r,cy-20+Math.sin(a)*r*.7,3,3)}ctx.globalAlpha=1;
  let txt1='',txt2='';
