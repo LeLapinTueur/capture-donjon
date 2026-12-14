@@ -26,14 +26,14 @@ function mPanel(x,y,w,h,title,acc){const seed=((x*13+y*7+w)|0)%997,t=performance
  for(const[px,py]of[[x+9,y+9],[x+w-9,y+9],[x+9,y+h-9],[x+w-9,y+h-9]]){ctx.fillStyle='#3a2a14';ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fill();ctx.fillStyle='#c9a060';ctx.beginPath();ctx.arc(px-.6,py-.6,1.3,0,7);ctx.fill()}
  ctx.restore();if(title)ficheTag(x+16,y-9,title,a)}
 /* plaque de titre en bronze, à cheval sur le bord du panneau */
-function ficheTag(x,y,txt,acc){ctx.save();ctx.font=F(11.5,700);const s=txt.toUpperCase(),tw=ctx.measureText(s).width,w=tw+40,h=21;
+function ficheTag(x,y,txt,acc){ctx.save();ctx.font=FF(13.5);const s=txt,tw=ctx.measureText(s).width,w=tw+42,h=22;
  ctx.fillStyle='rgba(0,0,0,.55)';rr(x+1,y+3,w,h,5);ctx.fill();
  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#6a4e26');g.addColorStop(.5,'#4a3418');g.addColorStop(1,'#2e200e');ctx.fillStyle=g;rr(x,y,w,h,5);ctx.fill();
  ctx.strokeStyle='#d8a650';ctx.lineWidth=1.2;rr(x+.5,y+.5,w-1,h-1,5);ctx.stroke();ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;rr(x+3,y+3,w-6,h-6,3);ctx.stroke();
  /* gemme d'accent */
  const gx=x+13,gy=y+h/2;ctx.fillStyle='#1a1008';ctx.beginPath();ctx.moveTo(gx,gy-6);ctx.lineTo(gx+5,gy);ctx.lineTo(gx,gy+6);ctx.lineTo(gx-5,gy);ctx.closePath();ctx.fill();
  const gg=ctx.createLinearGradient(gx-4,gy-4,gx+4,gy+4);gg.addColorStop(0,'#fff');gg.addColorStop(.35,acc||'#9be7ff');gg.addColorStop(1,shade(acc&&acc[0]==='#'&&acc.length===7?acc:'#9be7ff',-.5));ctx.fillStyle=gg;ctx.beginPath();ctx.moveTo(gx,gy-4.5);ctx.lineTo(gx+3.8,gy);ctx.lineTo(gx,gy+4.5);ctx.lineTo(gx-3.8,gy);ctx.closePath();ctx.fill();
- ctx.textAlign='left';ctx.fillStyle='#1a0f06';ctx.fillText(s,x+25,y+15.5);const tg=ctx.createLinearGradient(0,y+5,0,y+16);tg.addColorStop(0,'#fff0c4');tg.addColorStop(1,'#e9b44e');ctx.fillStyle=tg;ctx.fillText(s,x+25,y+14.5);
+ ctx.textAlign='left';ctx.fillStyle='#1a0f06';ctx.fillText(s,x+25,y+16.5);const tg=ctx.createLinearGradient(0,y+5,0,y+16);tg.addColorStop(0,'#fff0c4');tg.addColorStop(1,'#e9b44e');ctx.fillStyle=tg;ctx.fillText(s,x+25,y+15.5);
  ctx.restore();return w}
 /* barre cerclée de bronze, avec reflet et graduations */
 function mBar(x,y,w,h,f,c1,c2){f=clamp(f,0,1);ctx.save();ctx.fillStyle='#07050b';rr(x-2,y-2,w+4,h+4,(h+4)/2);ctx.fill();
@@ -87,3 +87,21 @@ function fichePedestal(x,y,tc,t){ctx.save();ctx.fillStyle='rgba(0,0,0,.5)';ctx.b
  for(let k=0;k<6;k++){const a=t*.7+k*Math.PI/3,px=x+Math.cos(a)*64,py=y+Math.sin(a)*11.5;ctx.fillStyle=tc;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(px,py,1.6,0,7);ctx.fill()}ctx.globalAlpha=1;
  for(let k=0;k<5;k++){const ph=(t*.35+k*.2)%1,px=x-50+k*25+Math.sin(t+k)*6;ctx.fillStyle=tc;ctx.globalAlpha=.5*(1-ph);ctx.beginPath();ctx.arc(px,y-ph*120,1.8,0,7);ctx.fill()}
  ctx.restore()}
+/* barre ornée : cadre de bronze avec fleurons en losange aux deux bouts ; f0 = part « de base » plus pâle */
+function ornBar(x,y,w,h,f,c1,c2,f0){f=clamp(f,0,1);ctx.save();
+ for(const[ex,s]of[[x-3,-1],[x+w+3,1]]){const cy=y+h/2,r=h*.55+2;ctx.fillStyle='#1a0f06';ctx.beginPath();ctx.moveTo(ex+s*r*1.5,cy);ctx.lineTo(ex,cy-r);ctx.lineTo(ex-s*r*.5,cy);ctx.lineTo(ex,cy+r);ctx.closePath();ctx.fill();
+  const g=ctx.createLinearGradient(0,cy-r,0,cy+r);g.addColorStop(0,'#ffe2a0');g.addColorStop(.5,'#c98a2b');g.addColorStop(1,'#5a3a10');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(ex+s*(r*1.5-1.5),cy);ctx.lineTo(ex,cy-r+1.5);ctx.lineTo(ex-s*(r*.5-1),cy);ctx.lineTo(ex,cy+r-1.5);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#1a0f06';ctx.beginPath();ctx.arc(ex+s*r*.35,cy,1.3,0,7);ctx.fill()}
+ ctx.fillStyle='#07050b';rr(x-2,y-2,w+4,h+4,3);ctx.fill();ctx.fillStyle='#120d1a';rr(x,y,w,h,2);ctx.fill();
+ if(f0!=null&&f0>0){ctx.fillStyle=c1+'55';rr(x,y,w*clamp(f0,0,1),h,2);ctx.fill()}
+ if(f>0){const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,c2||c1);g.addColorStop(1,c1);ctx.fillStyle=g;const x0=f0!=null?x+w*clamp(Math.min(f0,f),0,1)-(f0>0?1:0):x,w0=f0!=null?w*f-(x0-x):w*f;if(w0>0){rr(x0,y,Math.max(2,w0),h,2);ctx.fill()}
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(x+1,y+1,Math.max(0,w*f-2),Math.max(1.4,h*.3))}
+ if(w>60){ctx.fillStyle='rgba(0,0,0,.4)';const n=w>140?10:5;for(let k=1;k<n;k++)ctx.fillRect(x+w*k/n,y+1,1,h-2)}
+ const bg=ctx.createLinearGradient(0,y-2,0,y+h+2);bg.addColorStop(0,'#e8b85a');bg.addColorStop(1,'#5a3e18');ctx.strokeStyle=bg;ctx.lineWidth=1.4;rr(x-1.5,y-1.5,w+3,h+3,3);ctx.stroke();ctx.restore()}
+/* médaillon rond en bronze avec un texte « grimoire » (niveau…) */
+function ringMedal(x,y,r,txt,col){ctx.save();const g=ctx.createLinearGradient(0,y-r,0,y+r);g.addColorStop(0,'#ffe2a0');g.addColorStop(.5,'#c98a2b');g.addColorStop(1,'#5a3a10');ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(x,y+1.5,r+2.5,0,7);ctx.fill();ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r+2,0,7);ctx.fill();
+ for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillStyle='#5a3a10';ctx.beginPath();ctx.arc(x+Math.cos(a)*(r+1),y+Math.sin(a)*(r+1),.9,0,7);ctx.fill()}
+ ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(x,y,r-1,0,7);ctx.fill();const ig=ctx.createRadialGradient(x,y-r*.3,1,x,y,r);ig.addColorStop(0,(col||'#9be7ff')+'44');ig.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=ig;ctx.beginPath();ctx.arc(x,y,r-1,0,7);ctx.fill();
+ ctx.font=FF(r>12?15:12);ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#0b0810';ctx.strokeText(txt,x,y+r*.36);ctx.fillStyle=col||'#9be7ff';ctx.fillText(txt,x,y+r*.36);ctx.restore()}
+/* texte « grimoire » doré avec contour */
+function goldTxt(t,x,y,s,al,col){ctx.save();ctx.font=FF(s);ctx.textAlign=al||'left';ctx.lineWidth=Math.max(2.5,s*.2);ctx.strokeStyle='#120a04';ctx.lineJoin='round';ctx.strokeText(t,x,y);if(col)ctx.fillStyle=col;else{const g=ctx.createLinearGradient(0,y-s*.8,0,y);g.addColorStop(0,'#fff3cc');g.addColorStop(1,'#e9b44e');ctx.fillStyle=g}ctx.fillText(t,x,y);ctx.restore()}

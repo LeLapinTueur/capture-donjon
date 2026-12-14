@@ -11,6 +11,9 @@ function setGeo(r){const d=(r&&RSZ[r.sz])||[15,9];if(COLS===d[0]&&ROWS===d[1])re
 const worldW=()=>IX1+IX0,worldH=()=>IY1+(H-SIY1);
 function updCam(snap){const tx=clamp(P.x-W/2,0,Math.max(0,worldW()-W)),ty=clamp(P.y-(TOP+(H-TOP)/2),0,Math.max(0,worldH()-H));if(snap){CAM.x=tx;CAM.y=ty}else{CAM.x+=(tx-CAM.x)*.18;CAM.y+=(ty-CAM.y)*.18}}
 const F=(s,w=400)=>s>=24||(s>=16&&w>=700)?`${w} ${s}px "Pixelify Sans",Rubik,sans-serif`:`${w>=600?600:w} ${s}px Rubik,"Segoe UI",system-ui,sans-serif`;
+/* police « grimoire » pour les titres, chiffres et étiquettes de la fiche (repli : serif) */
+const FF=(s,w=700)=>`${w>=600?700:400} ${s}px Almendra,Cardo,Georgia,serif`;
+try{if(document.fonts)for(const w of[400,700])document.fonts.load(`${w} 16px Almendra`).catch(()=>{})}catch(_){}
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const dist=(a,b,c,d)=>Math.hypot(a-c,b-d),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DIRS=[[0,-1],[0,1],[-1,0],[1,0]];
