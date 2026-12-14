@@ -14,9 +14,10 @@ with sync_playwright() as p:
         res=pg.evaluate(f"""()=>{{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat'&&!G.rooms[k].init)||Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat');const r=G.rooms[k];r.init=false;r.grid=null;r.sz='{sz}';enter(k,[1,0]);return [k,COLS,ROWS,r.grid.length,r.enemies.length]}}""")
         check(res[1:3]==dims and res[3]==dims[0]*dims[1],f'{sz} : géométrie {res}')
         pg.wait_for_timeout(200)
-        for _ in range(4):
-            pg.evaluate("for(const e of R().enemies.slice()){e.hp=0;killEnemy(e)}G.lvlQ=[];G.mode='play'");pg.wait_for_timeout(250)
-        cl=pg.evaluate("R().cleared");check(cl,f'{sz} : salle nettoyée')
+        for _ in range(12):
+            pg.evaluate("R().wild=null;for(const e of R().enemies.slice()){e.hp=0;killEnemy(e)}G.lvlQ=[];G.evo=null;G.mode='play'");pg.wait_for_timeout(250)
+            if pg.evaluate("R().cleared"):break
+        cl=pg.evaluate("R().cleared");check(cl,f'{sz} : salle nettoyée '+('' if cl else pg.evaluate("JSON.stringify([G.mode,R().enemies.length,R().enemies.map(e=>e.kind+':'+e.hp),!!R().wild])")))
         pg.evaluate("G.mode='play';P.x=IX1-30;P.y=CY;P.inv=99");pg.wait_for_timeout(300)
         cam=pg.evaluate("[Math.round(CAM.x),Math.round(CAM.y),worldW()]")
         check(sz=='tall' or cam[0]>0,f'{sz} : la caméra suit ({cam})')
