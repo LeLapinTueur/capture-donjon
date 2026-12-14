@@ -313,6 +313,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;
  drawStrikes(t);
  for(const g of G.rings){const col=g.ty==='sol'?'200,160,96':'255,224,102',fade=1-g.R/g.max;ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${col},${.25*fade+.1})`;ctx.lineWidth=12;ctx.beginPath();for(let k=0;k<=48;k++){const an=k/48*Math.PI*2,rr=g.R+Math.sin(an*7+t*20)*2.5;ctx.lineTo(g.x+Math.cos(an)*rr,g.y+Math.sin(an)*rr)}ctx.stroke();ctx.strokeStyle=`rgba(${col},${.9*fade+.1})`;ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle=`rgba(255,255,255,${.8*fade})`;ctx.lineWidth=1.5;ctx.stroke();ctx.restore()}
  for(const b of G.proj)drawBall(b.x,b.y,10,b.k,b.rot);
+ if(G.kos&&G.kos.length){const now=performance.now();G.kos=G.kos.filter(k=>now-k.t0<950&&k.room===G.cur);for(const k of G.kos)drawMon(ctx,sp(k.id),k.x,k.y,k.s,{ko:{p:(now-k.t0)/900},lx:k.lx,ly:k.ly,corrupt:k.corrupt,sh:k.sh})}
  for(const p of G.parts){ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;ctx.fillRect(p.x-p.r/2,p.y-p.r/2,p.r,p.r)}ctx.globalAlpha=1;
  ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.l*2);ctx.font=F(15,700);ctx.fillStyle='#000';ctx.fillText(x.t,x.x+1,x.y+1);ctx.fillStyle=x.c;ctx.fillText(x.t,x.x,x.y)}ctx.globalAlpha=1;
  if(r.wild)drawCapUI(r);drawTestBadge();
