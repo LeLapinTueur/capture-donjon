@@ -31,7 +31,7 @@ function enter(k,d){G.enterT=performance.now();
  G.cur=k;const r=R();setGeo(r);G.pb=[];G.eb=[];G.proj=[];G.haz=[];G.rings=[];G.lobs=[];G.ice=[];G.roomShieldUsed=false;G.roomKills=0;G.strikes=[];G.streams=[];G.orbs=[];G.azones=[];G.blasts=[];G.beams=[];G.fxr=[];G.bolts=[];G.arcs=[];P.dash=null;P.trail=[];
  if(!d){P.x=CX;P.y=CY+70}else{const[dx,dy]=d;if(dx===1){P.x=IX0+P.r+6;P.y=CY}if(dx===-1){P.x=IX1-P.r-6;P.y=CY}if(dy===1){P.x=CX;P.y=IY0+P.r+6}if(dy===-1){P.x=CX;P.y=IY1-P.r-6}}
  updCam(true);G.team.forEach(m=>{m.fx=P.x;m.fy=P.y});const first=!r.visited;r.visited=true;if(!r.init)initRoom(r);
- if(first&&r.type==='start'){msg(G.floor===1?'Couche 1 : la Team Croquette a corrompu les créatures de la grotte':`Couche ${G.floor} · ${BIO().n}`);if(G.rumor)msg(G.rumor==='prison'?'Des cris résonnent : la Team Croquette retient une créature prisonnière…':'Une créature saine se cache dans cette couche…');msg('Un membre de la Team Croquette garde l\'escalier de cette couche')}
+ if(first&&r.type==='start'){msg(G.floor===1?`${coucheNom(1)} : la Team Croquette a corrompu les créatures de la grotte`:`Couche ${G.floor} · ${coucheNom(G.floor)}`);if(G.rumor)msg(G.rumor==='prison'?'Des cris résonnent : la Team Croquette retient une créature prisonnière…':'Une créature saine se cache dans cette couche…');msg('Un membre de la Team Croquette garde l\'escalier de cette couche')}
  if(r.cleared||(r.type==='capture'&&r.wild))saveRun();
  if(r.fled){r.fled=0;msg('La créature sauvage s\'est enfuie pendant ton absence…')}
  if(r.type==='secret'&&!r.achSeen){r.achSeen=1;statAdd('secret')}

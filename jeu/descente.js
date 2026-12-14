@@ -50,7 +50,7 @@ function drawDescend(){const d=G.desc;if(!d)return;const t=d.t,ease=q=>q*q*(3-2*
  ctx.globalAlpha=a;ctx.textAlign='center';
  ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends l\'escalier…',CX,190);
  ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(fin?'COUCHE FINALE':`COUCHE ${d.to}`,CX,250);
- ctx.fillStyle='#fff';ctx.font=F(40,700);ctx.fillText(fin?'La Grande Porte':bio.n,CX,298);
+ ctx.fillStyle='#fff';ctx.font=F(40,700);ctx.fillText(fin?'La Grande Porte':coucheNom(d.to),CX,298);
  ctx.fillStyle='#b3a6c6';ctx.font=F(14);const nk=(G.keys||[]).length;ctx.fillText(fin?`${nk} clé${nk>1?'s':''} sur 8 · la Team Croquette t'attend derrière`:biomeOf(d.from)!==biomeOf(d.to)?'Un nouveau décor : les créatures du coin changent':'Le même décor, mais des créatures plus coriaces',CX,330);
  // jauge de profondeur
  {const y0=400,x0=CX-200,w=400,cur=d.from+ease(Math.min(1,q*1.6))*(d.to-d.from);ctx.strokeStyle='#33284a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x0+w,y0);ctx.stroke();
