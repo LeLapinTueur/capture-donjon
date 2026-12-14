@@ -206,7 +206,7 @@ function updEnemy(r,e,dt){shotLv=e.lvl;if(e.kind==='trainer'){updTrainer(r,e,dt)
  e.x=clamp(e.x,IX0+e.r,IX1-e.r);e.y=clamp(e.y,IY0+e.r,IY1-e.r);if(!e.fly&&!(e.dive>0)&&!e.under)settle(e,ox,oy,e.r*.8,e.mask||M_GROUND);
  if(!(e.z>8)&&!e.under&&!(e.ghost>0)&&dist(e.x,e.y,P.x,P.y)<e.r+P.r-4)hurt(e.t1||null,e.lvl,e)}
 
-function update(dt){setGeo(R());updCam();
+function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn())return;
  pathCache.clear();
  const r=R(),m=act(),s=mst(m);G.time=(G.time||0)+dt;
  G.swapCd=Math.max(0,G.swapCd-dt);G.hintCd=(G.hintCd||0)-dt;G.shieldCd-=dt;P.inv=Math.max(0,P.inv-dt);P.cd-=dt;G.shake=Math.max(0,G.shake-dt);G.sc-=dt;
@@ -246,7 +246,7 @@ function update(dt){setGeo(R());updCam();
   const w=r.wild;if(b.l>0&&w&&!r.cap&&!b.hit.has(w)&&dist(b.x,b.y,w.x,w.y)<w.r+b.r){b.hit.add(w);hit(w,b,true);shotFx(b,w,true);if(!b.pierce){if(b.pn>0)b.pn--;else b.l=0}}}
  for(const a of G.arcs||[])a.l-=dt;if(G.arcs)G.arcs=G.arcs.filter(a=>a.l>0);
  for(const b of G.pb)if(b.l<=0&&(b.ex||b.zone)&&!b.exd){b.exd=1;abExplode(b)}
- G.pb=G.pb.filter(b=>b.l>0);
+ for(const b of G.pb)if(b.l<=0&&!b.imp){b.imp=1;shotImpact(b,true)}G.pb=G.pb.filter(b=>b.l>0);
  for(const e of [...r.enemies]){tick(e,false,dt);if(e.hp>0)updEnemy(r,e,dt)}
  r.enemies=r.enemies.filter(e=>e.hp>0);
  if(r.type==='boss')bossUpd(r,dt);if(r.type==='final')finUpd(r,dt);
@@ -277,7 +277,7 @@ function update(dt){setGeo(R());updCam();
  for(const c of G.ice){c.l-=dt;if(c.l<=0&&r.grid[c.i]===1){r.grid[c.i]=0;burst(IX0+(c.i%COLS+.5)*TS,IY0+((c.i/COLS|0)+.5)*TS,'#cdeffa',10,90);connected(r)}}G.ice=G.ice.filter(c=>c.l>0);
  for(const h of G.haz){h.l-=dt;if(dist(h.x,h.y,P.x,P.y)<h.r+P.r-8)hurt(h.ty||'feu',h.lv)}G.haz=G.haz.filter(h=>h.l>0);
  for(const g of G.rings){g.R+=300*dt;if(!g.hit&&Math.abs(dist(g.x,g.y,P.x,P.y)-g.R)<P.r){g.hit=true;hurt(g.ty||'elec',g.lv)}}G.rings=G.rings.filter(g=>g.R<g.max);updStrikes(dt);
- G.eb=G.eb.filter(b=>b.l>0);
+ for(const b of G.eb)if(b.l<=0&&!b.imp){b.imp=1;shotImpact(b,false)}G.eb=G.eb.filter(b=>b.l>0);
  for(const b of G.proj){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt;b.rot+=dt*14;const v=r.wild;
   if(v&&!r.cap&&dist(b.x,b.y,v.x,v.y)<v.r+9){b.dead=true;startCap(r,v,b.k)}
   else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);msg('Raté ! La ball est perdue')}}
