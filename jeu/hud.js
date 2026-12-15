@@ -105,7 +105,7 @@ function lootIcon(cat,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
   default:ctx.fillStyle='#c8a8ff';ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr2=i%2?1.8:5;ctx.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}ctx.closePath();ctx.fill()}
  ctx.restore()}
 function roomIcon(r,ix,iy,sz,big){const t=r.type;
- if(t==='capture')drawBall(ix,iy,4.5*sz,BK[0],0);
+ if(t==='capture'){ctx.save();ctx.strokeStyle='#6af0ff';ctx.lineWidth=big?2:1.2;ctx.beginPath();ctx.arc(ix,iy,5.8*sz,0,7);ctx.stroke();ctx.restore();drawBall(ix,iy,4.5*sz,BK[0],0)}
  else if(t==='boss'||t==='final'){ctx.fillStyle='#e8dcc8';ctx.beginPath();ctx.arc(ix,iy-1*sz,4*sz,0,7);ctx.fill();ctx.fillRect(ix-2.4*sz,iy+2*sz,4.8*sz,2.6*sz);ctx.fillStyle='#c0303a';ctx.beginPath();ctx.arc(ix-1.5*sz,iy-1*sz,1.2*sz,0,7);ctx.arc(ix+1.5*sz,iy-1*sz,1.2*sz,0,7);ctx.fill()}
  else if(t==='tresor'){ctx.fillStyle='#ffd84a';ctx.font=F(12*sz,700);ctx.textAlign='center';ctx.fillText('★',ix,iy+4*sz)}
  else if(t==='shop'){ctx.fillStyle='#ffd84a';ctx.beginPath();ctx.arc(ix,iy,4.2*sz,0,7);ctx.fill();ctx.fillStyle='#8a5a10';ctx.font=F(7*sz,700);ctx.textAlign='center';ctx.fillText('$',ix,iy+2.5*sz)}
