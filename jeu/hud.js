@@ -135,7 +135,7 @@ function drawRoomMap(mx,my,mw,mh,cw,chh,gp,big){const c=R(),t=performance.now()/
 /* ---------- mini-carte posée sur la salle ---------- */
 let mmA=1;
 function drawMinimap(){if(!G.team||!G.rooms||keys.Tab)return;const mw=244,mh=150,x=W-mw-10,y=TOP+8,t=performance.now()/1000;
- const px=P.x-CAM.x,py=P.y-CAM.y,under=px>x-40&&py<y+mh+70;mmA+=((under?.32:1)-mmA)*.12;
+ const px=P.x-CAM.x,py=P.y-CAM.y,under=(px>x-40&&py<y+mh+70)||(R()&&R().type==='shop');mmA+=((under?.32:1)-mmA)*.12;
  ctx.save();ctx.globalAlpha=mmA;
  ctx.fillStyle='rgba(10,7,16,.52)';rr(x,y,mw,mh,10);ctx.fill();ctx.strokeStyle='rgba(201,138,43,.55)';ctx.lineWidth=1.2;rr(x,y,mw,mh,10);ctx.stroke();
  for(const[a,b,sx,sy]of[[x,y,1,1],[x+mw,y,-1,1],[x,y+mh,1,-1],[x+mw,y+mh,-1,-1]])bracket(a,b,sx,sy,'#8a6a42',10);

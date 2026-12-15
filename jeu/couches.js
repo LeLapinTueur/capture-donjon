@@ -70,7 +70,7 @@ function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
  if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
-  msg('Boutique : marche sur un objet pour l\'acheter')}
+  msg('Boutique : va parler aux marchands')}
  if(r.type==='combat'){
   const n=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?1.8:r.sz?1.4:1)),r.sz?13:8);let nests=0;
   for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();

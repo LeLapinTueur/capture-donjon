@@ -297,8 +297,8 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Cupule','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Cupule','#7aa6ff');pickSnd('superball')}
   else{const a=act();if(a.hp>=a.max)continue;const v=p.k==='miniheart'?1:2;a.hp=Math.min(a.max,a.hp+v);txt(p.x,p.y,`+${v} PV`,p.k==='miniheart'?'#7dff8a':'#ff7a8a');pickSnd('heart')}p.dead=true}
  r.pick=r.pick.filter(p=>!p.dead);
- if(performance.now()-(G.enterT||0)>500)for(const it of r.items)if(dist(it.x,it.y,P.x,P.y)<P.r+18)buy(r,it);
- r.items=r.items.filter(i=>!i.dead);
+ if(r.type==='shop')shopUpdate(r,dt);
+ else r.items=r.items.filter(i=>!i.dead);
  if(r.type==='final'&&!(r.fin&&r.fin.gone)&&Math.abs(P.x-CX)<178&&P.y<IY0+110)P.y=IY0+110;
  specialUpd(r,dt);vitUpd(r);updBombs(r,dt);updFires(r,dt);if(r.grass&&G.haz.length)r.grass=r.grass.filter(i=>{const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;if(G.haz.some(h=>(h.ty||'feu')==='feu'&&dist(h.x,h.y,cx,cy)<h.r+18)){burst(cx,cy,'#ff9f43',6,80);return false}return true});
  if(grassBoost(act(),P)&&!G.grassMsg){G.grassMsg=1;msg('Dans les hautes herbes, les créatures Plante sont plus fortes (+30 % de dégâts, +12 % de vitesse)')}
