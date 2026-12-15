@@ -47,36 +47,58 @@ function drawTunnel(hw){const arch=(s,dy)=>{ctx.beginPath();ctx.moveTo(-hw*s,WT/
  ctx.fillStyle='#0d0a14';arch(1,0);ctx.fill();ctx.fillStyle='#07050b';arch(.78,4);ctx.fill();ctx.fillStyle='#030206';arch(.56,8);ctx.fill();
  // sol du couloir qui reçoit un peu de lumière
  const g=ctx.createLinearGradient(0,WT/2+2,0,-4);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-hw,WT/2+2);ctx.lineTo(-hw*.56,6);ctx.lineTo(hw*.56,6);ctx.lineTo(hw,WT/2+2);ctx.closePath();ctx.fill()}
-function drawVoussoirs(hw,RK,R0){const N=9,bio=biomeOf(G.floor||1),acc=BIO().door,t=performance.now()/1000,
-  pt=(a,rx,ry)=>[Math.cos(a)*rx,Math.sin(a)*ry*.92-1];
- /* contour d'une pierre : bords subdivisés et cabossés, coins ébréchés */
- const stone=(P,jit)=>{const out=[];for(let i=0;i<P.length;i++){const[x0,y0]=P[i],[x1,y1]=P[(i+1)%P.length];out.push([x0+(R0()-.5)*jit,y0+(R0()-.5)*jit]);const n=2;for(let k=1;k<=n;k++){const u=k/(n+1);out.push([x0+(x1-x0)*u+(R0()-.5)*jit*1.4,y0+(y1-y0)*u+(R0()-.5)*jit*1.4])}}return out};
- const poly=(Q,dx,dy)=>{ctx.beginPath();Q.forEach(([x,y],i)=>i?ctx.lineTo(x+dx,y+dy):ctx.moveTo(x+dx,y+dy));ctx.closePath()};
- const paint=(Q,col,cx,cy,big)=>{ctx.fillStyle='rgba(0,0,0,.55)';poly(Q,1.5,2.5);ctx.fill();
-  const g=ctx.createLinearGradient(cx-8,cy-8,cx+8,cy+8);g.addColorStop(0,shadeC(col,.18));g.addColorStop(1,shadeC(col,-.22));ctx.fillStyle=g;poly(Q,0,0);ctx.fill();
-  ctx.save();poly(Q,0,0);ctx.clip();for(let k=0;k<5;k++){ctx.fillStyle=R0()<.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.08)';ctx.fillRect(cx+(R0()-.5)*14,cy+(R0()-.5)*10,1.5,1.5)}
-   if(R0()<.45){ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=.9;ctx.beginPath();const sx=cx+(R0()-.5)*8,sy=cy+(R0()-.5)*6;ctx.moveTo(sx,sy);ctx.lineTo(sx+(R0()-.5)*8,sy+(R0()-.5)*8);ctx.lineTo(sx+(R0()-.5)*10,sy+(R0()-.5)*10);ctx.stroke()}ctx.restore();
-  ctx.strokeStyle='rgba(255,240,220,.16)';ctx.lineWidth=1;ctx.beginPath();Q.slice(0,Math.ceil(Q.length/2)).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
-  ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1.1;poly(Q,0,0);ctx.stroke()};
- /* voussoirs */
- for(let k=0;k<N;k++){const key=k===(N>>1),gap=.03,a0=Math.PI+k*Math.PI/N+gap,a1=Math.PI+(k+1)*Math.PI/N-gap,th=12+R0()*5+(key?6:0),ri=[hw+1,WT/2+1],ro=[hw+th,WT/2+th];
-  const P=[pt(a0,ri[0],ri[1]),pt(a1,ri[0],ri[1]),pt(a1,ro[0],ro[1]),pt(a0,ro[0],ro[1])];
-  if(key){const am=(a0+a1)/2;P[2]=pt(a1+.04,ro[0]+2,ro[1]+2);P[3]=pt(a0-.04,ro[0]+2,ro[1]+2)}
-  const Q=stone(P,key?1.2:2.2),[cx,cy]=pt((a0+a1)/2,(ri[0]+ro[0])/2,(ri[1]+ro[1])/2),col=key?shadeC(RK[0],.22):shadeC(RK[0],(R0()-.5)*.3);paint(Q,col,cx,cy,key);
-  if(key){/* rune gravée qui luit doucement, couleur du décor */const pu=.55+.45*Math.sin(t*2+hw);if(typeof glowAt==='function')glowAt(cx,cy+1,13,hexRgb(acc),.35*pu);ctx.save();ctx.translate(cx,cy+1);ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2.4;ctx.lineCap='round';const rune=()=>{ctx.beginPath();ctx.moveTo(0,-4.5);ctx.lineTo(0,4.5);ctx.moveTo(0,-1.5);ctx.lineTo(-3,-4);ctx.moveTo(0,-1.5);ctx.lineTo(3,-4);ctx.moveTo(-2.5,2.5);ctx.lineTo(2.5,2.5);ctx.stroke()};rune();ctx.strokeStyle=acc;ctx.globalAlpha=pu;ctx.lineWidth=1.2;ctx.shadowColor=acc;ctx.shadowBlur=6;rune();ctx.restore()}}
- /* piédroits : blocs inégaux empilés */
- for(const sx of[-1,1]){let y=-3;const hs=[9+R0()*4,8+R0()*4];hs.push(Math.max(6,WT/2+2-(-3+hs[0]+hs[1])+3));for(let k=0;k<3;k++){const h=hs[k],w=13+R0()*4+(k===2?2:0),x=sx>0?hw+1+R0()*1.5:-hw-1-w-R0()*1.5;const P=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],Q=stone(P,1.8);paint(Q,shadeC(RK[0],(R0()-.5)*.3-.05),x+w/2,y+h/2);y+=h+.5}}
- /* habillage selon le décor */
- const top=-WT/2-14;
- if(bio==='grotte'||bio==='mousse'){const n=bio==='mousse'?6:3;for(let k=0;k<n;k++){const a=Math.PI*1.12+R0()*Math.PI*.76,[x,y]=pt(a,hw+8+R0()*6,WT/2+8+R0()*6),L=4+R0()*(bio==='mousse'?14:7),sw=Math.sin(t*1.3+k)*1.2;
-   ctx.strokeStyle=bio==='mousse'?'#3e7a34':'#5a4a3a';ctx.lineWidth=1.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+sw,y+L*.5,x+sw*1.6,y+L);ctx.stroke();
-   if(bio==='mousse'){ctx.fillStyle='#5aa848';for(let j=1;j<3;j++){ctx.beginPath();ctx.ellipse(x+sw*j*.6+(j%2?2:-2),y+L*j/3,2.2,1.2,j%2?.6:-.6,0,7);ctx.fill()}ctx.fillStyle='rgba(90,168,72,.55)';ctx.beginPath();ctx.ellipse(x,y-1,4,2.2,0,0,7);ctx.fill()}}}
- if(bio==='cristal'){for(let k=0;k<4;k++){const a=Math.PI*1.08+R0()*Math.PI*.84,[x,y]=pt(a,hw+12+R0()*5,WT/2+12+R0()*5),h=5+R0()*6,rot=(a-Math.PI*1.5)*.9;ctx.save();ctx.translate(x,y);ctx.rotate(rot);const g=ctx.createLinearGradient(-2,-h,2,0);g.addColorStop(0,'#e8f8ff');g.addColorStop(1,'#4a8ac8');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-h);ctx.lineTo(2.4,-h*.35);ctx.lineTo(1.6,1);ctx.lineTo(-1.6,1);ctx.lineTo(-2.4,-h*.35);ctx.closePath();ctx.fill();ctx.globalAlpha=.4+.3*Math.sin(t*3+k);ctx.fillStyle='#fff';ctx.fillRect(-.5,-h*.8,1,h*.5);ctx.restore()}}
- if(bio==='volcan'){ctx.save();ctx.globalCompositeOperation='lighter';for(let k=0;k<3;k++){const a=Math.PI*1.15+R0()*Math.PI*.7,[x,y]=pt(a,hw+7,WT/2+7),pu=.5+.5*Math.sin(t*2.5+k*2);ctx.strokeStyle=`rgba(255,${110+60*pu|0},40,${.55+.35*pu})`;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(R0()-.5)*8,y-4-R0()*4);ctx.lineTo(x+(R0()-.5)*10,y-8-R0()*4);ctx.stroke()}ctx.restore()}
- if(bio==='base'){for(const sx of[-1,1]){const x=sx*(hw+9);ctx.fillStyle='#3a3a44';ctx.fillRect(x-8,6,16,3.5);ctx.fillStyle='#8a8a98';for(const ox of[-5,5]){ctx.beginPath();ctx.arc(x+ox,7.7,1.2,0,7);ctx.fill()}}
-  ctx.fillStyle='#b07a3c';ctx.globalAlpha=.85;ctx.beginPath();ctx.moveTo(-4,top+2);ctx.lineTo(4,top+2);ctx.lineTo(4,top+10);ctx.lineTo(0,top+13);ctx.lineTo(-4,top+10);ctx.closePath();ctx.fill();ctx.globalAlpha=1}
- /* éboulis au pied */
- for(const sx of[-1,1])for(let k=0;k<3;k++){const x=sx*(hw+6+R0()*14),y=WT/2-2+R0()*3,r=1.6+R0()*2.4;ctx.fillStyle=RK[1];ctx.beginPath();ctx.ellipse(x+.6,y+1,r,r*.75,0,0,7);ctx.fill();ctx.fillStyle=shadeC(RK[0],(R0()-.5)*.3);ctx.beginPath();ctx.ellipse(x,y,r,r*.75,R0(),0,7);ctx.fill()}}
+/* ---------- encadrement de porte en pixel art ----------
+   Peint pixel par pixel (1 pixel = 2 px d'écran) puis mis en cache : pierres taillées irrégulières (joints ondulés,
+   reflet en haut à gauche, ombre en bas à droite, contour sombre, grain, fissures, coins ébréchés), clé de voûte
+   saillante avec une rune gravée qui luit, piédroits en blocs inégaux, éboulis, et l'habillage du décor
+   (racines, mousse et lianes, cristaux, veines de lave, ferrures). Les pixels lumineux (rune, lave, cristaux)
+   sont sur un calque à part qui pulse. */
+const DPX={};
+function doorPix(hw,RK,sd,bio,acc){const key=hw+'|'+bio+'|'+sd+'|'+RK[0]+'|'+acc;if(DPX[key])return DPX[key];
+ const C=2,M=24,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+6)/C),R=mulberry(sd|0),N=9;
+ const id=new Int16Array(GW*GH).fill(-1),at=(i,j)=>i<0||j<0||i>=GW||j>=GH?-1:id[j*GW+i];
+ const rx=hw+1,ry=(WT/2+1)*.92,cyc=-1,th=[],bnd=[];for(let k=0;k<N;k++)th.push(k===(N>>1)?19:12+Math.floor(R()*5));for(let k=0;k<=N;k++)bnd.push(Math.PI+k*Math.PI/N+(k&&k<N?(R()-.5)*.09:0));
+ const jb=[];for(const sx of[-1,1]){const hs=[],w=[];let y=-2;while(y<WT/2+3){const h=Math.min(WT/2+3-y,7+Math.floor(R()*6));hs.push([y,y+h,14+Math.floor(R()*4)]);y+=h}jb.push(hs)}
+ /* 1. qui est où */
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=X0+i*C+C/2,y=Y0+j*C+C/2;
+  if(y<cyc){const nx=x/rx,ny=(y-cyc)/ry,ri=Math.hypot(nx,ny);if(ri<1)continue;let a=Math.atan2(ny,nx);if(a<0)a+=Math.PI*2;if(a<Math.PI)continue;
+   let k=0;for(;k<N;k++){const wob=.035*Math.sin(ri*9+k*2.3);if(a<bnd[k+1]+wob)break}k=Math.min(k,N-1);const t2=th[k],ro=Math.hypot(x/(rx+t2),(y-cyc)/(ry+t2*.92));if(ro<=1)id[j*GW+i]=k}
+  else{for(let s2=0;s2<2;s2++){const sx=s2?1:-1;for(let q=0;q<jb[s2].length;q++){const[y0,y1,w]=jb[s2][q],xa=sx>0?rx:-rx-w,xb=sx>0?rx+w:-rx;if(y>=y0&&y<y1&&x>=xa&&x<xb)id[j*GW+i]=10+s2*10+q}}}}
+ /* 2. coins ébréchés : on ronge quelques pixels du bord */
+ const cut=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const v=at(i,j);if(v<0)continue;let e=0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]])if(at(i+di,j+dj)===-1)e++;if(e>=2&&R()<.4)cut.push(j*GW+i);else if(e===1&&R()<.035)cut.push(j*GW+i)}for(const q of cut)id[q]=-1;
+ /* 3. teintes */
+ const base={},sh=(c,a2)=>shadeC(c,a2);for(let k=0;k<N;k++)base[k]=k===(N>>1)?sh(RK[0],.26):sh(RK[0],(R()-.5)*.4+.04);for(let s2=0;s2<2;s2++)for(let q=0;q<jb[s2].length;q++)base[10+s2*10+q]=sh(RK[0],(R()-.5)*.3-.06);
+ const cv=document.createElement('canvas');cv.width=GW;cv.height=GH;const g=cv.getContext('2d'),em=document.createElement('canvas');em.width=GW;em.height=GH;const ge=em.getContext('2d');
+ const P=(i,j,c,gg)=>{(gg||g).fillStyle=c;(gg||g).fillRect(i,j,1,1)},OUT='#120c16',JOINT=sh(RK[1],-.25);
+ for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const v=at(i,j);
+  if(v<0){/* contour d'un pixel autour de la pierre */let n=0;for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]])if(at(i+di,j+dj)>=0)n++;if(n)P(i,j,OUT);continue}
+  const b=base[v],up=at(i,j-1),lf=at(i-1,j),dn=at(i,j+1),rt=at(i+1,j);let c=b;
+  if((rt>=0&&rt!==v)||(dn>=0&&dn!==v)){P(i,j,JOINT);continue}
+  if(up!==v||lf!==v)c=sh(b,.38);else if(dn!==v||rt!==v)c=sh(b,-.38);else if(at(i,j-2)!==v||at(i-2,j)!==v)c=sh(b,.16);else if(at(i,j+2)!==v||at(i+2,j)!==v)c=sh(b,-.16);else{const u=R();c=u<.09?sh(b,-.14):u<.15?sh(b,.1):b}
+  P(i,j,c)}
+ /* 4. fissures */
+ for(const v of Object.keys(base).map(Number)){if(R()>.5)continue;const cells=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(at(i,j)===v&&at(i,j-1)===v&&at(i,j+1)===v&&at(i-1,j)===v&&at(i+1,j)===v)cells.push([i,j]);if(cells.length<6)continue;
+  let[ci,cj]=cells[Math.floor(R()*cells.length)];const L=3+Math.floor(R()*4);for(let s3=0;s3<L;s3++){if(at(ci,cj)!==v)break;P(ci,cj,sh(base[v],-.42));if(R()<.5)P(ci+1,cj,sh(base[v],.18));ci+=R()<.5?1:-1;cj+=R()<.6?1:0}}
+ /* 5. clé de voûte : rune gravée */
+ {const k=N>>1,am=(bnd[k]+bnd[k+1])/2,mr=(1+(1+th[k]/rx))/2,kx=Math.cos(am)*rx*mr,ky=cyc+Math.sin(am)*ry*mr+1,ci=Math.round((kx-X0)/C-.5),cj=Math.round((ky-Y0)/C-.5);
+  const rune=[[0,-3],[0,-2],[0,-1],[0,0],[0,1],[0,2],[-1,-2],[1,-2],[-2,-3],[2,-3],[-1,2],[1,2]];
+  for(const[di,dj]of rune){P(ci+di,cj+dj,sh(base[k],-.5));P(ci+di,cj+dj,acc,ge)}for(const[di,dj]of[[-2,1],[2,1],[-2,-1],[2,-1]])P(ci+di,cj+dj,sh(base[k],-.2))}
+ /* 6. éboulis au pied */
+ for(const sx of[-1,1])for(let q=0;q<3;q++){const x=sx*(rx+16+R()*14),y=WT/2-1+R()*3,ci=Math.round((x-X0)/C),cj=Math.round((y-Y0)/C),w=1+Math.floor(R()*2),b=sh(RK[0],(R()-.5)*.25);
+  for(let di=-w;di<=w;di++){P(ci+di,cj-1,OUT);P(ci+di,cj,sh(b,di<0?.2:0));P(ci+di,cj+1,sh(b,-.3))}P(ci-w-1,cj,OUT);P(ci+w+1,cj,OUT)}
+ /* 7. habillage du décor */
+ const tops=[];for(let i=0;i<GW;i++)for(let j=0;j<GH;j++){if(at(i,j)>=0&&at(i,j)<N&&at(i,j-1)<0){tops.push([i,j]);break}}
+ if(bio==='grotte'||bio==='mousse'){const moss=bio==='mousse',G1=moss?'#3e8a34':'#5a4632',G2=moss?'#7ad15a':'#7a6248';
+  for(const[i,j]of tops){if(moss&&R()<.75){P(i,j,G1);if(R()<.6)P(i,j-1,G2);if(R()<.4)P(i,j+1,G1)}}
+  const nv=moss?5:3;for(let q=0;q<nv;q++){const[i,j]=tops[Math.floor(R()*tops.length)]||[0,0];const L=moss?3+Math.floor(R()*7):2+Math.floor(R()*4);let ci=i;for(let s3=1;s3<=L;s3++){if(s3>2&&R()<.3)ci+=R()<.5?1:-1;P(ci,j+s3,s3===L?G2:G1);if(moss&&s3%3===2){P(ci+1,j+s3,G2);P(ci-1,j+s3-1,G2)}}}}
+ if(bio==='cristal'){for(let q=0;q<4;q++){const[i,j]=tops[Math.floor(R()*tops.length)]||[0,0],h=2+Math.floor(R()*3);for(let s3=0;s3<h;s3++){P(i,j-s3,s3===h-1?'#ffffff':'#7ac8ff');if(s3<h-1){P(i-1,j-s3,'#3a6ab8');P(i+1,j-s3,'#a8e0ff')}P(i,j-s3,s3===h-1?'#ffffff':'#9ad8ff',ge)}P(i,j-h,OUT)}}
+ if(bio==='volcan'){for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const v=at(i,j),rt=at(i+1,j),dn=at(i,j+1);if(v>=0&&((rt>=0&&rt!==v)||(dn>=0&&dn!==v))&&R()<.5){const c=R()<.5?'#ff7a2a':'#ffb347';P(i,j,c);P(i,j,c,ge)}}}
+ if(bio==='base'){for(let s2=0;s2<2;s2++){const sx=s2?1:-1,x=sx*(rx+8),ci=Math.round((x-X0)/C),cj=Math.round((4-Y0)/C);for(let di=-4;di<=4;di++){P(ci+di,cj-1,OUT);P(ci+di,cj,'#8a8a98');P(ci+di,cj+1,'#4a4a56');P(ci+di,cj+2,OUT)}P(ci-3,cj,'#d8d8e4');P(ci+3,cj,'#d8d8e4')}}
+ return DPX[key]={cv,em,X0,Y0,C}}
+function drawVoussoirs(hw,RK,R0){const bio=biomeOf(G.floor||1),acc=BIO().door,sd=Math.floor(R0()*1e6),D=doorPix(hw,RK,sd,bio,typeof acc==='string'?acc:'#9be7ff'),t=performance.now()/1000;
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(D.cv,D.X0,D.Y0,D.cv.width*D.C,D.cv.height*D.C);
+ const pu=bio==='volcan'?.55+.45*Math.sin(t*2.6+hw):.45+.4*Math.sin(t*2+sd);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.max(0,pu);ctx.drawImage(D.em,D.X0,D.Y0,D.em.width*D.C,D.em.height*D.C);
+ ctx.globalAlpha=Math.max(0,pu)*.5;ctx.filter='blur(3px)';ctx.drawImage(D.em,D.X0,D.Y0,D.em.width*D.C,D.em.height*D.C);ctx.filter='none';ctx.restore()}
 
 /* ---------- bouclier frontal des créatures Acier : ne protège que la face, tourne lentement avec elles ---------- */
 const STEEL_ARC=.85,STEEL_TURN=1.1;
