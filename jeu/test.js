@@ -15,7 +15,7 @@ const TST_ACTS=[
   ['Invincible : ',()=>{G.god=!G.god;tstSay(G.god?'Invincible activé':'Invincible désactivé')},()=>G.god?'OUI':'non']]],
  ['Objets',[
   ['+50 pièces',()=>{G.coins+=50;tstSay('+50 pièces')}],
-  ['+5 de chaque ball',()=>{BK.forEach(k=>G.balls[k]=(G.balls[k]||0)+5);tstSay('+5 balls de chaque sorte')}],
+  ['+5 de chaque cupule',()=>{BK.forEach(k=>G.balls[k]=(G.balls[k]||0)+5);tstSay('+5 cupules de chaque sorte')}],
   ['+3 bombes et +3 clés',()=>{G.bombs=(G.bombs||0)+3;G.pkeys=(G.pkeys||0)+3;tstSay('+3 Baies Boum, +3 clés')}],
   ['Breloque au hasard',()=>{gainCharm(rollCharm(),P.x,P.y);tstSay('Breloque ajoutée au sac')}],
   ['CT au hasard',()=>{gainCT(rollCT(),P.x,P.y);tstSay('CT ajoutée au sac')}],

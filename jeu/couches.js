@@ -55,7 +55,7 @@ function firstCatch(){const own=new Set((G.team||[]).map(m=>m.id)),l=DEX.filter(
 function spawnWild(r,fid){const id=fid||r.wid||(G.floor===1&&r.type==='capture'?firstCatch():pickSpecies()),d=sp(id),lv=Math.max(1,lvlRef()+{commun:ri(-1,1),peu:ri(0,2),rare:ri(1,3),legend:ri(4,6)}[d.tier]),max=Math.round(20*(1+.12*(lv-1))*{commun:1,peu:1.1,rare:1.25,legend:1.6}[d.tier]);
  r.wild={id,lvl:lv,sh:(fid||r.type!=='combat')?!!r.wsh:rollShiny(),x:CX,y:CY,r:22,hp:max,max,cd:1.6,tx:CX,ty:CY,tt:0,enr:false,burn:0,slow:0,para:0,flash:0,dash:0,dvx:0,dvy:0};r.timer=capTime();r.el=0;r.cap=null;r.cleared=false;setTimeout(()=>cry(d,false,1.1),250);G.cryT=rnd(4,5);
  if(r.wild.sh)msg(`✦ Un ${d.name} CHROMATIQUE apparaît !`);else msg(d.tier==='legend'?`Un ${d.name} LÉGENDAIRE apparaît !`:`Un ${d.name} sauvage apparaît ! (${TIERS[d.tier].n})`);
- if(G.hint){G.hint=false;msg('Affaiblis-le vers la zone verte sans le mettre K.O.');msg('Puis Espace pour prendre une ball, et une flèche pour la lancer')}
+ if(G.hint){G.hint=false;msg('Affaiblis-le vers la zone verte sans le mettre K.O.');msg('Puis Espace pour prendre une cupule, et une flèche pour la lancer')}
  if(!fid&&r.type==='combat'&&G.mode==='play')openEncounter(r,'wild')}
 const EK={chaser:{n:3,r:13},shooter:{n:4,r:15},bat:{n:2,r:10,fly:1},slime:{n:6,r:18},slimelet:{n:2,r:11},charger:{n:6,r:16},turret:{n:6,r:16},nest:{n:8,r:18},fly:{n:1,r:7,fly:1},spore:{n:5,r:15}};
 function hpGap(lv){const a=G.team&&act(),base=a?Math.max(a.lvl,lvlRef()-1):lvlRef(),g=Math.max(0,lv-base);return 1+.12*g+.015*g*g}
@@ -68,7 +68,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
- if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],['rapide',8]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
+ if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : marche sur un objet pour l\'acheter')}
  if(r.type==='combat'){
@@ -182,7 +182,7 @@ function wildAttack(w){shotLv=w.lvl;const a=Math.atan2(P.y-w.y,P.x-w.x),d=sp(w.i
  else if(pat==='dash'){w.dash=.38;w.dvx=Math.cos(a)*430;w.dvy=Math.sin(a)*430;for(let i=0;i<6;i++)sh(i*Math.PI/3,200);w.cd=2}
  else if(pat==='boulder'){for(const o of[-.2,0,.2])sh(a+o,150,false,12);w.cd=1.9}
  else{burst(w.x,w.y,c,14);const[x,y]=freeCell(R(),(x,y)=>dist(x,y,P.x,P.y)>200);w.x=w.tx=x;w.y=w.ty=y;const b=Math.atan2(P.y-y,P.x-x);for(const v of[200,240,280])sh(b,v);w.cd=2}}
-function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=k==='super'?2:k==='rapide'?(R().el<8?3.5:1):1,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap*DF().cap)}
+function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=(BALLS[k]||BALLS.basic).m,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap*DF().cap)}
 function startCap(r,w,k){r.cap={x:w.x,y:w.y,k,p:Math.cbrt(chance(w,k)),sh:0,t:0,next:.7,wob:0,ok:false,end:0};burst(w.x,w.y,'#fff',16);G.eb=[]}
 function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
  if(isNew&&!G.test){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
@@ -207,12 +207,12 @@ function fixPos(){if(blocked(R(),P.x,P.y,P.r*.8,playerMask())){[P.x,P.y]=snapWal
 function swapTo(i){if(G.mode!=='play'||i===G.act||!G.team[i]||G.team[i].ko||G.swapCd>0)return;if(canStand(G.team[i].id))cry(sp(G.team[i].id),false,.7);if(!canStand(G.team[i].id)){if(G.hintCd<=0){msg(`${sp(G.team[i].id).name} ne peut pas aller ici`);G.hintCd=2}return}act().fx=P.x;act().fy=P.y;G.act=i;G.swapCd=.8;burst(P.x,P.y,TYPES[sp(act().id).type].c,14);txt(P.x,P.y-30,sp(act().id).name+' !','#fff')}
 function swapNext(){for(let j=1;j<G.team.length;j++){const i=(G.act+j)%G.team.length;if(!G.team[i].ko){swapTo(i);return}}}
 function canThrow(){const r=R();if(!r.wild){msg('Aucune créature sauvage ici');return false}if(r.cap||G.proj.length)return false;
- if(G.balls[G.sel]<=0){const alt=BK.find(k=>G.balls[k]>0);if(!alt){msg('Plus de balls ! Passe à la boutique');return false}G.sel=alt}return true}
+ if(G.balls[G.sel]<=0){const alt=BK.find(k=>G.balls[k]>0);if(!alt){msg('Plus de cupules ! Passe à la boutique');return false}G.sel=alt}return true}
 function toggleHold(){if(G.mode!=='play')return;if(G.hold){G.hold=false;return}if(!canThrow())return;G.hold=true;if(!G.holdHint){G.holdHint=true;msg('Ball en main : une flèche pour la lancer, Espace pour la ranger')}}
 function throwBall(dx,dy){if(G.mode!=='play')return;const r=R();G.hold=false;
  if(!r.wild){msg('Aucune créature sauvage ici');return}
  if(r.cap||G.proj.length)return;
- if(G.balls[G.sel]<=0){const alt=BK.find(k=>G.balls[k]>0);if(!alt){msg('Plus de balls ! Passe à la boutique');return}G.sel=alt}
+ if(G.balls[G.sel]<=0){const alt=BK.find(k=>G.balls[k]>0);if(!alt){msg('Plus de cupules ! Passe à la boutique');return}G.sel=alt}
  G.balls[G.sel]--;const l=Math.hypot(dx,dy)||1;G.proj.push({x:P.x,y:P.y,vx:dx/l*520,vy:dy/l*520,t:0,rot:0,k:G.sel})}
 function release(i){const arr=[...G.team,G.pending],cur=G.team[G.act],gone=arr.splice(i,1)[0];if(gone&&gone.held){G.charms.push(gone.held);gone.held=null}G.team=arr;G.pending=null;let a=G.team.indexOf(cur);if(a<0||G.team[a].ko)a=G.team.findIndex(t=>!t.ko);G.act=a;resumePlay();msg(`${sp(gone.id).name} a été relâché`)}
 function nextFloor(){if(G.pension){G.pension.ups=0;if(G.team.length<4){const m=G.pension;G.pension=null;m.hp=m.max;m.ko=false;G.team.push(m);msg(`La pension te rend ${sp(m.id).name} (Nv ${m.lvl})`)}}for(const k in G.rooms)for(const p of G.rooms[k].pick||[])if(p.k==='key'&&!(G.keys||[]).includes(p.id)){(G.keys=G.keys||[]).push(p.id);p.dead=true;msg(`Clé de ${BOSSES[p.id].n} récupérée en passant`)}jingle('floor');G.floor++;achFloor(G.floor);G.team.forEach(m=>{m.endured=false;m.berried=false;if(!m.ko)m.hp=Math.min(m.max,m.hp+2);m.ups=0;m.capMsg=false;if(xpFull(m)){m.xp=0;levelUp(m)}});saveRun();genFloor();enter('0,0',null)}

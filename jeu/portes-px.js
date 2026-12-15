@@ -6,7 +6,7 @@
      fissures), clous, enseigne à pièce suspendue, lanterne.
    - Arène : arche de donjon sombre, bannières rouges, épées croisées en clé de voûte, et une herse en fer
      baissée quand on ne peut pas entrer, qui remonte quand on peut (créature active à PV pleins ou défi fini).
-   - Capture : sanctuaire de pierre turquoise aux runes cyan, grande Ball du jeu (sphère, anneau blanc, gemme cyan) en clé de voûte, lierre ; pas de jaune. */
+   - Capture : sanctuaire de pierre turquoise aux runes cyan, grande Cupule en clé de voûte, lierre ; pas de jaune. */
 const PXD={};
 function pxGrid(hw,M,below){const C=2,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+(below||6))/C);
  const cv=document.createElement('canvas');cv.width=GW;cv.height=GH;const em=document.createElement('canvas');em.width=GW;em.height=GH;
@@ -97,15 +97,10 @@ function capPix(hw,sd){const key='cap|'+hw+'|'+sd;if(PXD[key])return PXD[key];co
  for(const sx of[-1,1]){const[ci,cj]=D.ij(sx*(hw+8),10);for(const[di,dj]of runes[1]){D.P(ci+di,cj+dj,'#0e3a44');D.P(ci+di,cj+dj,'#6af0ff',true)}}
  /* lierre sur les piédroits */
  for(const sx of[-1,1]){const[ci,cj]=D.ij(sx*(hw+2),-6);let i2=ci;for(let k=0;k<16;k++){if(k%3===0)i2+=R()<.5?1:-1;D.P(i2,cj+k,'#2e7a34');if(k%3===1){D.P(i2+1,cj+k,'#6fcf5a');D.P(i2+2,cj+k,'#4aa848');D.P(i2-1,cj+k-1,'#6fcf5a')}}}
- /* grande Ball du jeu en clé de voûte : sphère rouge, anneau blanc vertical, gemme cyan au centre */
- {const mr=1+th[4]/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1+2),r=6.5,RED='#e94444';
-  for(let dj=-8;dj<=8;dj++)for(let di=-8;di<=8;di++){const d=Math.hypot(di,dj);if(d>r+1)continue;let c;
-   if(d>r)c='#120c16';else{const l=(-di-dj)/(r*1.4);c=l>.45?shadeC(RED,.45):l>.1?shadeC(RED,.15):l>-.35?RED:shadeC(RED,-.35);
-    const e=Math.hypot(di/2.6,dj/6.2);if(e>.78&&e<1.12)c=(di<0&&dj<0)?'#ffffff':'#d8d0e0'}
-   D.P(ci+di,cj+dj,c)}
-  for(const[di,dj]of[[0,-1],[-1,0],[0,0],[1,0],[0,1]]){D.P(ci+di,cj+dj,di||dj?'#3ab8d0':'#d8fbff');D.P(ci+di,cj+dj,'#7af4ff',true)}
-  for(const[di,dj]of[[0,-2],[-2,0],[2,0],[0,2],[-1,-1],[1,-1],[-1,1],[1,1]])D.P(ci+di,cj+dj,'#120c16');
-  D.P(ci-3,cj-4,'#ffffff');D.P(ci-4,cj-3,'#ffd0d0')}
+ /* grande Cupule en clé de voûte : dessinée en petit puis recopiée pixel par pixel (gemme lumineuse) */
+ {const mr=1+th[4]/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1+1),S=22,tc=document.createElement('canvas');tc.width=tc.height=S;const tg=tc.getContext('2d');drawCupule(tg,S/2,S/2+1,8,'basic',0,0);
+  const im=tg.getImageData(0,0,S,S).data;for(let py=0;py<S;py++)for(let px=0;px<S;px++){const o=(py*S+px)*4;if(im[o+3]<120)continue;const col=`rgb(${im[o]},${im[o+1]},${im[o+2]})`;D.P(ci-S/2+px,cj-S/2+py,col);if(im[o+2]>200&&im[o+1]>190&&im[o]<190)D.P(ci-S/2+px,cj-S/2+py,'#7af4ff',true)}
+  for(let py=0;py<S;py++)for(let px=0;px<S;px++){const o=(py*S+px)*4;if(im[o+3]>=120)continue;let n=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=((py+dy)*S+(px+dx))*4;if(px+dx>=0&&px+dx<S&&py+dy>=0&&py+dy<S&&im[q+3]>=120)n++}if(n)D.P(ci-S/2+px,cj-S/2+py,'#120c16')}}
  D.hasEm=true;return PXD[key]=D}
 
 /* branchement : remplace les dessins de porte de la boutique, de l'arène et de la capture */

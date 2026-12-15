@@ -280,7 +280,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  for(const b of G.eb)if(b.l<=0&&!b.imp){b.imp=1;shotImpact(b,false)}G.eb=G.eb.filter(b=>b.l>0);
  for(const b of G.proj){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt;b.rot+=dt*14;const v=r.wild;
   if(v&&!r.cap&&dist(b.x,b.y,v.x,v.y)<v.r+9){b.dead=true;startCap(r,v,b.k)}
-  else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);msg('Raté ! La ball est perdue')}}
+  else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);msg('Raté ! La cupule est perdue')}}
  G.proj=G.proj.filter(b=>!b.dead);
  {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='chest'&&p.k!=='vit'&&p.k!=='candy'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
  for(const p of r.pick){if(dist(p.x,p.y,P.x,P.y)>=P.r+12)continue;if(PICK_KNOW[p.k])know('i:'+PICK_KNOW[p.k]);
@@ -294,7 +294,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   else if(p.k==='candy'){pickCandy(p);continue}
   else if(p.k==='ct'){gainCT(p.id,p.x,p.y)}
   else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=pick(pool),T=pasGet(id);a.pas.push(id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
-  else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Ball','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Ball','#7aa6ff');pickSnd('superball')}
+  else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Cupule','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Cupule','#7aa6ff');pickSnd('superball')}
   else{const a=act();if(a.hp>=a.max)continue;const v=p.k==='miniheart'?1:2;a.hp=Math.min(a.max,a.hp+v);txt(p.x,p.y,`+${v} PV`,p.k==='miniheart'?'#7dff8a':'#ff7a8a');pickSnd('heart')}p.dead=true}
  r.pick=r.pick.filter(p=>!p.dead);
  if(performance.now()-(G.enterT||0)>500)for(const it of r.items)if(dist(it.x,it.y,P.x,P.y)<P.r+18)buy(r,it);

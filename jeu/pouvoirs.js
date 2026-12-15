@@ -121,8 +121,8 @@ const BRE={loupe:['Loupe de spéléo','Les fissures des murs secrets et les roch
  ecaille:['Écaille gardienne','Le premier coup reçu dans chaque salle est annulé',{roomShield:1},'#6fd3b0'],
  eclat:['Pierre éclat','Tes capacités font +25 % de dégâts',{abdmg:1.25},'#b98cff'],
  oeuf:['Œuf chance','+30 % d\'expérience gagnée',{xp:1.3},'#fff3c4'],
- aimant:['Aimant','Attire les pièces, cœurs et balls vers toi',{magnet:1},'#ff5050'],
- charme:['Charme de capture','+25 % de chances de capture avec toutes les balls',{cap:1.25},'#ff9090'],
+ aimant:['Aimant','Attire les pièces, cœurs et cupules vers toi',{magnet:1},'#ff5050'],
+ charme:['Charme de capture','+25 % de chances de capture avec toutes les cupules',{cap:1.25},'#ff9090'],
  carte:['Carte de membre','−20 % sur les prix de la boutique',{disc:.8},'#4fc28a'],
  encens:['Encens d\'appel','Après un sbire, 1 chance sur 2 (au lieu de 1 sur 4) qu\'une créature libérée se laisse capturer',{lure:1},'#c49cf0'],
  joker:['Joker arc-en-ciel','Compte comme de tous les types : aucun malus sur les capacités hors type',{},'#ffffff']};
