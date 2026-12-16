@@ -133,7 +133,7 @@ function doorStyle2(kind,hw,time,R0,rot){const top=-WT/2,icon=fn=>{ctx.save();ct
 function mapIcon(r,ix,iy,sz,big){const t=r.type;
  if(t==='secret'){ctx.fillStyle='#b48cff';ctx.font=F(big?22:11,700);ctx.textAlign='center';ctx.fillText('✦',ix,iy+(big?7:4))}
  if(t==='prison'){ctx.strokeStyle='#b8b8c8';ctx.lineWidth=big?2.5:1.2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(ix+k*3*sz,iy-4*sz);ctx.lineTo(ix+k*3*sz,iy+4*sz);ctx.stroke()}}
- if(t==='autel'){ctx.fillStyle='#e0303a';ctx.beginPath();ctx.moveTo(ix,iy-4.5*sz);ctx.quadraticCurveTo(ix+4*sz,iy+.5*sz,ix,iy+4*sz);ctx.quadraticCurveTo(ix-4*sz,iy+.5*sz,ix,iy-4.5*sz);ctx.fill()}
+ if(t==='autel'){ctx.fillStyle='#f4ead6';ctx.strokeStyle='#5a2030';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(ix,iy+.3*sz,3.4*sz,4.4*sz,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#a87a48';for(const[a2,b2]of[[-1.2,-1.4],[1.3,.2],[-.4,1.8]]){ctx.beginPath();ctx.arc(ix+a2*sz,iy+b2*sz,.8*sz,0,7);ctx.fill()}}
  if(t==='pension'){ctx.fillStyle='#7ad15a';ctx.beginPath();ctx.moveTo(ix-4.5*sz,iy);ctx.lineTo(ix,iy-4.5*sz);ctx.lineTo(ix+4.5*sz,iy);ctx.closePath();ctx.fill();ctx.fillRect(ix-3*sz,iy,6*sz,3.5*sz)}
  if(t==='arene'){ctx.strokeStyle='#ff9f68';ctx.lineWidth=big?2.5:1.3;ctx.beginPath();ctx.moveTo(ix-3.5*sz,iy-3.5*sz);ctx.lineTo(ix+3.5*sz,iy+3.5*sz);ctx.moveTo(ix+3.5*sz,iy-3.5*sz);ctx.lineTo(ix-3.5*sz,iy+3.5*sz);ctx.stroke()}}
 

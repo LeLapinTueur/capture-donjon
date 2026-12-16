@@ -6,6 +6,8 @@
      fissures), clous, enseigne à pièce suspendue, lanterne.
    - Arène : arche de donjon sombre, bannières rouges, épées croisées en clé de voûte, et une herse en fer
      baissée quand on ne peut pas entrer, qui remonte quand on peut (créature active à PV pleins ou défi fini).
+   - Trésor : chambre forte en pierre sombre cerclée d'or, clous d'or, gemme taillée qui scintille, tas de pièces.
+   - Autel (œuf mystère) : pierre d'ivoire aux runes pourpres, drapé à festons, œuf moucheté qui luit, deux bougies.
    - Capture : sanctuaire de pierre turquoise aux runes cyan, grande Cupule en clé de voûte, lierre ; pas de jaune. */
 const PXD={};
 function pxGrid(hw,M,below){const C=2,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+(below||6))/C);
@@ -103,8 +105,49 @@ function capPix(hw,sd){const key='cap|'+hw+'|'+sd;if(PXD[key])return PXD[key];co
   for(let py=0;py<S;py++)for(let px=0;px<S;px++){const o=(py*S+px)*4;if(im[o+3]>=120)continue;let n=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=((py+dy)*S+(px+dx))*4;if(px+dx>=0&&px+dx<S&&py+dy>=0&&py+dy<S&&im[q+3]>=120)n++}if(n)D.P(ci-S/2+px,cj-S/2+py,'#120c16')}}
  D.hasEm=true;return PXD[key]=D}
 
+
+/* ---------- trésor : chambre forte cerclée d'or, gemme, pièces ---------- */
+function tresorPix(hw,sd){const key='tres|'+hw+'|'+sd;if(PXD[key])return PXD[key];const D=pxGrid(hw,28,8),R=mulberry(sd|0),N=9,bnd=[],th=[];
+ for(let k=0;k<=N;k++)bnd.push(Math.PI+k*Math.PI/N+(k&&k<N?(R()-.5)*.06:0));for(let k=0;k<N;k++)th.push(k===(N>>1)?20:15);
+ const rx=hw+1;
+ for(let j=0;j<D.GH;j++)for(let i=0;i<D.GW;i++){const[x,y]=D.xy(i,j),a=ringAt(x,y,hw,bnd,th);if(a){D.set(i,j,a[1]<1+3.2/rx?30:a[0]);continue}
+  for(const sx of[-1,1]){const xa=sx>0?hw+1:-hw-16;if(y>=-2&&y<WT/2+3&&x>=xa&&x<xa+15){const q=Math.floor((y+2)/9);D.set(i,j,x-xa<3.2&&sx>0||xa+15-x<3.2&&sx<0?31:10+(sx>0?10:0)+q)}}}
+ pxErode(D,R,.18,.01);
+ const ST=['#3e3848','#36303f','#463f52','#3a3444'],base={30:'#e8b830',31:'#e8b830'};for(let k=0;k<N;k++)base[k]=k===(N>>1)?'#f2c14e':ST[Math.floor(R()*4)];for(let q=0;q<10;q++){base[10+q]=ST[Math.floor(R()*4)];base[20+q]=ST[Math.floor(R()*4)]}
+ const grain=(i,j,v,b)=>v===30||v===31?((i+j)%4===0?'#fff0a0':b):b;pxShade(D,base,R,grain);
+ /* clous d'or au centre de chaque pierre */
+ for(let k=0;k<N;k++){if(k===(N>>1))continue;const am=(bnd[k]+bnd[k+1])/2,mr=1+(th[k]*.62)/rx,[ci,cj]=D.ij(Math.cos(am)*rx*mr,Math.sin(am)*(WT/2+1)*.92*mr-1);D.P(ci,cj,'#ffe27a');D.P(ci+1,cj+1,'#8a6210');D.P(ci,cj,'#ffe27a',true)}
+ for(const sx of[-1,1])for(const y of[4,13,22]){const[ci,cj]=D.ij(sx*(hw+9),y);D.P(ci,cj,'#ffe27a');D.P(ci+1,cj+1,'#8a6210')}
+ /* gemme taillée sur la clé de voûte */
+ {const mr=1+(th[4]*.55)/rx,[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1);const gem=[[0,-3,'#ffffff'],[-1,-2,'#ff8aa0'],[0,-2,'#ffd0dc'],[1,-2,'#ff5a7a'],[-2,-1,'#ff5a7a'],[-1,-1,'#ff8aa0'],[0,-1,'#ffffff'],[1,-1,'#e8304a'],[2,-1,'#b81a34'],[-2,0,'#e8304a'],[-1,0,'#ff5a7a'],[0,0,'#e8304a'],[1,0,'#b81a34'],[2,0,'#8a1024'],[-1,1,'#b81a34'],[0,1,'#8a1024'],[1,1,'#8a1024'],[0,2,'#5a0a18']];
+  for(const[di,dj]of[[0,-4],[-1,-3],[1,-3],[-2,-2],[2,-2],[-3,-1],[3,-1],[-3,0],[3,0],[-2,1],[2,1],[-1,2],[1,2],[0,3]])D.P(ci+di,cj+dj,'#120c16');for(const[di,dj,c]of gem){D.P(ci+di,cj+dj,c);if(c==='#ffffff'||c==='#ffd0dc')D.P(ci+di,cj+dj,'#ffe0ea',true)}}
+ /* tas de pièces au pied */
+ for(const sx of[-1,1]){const[ci,cj]=D.ij(sx*(hw+20),WT/2+1);const pile=[[0,0],[2,0],[-2,0],[4,0],[-1,-1],[1,-1],[3,-1],[0,-2],[2,-2],[1,-3]];for(const[di,dj]of pile){const x=ci+di*sx,y=cj+dj;D.P(x-1,y,'#120c16');D.P(x,y,'#e8b830');D.P(x+1,y,'#8a6210');D.P(x,y-1,'#fff0a0');D.P(x,y+1,'#120c16')}D.P(ci+sx,cj-3,'#ffffff',true)}
+ D.hasEm=true;return PXD[key]=D}
+/* ---------- autel de l'œuf : pierre d'ivoire gravée, drapé pourpre, œuf, bougies ---------- */
+function autelPix(hw,sd){const key='aut|'+hw+'|'+sd;if(PXD[key])return PXD[key];const D=pxGrid(hw,28,6),R=mulberry(sd|0),N=7,bnd=[],th=[];
+ for(let k=0;k<=N;k++)bnd.push(Math.PI+k*Math.PI/N+(k&&k<N?(R()-.5)*.08:0));for(let k=0;k<N;k++)th.push(k===(N>>1)?17:13+Math.floor(R()*3));
+ const jb=[];for(const sx of[-1,1]){const hs=[];let y=-2;while(y<WT/2+3){const h=Math.min(WT/2+3-y,8+Math.floor(R()*5));hs.push([y,y+h,14]);y+=h}jb.push(hs)}
+ for(let j=0;j<D.GH;j++)for(let i=0;i<D.GW;i++){const[x,y]=D.xy(i,j),a=ringAt(x,y,hw,bnd,th);if(a){D.set(i,j,a[0]);continue}
+  for(let s2=0;s2<2;s2++){const sx=s2?1:-1;jb[s2].forEach(([y0,y1,w],q)=>{const xa=sx>0?hw+1:-hw-1-w;if(y>=y0&&y<y1&&x>=xa&&x<xa+w)D.set(i,j,10+s2*10+q)})}}
+ pxErode(D,R,.3,.03);
+ const IV=['#d8ccb0','#cfc2a4','#e2d8bf','#c8baa0'],base={};for(let k=0;k<N;k++)base[k]=IV[Math.floor(R()*4)];for(let q=0;q<10;q++){base[10+q]=shadeC(IV[Math.floor(R()*4)],-.06);base[20+q]=shadeC(IV[Math.floor(R()*4)],-.06)}
+ pxShade(D,base,R);
+ /* runes gravées */
+ const runes=[[[0,-1],[0,0],[0,1],[-1,-1],[1,-1]],[[-1,0],[0,-1],[1,0],[0,1]],[[0,-1],[0,0],[0,1],[1,1],[-1,1]]];
+ for(const k of[1,2,4,5]){const am=(bnd[k]+bnd[k+1])/2,mr=1+(th[k]*.55)/(hw+1),[ci,cj]=D.ij(Math.cos(am)*(hw+1)*mr,Math.sin(am)*(WT/2+1)*.92*mr-1);for(const[di,dj]of runes[k%3]){D.P(ci+di,cj+dj,'#7a2030');D.P(ci+di,cj+dj,'#ff6a7a',true)}}
+ /* drapé pourpre sous l'arche, à festons */
+ {const rx=hw+1,ry=(WT/2+1)*.92;for(let i=0;i<D.GW;i++){const[x]=D.xy(i,0);if(Math.abs(x)>hw-2)continue;const yTop=-1-ry*Math.sqrt(Math.max(0,1-(x/rx)**2))+1,fest=4+2.5*Math.abs(Math.sin(x/7)),[,j0]=D.ij(0,yTop),[,j1]=D.ij(0,yTop+fest);for(let j=j0;j<=j1;j++){if(D.at(i,j)>=0)continue;D.P(i,j,j===j1?'#120c16':j===j1-1?'#5a0e1e':(i%3===0?'#8a1a30':'#a8243c'))}}}
+ /* œuf moucheté en clé de voûte, qui luit */
+ {const mr=1+(th[3]*.5)/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-2);for(let dj=-6;dj<=6;dj++)for(let di=-5;di<=5;di++){const e=Math.hypot(di/4.2,(dj-(dj<0?0:0))/(dj<0?5.6:4.6));if(e>1.22)continue;let c;if(e>1)c='#120c16';else{const l=(-di-dj*.8)/6;c=l>.5?'#fffaf0':l>0?'#f4ead6':l>-.5?'#e0d2b4':'#c4b090';if(((di+6)*7+(dj+6)*13)%9===0&&e<.85)c='#9a6a3a'}D.P(ci+di,cj+dj,c);if(e>.95&&e<=1)D.P(ci+di,cj+dj,'#ffb860',true);else if(e<.35&&di<0)D.P(ci+di,cj+dj,'#a07850',true)}}
+ D.hasEm=true;return PXD[key]=D}
+function drawCandles(hw,time){for(const sx of[-1,1]){const x=Math.round((sx*(hw+8))/2)*2,y=-8;ctx.fillStyle='#120c16';ctx.fillRect(x-4,y-1,8,12);ctx.fillStyle='#f4ead6';ctx.fillRect(x-2,y,4,10);ctx.fillStyle='#fffaf0';ctx.fillRect(x-2,y,2,10);ctx.fillStyle='#e0d2b4';ctx.fillRect(x+2,y+2,2,4);
+  const fl=Math.sin(time*13+sx*2)>0?0:2;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-5,0,x,y-5,18);g.addColorStop(0,'rgba(255,190,90,.45)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-5,18,0,7);ctx.fill();ctx.restore();
+  ctx.fillStyle='#ff8a2a';ctx.fillRect(x-2,y-6+fl/2,4,6-fl/2);ctx.fillStyle='#ffe27a';ctx.fillRect(x-1+(fl?1:0),y-8+fl,2,6-fl);ctx.fillStyle='#ffffff';ctx.fillRect(x,y-4,1,2)}}
 /* branchement : remplace les dessins de porte de la boutique, de l'arène et de la capture */
-{const ds=doorStyle;doorStyle=function(kind,hw,time,R0,rot){if(kind!=='shop'&&kind!=='arene'&&kind!=='capture')return ds(kind,hw,time,R0,rot);const sd=Math.floor(R0()*1e6);
+{const ds=doorStyle;doorStyle=function(kind,hw,time,R0,rot){if(!['shop','arene','capture','tresor','autel'].includes(kind))return ds(kind,hw,time,R0,rot);const sd=Math.floor(R0()*1e6);
+ if(kind==='tresor'){ctx.save();ctx.globalCompositeOperation='lighter';const lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.2);lg.addColorStop(0,'rgba(255,210,90,.28)');lg.addColorStop(1,'rgba(255,210,90,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.2,WT*.75,0,Math.PI,0);ctx.fill();ctx.restore();pxDraw(tresorPix(hw,sd),.55+.45*Math.sin(time*3));return true}
+ if(kind==='autel'){ctx.save();ctx.globalCompositeOperation='lighter';const lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.1);lg.addColorStop(0,'rgba(255,170,120,.2)');lg.addColorStop(1,'rgba(255,170,120,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.1,WT*.7,0,Math.PI,0);ctx.fill();ctx.restore();pxDraw(autelPix(hw,sd),.5+.35*Math.sin(time*1.6));drawCandles(hw,time);return true}
  if(kind==='shop'){ctx.save();ctx.globalCompositeOperation='lighter';const fl=.8+.2*Math.sin(time*7)*Math.sin(time*3.1),lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.1);lg.addColorStop(0,`rgba(255,180,90,${.22*fl})`);lg.addColorStop(1,'rgba(255,180,90,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.1,WT*.7,0,Math.PI,0);ctx.fill();
   const l2=ctx.createRadialGradient(hw+7,-4,0,hw+7,-4,24);l2.addColorStop(0,`rgba(255,200,110,${.45*fl})`);l2.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=l2;ctx.beginPath();ctx.arc(hw+7,-4,24,0,7);ctx.fill();ctx.restore();
   pxDraw(shopPix(hw,sd),.7+.3*fl);return true}
