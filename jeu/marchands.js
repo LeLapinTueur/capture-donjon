@@ -110,7 +110,7 @@ function drawStall(S,r,t){const M=MERCH[S.i],x=S.x,y=S.y,near=Math.hypot(P.x-x,P
  /* poteaux */
  for(const sx of[-1,1]){ctx.fillStyle='#4a2e18';ctx.fillRect(x+sx*70-4,y-66,8,96);ctx.fillStyle='#6a4426';ctx.fillRect(x+sx*70-4,y-66,3,96);ctx.strokeStyle=OUTL;ctx.lineWidth=2;ctx.strokeRect(x+sx*70-4,y-66,8,96)}
  /* marchand derrière le comptoir */
- drawMerchant(S.i,x,y-6+(near?-1:0),1.15,t);
+ drawMerchant(S.i,x,y-4+(near?-1:0),1.4,t);
  /* comptoir */
  const g=ctx.createLinearGradient(0,y-8,0,y+30);g.addColorStop(0,'#9a6834');g.addColorStop(.25,'#7a4e26');g.addColorStop(1,'#4a2e14');ctx.fillStyle=g;ctx.fillRect(x-74,y-8,148,38);ctx.strokeStyle=OUTL;ctx.lineWidth=2;ctx.strokeRect(x-74,y-8,148,38);
  ctx.fillStyle='#b07a40';ctx.fillRect(x-78,y-12,156,7);ctx.strokeRect(x-78,y-12,156,7);ctx.strokeStyle='rgba(30,16,6,.55)';ctx.lineWidth=1;for(let k=-50;k<=50;k+=25){ctx.beginPath();ctx.moveTo(x+k,y-4);ctx.lineTo(x+k,y+30);ctx.stroke()}
