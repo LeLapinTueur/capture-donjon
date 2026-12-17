@@ -160,3 +160,5 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Particules par couche (jeu/ambiance-px.js) : poussière et chauve-souris (1), gouttes qui éclaboussent (2), spores et lucioles (3), feuilles mortes (4), fumée et étincelles (5), éclats de cristal (6), neige et brume (7), braises et cendres (8), cendres et lueurs violettes (9).
 - Détails (jeu/details-px.js) : compteur de clés sur une plaque de fer rivetée ; caisses, tonneaux et bannières de la Team Croquette dans les couches 5 et 9.
 - En tirant, la créature reste tournée vers son tir pendant 0,26 s après le dernier tir ; si elle se déplace dans le sens opposé, l'animation de marche est jouée à l'envers (marche à reculons).
+- Essai : sol en pixels de 3 px sur la première couche uniquement (2 px ailleurs) ; mêmes tailles de dalles.
+- Gouffres en pixel art (decor-px.js) : coins arrondis, lèvre de pierre de 2 pixels (claire en haut, sombre en bas), paroi visible sur le bord haut en bandes, fond noir tramé, cailloux ; dans la Forge Noire, lueurs de lave qui palpitent au fond.

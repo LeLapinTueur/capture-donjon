@@ -90,3 +90,28 @@ function rockCv(i){const bio=biomeOf(G.floor),key='r:'+bio+':'+G.floor+':'+i;if(
  if(bio==='cristal'&&i%3===0){const sx=Math.round(cx+1);for(let k=0;k<5;k++){g.fillStyle=k<1?'#ffffff':k<3?'#bfe4ff':'#8fb4e0';g.fillRect(sx,Math.round(cy-ry)-4+k,2,1)}g.fillStyle='#4a6a9a';g.fillRect(sx+2,Math.round(cy-ry)-2,1,3)}
  return DECC[key]=c}
 {const oTile=drawTile;drawTile=function(t,x,y,time,i){if(t!==1)return oTile(t,x,y,time,i);const c=rockCv(i);ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(c,x-DEP,y-DEP,c.width*DEP,c.height*DEP);ctx.restore()}}
+
+/* ---------- gouffres ---------- */
+function pitLayer(r,cells){const bio=biomeOf(G.floor),key='p:'+G.floor+':'+r.gx+','+r.gy+':'+cells.join(',');if(DECC[key])return DECC[key];const RK=BIO().rock,volc=bio==='volcan';
+ const N=TS/DEP,PAD=3,LW=COLS*N+2*PAD,LH=ROWS*N+2*PAD,M=new Uint8Array(LW*LH),set=new Set(cells),at=(c,w)=>c>=0&&c<COLS&&w>=0&&w<ROWS&&set.has(w*COLS+c);
+ for(const i of cells){const c=i%COLS,w=i/COLS|0;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let inside=true;const rad=4;
+   for(const[dx,dy,cx2,cy2]of[[-1,-1,rad,rad],[1,-1,N-rad,rad],[-1,1,rad,N-rad],[1,1,N-rad,N-rad]]){if(at(c+dx,w)||at(c,w+dy))continue;const qx=dx<0?x<cx2:x>=cx2,qy=dy<0?y<cy2:y>=cy2;if(qx&&qy&&Math.hypot(x+.5-cx2,y+.5-cy2)>rad)inside=false}
+   if(inside)M[(w*N+y+PAD)*LW+c*N+x+PAD]=1}}
+ const m=(x,y)=>x>=0&&y>=0&&x<LW&&y<LH&&M[y*LW+x]===1;const cv=document.createElement('canvas');cv.width=LW;cv.height=LH;const g=cv.getContext('2d'),gl=document.createElement('canvas');gl.width=LW;gl.height=LH;const gg=gl.getContext('2d');
+ const B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],R0=mulberry(cells.length*131+G.floor*7);
+ for(let y=0;y<LH;y++)for(let x=0;x<LW;x++){
+  if(!m(x,y)){/* lèvre de pierre (2 pixels) puis contour */let d=9;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++)if(m(x+dx,y+dy))d=Math.min(d,Math.max(Math.abs(dx),Math.abs(dy)));
+   if(d<=2){const up=m(x,y+1)||m(x,y+2),dn=m(x,y-1)||m(x,y-2);let col=d===1?(dn?shade(RK[1],-.2):up?shade(RK[0],.25):RK[0]):(dn?RK[1]:shade(RK[0],up?.1:-.1));if(d===2&&B[y%4][x%4]<3)col=shade(col,-.2);g.fillStyle=col;g.fillRect(x,y,1,1)}
+   else if(d===3){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x,y,1,1)}continue}
+  /* profondeur depuis le bord haut : paroi visible, puis noir */
+  let k=0;while(k<8&&m(x,y-k-1))k++;const sideL=!m(x-1,y),sideR=!m(x+1,y);let col;
+  if(k===0)col='#0b0810';else if(k===1)col=shade(RK[0],-.25);else if(k===2)col=shade(RK[0],-.42);else if(k===3)col=shade(RK[1],-.2);else if(k<=5)col=(B[y%4][x%4]<(6-k)*5)?shade(RK[1],-.45):volc?'#1a0603':'#08050c';else col=volc?'#1a0603':'#030205';
+  if((sideL||sideR)&&k>0)col=shade(col,-.3);g.fillStyle=col;g.fillRect(x,y,1,1);
+  if(volc&&k>=6){const h=(((Math.imul(x,73856093)^Math.imul(y,19349663)^Math.imul(x*y+7,83492791))>>>0)%997)/997;if(h<.22){gg.fillStyle=h<.05?'#ffb040':'#a8300c';gg.fillRect(x,y,1,1)}}}
+ /* cailloux sur la lèvre */
+ for(let q=0;q<cells.length*3;q++){const x=Math.floor(R0()*LW),y=Math.floor(R0()*LH);if(m(x,y)||!(m(x+2,y)||m(x-2,y)||m(x,y+2)||m(x,y-2)))continue;g.fillStyle='#0b0810';g.fillRect(x-1,y,3,2);g.fillStyle=RK[2];g.fillRect(x,y,1,1)}
+ return DECC[key]={cv,gl,LW,LH,PAD}}
+function drawPits(r,time){const cells=[];for(let i=0;i<COLS*ROWS;i++)if(r.grid[i]===2)cells.push(i);if(!cells.length)return;const L=pitLayer(r,cells),ox=IX0-L.PAD*DEP,oy=IY0-L.PAD*DEP;
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(L.cv,ox,oy,L.LW*DEP,L.LH*DEP);
+ if(biomeOf(G.floor)==='volcan'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.45+.3*Math.sin(time*2);ctx.drawImage(L.gl,ox,oy,L.LW*DEP,L.LH*DEP)}
+ ctx.restore()}

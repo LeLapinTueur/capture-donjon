@@ -11,12 +11,14 @@ const depthOf=()=>{const f=G.floor||1;return f>=9?1:Math.min(1,(f-1)/7)};
 const hexA=(h)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mixC=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 /* ---------- sol pixel art ---------- */
-function floorLayer(r){const FLW=(IX1-IX0)/FLOORPX,FLH=(IY1-IY0)/FLOORPX,key=G.floor+':'+r.gx+','+r.gy+':'+COLS+'x'+ROWS;let c=floorCache.get(key);if(c)return c;if(floorCache.size>40)floorCache.clear();
+/* essai : sol en pixels de 3 px sur la première couche (2 px ailleurs) */
+const floorPx=()=>(G.floor||1)===1?3:FLOORPX;
+function floorLayer(r){const FP=floorPx(),FLW=(IX1-IX0)/FP,FLH=(IY1-IY0)/FP,key=G.floor+':'+r.gx+','+r.gy+':'+COLS+'x'+ROWS+':'+FP;let c=floorCache.get(key);if(c)return c;if(floorCache.size>40)floorCache.clear();
  const b=biomeOf(G.floor||1),BI=BIOMES[b],R=mulberry((r.gx*73856+r.gy*19349+(G.floor||1)*83492)|0),dk=depthOf();
  c=document.createElement('canvas');c.width=FLW;c.height=FLH;const g=c.getContext('2d'),im=g.createImageData(FLW,FLH),D=im.data;
  let base=hexA(BI.floor);base=mixC(base,[88,78,92],.35*(1-dk));if(b==='grotte'&&(G.floor||1)<=2)base=mixC(base,[96,84,80],.25);
  /* cellules de roche (Voronoï sur grille irrégulière) */
- const CS=b==='base'?24:18,gw=Math.ceil(FLW/CS)+1,gh=Math.ceil(FLH/CS)+1,seeds=[];
+ const CS=Math.round((b==='base'?24:18)*2/FP),gw=Math.ceil(FLW/CS)+1,gh=Math.ceil(FLH/CS)+1,seeds=[];
  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)seeds.push([(i+(b==='base'?.5:.2+R()*.6))*CS,(j+(b==='base'?.5:.2+R()*.6))*CS,(R()-.5)*.16]);
  for(let y=0;y<FLH;y++)for(let x=0;x<FLW;x++){const ci=Math.floor(x/CS),cj=Math.floor(y/CS);let d1=1e9,d2=1e9,v=0;
   if(b==='base'){const ex=x%CS,ey=y%CS;d1=0;d2=Math.min(ex,ey,CS-ex,CS-ey);v=seeds[(cj)*gw+ci][2]*.5}
