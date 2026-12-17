@@ -72,7 +72,7 @@ function initRoom(r){
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : va parler aux marchands')}
  if(r.type==='combat'){
-  const n=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?1.8:r.sz?1.4:1)),r.sz?13:8);let nests=0;
+  const n=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?2.5:r.sz?1.75:1)),r.sz==='big'?19:r.sz?14:8);let nests=0;
   for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();
    if(G.floor>=2&&q<.12)r.enemies.push(mkEnemy('turret',x,y,L.l,L.elite));else if(G.floor>=3&&q<.2&&!nests++)r.enemies.push(mkEnemy('nest',x,y,L.l,L.elite));else{const id=enemySpecies(),dd=sp(id);r.enemies.push(mkMonEnemy(id,x+rnd(-8,8),y+rnd(-8,8),L.l,L.elite));if(dd.type==='insecte'&&dd.stage===1)for(let k=0;k<2;k++){const[sx,sy]=snapWalk(r,x+rnd(-40,40),y+rnd(-40,40));r.enemies.push(mkMonEnemy(id,sx,sy,Math.max(1,L.l-1)))}}}}
  rollChampions(r);

@@ -1,15 +1,16 @@
 /* Capture Donjon — jeu/descente.js */
 /* ================= escalier et transition entre deux couches =================
-   Après le boss, un escalier s'ouvre dans un coin de la salle (le plus loin du joueur).
+   Après le boss, un escalier s'ouvre au centre de la salle (le plus loin du joueur).
    En y entrant : 0 → 1,1 s la créature descend les marches · 1,1 → 1,5 s fondu au noir (la couche suivante est générée)
    1,5 → 3,8 s écran de la couche de destination · 3,8 → 4,3 s fondu vers la nouvelle salle (Espace / Entrée : passer) */
 const DESC_WALK=1.1,DESC_GEN=1.5,DESC_OPEN=3.8,DESC_END=4.3,DESC_MAX=9,STW=84,STH=68;
-function trapSpot(r){const cs=[[0,0],[COLS-2,0],[0,ROWS-2],[COLS-2,ROWS-2]].map(([c,w])=>({c,w,x:IX0+(c+1)*TS,y:IY0+(w+1)*TS,side:c===0?-1:1}));
- cs.sort((a,b)=>dist(b.x,b.y,P.x,P.y)-dist(a.x,a.y,P.x,P.y));const s=cs[0];
- if(r&&r.grid)for(const[dc,dw]of[[0,0],[1,0],[0,1],[1,1]])r.grid[(s.w+dw)*COLS+s.c+dc]=0;return{x:s.x,y:s.y,side:s.side}}
+/* sortie d'étage : au centre de la salle (jamais sous la minimap en haut à droite) */
+function trapSpot(r){const x=CX,y=CY;
+ if(r&&r.grid){const c0=Math.floor((x-STW/2-IX0)/TS),c1=Math.floor((x+STW/2-IX0)/TS),w0=Math.floor((y-STH/2-IY0)/TS),w1=Math.floor((y+STH/2-IY0)/TS);for(let w=w0;w<=w1;w++)for(let c=c0;c<=c1;c++)if(c>=0&&c<COLS&&w>=0&&w<ROWS)r.grid[w*COLS+c]=0}
+ return{x,y,side:P.x<x?1:-1}}
 function openStairs(r,k){const s=trapSpot(r);G.trap={k,arm:1.4,...s,t0:performance.now()};G.shake=.35;atkSnd('thud');setTimeout(()=>{if(G.trap)burst(s.x,s.y,'#b8a890',26,170)},120);msg('La voie est libre : un escalier s\'ouvre dans un coin de la salle')}
 function stairsFix(){const T=G.trap;if(T&&T.x==null){const r=G.rooms[T.k];Object.assign(T,trapSpot(r));T.t0=0}}
-function stairsUpd(dt){const T=G.trap;if(!T||T.k!==G.cur)return;stairsFix();T.arm-=dt;if(T.arm<=0&&Math.abs(P.x-T.x)<STW/2-8&&Math.abs(P.y-T.y)<STH/2-6)startDescend()}
+function stairsUpd(dt){const T=G.trap;if(!T||T.k!==G.cur)return;stairsFix();T.arm-=dt;const on=Math.abs(P.x-T.x)<STW/2-8&&Math.abs(P.y-T.y)<STH/2-6;if(!on)T.off=1;if(T.arm<=0&&on&&T.off)startDescend()}
 function drawStairs(T,time){stairsFix();const RK=BIO().rock,ap=T.t0?Math.min(1,(performance.now()-T.t0)/900):1,e=1-Math.pow(1-ap,3),w=STW,h=STH*e,sd=T.side;if(h<2)return;
  ctx.save();ctx.translate(T.x,T.y);
  ctx.fillStyle='rgba(0,0,0,.35)';rr(-w/2-12,-h/2-8,w+24,h+22,10);ctx.fill();
