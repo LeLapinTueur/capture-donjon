@@ -16,6 +16,7 @@ Ce carnet fixe les règles visuelles du jeu. Il sert à une chose : que chaque n
 - Pas de formes lisses dans le décor et l'interface : pas de cercles parfaits, pas de dégradés continus, pas de coins arrondis vectoriels. Les dégradés se font **en paliers** (3 ou 4 tons) ou **en trame** (motif en damier, comme le ciel de l'accueil).
 - Tolérés en lisse : les **lumières douces** (halo d'une torche, lueur d'une rune) et le **texte**.
 - Contour des objets dessinés : 1 pixel de dessin sombre (`#1a1220`), comme les créatures.
+- **Exception pour la lisibilité** : les petits éléments d'information du HUD restent en **dessin fin** : cartes d'équipe en haut à gauche, mini-carte et grande carte (Tab). Les icônes de la barre de ressources sont en pixel art, avec des Cupules en pixels de 2 px pour rester lisibles à petite taille. La lisibilité passe avant la règle du pixel.
 
 **À harmoniser** : médaillons A et E du HUD (cercles lisses), pastilles des touches, barres de vie, bandeaux de titre arrondis, portes (dessinées sur une grille de 2 px), cadres des fiches.
 
@@ -108,7 +109,7 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 1 | Une seule police (Pixelify Sans) | ✅ fait |
 | 2 | Or ancien pour les légendaires | ✅ fait |
 | 3 | Messages : une ligne à la fois, en bas de la salle | ✅ fait |
-| 4 | HUD en jeu sur la grille de 3 px (médaillons, barres, ressources, mini-carte, grande carte) | ✅ fait |
+| 4 | HUD en jeu sur la grille de 3 px (barre du haut, médaillons A/E, nom de couche, ressources) ; cartes d'équipe et cartes en dessin fin | ✅ fait |
 | 4 bis | Objets en pixel art : cupules, pièces, Baie Boum, passe-partout, vitamines, cœurs, coffres (dessinés pixel par pixel) ; breloques, CT, bonbon, clés (réduits au pixel) | ✅ fait |
 | 5 | Portes : de la grille de 2 px à la grille de 3 px | à faire |
 | 6 | Fiches, sac, marchands : cadres et barres au pixel | à faire |
