@@ -112,6 +112,7 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 4 | HUD en jeu sur la grille de 3 px (barre du haut, médaillons A/E, nom de couche, ressources) ; cartes d'équipe et cartes en dessin fin | ✅ fait |
 | 4 bis | Objets en pixel art : cupules, pièces, Baie Boum, passe-partout, vitamines, cœurs, coffres (dessinés pixel par pixel) ; breloques, CT, bonbon, clés (réduits au pixel) | ✅ fait |
 | 4 ter | Décor des salles : torches, eau, herbe, rochers | ✅ fait |
-| 5 | Portes : de la grille de 2 px à la grille de 3 px | à faire |
-| 6 | Fiches, sac, marchands : cadres et barres au pixel | à faire |
-| 7 | Fenêtres de dialogue (confirmation, fin de partie, pension) | à faire |
+| 5 | Portes : de la grille de 2 px à la grille de 3 px | ✅ fait |
+| 6 | Fiches, sac, marchands : cadres et barres au pixel | ✅ fait |
+| 7 | Fenêtres de dialogue (confirmation, fin de partie, pension) | ✅ fait |
+| 8 | Moments forts (escalier, descente, fin), particules par couche, compteur de clés, décor Team Croquette | ✅ fait |

@@ -100,7 +100,7 @@ function capPix(hw,sd){const key='cap|'+hw+'|'+sd;if(PXD[key])return PXD[key];co
  /* lierre sur les piédroits */
  for(const sx of[-1,1]){const[ci,cj]=D.ij(sx*(hw+2),-6);let i2=ci;for(let k=0;k<16;k++){if(k%3===0)i2+=R()<.5?1:-1;D.P(i2,cj+k,'#2e7a34');if(k%3===1){D.P(i2+1,cj+k,'#6fcf5a');D.P(i2+2,cj+k,'#4aa848');D.P(i2-1,cj+k-1,'#6fcf5a')}}}
  /* grande Cupule en clé de voûte : dessinée en petit puis recopiée pixel par pixel (gemme lumineuse) */
- {const mr=1+th[4]/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1+1),S=22,tc=document.createElement('canvas');tc.width=tc.height=S;const tg=tc.getContext('2d');drawCupule(tg,S/2,S/2+1,8,'basic',0,0);
+ {const mr=1+th[4]/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1+1),S=8,tc=document.createElement('canvas');tc.width=tc.height=S;const tg=tc.getContext('2d');if(typeof sprC==='function'){const PP=cupPal('basic'),cp=sprC('cup:S:basic:c',CUPS.S.cap,PP),bd=sprC('cup:S:basic:b',CUPS.S.body,PP);tg.drawImage(cp,0,0);tg.drawImage(bd,0,cp.height)}else drawCupule(tg,S/2,S/2+1,5,'basic',0,0);
   const im=tg.getImageData(0,0,S,S).data;for(let py=0;py<S;py++)for(let px=0;px<S;px++){const o=(py*S+px)*4;if(im[o+3]<120)continue;const col=`rgb(${im[o]},${im[o+1]},${im[o+2]})`;D.P(ci-S/2+px,cj-S/2+py,col);if(im[o+2]>200&&im[o+1]>190&&im[o]<190)D.P(ci-S/2+px,cj-S/2+py,'#7af4ff',true)}
   for(let py=0;py<S;py++)for(let px=0;px<S;px++){const o=(py*S+px)*4;if(im[o+3]>=120)continue;let n=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=((py+dy)*S+(px+dx))*4;if(px+dx>=0&&px+dx<S&&py+dy>=0&&py+dy<S&&im[q+3]>=120)n++}if(n)D.P(ci-S/2+px,cj-S/2+py,'#120c16')}}
  D.hasEm=true;return PXD[key]=D}
