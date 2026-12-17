@@ -10,10 +10,11 @@ const RSZ={wide:[25,9],tall:[15,15],big:[25,15]};
 function setGeo(r){const d=(r&&RSZ[r.sz])||[15,9];if(COLS===d[0]&&ROWS===d[1])return;COLS=d[0];ROWS=d[1];IX1=IX0+COLS*TS;IY1=IY0+ROWS*TS;CX=(IX0+IX1)/2;CY=(IY0+IY1)/2}
 const worldW=()=>IX1+IX0,worldH=()=>IY1+(H-SIY1);
 function updCam(snap){const tx=clamp(P.x-W/2,0,Math.max(0,worldW()-W)),ty=clamp(P.y-(TOP+(H-TOP)/2),0,Math.max(0,worldH()-H));if(snap){CAM.x=tx;CAM.y=ty}else{CAM.x+=(tx-CAM.x)*.18;CAM.y+=(ty-CAM.y)*.18}}
-const F=(s,w=400)=>s>=24||(s>=16&&w>=700)?`${w} ${s}px "Pixelify Sans",Rubik,sans-serif`:`${w>=600?600:w} ${s}px Rubik,"Segoe UI",system-ui,sans-serif`;
+/* charte : une seule police, Pixelify Sans (pixel), partout ; Rubik ne sert que de secours */
+const F=(s,w=400)=>`${w>=600?(w>=700?700:600):400} ${s}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
 /* police « grimoire » pour les titres, chiffres et étiquettes de la fiche (repli : serif) */
-const FF=(s,w=700)=>`${w>=600?700:400} ${s}px Almendra,Cardo,Georgia,serif`;
-try{if(document.fonts)for(const w of[400,700])document.fonts.load(`${w} 16px Almendra`).catch(()=>{})}catch(_){}
+const FF=(s,w=700)=>`${w>=600?600:400} ${s}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
+try{if(document.fonts)for(const w of[400,600,700])document.fonts.load(`${w} 16px "Pixelify Sans"`).catch(()=>{})}catch(_){}
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const dist=(a,b,c,d)=>Math.hypot(a-c,b-d),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const DIRS=[[0,-1],[0,1],[-1,0],[1,0]];
@@ -47,7 +48,7 @@ const CHART={normal:['','roche acier','spectre'],feu:['plante glace insecte acie
 const EFF={};for(const a of TK){EFF[a]={};for(const d of TK)EFF[a][d]=1;const[se,nv,im]=CHART[a].map(x=>x.split(' ').filter(Boolean));se.forEach(d=>EFF[a][d]=2);nv.forEach(d=>EFF[a][d]=.5);im.forEach(d=>EFF[a][d]=0)}
 const effOn=(a,d)=>EFF[a][d.type]*(d.type2?EFF[a][d.type2]:1);
 const tname=d=>TD[d.type].n+(d.type2?' / '+TD[d.type2].n:'');
-const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#f2c14e'}},TIK=Object.keys(TIERS);
+const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#e08a2e'}},TIK=Object.keys(TIERS);
 
 const PLAY=Object.fromEntries(TK.map(k=>[k,TD[k].play]));
 const FAM=Object.fromEntries(TK.map(k=>[k,TD[k].fam]));

@@ -37,7 +37,7 @@ function encClick(p){const e=G.enc;if(!e)return;if(encSkipIntro(e))return;if(inR
 
 /* --- 1a. ALERTE --- */
 function encAlertCols(k,t){if(k==='chroma'){const h=(t*120)%360;return{a:`hsl(${h},90%,62%)`,b:`hsl(${(h+180)%360},80%,55%)`,txt:'#fff6c8'}}
- return k==='legend'?{a:'#ff3b2f',b:'#f2c14e',txt:'#f2c14e'}:{a:'#ff3b2f',b:'#8a1a1a',txt:'#7fc0ff'}}
+ return k==='legend'?{a:'#ff3b2f',b:'#e08a2e',txt:'#f0a04a'}:{a:'#ff3b2f',b:'#8a1a1a',txt:'#7fc0ff'}}
 function drawEncAlert(e,t){const k=e.ak,D=e.intro,ain=Math.min(1,t/.18),aout=t>D-.3?Math.max(0,(D-t)/.3):1,A=ain*aout,C=encAlertCols(k,t),pu=.5+.5*Math.sin(t*Math.PI*2/.44);
  ctx.save();ctx.globalAlpha=A;
  ctx.fillStyle='rgba(12,2,6,.72)';ctx.fillRect(0,0,W,H);
@@ -100,7 +100,7 @@ function encStatusPill(e,y){const txt=e.sh?(e.shc?'✦ Déjà capturé en chroma
  ctx.save();ctx.font=FF(15);const w=ctx.measureText(txt).width+34,x=SCX-w/2,h=28;roughPath(x,y,w,h,8,31,.8);ctx.fillStyle='rgba(10,6,16,.75)';ctx.fill();ctx.strokeStyle=col+'aa';ctx.lineWidth=1.3;roughPath(x,y,w,h,8,31,.8);ctx.stroke();
  ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(txt,SCX,y+19);ctx.restore()}
 function encButton(b,label,hv,ok,t){ctx.save();ctx.globalAlpha*=ok?1:.5;woodBtn(b.x,b.y,b.w,b.h,hv||ok,false,t,10,4242);drawCupule(ctx,b.x+26,b.y+b.h/2,9,'basic',Math.sin(t*4)*.3,0);goldTxt(label,SCX+8,b.y+29,20,'center');ctx.restore()}
-function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison',acc=e.sh?`hsl(${(t*90)%360},85%,72%)`:pris?'#b8b8c8':d.tier==='legend'?'#f2c14e':tc;
+function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison',acc=e.sh?`hsl(${(t*90)%360},85%,72%)`:pris?'#b8b8c8':d.tier==='legend'?'#e08a2e':tc;
  ctx.fillStyle=`rgba(5,3,10,${.62*(e.intro?1:ea)})`;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.globalAlpha=ea;ctx.translate(SCX,c.y+c.h/2);ctx.scale(.9+.1*ea,.9+.1*ea);ctx.translate(-SCX,-(c.y+c.h/2));ctx.translate(0,(1-ea)*18);
  mPanel(c.x,c.y,c.w,c.h,null,e.sh?'#fff3a0':pris?'#b8b8c8':tc);

@@ -13,7 +13,7 @@ function drawEncounter(){const e=G.enc;if(!e)return;const d=sp(e.id),t=(performa
  ctx.save();ctx.globalAlpha=ea;ctx.translate(SCX,c.y+c.h/2);ctx.scale(.85+.15*ea,.85+.15*ea);ctx.translate(-SCX,-(c.y+c.h/2));
  // carte
  frame(c.x,c.y,c.w,c.h,e.sh?`hsl(${(t*90)%360},85%,75%)`:pris?'#b8b8c8':tc,{r:18,lw:4});
- ctx.textAlign='center';ctx.fillStyle=e.sh?'#fff6c8':pris?'#c9c3d8':d.tier==='legend'?'#f2c14e':'#9be7ff';ctx.font=F(14,700);
+ ctx.textAlign='center';ctx.fillStyle=e.sh?'#fff6c8':pris?'#c9c3d8':d.tier==='legend'?'#e08a2e':'#9be7ff';ctx.font=F(14,700);
  ctx.fillText(e.sh?(pris?'✦ UN PRISONNIER CHROMATIQUE ! ✦':'✦ UNE CRÉATURE CHROMATIQUE APPARAÎT ! ✦'):pris?'PRISONNIER DE LA TEAM CROQUETTE':d.tier==='legend'?'UNE CRÉATURE LÉGENDAIRE APPARAÎT !':'UNE CRÉATURE SAUVAGE APPARAÎT !',SCX,c.y+32);
  // portrait sur halo du type
  const py=c.y+124;{const hc=e.sh?'#ffe9a8':tc,g=ctx.createRadialGradient(SCX,py,6,SCX,py,92);g.addColorStop(0,hc+'77');g.addColorStop(1,hc+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(SCX,py,92,0,7);ctx.fill();

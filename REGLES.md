@@ -149,3 +149,4 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Boutons en bois partout (woodBtn, même signature que drawPlate) : menus pause et options (panneaux suspendus, réglages de volume en barre ornée), flèches, « Commencer » et difficulté du choix de départ, onglets de la fiche, « Passer » des pouvoirs, confirmation d'abandon, « Combattre ! » de la fenêtre de rencontre. Les cartes de contenu (objets du sac et des marchands, pouvoirs, équipe) restent en pierre.
 
 - Essai 3D (Feuillon pré-rendu) abandonné : on garde les sprites dessinés en pixel art. L'outil reste dans outils/rendu3d.py.
+- Charte graphique : voir CHARTE.md (pixel, police unique Pixelify Sans, couleurs à sens, matières, effets, messages).
