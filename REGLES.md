@@ -90,6 +90,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Rencontres
 - En entrant dans une salle de capture ou une prison, et quand une créature sauvage surgit en combat, une fenêtre la présente (types, rareté, niveau) et indique si elle est déjà capturée, déjà croisée ou jamais vue. Le jeu est en pause : le combat commence en fermant la fenêtre.
+- Avant cette fenêtre (jeu/rencontre-fx.js) : écran **ALERTE** (bandes à chevrons, losange « ! », alarme) pour une créature rare, légendaire ou chromatique ; sinon un bandeau **CAPTURE** (ou **PRISON**) traverse l'écran avec un médaillon de Cupule et la silhouette de la créature. Espace / Entrée / clic passent l'intro. La fenêtre, en pierre du donjon, montre d'abord la silhouette sur un socle puis la révèle (éclair, cri). En fermant, le voile se lève, un anneau s'ouvre sous la créature, qui attend environ 1,3 s avant sa première attaque.
 - La barre de la créature sauvage (vie, zone de capture, chance de la cupule, chrono) est dans le mur du bas, hors de la zone de jeu ; les breloques du sac et les clés y sont masquées pendant le combat.
 
 ## Créatures chromatiques ✦
