@@ -41,7 +41,7 @@ function hudTeam(t){for(let i=0;i<4;i++){const m=G.team[i],c=HCARD(i),x=c.x,y=c.
   [d.type,d.type2].filter(Boolean).forEach((k,j)=>{const bx=pxs(x+6+j*12),by=pxs(y+39);pxR(bx,by,12,12,'#0b0810');pxR(bx+PXU,by+PXU,6,6,TD[k].c);pxR(bx+PXU,by+PXU,PXU,PXU,shade(TD[k].c,.4))});
   {const bx=pxs(x+9),by=pxs(y+52),p=Math.max(0,m.hp/m.max),hc=p>.5?['#3fbf62','#8af0a0']:p>.25?['#d4a01a','#ffe080']:['#c83a3a','#ff8a8a'];pxBar(bx,by,pxs(w-18),6,p,hc[0],hc[1],{seg:5});
    pxR(bx,by+9,pxs(w-18),PXU,'#0b0810');pxR(bx,by+9,pxs((w-18)*Math.min(1,m.xp/xpNeed(m.lvl))),PXU,xpFull(m)?'#f2c14e':'#7ad0ff')}
-  if(m.held)pxIconDraw(pxIcon('hud:ch:'+m.held,27,()=>drawCharm(m.held,0,0,.5)),x+13,y+31);
+  if(m.held)drawCharm(m.held,x+13,y+31,.5);
   if(m.ko){for(let k=0;k<7;k++){const ox=pxs(x+w/2-12+k*PXU*1.2),oy=pxs(y+18+k*PXU*1.2);pxR(pxs(x+w/2-10)+k*PXU,pxs(y+18)+k*PXU,PXU*2,PXU*2,'rgba(255,80,80,.9)');pxR(pxs(x+w/2+8)-k*PXU,pxs(y+18)+k*PXU,PXU*2,PXU*2,'rgba(255,80,80,.9)')}}
   if(m.offers&&m.offers.length){pxDisc(x+12,y+30,9,'#0b0810');pxDisc(x+12,y+30,6,'#9be7ff');ctx.fillStyle='#1b1422';ctx.font=F(11,700);ctx.textAlign='center';ctx.fillText('★',pxs(x+12)+1,pxs(y+30)+4)}
   if(m.pts>0){const big=Math.sin(t*5)>0,bx=x+w-13,by=y+30;pxDisc(bx,by,big?13:12,'#0b0810');pxDisc(bx,by,big?10:9,'#f2c14e');pxR(pxs(bx)-6,pxs(by)-9,6,PXU,'#fff3c4');ctx.fillStyle='#1b1422';ctx.font=F(11,700);ctx.textAlign='center';ctx.fillText('+'+m.pts,pxs(bx),pxs(by)+4)}}}
@@ -77,14 +77,14 @@ function hudDepth(t){const x0=766,cx=x0+93,fin=G.floor>=9,b=BIO(),nm=coucheNom(G
 
 /* ---------- ressources ---------- */
 function hudInv(t){if(!G.team||keys.Tab)return;const y=TOP+24,x0=12,E=[];
- E.push({ic:pxIcon('hud:coin',27,()=>coin(0,-2,9)),n:G.coins,c:'#ffe08a'});
- for(const k of BK)E.push({ic:pxIcon('hud:ball:'+k,27,()=>drawBall(0,0,10,k)),n:G.balls[k],on:G.sel===k});
- E.push({ic:pxIcon('hud:bomb',30,()=>drawBomb(0,1,1.15,false)),n:G.bombs||0});E.push({ic:pxIcon('hud:pkey',30,()=>drawPKey(0,0,1.25)),n:G.pkeys||0});
- const nv=(G.vits||[]).length,vv=nv?G.vits[nv-1]:0;E.push({ic:pxIcon('hud:vit:'+vv,30,()=>drawVit(0,0,1.1,vv)),n:nv,dim:!nv});
+ E.push({d:x=>coin(x,y,9),n:G.coins,c:'#ffe08a'});
+ for(const k of BK)E.push({d:x=>drawBall(x,y,10,k),n:G.balls[k],on:G.sel===k});
+ E.push({d:x=>drawBomb(x,y+1,1.15,false),n:G.bombs||0});E.push({d:x=>drawPKey(x,y,1.25),n:G.pkeys||0});
+ const nv=(G.vits||[]).length,vv=nv?G.vits[nv-1]:0;E.push({d:x=>drawVit(x,y,1.1,vv),n:nv,dim:!nv});
  ctx.save();ctx.font=F(17,700);let w=12;for(const e of E){e.w=27+ctx.measureText(e.n+'').width+15;w+=e.w}
  const px=P.x-CAM.x,py=P.y-CAM.y,under=px<x0+w+40&&py<y+60;invA+=((under?.3:1)-invA)*.12;
  ctx.globalAlpha=invA;pxPlate(x0-6,y-18,w,36,{fill:'#0d0a14',alpha:.8,lt:'#2e2440',dk:'#05030a',shadow:false});
- let x=x0+12;for(const e of E){if(e.on)pxRing(x,y,12,15,(dx,dy)=>dy<0?'#ffe08a':'#c98a2b');ctx.save();if(e.dim)ctx.globalAlpha*=.4;pxIconDraw(e.ic,x,y);ctx.restore();HUDF.num(e.n+'',x+15,y+6,e.on?'#ffd36b':e.c||'#efe9f7',17);x+=e.w}
+ let x=x0+12;for(const e of E){if(e.on)pxRing(x,y,12,15,(dx,dy)=>dy<0?'#ffe08a':'#c98a2b');ctx.save();if(e.dim)ctx.globalAlpha*=.4;e.d(x);ctx.restore();HUDF.num(e.n+'',x+15,y+6,e.on?'#ffd36b':e.c||'#efe9f7',17);x+=e.w}
  ctx.restore()}
 
 /* ---------- mini-carte ---------- */

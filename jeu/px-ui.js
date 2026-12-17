@@ -33,13 +33,21 @@ function pxPill(cx,cy,w,border,fill){const p=PXU,h=15,x=pxs(cx-w/2),y=pxs(cy-h/2
 
 /* ---------- icônes vectorielles → pixel art (cache) ---------- */
 const PXIC={};
-function pxIcon(key,S,draw){let c=PXIC[key];if(c)return c;const lw=Math.ceil(S/PXU),lh=lw;
+/* la fabrication se fait au début de l'image suivante (hors de tout découpage ou caméra) : en attendant,
+   l'appelant dessine la version vectorielle */
+const PXQ=new Map();
+function pxIcon(key,S,draw){const c=PXIC[key];if(c)return c;if(!PXQ.has(key))PXQ.set(key,[S,draw]);return null}
+function pxFlush(){if(!PXQ.size)return;const L=[...PXQ];PXQ.clear();PXBUILD=true;try{for(const[k,[S,d]]of L)pxBuild(k,S,d)}finally{PXBUILD=false}}
+var PXBUILD=false;
+function pxBuild(key,S,draw){let c=PXIC[key];if(c)return c;const lw=Math.ceil(S/PXU),lh=lw;
  ctx.save();ctx.setTransform(1,0,0,1,0,0);const keep=ctx.getImageData(0,0,lw,lh);ctx.clearRect(0,0,lw,lh);
  ctx.setTransform(1/PXU,0,0,1/PXU,lw/2,lh/2);ctx.globalAlpha=1;ctx.shadowBlur=0;try{draw()}catch(_){}
  ctx.setTransform(1,0,0,1,0,0);const d=ctx.getImageData(0,0,lw,lh);ctx.putImageData(keep,0,0);ctx.restore();
  const a=d.data;for(let i=0;i<a.length;i+=4){if(a[i+3]>=100){const k=255/a[i+3];a[i]=Math.min(255,a[i]*k);a[i+1]=Math.min(255,a[i+1]*k);a[i+2]=Math.min(255,a[i+2]*k);a[i+3]=255}else a[i+3]=0}
  c=document.createElement('canvas');c.width=lw;c.height=lh;c.getContext('2d').putImageData(d,0,0);return PXIC[key]=c}
-function pxIconDraw(c,cx,cy){ctx.save();ctx.imageSmoothingEnabled=false;const w=c.width*PXU,h=c.height*PXU;ctx.drawImage(c,pxs(cx-w/2),pxs(cy-h/2),w,h);ctx.restore()}
+function pxIconDraw(c,cx,cy){if(!c)return false;ctx.save();ctx.imageSmoothingEnabled=false;const w=c.width*PXU,h=c.height*PXU;ctx.drawImage(c,pxs(cx-w/2),pxs(cy-h/2),w,h);ctx.restore()}
 /* icône pixel d'une image déjà dessinée (icônes de capacités peintes) */
 function pxFromImg(key,img,S){let c=PXIC[key];if(c)return c;const lw=Math.ceil(S/PXU);c=document.createElement('canvas');c.width=c.height=lw;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,lw,lw);
  const d=g.getImageData(0,0,lw,lw),a=d.data;for(let i=0;i<a.length;i+=4){if(a[i+3]>=110){const k=255/a[i+3];a[i]=Math.min(255,a[i]*k);a[i+1]=Math.min(255,a[i+1]*k);a[i+2]=Math.min(255,a[i+2]*k);a[i+3]=255}else a[i+3]=0}g.putImageData(d,0,0);return PXIC[key]=c}
+
+const _drawFramePx=draw;draw=function(){pxFlush();_drawFramePx()};
