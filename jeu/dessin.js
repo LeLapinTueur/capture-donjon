@@ -337,7 +337,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;setGeo(r);ctx.fillStyle
  drawAmbiance(r,t);
  ctx.textAlign='center';for(const x of G.texts){ctx.globalAlpha=Math.min(1,x.l*2);ctx.font=F(15,700);ctx.fillStyle='#000';ctx.fillText(x.t,x.x+1,x.y+1);ctx.fillStyle=x.c;ctx.fillText(x.t,x.x,x.y)}ctx.globalAlpha=1;
  ctx.restore();if(!G.noOverlay){if(r.wild)drawCapUI(r);if(r.type==='boss'||r.type==='final')drawBossBanner(r);drawTestBadge();drawMinimap()}
- (R()&&R().type==='shop'?G.msgs.slice(-1):G.msgs).forEach((m,i,L)=>{const y=SIY1-22-(L.length-1-i)*30;ctx.globalAlpha=Math.min(1,m.l*1.5);ctx.font=F(16,600);const tw=ctx.measureText(m.t).width;frame(SCX-tw/2-16,y-21,tw+32,30,'#9be7ffaa',{r:9,lw:2,noRivets:true,top:'#251c38',bot:'#120d1a'});ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(m.t,SCX,y)});ctx.globalAlpha=1}
+ drawMsgLine();ctx.globalAlpha=1}
 /* drawRoomMap : voir hud.js */
 function drawBigMap(){ctx.fillStyle='rgba(6,4,10,.86)';ctx.fillRect(0,0,W,H);const mx=60,my=70,mw=W-120,mh=H-160;ctx.fillStyle='rgba(28,21,40,.9)';rr(mx,my,mw,mh,16);ctx.fill();ctx.strokeStyle='#33284a';ctx.lineWidth=1.5;rr(mx,my,mw,mh,16);ctx.stroke();
  ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(28,700);ctx.fillText(`Carte · Couche ${G.floor}`,SCX,50);

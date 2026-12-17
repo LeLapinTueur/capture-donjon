@@ -305,4 +305,4 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  stairsUpd(dt)
 }
 function updFx(dt){if(!G.parts)return;for(const k of['beams','fxr','bolts'])if(G[k]){for(const o of G[k]){o.l-=dt;if(o.R!=null)o.R+=(o.max-o.R)*Math.min(1,dt*14)}G[k]=G[k].filter(o=>o.l>0)}for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.92;p.vy*=.92;p.l-=dt}G.parts=G.parts.filter(p=>p.l>0);
- for(const t of G.texts){t.y-=40*dt;t.l-=dt}G.texts=G.texts.filter(t=>t.l>0);for(const m of G.msgs)m.l-=dt;G.msgs=G.msgs.filter(m=>m.l>0)}
+ for(const t of G.texts){t.y-=40*dt;t.l-=dt}G.texts=G.texts.filter(t=>t.l>0);msgTick(dt)}

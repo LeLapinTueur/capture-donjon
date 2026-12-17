@@ -89,7 +89,7 @@ Le jeu est **festif partout** : étincelles, braises, torches, halos et petites 
 - Les nombres de dégâts et les « ♪ » des cris flottent au-dessus des créatures et disparaissent en moins d'une seconde.
 - Les aides de touches (« Entrée : valider ») sont toujours en bas de l'écran, au même endroit.
 
-**À harmoniser** : aujourd'hui jusqu'à 3 messages s'empilent au milieu de la salle.
+Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages en attente, gemme colorée selon le sens du message.
 
 ## 7. Liste de contrôle pour un nouvel écran
 
@@ -107,7 +107,7 @@ Le jeu est **festif partout** : étincelles, braises, torches, halos et petites 
 |---|---|---|
 | 1 | Une seule police (Pixelify Sans) | ✅ fait |
 | 2 | Or ancien pour les légendaires | ✅ fait |
-| 3 | Messages : une ligne à la fois, en bas de la salle | à faire |
+| 3 | Messages : une ligne à la fois, en bas de la salle | ✅ fait |
 | 4 | HUD en jeu sur la grille de 3 px (médaillons, barres, ressources, mini-carte) | à faire |
 | 5 | Portes : de la grille de 2 px à la grille de 3 px | à faire |
 | 6 | Fiches, sac, marchands : cadres et barres au pixel | à faire |
