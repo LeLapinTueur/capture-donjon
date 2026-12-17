@@ -215,8 +215,8 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  G.pshT=(G.pshT||0)-dt;ambientCry(dt);{const ps=PS(m);if(ps.regen&&!m.ko){G.regT=(G.regT||0)+dt;if(G.regT>=ps.regen){G.regT=0;healAct(1)}}}
  if((mx||my)&&!P.dash){const l=Math.hypot(mx,my);const sv=s.spd*(famHas('vol')?1.15:1)*(inWater(r,P.x,P.y)?1.15:1)*(G.buff.spd>0?G.buff.spdM:1);moveP(mx/l*sv*dt,my/l*sv*dt);if(R()!==r)return;P.trail.unshift({x:P.x,y:P.y});if(P.trail.length>90)P.trail.length=90}
  const ax=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),ay=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);let sh=false;
- if(ax||ay){const l=Math.hypot(ax,ay);P.ax=ax/l;P.ay=ay/l;sh=true}
- else if(mouse.down){const dx=mouse.x+CAM.x-P.x,dy=mouse.y+CAM.y-P.y,l=Math.hypot(dx,dy)||1;P.ax=dx/l;P.ay=dy/l;sh=true}
+ if(ax||ay){const l=Math.hypot(ax,ay);P.ax=ax/l;P.ay=ay/l;sh=true;P.aimT=performance.now()}
+ else if(mouse.down){const dx=mouse.x+CAM.x-P.x,dy=mouse.y+CAM.y-P.y,l=Math.hypot(dx,dy)||1;P.ax=dx/l;P.ay=dy/l;sh=true;P.aimT=performance.now()}
  if(G.noFire){if(ax||ay||mouse.down)sh=false;else G.noFire=false}
  if(G.hold&&(ax||ay))sh=false;
  if(G.hold&&mouse.down){throwBall(mouse.x+CAM.x-P.x,mouse.y+CAM.y-P.y);G.noFire=true;sh=false}
