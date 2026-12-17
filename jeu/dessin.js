@@ -356,6 +356,6 @@ const CARDS=[1,4,7].map((id,i)=>({id,x:130+i*250,y:186,w:200,h:228})),XCARDS=XST
 const RC=i=>({x:40+i*180,y:250,w:160,h:200});
 function drawRelease(){ctx.fillStyle='rgba(8,5,12,.88)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(30,700);ctx.fillText('Équipe pleine : qui relâcher ?',SCX,170);
  ctx.fillStyle='#d8cde8';ctx.font=F(16);ctx.fillText('Touche 1 à 5 ou clic. La créature choisie quitte l\'équipe.',SCX,205);
- [...G.team,G.pending].forEach((m,i)=>{const c=RC(i),nw=i===4,d=sp(m.id);ctx.fillStyle='#1d1628';rr(c.x,c.y,c.w,c.h,12);ctx.fill();ctx.strokeStyle=nw?'#f2c14e':'#33284a';ctx.lineWidth=2;ctx.stroke();
+ [...G.team,G.pending].forEach((m,i)=>{const c=RC(i),nw=i===4,d=sp(m.id);drawPlate(c.x,c.y,c.w,c.h,nw,false);
   drawMon(ctx,d,c.x+c.w/2,c.y+66,1.9,{sh:m.shiny});ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(18,700);ctx.fillText(d.name,c.x+c.w/2,c.y+124);ctx.fillStyle='#b3a6c6';ctx.font=F(14);ctx.fillText(`Nv ${m.lvl} · ${m.ko?'K.O.':Math.ceil(m.hp)+'/'+m.max+' PV'}`,c.x+c.w/2,c.y+146);
   ctx.fillStyle=nw?'#f2c14e':'#8a7da0';ctx.font=F(15,700);ctx.fillText(nw?`[ ${i+1} ] nouveau`:`[ ${i+1} ]`,c.x+c.w/2,c.y+182)})}

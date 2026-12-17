@@ -55,7 +55,7 @@ function drawTunnel(hw){const arch=(s,dy)=>{ctx.beginPath();ctx.moveTo(-hw*s,WT/
    sont sur un calque à part qui pulse. */
 const DPX={};
 function doorPix(hw,RK,sd,bio,acc){const key=hw+'|'+bio+'|'+sd+'|'+RK[0]+'|'+acc;if(DPX[key])return DPX[key];
- const C=2,M=24,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+6)/C),R=mulberry(sd|0),N=9;
+ const C=3,M=24,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+6)/C),R=mulberry(sd|0),N=9;
  const id=new Int16Array(GW*GH).fill(-1),at=(i,j)=>i<0||j<0||i>=GW||j>=GH?-1:id[j*GW+i];
  const rx=hw+1,ry=(WT/2+1)*.92,cyc=-1,th=[],bnd=[];for(let k=0;k<N;k++)th.push(k===(N>>1)?19:12+Math.floor(R()*5));for(let k=0;k<=N;k++)bnd.push(Math.PI+k*Math.PI/N+(k&&k<N?(R()-.5)*.09:0));
  const jb=[];for(const sx of[-1,1]){const hs=[],w=[];let y=-2;while(y<WT/2+3){const h=Math.min(WT/2+3-y,7+Math.floor(R()*6));hs.push([y,y+h,14+Math.floor(R()*4)]);y+=h}jb.push(hs)}

@@ -10,7 +10,7 @@
    - Autel (œuf mystère) : pierre d'ivoire aux runes pourpres, drapé à festons, œuf moucheté qui luit, deux bougies.
    - Capture : sanctuaire de pierre turquoise aux runes cyan, grande Cupule en clé de voûte, lierre ; pas de jaune. */
 const PXD={};
-function pxGrid(hw,M,below){const C=2,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+(below||6))/C);
+function pxGrid(hw,M,below){const C=3,X0=-(hw+M),Y0=-(WT/2+M),GW=Math.ceil(2*(hw+M)/C),GH=Math.ceil((WT/2+M+WT/2+(below||6))/C);
  const cv=document.createElement('canvas');cv.width=GW;cv.height=GH;const em=document.createElement('canvas');em.width=GW;em.height=GH;
  const D={C,X0,Y0,GW,GH,cv,em,g:cv.getContext('2d'),ge:em.getContext('2d'),id:new Int16Array(GW*GH).fill(-1)};
  D.at=(i,j)=>i<0||j<0||i>=GW||j>=GH?-1:D.id[j*GW+i];D.set=(i,j,v)=>{if(i>=0&&j>=0&&i<GW&&j<GH)D.id[j*GW+i]=v};
@@ -76,13 +76,13 @@ function arenePix(hw,sd,RK){const key='arene|'+hw+'|'+sd+'|'+RK[0];if(PXD[key])r
  for(const sx of[-1,1]){const[ci,cj]=D.ij(sx*(hw+9),-1);for(let dj=0;dj<12;dj++)for(let di=-3;di<=3;di++){if(dj>=9&&Math.abs(di)<dj-8)continue;const edge=Math.abs(di)===3||dj===0;D.P(ci+di,cj+dj,edge?'#5a1018':di===-2?'#d84a4a':'#a8202a')}D.P(ci,cj+4,'#ffd0a0');D.P(ci-1,cj+5,'#ffd0a0');D.P(ci+1,cj+5,'#ffd0a0');D.P(ci,cj+6,'#ffd0a0');for(let di=-4;di<=4;di++)D.P(ci+di,cj-1,'#3a2a20')}
  return PXD[key]=D}
 const GATES={};
-function drawPortcullis(hw,open){/* herse : barreaux de fer en pixels, glissant vers le haut dans l'arche */
- ctx.save();ctx.beginPath();ctx.moveTo(-hw,WT/2+2);ctx.lineTo(-hw,-2);ctx.quadraticCurveTo(-hw,-WT/2-2,0,-WT/2-2);ctx.quadraticCurveTo(hw,-WT/2-2,hw,-2);ctx.lineTo(hw,WT/2+2);ctx.closePath();ctx.clip();
- const oy=-Math.round(open*(WT+8)/2)*2,top=-WT/2-4+oy,bot=WT/2+2+oy;
- for(let y=top+6;y<bot-2;y+=10){ctx.fillStyle='#120c16';ctx.fillRect(-hw,y-1,2*hw,6);ctx.fillStyle='#4a4a58';ctx.fillRect(-hw,y,2*hw,4);ctx.fillStyle='#7a7a8a';ctx.fillRect(-hw,y,2*hw,2)}
- for(let x=-hw+4;x<hw;x+=10){ctx.fillStyle='#120c16';ctx.fillRect(x-1,top,6,bot-top);ctx.fillStyle='#4a4a58';ctx.fillRect(x,top,4,bot-top);ctx.fillStyle='#8a8a9a';ctx.fillRect(x,top,2,bot-top);
-  ctx.fillStyle='#120c16';ctx.fillRect(x-1,bot,6,2);ctx.fillRect(x,bot+2,4,2);ctx.fillStyle='#8a8a9a';ctx.fillRect(x+1,bot,2,2);ctx.fillRect(x+1,bot+2,2,2)
-  for(let y=top+6;y<bot-2;y+=10){ctx.fillStyle='#b8b8c8';ctx.fillRect(x+1,y+1,2,2)}}
+function drawPortcullis(hw,open){/* herse : barreaux de fer en pixels de 3 px, glissant vers le haut dans l'arche */
+ ctx.save();ctx.beginPath();ctx.moveTo(-hw,WT/2+3);ctx.lineTo(-hw,-3);ctx.quadraticCurveTo(-hw,-WT/2-3,0,-WT/2-3);ctx.quadraticCurveTo(hw,-WT/2-3,hw,-3);ctx.lineTo(hw,WT/2+3);ctx.closePath();ctx.clip();
+ const p=3,oy=-Math.round(open*(WT+9)/p)*p,top=-WT/2-6+oy,bot=WT/2+3+oy,x0=-Math.floor(hw/12)*12;
+ for(let y=top+9;y<bot-3;y+=12){ctx.fillStyle='#120c16';ctx.fillRect(-hw,y-p,2*hw,p*3);ctx.fillStyle='#4a4a58';ctx.fillRect(-hw,y,2*hw,p);ctx.fillStyle='#7a7a8a';ctx.fillRect(-hw,y-p+p,2*hw,1)}
+ for(let x=x0;x<hw;x+=12){ctx.fillStyle='#120c16';ctx.fillRect(x-p,top,p*3,bot-top+p*2);ctx.fillStyle='#4a4a58';ctx.fillRect(x,top,p,bot-top);ctx.fillStyle='#9a9aaa';ctx.fillRect(x,top,1,bot-top);
+  ctx.fillStyle='#8a8a9a';ctx.fillRect(x,bot,p,p);ctx.fillStyle='#120c16';ctx.fillRect(x,bot+p,p,p);
+  for(let y=top+9;y<bot-3;y+=12){ctx.fillStyle='#c8c8d8';ctx.fillRect(x,y,p,p)}}
  ctx.restore()}
 /* ---------- capture : sanctuaire turquoise et ball ---------- */
 function capPix(hw,sd){const key='cap|'+hw+'|'+sd;if(PXD[key])return PXD[key];const D=pxGrid(hw,30,6),R=mulberry(sd|0),N=9,bnd=[],th=[];
@@ -141,7 +141,7 @@ function autelPix(hw,sd){const key='aut|'+hw+'|'+sd;if(PXD[key])return PXD[key];
  /* œuf moucheté en clé de voûte, qui luit */
  {const mr=1+(th[3]*.5)/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-2);for(let dj=-6;dj<=6;dj++)for(let di=-5;di<=5;di++){const e=Math.hypot(di/4.2,(dj-(dj<0?0:0))/(dj<0?5.6:4.6));if(e>1.22)continue;let c;if(e>1)c='#120c16';else{const l=(-di-dj*.8)/6;c=l>.5?'#fffaf0':l>0?'#f4ead6':l>-.5?'#e0d2b4':'#c4b090';if(((di+6)*7+(dj+6)*13)%9===0&&e<.85)c='#9a6a3a'}D.P(ci+di,cj+dj,c);if(e>.95&&e<=1)D.P(ci+di,cj+dj,'#ffb860',true);else if(e<.35&&di<0)D.P(ci+di,cj+dj,'#a07850',true)}}
  D.hasEm=true;return PXD[key]=D}
-function drawCandles(hw,time){for(const sx of[-1,1]){const x=Math.round((sx*(hw+8))/2)*2,y=-8;ctx.fillStyle='#120c16';ctx.fillRect(x-4,y-1,8,12);ctx.fillStyle='#f4ead6';ctx.fillRect(x-2,y,4,10);ctx.fillStyle='#fffaf0';ctx.fillRect(x-2,y,2,10);ctx.fillStyle='#e0d2b4';ctx.fillRect(x+2,y+2,2,4);
+function drawCandles(hw,time){for(const sx of[-1,1]){const x=Math.round((sx*(hw+8))/3)*3,y=-9;ctx.fillStyle='#120c16';ctx.fillRect(x-4,y-1,8,12);ctx.fillStyle='#f4ead6';ctx.fillRect(x-2,y,4,10);ctx.fillStyle='#fffaf0';ctx.fillRect(x-2,y,2,10);ctx.fillStyle='#e0d2b4';ctx.fillRect(x+2,y+2,2,4);
   const fl=Math.sin(time*13+sx*2)>0?0:2;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-5,0,x,y-5,18);g.addColorStop(0,'rgba(255,190,90,.45)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-5,18,0,7);ctx.fill();ctx.restore();
   ctx.fillStyle='#ff8a2a';ctx.fillRect(x-2,y-6+fl/2,4,6-fl/2);ctx.fillStyle='#ffe27a';ctx.fillRect(x-1+(fl?1:0),y-8+fl,2,6-fl);ctx.fillStyle='#ffffff';ctx.fillRect(x,y-4,1,2)}}
 /* branchement : remplace les dessins de porte de la boutique, de l'arène et de la capture */

@@ -96,7 +96,7 @@ function drawEnd(win){const t=performance.now()/1000;ctx.fillStyle=win?'rgba(14,
  if(win){for(let k=0;k<40;k++){const x=(k*137+t*30*(1+k%3))%W,y=(k*71+t*60*(1+k%2))%H;ctx.fillStyle=['#f2c14e','#ff6fa8','#9be7ff','#7ad15a'][k%4];ctx.globalAlpha=.6;ctx.fillRect(x,y,4,7);ctx.globalAlpha=1}glowAt(SCX,120,220,'242,193,78',.25)}
  ctx.textAlign='center';ctx.fillStyle=win?'#f2c14e':'#ff6060';ctx.font=F(48,700);ctx.fillText(win?'Victoire !':'Toute l\'équipe est K.O.',SCX,110);
  ctx.fillStyle='#d8cde8';ctx.font=F(17);ctx.fillText(win?'La Team Croquette est vaincue : la grotte et ses créatures sont libérées !':'La Team Croquette garde la grotte… pour cette fois.',SCX,146);
- const x0=SCX-300,y0=176,w=600,h=200;ctx.fillStyle='rgba(28,21,40,.92)';rr(x0,y0,w,h,16);ctx.fill();ctx.strokeStyle=win?'#f2c14e66':'#33284a';ctx.lineWidth=1.5;rr(x0,y0,w,h,16);ctx.stroke();
+ const x0=SCX-300,y0=176,w=600,h=200;mPanel(x0,y0,w,h,null,win?'#f2c14e':'#8a7da0');
  const tm=Math.floor(G.time||0),stats=[['Couche atteinte',win?'9 · fin':String(G.floor)],['Temps de jeu',`${Math.floor(tm/60)} min ${String(tm%60).padStart(2,'0')} s`],['Clés réunies',`${(G.keys||[]).length} / 8`],['Créatures capturées',String(G.captures||0)],['Ennemis vaincus',String(G.kills||0)],['Chefs vaincus / en fuite',`${G.bWon||0} / ${G.bFled||0}`]];
  stats.forEach(([l,v],i)=>{const cx=x0+30+(i%2)*300,cy=y0+44+Math.floor(i/2)*56;ctx.textAlign='left';ctx.fillStyle='#8a7da0';ctx.font=F(13,600);ctx.fillText(l.toUpperCase(),cx,cy);ctx.fillStyle='#fff';ctx.font=F(22,700);ctx.fillText(v,cx,cy+26)});
  for(let i=0;i<8;i++){const id=G.keys&&G.keys[i],x=SCX-4*30+15+i*30,y=y0+h+30;if(id)drawKey(x,y,1,BOSSES[id].c);else{ctx.globalAlpha=.12;drawKey(x,y,1,'#000');ctx.globalAlpha=1}}
