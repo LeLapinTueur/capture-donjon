@@ -108,7 +108,7 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 1 | Une seule police (Pixelify Sans) | ✅ fait |
 | 2 | Or ancien pour les légendaires | ✅ fait |
 | 3 | Messages : une ligne à la fois, en bas de la salle | ✅ fait |
-| 4 | HUD en jeu sur la grille de 3 px (médaillons, barres, ressources, mini-carte) | à faire |
+| 4 | HUD en jeu sur la grille de 3 px (médaillons, barres, ressources, mini-carte, grande carte) | ✅ fait |
 | 5 | Portes : de la grille de 2 px à la grille de 3 px | à faire |
 | 6 | Fiches, sac, marchands : cadres et barres au pixel | à faire |
 | 7 | Fenêtres de dialogue (confirmation, fin de partie, pension) | à faire |

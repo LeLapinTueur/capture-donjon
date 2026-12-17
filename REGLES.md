@@ -150,3 +150,4 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 - Essai 3D (Feuillon pré-rendu) abandonné : on garde les sprites dessinés en pixel art. L'outil reste dans outils/rendu3d.py.
 - Charte graphique : voir CHARTE.md (pixel, police unique Pixelify Sans, couleurs à sens, matières, effets, messages).
+- HUD au pixel (jeu/px-ui.js + jeu/hud-px.js) : plaques à coins coupés, médaillons A/E en anneaux de bronze et remplissage par paliers de 3 px, jauges en paliers, touches en pixels, mini-carte et grande carte avec des icônes de salles et d'objets dessinées pixel par pixel (5×5). pxIcon transforme un dessin vectoriel en icône pixel (cache).
