@@ -27,7 +27,7 @@ function caracTips(m){const d=sp(m.id),L=[],nx=evoNext(m.id,m),el=evoLevel(m.id)
  return L}
 function wrapTxt(t,w){const out=[];let line='';for(const wd of t.split(' ')){const tt=line?line+' '+wd:wd;if(ctx.measureText(tt).width>w&&line){out.push(line);line=wd}else line=tt}if(line)out.push(line);return out}
 function drawCarac(m){const d=sp(m.id),tc=TD[d.type].c,rows=caracRows(m),lx=40,lw=560,ty=132;
- mPanel(lx,ty,lw,478,`Statistiques · ${d.name} Nv ${m.lvl}`,tc);
+ mPanel(lx,ty,lw,478,null,tc);{const s=`${d.name} niveau ${m.lvl}`;let fs=20;ctx.font=FF(fs);while(ctx.measureText(s).width>150&&fs>13){fs-=.5;ctx.font=FF(fs)}goldTxt(s,lx+22,ty+44,fs,'left')}
  ctx.save();ctx.font=FF(13,400);ctx.fillStyle='#a89cbc';ctx.textAlign='left';ctx.fillText('base de l\'espèce → actuel',lx+178,ty+44);ctx.textAlign='right';ctx.fillText('actuel',lx+lw-22,ty+44);ctx.restore();
  const t=performance.now()/1000;
  rows.forEach((r,i)=>{const y=ty+58+i*69,bx=lx+182,bw=lw-182-118,mx=Math.max(r.now,r.base)*1.15||1,seed=40+i*37,px=lx+12,pw=lw-24,ph=62;
@@ -47,5 +47,5 @@ function drawCarac(m){const d=sp(m.id),tc=TD[d.type].c,rows=caracRows(m),lx=40,l
   for(const[n,v]of r.src){const tx=r.absSrc?`${n} ${v>0?'+':'−'}${Math.abs(v)}`:`${n} ${pctT(v)}`,w=ctx.measureText(tx).width+16;if(cx+w>bx+bw+100)break;ctx.save();roughPath(cx,y+29,w,18,4,seed+cx|0,.7);ctx.fillStyle=v>=0?r.c+'30':'#d08aff30';ctx.fill();ctx.strokeStyle=v>=0?r.c+'88':'#d08aff88';ctx.lineWidth=1;ctx.stroke();ctx.restore();ctx.fillStyle=v>=0?'#efe2f8':'#d08aff';ctx.textAlign='left';ctx.fillText(tx,cx+8,y+42);cx+=w+6}
   goldTxt(r.fmt(r.now),lx+lw-22,y+22,23,'right','#fff8e8');const gn=r.now/r.base-1;if(Math.abs(gn)>.004){ctx.font=FF(13);ctx.fillStyle=gn>0?r.c:'#d08aff';ctx.textAlign='right';ctx.fillText(pctT(gn),lx+lw-22,y+40)}});
  // conseils
- const rx=lx+lw+14,rw=W-40-rx;mPanel(rx,ty,rw,478,'Pour le renforcer','#f2c14e');let y=ty+48;
+ const rx=lx+lw+14,rw=W-40-rx;mPanel(rx,ty,rw,478,null,'#f2c14e');goldTxt('Pour le renforcer',rx+18,ty+34,18,'left');let y=ty+60;
  for(const[c,h,t]of caracTips(m)){ctx.textAlign='left';ctx.fillStyle=c;ctx.font=FF(15);ctx.fillText(h,rx+16,y);y+=16;ctx.fillStyle='#b3a6c6';ctx.font=F(12);for(const l of wrapTxt(t,rw-32)){ctx.fillText(l,rx+16,y);y+=15}y+=10;if(y>ty+468)break}}

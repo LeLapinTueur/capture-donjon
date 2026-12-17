@@ -244,8 +244,7 @@ function drawPowers(m){const d=sp(m.id);
    ctx.font=F(13);ctx.fillStyle='#d8cde8';ctx.textAlign='left';
    {let line='',yy=c.y+84;for(const w of A.desc.split(' ')){const t2=line?line+' '+w:w;if(ctx.measureText(t2).width>c.w-28&&line){ctx.fillText(line,c.x+14,yy);line=w;yy+=18}else line=t2}ctx.fillText(line,c.x+14,yy)}});
   const h=inR(mouse,SKIP);drawPlate(SKIP.x,SKIP.y,SKIP.w,SKIP.h,false,false,performance.now()/1000,8,77);if(h){ctx.strokeStyle='rgba(155,231,255,.5)';ctx.lineWidth=1.2;rr(SKIP.x+3,SKIP.y+3,SKIP.w-6,SKIP.h-6,6);ctx.stroke()}ctx.fillStyle=h?'#fff':'#b3a6c6';ctx.font=F(13,600);ctx.textAlign='center';ctx.fillText('[0] Passer (contre 1 point de stats)',SCX,SKIP.y+19)}
- else{const nl=learnLevels(d).find(l=>l>m.lvl);ctx.fillStyle='#b3a6c6';ctx.font=F(15,600);ctx.fillText(nl?`Prochain pouvoir au niveau ${nl}`:'Tous les pouvoirs possibles ont été proposés',SCX,434);
-  ctx.font=F(13);ctx.fillStyle='#8a7da0';ctx.fillText(`Capacités possibles : ${abList(d).map(id=>abGet(id).n).join(', ')}`,SCX,464);ctx.fillText(`Passifs possibles : ${pasList(d).map(id=>pasGet(id).n).join(', ')}`,SCX,486);ctx.fillText(`Tirs modifiés (communs à toutes les créatures) : ${m.pas.filter(isTir).length} / ${tirList().length} appris`,SCX,508);ctx.fillText(`Niveaux d'apprentissage : ${learnLevels(d).slice(0,6).join(', ')}…`,SCX,530)}}
+ else{const nl=learnLevels(d).find(l=>l>m.lvl);ctx.fillStyle='#b3a6c6';ctx.font=F(15,600);ctx.fillText(nl?`Prochain pouvoir au niveau ${nl}`:'Tous les pouvoirs possibles ont été proposés',SCX,434);}}
 function spend(i){const m=G.team[G.menuSel];if(!m||!(m.pts>0))return;m.pts--;m.up[UPK[i][0]]++;m.flash=.3;G.statFx={i,t:performance.now()};pickSnd('buy')}
 function silMon(d,x,y,s){ctx.save();try{ctx.filter='brightness(0)'}catch(e){}ctx.globalAlpha=.85;drawMon(ctx,d,x,y,s,{still:true,noShadow:true});ctx.restore();ctx.fillStyle='rgba(155,231,255,.8)';ctx.font=F(20,700);ctx.textAlign='center';ctx.fillText('?',x,y-8*s)}
 function typeChips(x,y,maxX,list,lbl,col){ctx.font=FF(14);ctx.textAlign='left';ctx.fillStyle=col;ctx.fillText(lbl,x,y+2);let bx=x+ctx.measureText(lbl).width+8,by=y;if(!list.length){ctx.fillStyle='#6d6380';ctx.fillText('—',bx,y+1);return y+24}for(const[k,tag]of list){ctx.font=F(11,700);const w=ctx.measureText(TD[k].n+(tag||'')).width+14;if(bx+w>maxX){bx=x+12;by+=22}ctx.fillStyle=TD[k].c;rr(bx,by-12,w,17,5);ctx.fill();ctx.fillStyle='#1b1422';ctx.fillText(TD[k].n+(tag||''),bx+7,by+1);bx+=w+5}return by+26}
@@ -324,8 +323,9 @@ function statCard(c,i,m){const[k,n,desc,pc]=UPK[i],col=STC[k],lv=m.up[k]||0,can=
  const bx=c.x+c.w-44,by=c.y+58,bs=32;ctx.fillStyle=can?(hov?col:col+'cc'):'#241b33';rr(bx,by,bs,bs,9);ctx.fill();ctx.fillStyle=can?'#140f1d':'#4a3d60';ctx.font=F(22,700);ctx.textAlign='center';ctx.fillText('+',bx+bs/2,by+24);
  if(can&&!m.offers.length){ctx.fillStyle='#8a7da0';ctx.font=F(10,700);ctx.fillText(`[${i+1}]`,bx+bs/2,by-5)}
  ctx.restore()}
-function drawProg(m){const pts=m.pts>0;mPanel(40,132,W-80,170,pts?`Statistiques · ${m.pts} point${m.pts>1?'s':''} à dépenser`:'Statistiques · un point à chaque niveau gagné',pts?'#f2c14e':'#8a7da0');
- if(pts){ctx.fillStyle='#8a7da0';ctx.font=F(11,600);ctx.textAlign='right';ctx.fillText(m.offers.length?'clique une carte':'clique une carte ou touches 1 à 4',W-58,152)}
+function drawProg(m){const pts=m.pts>0;mPanel(40,132,W-80,170,null,pts?'#f2c14e':'#8a7da0');
+ if(pts)goldTxt(`${m.pts} point${m.pts>1?'s':''} à répartir`,58,157,17,'left');else{ctx.save();ctx.font=FF(15,400);ctx.fillStyle='#8a7da0';ctx.textAlign='left';ctx.fillText('Aucun point à répartir · un point à chaque niveau gagné',58,157);ctx.restore()}
+ if(pts){ctx.fillStyle='#8a7da0';ctx.font=F(11,600);ctx.textAlign='right';ctx.fillText(m.offers.length?'clique une carte':'clique une carte ou touches 1 à 4',W-58,156)}
  UPK.forEach((u,i)=>statCard(UR(i),i,m));drawPowers(m)}
 function drawMenu(){const t=performance.now()/1000;ficheBg(t);
  const mm=G.team[G.menuSel];
