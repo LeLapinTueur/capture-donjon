@@ -131,7 +131,7 @@ function drawBossBanner(r){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')re
 
 /* ---------- passage entre les salles ---------- */
 {const enterBase=enter;enter=function(k,d){let snap=null;
-  if(d&&(d[0]||d[1])&&G.team&&G.mode==='play'&&typeof cv!=='undefined'&&cv.width){try{G.noOverlay=true;ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,H-TOP);ctx.clip();drawPlay();ctx.restore();G.noOverlay=false;snap=document.createElement('canvas');snap.width=W;snap.height=H;snap.getContext('2d').drawImage(cv,0,0,W,H)}catch(e){G.noOverlay=false;snap=null}}
+  if(d&&(d[0]||d[1])&&G.team&&G.mode==='play'&&G.rooms&&G.rooms[G.cur]&&typeof cv!=='undefined'&&cv.width){try{G.noOverlay=true;ctx.save();ctx.beginPath();ctx.rect(0,TOP,W,H-TOP);ctx.clip();drawPlay();ctx.restore();G.noOverlay=false;snap=document.createElement('canvas');snap.width=W;snap.height=H;snap.getContext('2d').drawImage(cv,0,0,W,H)}catch(e){G.noOverlay=false;snap=null;ctx.restore();console.warn('glissement',e)}}
   enterBase(k,d);if(snap)G.slide={img:snap,dx:d[0],dy:d[1],t0:performance.now(),dur:360}}}
 const slideOn=()=>!!(G.slide&&performance.now()-G.slide.t0<G.slide.dur);
 /* dessine la salle, avec le glissement si une transition est en cours (appelé à la place de drawPlay dans le rendu) */
