@@ -82,7 +82,7 @@ function initRoom(r){
  if(r.type==='combat'||r.type==='capture'||r.type==='prison')growDecor(r);
  if(r.type==='combat'&&Math.random()<.04&&!r.grass)r.pick.push({x:CX+pick([-1,1])*180,y:CY+pick([-1,1])*120,k:'chest',t:'wood'});
  if(r.type==='combat'&&Math.random()<.03){const rocks=r.grid.map((v,i)=>v===1?i:-1).filter(i=>i>=0);if(rocks.length){r.gift=pick(rocks);r.giftHp=5}}
- if(r.type==='prison'){const n=Math.min(2+Math.ceil(G.floor/2),6);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200&&dist(x,y,CX,CY)>80),L=rollLvl();r.enemies.push(mkMonEnemy(enemySpecies(),x,y,L.l+1,i===0||L.elite))}r.pz={id:r.wid||pickSpecies(),lvl:lvlRef(),st:'cage',t:0};msg('Prison de la Team Croquette : bats les gardes pour libérer la créature !')}
+ if(r.type==='prison'){spawnPrison(r);r.pz={id:r.wid||pickSpecies(),lvl:lvlRef(),st:'cage',t:0};msg('Prison de la Team Croquette : bats les gardes et leurs créatures pour ouvrir la cage !')}
  if(r.type==='autel')msg(G.egg?'Un autel d\'offrande… mais sa niche est vide':'Un œuf est enfermé derrière une grille… L\'autel réclame des PV pour l\'ouvrir');
  if(r.type==='pension')msg('Pension : marche sur la zone verte pour confier une créature');
  if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : frappe le gong pour lancer le défi')}
