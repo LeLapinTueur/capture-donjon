@@ -20,7 +20,7 @@ function drawTitle(){for(const id of[1,4,7])markSeen(id);const now=performance.n
  const P=TPANEL;menuPanel(P.x,P.y,P.w,P.h);
  ctx.strokeStyle='#2a2138';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(452,P.y+24);ctx.lineTo(452,P.y+P.h-24);ctx.stroke();
  /* flèches */
- TARR.forEach((b,k)=>{const hv=inR(mouse,b),nd=k?1:-1,push=tSlide.d===nd&&now-tSlide.at<160;drawPlate(b.x+(push?nd*3:0),b.y,b.w,b.h,hv||push,false,now/1000,10,300+k);
+ TARR.forEach((b,k)=>{const hv=inR(mouse,b),nd=k?1:-1,push=tSlide.d===nd&&now-tSlide.at<160;woodBtn(b.x+(push?nd*3:0),b.y,b.w,b.h,hv||push,false,now/1000,10,300+k);
   const cx=b.x+b.w/2+(push?nd*3:0)+Math.sin(now/260)*nd*1.5,cy=b.y+b.h/2,s=k?1:-1;ctx.fillStyle=hv||push?'#ffd36b':'#d8cde8';ctx.beginPath();ctx.moveTo(cx+s*9,cy);ctx.lineTo(cx-s*6,cy-12);ctx.lineTo(cx-s*6,cy+12);ctx.closePath();ctx.fill()});
  /* colonne gauche : la créature */
  const t=Math.min(1,(now-tSlide.at)/220),e=1-Math.pow(1-t,3),off=tSlide.d*70*(1-e),LX=285;
@@ -32,8 +32,8 @@ function drawTitle(){for(const id of[1,4,7])markSeen(id);const now=performance.n
  if(lk){ctx.fillStyle='#8a7da0';ctx.font=F(13,700);ctx.fillText('🔒 À débloquer',LX,380);ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(A?`Succès « ${A.n} »`:'',LX,404);ctx.fillStyle='#d8cde8';ctx.font=F(14,600);wrap(A?A.d:'',LX,428,300,18)}
  else{const ts=[d.type,d.type2].filter(Boolean);ctx.font=F(13,700);const ws=ts.map(x=>ctx.measureText(TD[x].n).width+22);let x=LX-(ws.reduce((a,b)=>a+b,0)+(ws.length-1)*8)/2;
   ts.forEach((ty,k)=>{ctx.fillStyle=TD[ty].c;rr(x,364,ws[k],22,11);ctx.fill();ctx.fillStyle='#14101c';ctx.textAlign='center';ctx.fillText(TD[ty].n,x+ws[k]/2,380);x+=ws[k]+8});
-  const hv=inR(mouse,TGO),ly=hv?-2:0;drawPlate(TGO.x,TGO.y+ly,TGO.w,TGO.h,true,false,now/1000,12,777);if(hv)plateSparkles(TGO.x,TGO.y+ly,TGO.w,TGO.h,now/1000);drawBall(TGO.x+26,TGO.y+ly+TGO.h/2,9,'basic',Math.sin(now/200)*.3);
-  ctx.fillStyle='#ffd36b';ctx.font=F(18,700);ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=4;ctx.fillText('Commencer',TGO.x+TGO.w/2+10,TGO.y+ly+29);ctx.shadowBlur=0}
+  const hv=inR(mouse,TGO),ly=hv?-2:0;woodBtn(TGO.x,TGO.y+ly,TGO.w,TGO.h,true,false,now/1000,12,777);if(hv)plateSparkles(TGO.x,TGO.y+ly,TGO.w,TGO.h,now/1000);drawCupule(ctx,TGO.x+28,TGO.y+ly+TGO.h/2,9,'basic',Math.sin(now/200)*.3,0);
+  goldTxt('Commencer',TGO.x+TGO.w/2+12,TGO.y+ly+29,20,'center')}
  /* colonne droite : fiche */
  const RX=482,RW=340;ctx.textAlign='left';
  ctx.fillStyle='#8a7da0';ctx.font=F(12,700);ctx.fillText('STYLE DE JEU',RX,P.y+30);ctx.fillStyle=lk?'#5a4d70':'#e8def5';ctx.font=F(14);ctx.fillText(lk?'???':PLAY[d.type]+(d.type2?` · ${TD[d.type2].n} en second type`:''),RX,P.y+50);

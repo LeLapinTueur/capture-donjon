@@ -7,7 +7,7 @@
    6) « Continuer » et « Nouvelle partie » : la caméra plonge dans la gueule de la grotte, noir, puis le jeu.
    Les menus de pause et d'options en jeu gardent leurs plaques de pierre. */
 
-const WOOD_MODES=['home','slotmenu'],WSW={};
+const WOOD_MODES=['home','slotmenu','pause','options'],WSW={};
 /* ---------- panneau de bois ---------- */
 function woodPlank(x,y,w,h,on,dis,seed,t){ctx.save();const R=k=>mHash(seed*31+k);
  roughPath(x+3,y+5,w,h,7,seed,1.8);ctx.fillStyle='rgba(0,0,0,.55)';ctx.fill();
@@ -24,7 +24,7 @@ function woodPlank(x,y,w,h,on,dis,seed,t){ctx.save();const R=k=>mHash(seed*31+k)
  if(on){const f=.9+.1*Math.sin(t*11),tg=ctx.createRadialGradient(x+w+20,y+h/2,4,x+w+20,y+h/2,w*.75);tg.addColorStop(0,`rgba(255,170,70,${.32*f})`);tg.addColorStop(1,'rgba(255,170,70,0)');ctx.fillStyle=tg;ctx.fillRect(x,y,w,h)}
  ctx.restore();
  /* ferrures aux deux bouts, clous */
- for(const fx of[x+12,x+w-22]){ctx.fillStyle=dis?'#2e2a30':'#2a2630';ctx.fillRect(fx,y-1,10,h+2);ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(fx,y-1,2,h+2);for(const ny of[y+6,y+h-7]){ctx.fillStyle='#14121a';ctx.beginPath();ctx.arc(fx+5,ny,2.6,0,7);ctx.fill();ctx.fillStyle='#8a8494';ctx.beginPath();ctx.arc(fx+4.4,ny-.6,1.1,0,7);ctx.fill()}}
+ for(const fx of(w>=120?[x+12,x+w-22]:[])){ctx.fillStyle=dis?'#2e2a30':'#2a2630';ctx.fillRect(fx,y-1,10,h+2);ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(fx,y-1,2,h+2);for(const ny of[y+6,y+h-7]){ctx.fillStyle='#14121a';ctx.beginPath();ctx.arc(fx+5,ny,2.6,0,7);ctx.fill();ctx.fillStyle='#8a8494';ctx.beginPath();ctx.arc(fx+4.4,ny-.6,1.1,0,7);ctx.fill()}}
  ctx.strokeStyle=on?'#e8b85a':'#1a0f06';ctx.lineWidth=on?2:1.6;roughPath(x,y,w,h,7,seed,1.8);ctx.stroke();
  ctx.restore()}
 function chainSeg(x1,y1,x2,y2){const d=Math.hypot(x2-x1,y2-y1),n=Math.max(1,Math.round(d/6)),a=Math.atan2(y2-y1,x2-x1);ctx.save();
@@ -37,6 +37,8 @@ function wallTorch(x,y,L,t){ctx.save();/* manche */ctx.fillStyle='#1a0f06';ctx.f
  else{for(let k=0;k<2;k++){const ph=(t*.5+k/2)%1;ctx.globalAlpha=.25*(1-ph);ctx.fillStyle='#8a8494';ctx.beginPath();ctx.arc(x+Math.sin(t+k*3)*4,y-8-ph*22,2+ph*3,0,7);ctx.fill()}}
  ctx.restore()}
 
+/* bouton de bois, même signature que drawPlate */
+function woodBtn(x,y,w,h,on,dis,t,ch,seed){woodPlank(x,y,w,h,on,dis,seed||((x*7+y)|0),t);if(w<120){for(const[nx,ny]of[[x+7,y+7],[x+w-7,y+7],[x+7,y+h-7],[x+w-7,y+h-7]]){ctx.fillStyle='#14121a';ctx.beginPath();ctx.arc(nx,ny,2.4,0,7);ctx.fill();ctx.fillStyle='#8a8494';ctx.beginPath();ctx.arc(nx-.5,ny-.5,1,0,7);ctx.fill()}}}
 /* ---------- liste en panneaux suspendus ---------- */
 const _drawListStone=drawList;
 drawList=function(mode){if(!WOOD_MODES.includes(mode))return _drawListStone(mode);
@@ -46,7 +48,7 @@ drawList=function(mode){if(!WOOD_MODES.includes(mode))return _drawListStone(mode
  if(sel!==MS.lastSel){if(MS.lastSel>=0&&mode==='home'){MS.hop={i:MS.hopN++%3,at:now}}MS.lastSel=sel}
  if(sel!==S.sel){if(S.sel>=0&&S.sw[sel])S.sw[sel].v+=(S.sel<sel?.5:-.5);S.sel=sel}
  for(let i=0;i<S.sw.length;i++){const s=S.sw[i];s.v+=(-38*s.a-3.2*s.v)*dt;s.a+=s.v*dt;s.L+=((i===sel&&!(it[i]&&it[i].dis)?1:0)-s.L)*Math.min(1,dt*7)}
- const c0=LI(0,mode),rodY=c0.y-(mode==='slotmenu'?16:24),cs=LI(sel,mode),ty=cs.y+cs.h/2;MS.curY=MS.curY==null?ty:MS.curY+(ty-MS.curY)*.2;
+ const c0=LI(0,mode),rodY=c0.y-(mode==='options'?11:mode==='slotmenu'?16:24),cs=LI(sel,mode),ty=cs.y+cs.h/2;MS.curY=MS.curY==null?ty:MS.curY+(ty-MS.curY)*.2;
  const a0=msEase((now-MS.t0)/260);
  /* tringle de fer */
  ctx.save();ctx.globalAlpha=a0;const rx0=c0.x-26,rx1=c0.x+c0.w+26;ctx.fillStyle='#14121a';ctx.fillRect(rx0,rodY-4,rx1-rx0,8);ctx.fillStyle='#5a5464';ctx.fillRect(rx0,rodY-3,rx1-rx0,3);ctx.fillStyle='#8a8494';ctx.fillRect(rx0,rodY-3,rx1-rx0,1);
@@ -64,10 +66,11 @@ drawList=function(mode){if(!WOOD_MODES.includes(mode))return _drawListStone(mode
   const ix=x+46,iy=y+c.h/2,ik=iconFor(o.t),ir=small?15:17;ctx.fillStyle='#1a0f06';ctx.beginPath();ctx.arc(ix,iy,ir+2,0,7);ctx.fill();ctx.fillStyle=o.dis?'#221a14':'#120a04';ctx.beginPath();ctx.arc(ix,iy,ir,0,7);ctx.fill();ctx.strokeStyle=on?'#e8b85a':'#6a5a4a';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(ix,iy,ir,0,7);ctx.stroke();
   drawIcon(ik,ix,iy+(on?-Math.abs(Math.sin(t*4))*2:0),o.dis?'#4a3e34':on?'#ffd36b':'#d8c0a0',on?t:0);
   /* texte gravé / doré */
-  const tx0=SCX+14;let fs=small?20:23;ctx.font=FF(fs);while(ctx.measureText(o.t).width>c.w-130&&fs>14){fs--;ctx.font=FF(fs)}
+  const hasBar=o.bar!=null,mw=hasBar?c.w-212:c.w-130;let fs=small?20:23;ctx.font=FF(fs);while(ctx.measureText(o.t).width>mw&&fs>13){fs--;ctx.font=FF(fs)}const tx0=hasBar?x+74+mw/2:SCX+14;
   const yy=y+(o.sub?(small?24:27):(small?34:38));
   if(on)goldTxt(o.t,tx0,yy,fs,'center');else{ctx.save();ctx.font=FF(fs);ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#120a04';ctx.lineJoin='round';ctx.strokeText(o.t,tx0,yy);ctx.fillStyle=o.dis?'#6a5c50':'#ecd9b8';ctx.fillText(o.t,tx0,yy);ctx.restore()}
-  if(o.sub){ctx.save();ctx.font=FF(13);ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#120a04';ctx.strokeText(o.sub,tx0,y+(small?42:47));ctx.fillStyle=o.dis?'#5a4e44':on?'#f6e2b8':'#c8b090';ctx.fillText(o.sub,tx0,y+(small?42:47));ctx.restore()}
+  if(o.sub){ctx.save();let sf=13;ctx.font=FF(sf);while(ctx.measureText(o.sub).width>mw&&sf>10){sf-=.5;ctx.font=FF(sf)}ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#120a04';ctx.strokeText(o.sub,tx0,y+(small?42:47));ctx.fillStyle=o.dis?'#5a4e44':on?'#f6e2b8':'#c8b090';ctx.fillText(o.sub,tx0,y+(small?42:47));ctx.restore()}
+  if(o.bar!=null){const bx=x+c.w-112,bby=y+c.h/2-4;ornBar(bx,bby,72,9,o.bar,'#c98a2b','#ffe08a');if(on){ctx.fillStyle='#ffd36b';ctx.font=F(11,700);ctx.textAlign='center';ctx.fillText('◀',bx-14,bby+8);ctx.fillText('▶',bx+86,bby+8)}}
   ctx.restore();
   /* torche à droite du panneau */
   ctx.save();ctx.globalAlpha=ap;wallTorch(c.x+c.w+30,py+c.h/2-2,s.L,t);ctx.restore();

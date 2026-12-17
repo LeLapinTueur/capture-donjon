@@ -99,12 +99,7 @@ function encSil(d,sh){const k=d.id+(sh?'s':'');if(ENC_SIL[k])return ENC_SIL[k];c
 function encStatusPill(e,y){const txt=e.sh?(e.shc?'✦ Déjà capturé en chromatique':e.caught?'✓ Espèce capturée · ✦ jamais en chromatique !':'★ Jamais vu, et chromatique !'):e.caught?'✓ Déjà capturé · dans ton bestiaire':e.seen?'Déjà croisé, jamais capturé':'★ Jamais vu : nouveau pour ton bestiaire !',col=e.sh?'#fff6c8':e.caught?'#7dff8a':e.seen?'#b3a6c6':'#f2c14e';
  ctx.save();ctx.font=FF(15);const w=ctx.measureText(txt).width+34,x=SCX-w/2,h=28;roughPath(x,y,w,h,8,31,.8);ctx.fillStyle='rgba(10,6,16,.75)';ctx.fill();ctx.strokeStyle=col+'aa';ctx.lineWidth=1.3;roughPath(x,y,w,h,8,31,.8);ctx.stroke();
  ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(txt,SCX,y+19);ctx.restore()}
-function encButton(b,label,hv,ok,t){ctx.save();const pu=.5+.5*Math.sin(t*4);ctx.globalAlpha=ok?1:.45;
- ctx.fillStyle='rgba(0,0,0,.6)';roughPath(b.x+2,b.y+4,b.w,b.h,9,77,1);ctx.fill();
- const g=ctx.createLinearGradient(0,b.y,0,b.y+b.h);g.addColorStop(0,hv?'#8a6630':'#6a4e26');g.addColorStop(.5,hv?'#5e4220':'#4a3418');g.addColorStop(1,'#2e200e');ctx.fillStyle=g;roughPath(b.x,b.y,b.w,b.h,9,77,1);ctx.fill();
- ctx.strokeStyle=hv?'#ffe2a0':`rgba(216,166,80,${.75+.25*pu})`;ctx.lineWidth=1.6;roughPath(b.x,b.y,b.w,b.h,9,77,1);ctx.stroke();ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;roughPath(b.x+4,b.y+4,b.w-8,b.h-8,6,78,.6);ctx.stroke();
- for(const sx of[b.x+16,b.x+b.w-16]){ctx.fillStyle='#1a0f06';ctx.beginPath();ctx.moveTo(sx,b.y+b.h/2-6);ctx.lineTo(sx+5,b.y+b.h/2);ctx.lineTo(sx,b.y+b.h/2+6);ctx.lineTo(sx-5,b.y+b.h/2);ctx.closePath();ctx.fill();ctx.fillStyle='#e9b44e';ctx.beginPath();ctx.moveTo(sx,b.y+b.h/2-4);ctx.lineTo(sx+3.4,b.y+b.h/2);ctx.lineTo(sx,b.y+b.h/2+4);ctx.lineTo(sx-3.4,b.y+b.h/2);ctx.closePath();ctx.fill()}
- goldTxt(label,SCX,b.y+29,20,'center');ctx.restore()}
+function encButton(b,label,hv,ok,t){ctx.save();ctx.globalAlpha*=ok?1:.5;woodBtn(b.x,b.y,b.w,b.h,hv||ok,false,t,10,4242);drawCupule(ctx,b.x+26,b.y+b.h/2,9,'basic',Math.sin(t*4)*.3,0);goldTxt(label,SCX+8,b.y+29,20,'center');ctx.restore()}
 function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison',acc=e.sh?`hsl(${(t*90)%360},85%,72%)`:pris?'#b8b8c8':d.tier==='legend'?'#f2c14e':tc;
  ctx.fillStyle=`rgba(5,3,10,${.62*(e.intro?1:ea)})`;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.globalAlpha=ea;ctx.translate(SCX,c.y+c.h/2);ctx.scale(.9+.1*ea,.9+.1*ea);ctx.translate(-SCX,-(c.y+c.h/2));ctx.translate(0,(1-ea)*18);
