@@ -31,7 +31,7 @@ function closeEncounter(){const e=G.enc;if(!e)return;if(encSkipIntro(e))return;c
  e.r.encSeen=true;G.enc=null;resumePlay();
  const w=e.r.wild,d=sp(e.id);G.encOut={t0:performance.now(),x:w?w.x:CX,y:w?w.y:CY,c:e.sh?'#fff3a0':TD[d.type].c};
  if(w){e.r.timer=capTime();e.r.el=0;w.cd=Math.max(w.cd||0,1.3);cry(d,false,1.1)}}
-function encCard(){const w=470,h=G.enc&&G.enc.sh?410:384;return{x:SCX-w/2,y:TOP+(H-TOP-h)/2+6,w,h}}
+function encCard(){const w=470,pe=G.enc&&G.enc.kind!=='prison'?26:0,h=(G.enc&&G.enc.sh?410:384)+pe;return{x:SCX-w/2,y:TOP+(H-TOP-h)/2+6,w,h}}
 function encBtn(c){return{x:SCX-118,y:c.y+c.h-70,w:236,h:44}}
 function encClick(p){const e=G.enc;if(!e)return;if(encSkipIntro(e))return;if(inR(p,encBtn(encCard())))closeEncounter()}
 
@@ -122,7 +122,7 @@ function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.po
  if(rv){ctx.font=F(12,700);const tl=[d.type,d.type2].filter(Boolean),ws=tl.map(k=>ctx.measureText(TD[k].n).width+16),lv=e.lvl?`Nv ${e.lvl}`:'Nv ?',tw=ctx.measureText(ti.n).width+16,lw=ctx.measureText(lv).width+16,tot=ws.reduce((a,b)=>a+b+6,0)+tw+6+lw;let x=SCX-tot/2;const by=ny+12;
   tl.forEach((k,i)=>{badge(x,by+13,k,true,12);x+=ws[i]+6});ctx.fillStyle='#120d1a';rr(x,by,tw,19,6);ctx.fill();ctx.strokeStyle=ti.c;ctx.lineWidth=1.2;rr(x,by,tw,19,6);ctx.stroke();ctx.fillStyle=ti.c;ctx.textAlign='center';ctx.fillText(ti.n,x+tw/2,by+14);x+=tw+6;
   ctx.fillStyle='#120d1a';rr(x,by,lw,19,6);ctx.fill();ctx.fillStyle=e.lvl?lvCol(e.lvl):'#8a7da0';ctx.fillText(lv,x+lw/2,by+14);
-  encStatusPill(e,ny+42);if(e.sh){ctx.fillStyle='#d8cde8';ctx.font=F(12,600);ctx.textAlign='center';ctx.fillText('Capturée, elle recevra un bonus chromatique tiré au hasard',SCX,ny+88)}}
+  encStatusPill(e,ny+42);if(e.kind!=='prison'&&e.r.wild){const pe=persOf(e.r.wild);ctx.save();ctx.textAlign='center';ctx.font=F(13,700);const s1='Caractère : '+pe.n,s2=' · '+pe.d;const w1=ctx.measureText(s1).width;ctx.font=F(13,400);const w2=ctx.measureText(s2).width,x0=SCX-(w1+w2)/2,yy=ny+(e.sh?110:92);ctx.textAlign='left';ctx.font=F(13,700);ctx.fillStyle=pe.c;ctx.fillText(s1,x0,yy);ctx.font=F(13,400);ctx.fillStyle='#b3a6c6';ctx.fillText(s2,x0+w1,yy);ctx.restore()}if(e.sh){ctx.fillStyle='#d8cde8';ctx.font=F(12,600);ctx.textAlign='center';ctx.fillText('Capturée, elle recevra un bonus chromatique tiré au hasard',SCX,ny+88)}}
  /* bouton */
  const b=encBtn(c),ok=ct>.35;encButton(b,pris?'Affronter les gardes !':'Combattre !',inR(mouse,b),ok,t);
  ctx.fillStyle='#6d6380';ctx.font=F(11,600);ctx.textAlign='center';ctx.fillText('Espace · Entrée · clic',SCX,b.y+b.h+15);

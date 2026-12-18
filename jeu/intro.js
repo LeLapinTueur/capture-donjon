@@ -54,7 +54,7 @@ function sanitizeFloor(f){try{if(!f||typeof f!=='object'||!f.rooms||typeof f.roo
  for(const k in f.rooms){if(!/^-?\d{1,2},-?\d{1,2}$/.test(k)||++n>40)return null;const r=f.rooms[k];if(!r||typeof r!=='object'||!okN(r.gx)||!okN(r.gy)||(r.gx+','+r.gy)!==k||!RT.includes(r.type))return null;
   const o=JSON.parse(JSON.stringify(r));if(o.grid!=null&&!(Array.isArray(o.grid)&&o.grid.length===COLS*ROWS&&o.grid.every(v=>v===0||v===1||v===2||v===3)))return null;
   for(const a of['pick','items'])if(o[a]!=null&&!(Array.isArray(o[a])&&o[a].length<80&&o[a].every(it=>it&&typeof it==='object'&&okN(it.x)&&okN(it.y)&&typeof it.k==='string')))return null;
-  if(o.wid!=null&&!(o.wid>=1&&o.wid<=151))return null;if(o.guardIds!=null&&!(Array.isArray(o.guardIds)&&o.guardIds.every(v=>v>=1&&v<=151)))return null;
+  if(o.wid!=null&&!(o.wid>=1&&o.wid<=151))return null;if(o.wpers!=null&&!(typeof PERS!=='undefined'&&PERS[o.wpers]))o.wpers='calme';if(o.guardIds!=null&&!(Array.isArray(o.guardIds)&&o.guardIds.every(v=>v>=1&&v<=151)))return null;
   if(o.wild&&!(o.wild.id>=1&&o.wild.id<=151))o.wild=null;for(const it of o.pick||[])if(it.k==='charm'&&!Object.prototype.hasOwnProperty.call(BRE,it.id))it.dead=true;for(const it of o.pick||[])if(it.k==='ct'&&!cardGet(it.id))it.dead=true;if(o.pick)o.pick=o.pick.filter(it=>!it.dead);
   o.cleared=!!o.cleared;o.visited=!!o.visited;o.init=!!o.init;o.enemies=[];rooms[k]=o}
  if(typeof f.cur!=='string'||!rooms[f.cur]||!rooms['0,0'])return null;const tr=f.trap&&typeof f.trap.k==='string'&&rooms[f.trap.k]?{k:f.trap.k,arm:0,...(Number.isFinite(f.trap.x)&&Number.isFinite(f.trap.y)&&f.trap.x>IX0&&f.trap.x<IX1&&f.trap.y>IY0&&f.trap.y<IY1?{x:f.trap.x,y:f.trap.y,side:f.trap.side<0?-1:1}:{})}:null;

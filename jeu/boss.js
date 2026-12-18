@@ -255,18 +255,19 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   if(Math.random()<.06)spawnWild(r);
   else{clearRoom(r);const q=Math.random();if(q<.1)r.pick.push({x:CX,y:CY+40,k:'chest',t:Math.random()<.3?'iron':'wood'});else if(q<.5)addPick(r,CX,CY+48,Math.random()<.04?'candy':pick(['coin5','ball','heart','bomb','vit']));if(r.keyDrop){r.keyDrop=false;addPick(r,CX+50,CY+48,'pkey')}}}
  const w=r.wild;
- if(w&&!r.cap){tick(w,true,dt);r.el+=dt;r.timer-=dt;
+ if(w&&!r.cap&&w.daze){wildDazeUpd(r,w,dt)}
+ else if(w&&!r.cap){tick(w,true,dt);r.el+=dt;r.timer-=dt;
   if(r.timer<=0){burst(w.x,w.y,'#ccc',20);msg(`Le ${sp(w.id).name} sauvage s'est enfui…`);r.wild=null;clearRoom(r)}
-  else{const wd=sp(w.id),wm=hasT(wd,'spectre')?0:M_ROCK|(hasT(wd,'vol')?0:M_PIT)|(hasT(wd,'eau')||hasT(wd,'vol')?0:M_WATER),ox=w.x,oy=w.y,f=(w.frz>0?.3:w.slow>0?.55:1)*(w.para>0?.3:1)*(w.enr?1.35:1);
+  else{const wd=sp(w.id),wm=hasT(wd,'spectre')?0:M_ROCK|(hasT(wd,'vol')?0:M_PIT)|(hasT(wd,'eau')||hasT(wd,'vol')?0:M_WATER),ox=w.x,oy=w.y,PB=wildPersonality(r,w,dt),ex=w.hp/w.max<.25,f=(w.frz>0?.3:w.slow>0?.55:1)*(w.para>0?.3:1)*(w.enr?1.35:1)*PB.spd*(ex?.75:1);
    if(w.dash>0){w.dash-=dt;w.x+=w.dvx*dt;w.y+=w.dvy*dt}
    else{w.tt-=dt;if(w.tt<=0||dist(w.x,w.y,w.tx,w.ty)<10){[w.tx,w.ty]=freeCell(r);w.tt=2}const a=wm?steer(r,w,w.tx,w.ty,w.r*.75,wm):Math.atan2(w.ty-w.y,w.tx-w.x);w.x+=Math.cos(a)*95*f*dt;w.y+=Math.sin(a)*95*f*dt}
    w.x=clamp(w.x,IX0+w.r,IX1-w.r);w.y=clamp(w.y,IY0+w.r,IY1-w.r);if(wm&&settle(w,ox,oy,w.r*.75,wm))w.dash=0;
-   w.cd-=dt*(w.para>0?.5:1)*(w.enr?1.5:1);if(w.cd<=0)wildAttack(w);
+   w.cd-=dt*(w.para>0?.5:1)*(w.enr?1.5:1)*PB.atk*(ex?.7:1);if(w.cd<=0)wildAttack(w);
    if(dist(w.x,w.y,P.x,P.y)<w.r+P.r-4)hurt(sp(w.id).type,w.lvl)}}
  if(r.cap){const c=r.cap;c.t+=dt;c.wob=Math.max(0,c.wob-dt);
   if(c.ok){if(c.t>=c.end)finishCap(r)}
   else if(c.t>=c.next){if(Math.random()<c.p){c.sh++;c.wob=.4;if(c.sh===3){c.ok=true;c.end=c.t+.7;burst(c.x,c.y,'#ffe27a',24,160)}else c.next+=.8}
-   else{const v=r.wild;v.x=c.x;v.y=c.y;v.enr=true;v.cd=1;v.flash=.2;r.cap=null;burst(c.x,c.y,'#fff',18);G.shake=.2;msg(`Il s'est libéré après ${c.sh} secousse${c.sh>1?'s':''} ! Il est enragé`)}}}
+   else{const v=r.wild;v.x=c.x;v.y=c.y;r.cap=null;if(v.daze){dazeBreak(r,v,c)}else{v.enr=true;v.cd=1;v.flash=.2;burst(c.x,c.y,'#fff',18);G.shake=.2;msg(`Il s'est libéré après ${c.sh} secousse${c.sh>1?'s':''} ! Il est enragé`)}}}}
  for(const b of G.eb){if(b.home){const spd=Math.hypot(b.vx,b.vy),cur=Math.atan2(b.vy,b.vx);let d=Math.atan2(P.y-b.y,P.x-b.x)-cur;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const n=cur+clamp(d,-1.3*dt,1.3*dt);b.vx=Math.cos(n)*spd;b.vy=Math.sin(n)*spd}
   if(b.kind==='bubble')b.r=Math.min(15,b.r+dt*7);if(b.kind==='wave'){b.t2+=dt;const l=Math.hypot(b.vx,b.vy),w=Math.cos(b.t2*9)*140;b.x+=-b.vy/l*w*dt;b.y+=b.vx/l*w*dt}b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
   if(b.kind==='disc'&&b.bnc>0){if(b.x<IX0||b.x>IX1){b.vx*=-1;b.x=clamp(b.x,IX0,IX1);b.bnc--}if(b.y<IY0||b.y>IY1){b.vy*=-1;b.y=clamp(b.y,IY0,IY1);b.bnc--}}

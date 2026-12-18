@@ -162,3 +162,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - En tirant, la créature reste tournée vers son tir pendant 0,26 s après le dernier tir ; si elle se déplace dans le sens opposé, l'animation de marche est jouée à l'envers (marche à reculons).
 - Essai : sol en pixels de 3 px sur la première couche uniquement (2 px ailleurs) ; mêmes tailles de dalles.
 - Gouffres en pixel art (decor-px.js) : coins arrondis, lèvre de pierre de 2 pixels (claire en haut, sombre en bas), paroi visible sur le bord haut en bandes, fond noir tramé, cailloux ; dans la Forge Noire, lueurs de lave qui palpitent au fond.
+
+## Capture : épuisement, étourdissement, caractères (jeu/capture2.js)
+- **Épuisée** : sous 25 % de PV, la créature halète (gouttes de sueur), va 25 % moins vite, attaque 30 % moins souvent ; chance de capture ×1,2.
+- **Étourdie** : le coup qui devrait la mettre K.O. la laisse à **1 PV, étourdie 5 s** (étoiles, elle ne bouge plus, les tirs ne lui font plus rien, le chrono de fuite s'arrête). **3 essais** de Cupule au plus, chance ×1,5 ; pendant chaque essai, le compte à rebours des 5 s est **en pause**. Si elle se libère, elle reste étourdie (pas d'enragement). Au bout des 5 s ou après 3 essais ratés : elle s'évanouit, capture ratée. Une seule fois par créature.
+- **Caractères** (fixés à la création de la couche pour la salle de capture, tirés à l'apparition sinon ; légendaires : Calme ou Agressive) :
+  - Calme : comportement de base.
+  - Fuyarde : va vers le point le plus loin de toi, file (petit bond) quand tu approches à moins de 120 px, attaque 35 % moins.
+  - Agressive : te suit, charge toutes les 4 s puis reste essoufflée 1,2 s ; attaque 30 % plus.
+  - Timide : toutes les 4 à 6 s, se cache 2,5 s (presque invisible) et change de place ; un tir la débusque.
+  - Grégaire : appelle 2 alliés au début du combat et 2 autres à mi-vie.
+- Le caractère est affiché dans la fenêtre de rencontre et sur le bandeau de la créature.

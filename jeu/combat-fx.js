@@ -106,7 +106,7 @@ function drawCapUI(r){const w=r.wild;if(!w)return;const d=sp(w.id),x=BAN.x,y=ban
  portraitMedal(x+34,y+bh/2,22,acc,()=>drawMon(ctx,d,x+34,y+bh/2+6,1.05,{still:true,dir:'front',sh:w.sh,noShadow:true,noAura:true}),{pulse:w.enr});
  const lx=x+68,tw=bw-68-62;let nx=lx;{const nm=(w.sh?'✦ ':'')+d.name;goldTxt(nm,lx,y+20,16,'left',w.sh?'#fff6c8':'#fff4e0');ctx.font=FF(16);nx+=ctx.measureText(nm).width+8}
  {const s=`Nv ${w.lvl}`;ctx.font=FF(12);const lw=ctx.measureText(s).width+12;ctx.fillStyle='#0b0810';rr(nx,y+8,lw,15,7);ctx.fill();ctx.strokeStyle='#8a6a42';ctx.lineWidth=1;rr(nx,y+8,lw,15,7);ctx.stroke();ctx.fillStyle=lvCol(w.lvl);ctx.textAlign='center';ctx.fillText(s,nx+lw/2,y+19.5);nx+=lw+6}
- {const s=w.enr?'ENRAGÉ':TIERS[d.tier].n;ctx.font=FF(12);ctx.textAlign='left';ctx.fillStyle=w.enr?'#ff6060':TIERS[d.tier].c;ctx.fillText(s,nx,y+19.5);nx+=ctx.measureText(s).width+8;
+ {const s=w.daze?'ÉTOURDIE':w.enr?'ENRAGÉ':TIERS[d.tier].n+(w.pers?' · '+persOf(w).n:'');ctx.font=FF(12);ctx.textAlign='left';ctx.fillStyle=w.daze?'#ffe066':w.enr?'#ff6060':TIERS[d.tier].c;ctx.fillText(s,nx,y+19.5);nx+=ctx.measureText(s).width+8;
   const tys=[d.type,d.type2].filter(Boolean);tys.forEach(k=>{ctx.fillStyle=TD[k].c;ctx.beginPath();ctx.arc(nx+4,y+15,4,0,7);ctx.fill();ctx.strokeStyle='#0b0810';ctx.lineWidth=1;ctx.stroke();nx+=11})}
  /* chance de capture */
  {ctx.textAlign='right';ctx.font=FF(12.5,400);ctx.fillStyle='#c8bcd8';const s=`${Math.round(chance(w,G.sel)*100)} %`;const sw=ctx.measureText(s).width;ctx.fillText(s,lx+tw,y+19.5);drawBall(lx+tw-sw-12,y+15,6,G.sel,0);ctx.font=F(10,700);ctx.fillStyle='#8a7da0';ctx.fillText('×'+G.balls[G.sel],lx+tw-sw-22,y+19.5)}
