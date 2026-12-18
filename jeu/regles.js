@@ -48,7 +48,7 @@ const CHART={normal:['','roche acier','spectre'],feu:['plante glace insecte acie
 const EFF={};for(const a of TK){EFF[a]={};for(const d of TK)EFF[a][d]=1;const[se,nv,im]=CHART[a].map(x=>x.split(' ').filter(Boolean));se.forEach(d=>EFF[a][d]=2);nv.forEach(d=>EFF[a][d]=.5);im.forEach(d=>EFF[a][d]=0)}
 const effOn=(a,d)=>EFF[a][d.type]*(d.type2?EFF[a][d.type2]:1);
 const tname=d=>TD[d.type].n+(d.type2?' / '+TD[d.type2].n:'');
-const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#e08a2e'}},TIK=Object.keys(TIERS);
+const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#e08a2e'},fabuleux:{n:'Fabuleux',cr:.06,hp:9,m:1.4,c:'#ff7ad8'}},TIK=Object.keys(TIERS);
 
 const PLAY=Object.fromEntries(TK.map(k=>[k,TD[k].play]));
 const FAM=Object.fromEntries(TK.map(k=>[k,TD[k].fam]));
@@ -101,6 +101,8 @@ function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2
 function evoKey(cancelKey){const E2=G.evo;if(!E2)return;if(E2.ph==='anim'){if(cancelKey){const t=(performance.now()-E2.t0)/1000;if(t>=1&&t<4.6)finishEvo(true)}return}if(performance.now()-(E2.t1||0)>350)endEvo()}
 function evoInfo(m){if(!m)return'';const L=evoLevel(m.id);if(L==null)return'';const nx=m.id===133?null:evoNext(m.id,m);return` · Évolue au Nv ${L}${nx&&Store.caught[nx]?' en '+sp(nx).name:''}${m.evoHold?' (arrêtée : au prochain niveau)':''}`}
 const SPR_K=1.5;
+/* légendaires et fabuleux : jamais dans les rencontres classiques (capture, prison, combat, œufs) */
+const FAB=[151],isMythe=d=>!!d&&(d.tier==='legend'||d.tier==='fabuleux');
 const LEG=[144,145,146,150,151],RARE=[113,115,123,127,128,130,131,132,134,135,136,137,142,143,148,149],PEU=[133,147];
 const animCache=new Map(),unrle=v=>v.replace(/(.)~([0-9a-z]{2})/g,(m,c,n)=>c.repeat(parseInt(n,36)));
 function animSprite(d,dir,i,cor){const A=PIXANIM[d.id];const k=d.id+'|'+dir+'|'+i+'|'+(cor?1:0);let c=animCache.get(k);if(!c){const src=unrle(A[dir][i]),pal=(A.pals&&A.pals[dir])||d.pix.pal;c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');for(let p=0;p<1024;p++){const ch=src[p];if(ch==='.')continue;g.fillStyle=pal[parseInt(ch,16)];g.fillRect(p%32,p/32|0,1,1)}if(cor){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32)}animCache.set(k,c)}return c}
@@ -147,7 +149,7 @@ const Store={custom:{},caught:{},slots:{1:{},2:{},3:{}},seenSlots:{1:{},2:{},3:{
 const revealed=id=>Store.creator||!!Store.caught[id],seenMon=id=>revealed(id)||!!Store.seen[id];
 function markSeen(id){if(!id||Store.seen[id]||Store.caught[id])return;Store.seen[id]=true;Store.seenDirty=true;if(typeof updateCard==='function')updateCard(id);if(typeof updCount==='function')updCount()}
 setInterval(()=>{if(Store.seenDirty){Store.seenDirty=false;Store.saveProgress()}},4000);
-function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;d.st=statsOf(d);return d})}
+function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d})}
 const sp=id=>DEX[id-1];
 const spriteCache=new Map();
 const spriteCC=new Map();function spriteC(d){const b=sprite(d);let e=spriteCC.get(d.id);if(!e||e.b!==b||e.k!==b.dataset?.k){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32);e={b,c};spriteCC.set(d.id,e)}return e.c}

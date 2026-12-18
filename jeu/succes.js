@@ -42,7 +42,7 @@ const ACH_Q=[];
 function ach(id){if(typeof G==='undefined'||G.test)return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
 function statAdd(k,n=1){if(G.test)return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
 function achDex(){const n=Object.keys(Store.caught||{}).length;if(n>=50)ach('dex10');if(n>=40)ach('dex40')}
-function achCapture(id,sh){achDex();if(sp(id).tier==='legend')ach('legend');if(sh)ach('shiny')}
+function achCapture(id,sh){achDex();if(isMythe(sp(id)))ach('legend');if(sh)ach('shiny')}
 function achFloor(f){if(f>=2)ach('couche2');if(f>=5)ach('couche5');if(f>=8)ach('couche8')}
 /* bannière */
 function drawAchToast(){const q=ACH_Q[0];if(!q)return;const now=performance.now();if(!q.t0)q.t0=now;const t=(now-q.t0)/1000;if(t>4.2){ACH_Q.shift();return}

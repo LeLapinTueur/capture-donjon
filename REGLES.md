@@ -173,3 +173,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Timide : toutes les 4 à 6 s, se cache 2,5 s (presque invisible) et change de place ; un tir la débusque.
   - Grégaire : appelle 2 alliés au début du combat et 2 autres à mi-vie.
 - Le caractère est affiché dans la fenêtre de rencontre et sur le bandeau de la créature.
+
+## Légendaires et fabuleux
+- Deux raretés à part : **Légendaire** (n° 144, 145, 146, 150 ; or ancien) et **Fabuleux** (n° 151 Croo ; rose nacré `#ff7ad8`, aura rose, alerte rose « Créature fabuleuse »).
+- **Jamais dans les rencontres classiques** : ni en salle de capture, ni en prison, ni en apparition surprise en combat, ni dans les œufs de l'autel, ni comme ennemis, gardes ou champions. Leur façon de les obtenir sera définie à part.
+- Chance de base : légendaire ×0,08, fabuleux ×0,06 ; niveau +4 à +6 (légendaire) et +5 à +7 (fabuleux) au-dessus de la référence.

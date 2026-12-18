@@ -8,14 +8,14 @@
 const MSG_T=2.6,MSG_FAST=1.7,MSG_MAX=6;
 function msgKind(t){const s=t.toLowerCase();
  if(t.includes('✦')||s.includes('chromatique'))return'chroma';
- if(s.includes('légendaire'))return'legend';
+ if(s.includes('fabuleu'))return'fabuleux';if(s.includes('légendaire'))return'legend';
  if(/captur|cupule|ball en main/.test(s))return'capture';
  if(/k\.o\.|enfui|enragé|raté|perdue|ne peut pas|il faut|plus de |souci/.test(s))return'danger';
  if(/pension|soign|ranim|pleine forme|rend /.test(s))return'heal';
  if(/niveau|clé|obtient|breloque|pouvoir|acheté|point|trésor|ct /.test(s))return'gain';
  if(/croquette|garde|prison|corromp|vaincu|boss|champion/.test(s))return'team';
  return'info'}
-const MSGC={chroma:null,legend:'#e08a2e',capture:'#4fd8d0',danger:'#ff5040',heal:'#7ad15a',gain:'#f2c14e',team:'#a050e0',info:'#9be7ff'};
+const MSGC={chroma:null,legend:'#e08a2e',fabuleux:'#ff7ad8',capture:'#4fd8d0',danger:'#ff5040',heal:'#7ad15a',gain:'#f2c14e',team:'#a050e0',info:'#9be7ff'};
 function msg(t){if(!G.msgs)G.msgs=[];const d=G.msgs.find(m=>m.t===t);if(d){if(d.on)d.l=Math.max(d.l,MSG_T*.6);return}
  G.msgs.push({t,l:MSG_T,k:msgKind(t),on:false,t0:0});
  /* file trop longue : on lâche les plus anciens messages d'information en attente */

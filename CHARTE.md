@@ -54,6 +54,7 @@ Ce carnet fixe les règles visuelles du jeu. Il sert à une chose : que chaque n
 |---|---|
 | Doré clair `#f2c14e` | **Ce que tu sélectionnes**, boutons actifs, pièces |
 | Or ancien `#e08a2e` | **Légendaires** uniquement |
+| Rose nacré `#ff7ad8` | **Fabuleux** uniquement |
 | Arc-en-ciel | **Chromatiques** uniquement |
 | Turquoise `#4fd8d0` | **Capture** (salle de capture, sanctuaire, Cupule) |
 | Violet `#a050e0` | **Corruption**, Team Croquette, runes du donjon |

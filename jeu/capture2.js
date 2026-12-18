@@ -12,7 +12,7 @@
 const PERS={calme:{n:'Calme',c:'#b3a6c6',d:'se promène tranquillement'},fuyarde:{n:'Fuyarde',c:'#9be7ff',d:'garde ses distances et file quand tu approches'},
  agressive:{n:'Agressive',c:'#ff8a6a',d:'fonce sur toi, puis s\'essouffle'},timide:{n:'Timide',c:'#c8a8ff',d:'se cache et change de place'},gregaire:{n:'Grégaire',c:'#7ad15a',d:'appelle des alliés à l\'aide'}};
 const DAZE_T=5,DAZE_TRIES=3;
-function rollPers(d){const R0=Math.random();if(d&&d.tier==='legend')return R0<.5?'agressive':'calme';return R0<.24?'calme':R0<.43?'fuyarde':R0<.62?'agressive':R0<.81?'timide':'gregaire'}
+function rollPers(d){const R0=Math.random();if(isMythe(d))return R0<.5?'agressive':'calme';return R0<.24?'calme':R0<.43?'fuyarde':R0<.62?'agressive':R0<.81?'timide':'gregaire'}
 function persOf(w){return PERS[w&&w.pers]||PERS.calme}
 
 /* caractère fixé à la création de la couche (anti-rechargement), sinon tiré à l'apparition */

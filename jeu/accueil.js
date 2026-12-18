@@ -121,7 +121,7 @@ function homeBg(t){if(!HL)HL=hlBuild();const L=HL,g=L.g,now=performance.now(),dt
 
 /* --------- scène vivante --------- */
 const HS_Y0=548,HS_Y1=585;
-function hsPickIds(){const cau=Object.keys((Store&&Store.caught)||{}).map(Number).filter(id=>DEX[id-1]&&sp(id).tier!=='legend');const out=[];const pool=cau.slice();
+function hsPickIds(){const cau=Object.keys((Store&&Store.caught)||{}).map(Number).filter(id=>DEX[id-1]&&!isMythe(sp(id)));const out=[];const pool=cau.slice();
  while(out.length<5&&pool.length){const i=Math.floor(Math.random()*pool.length);out.push(pool.splice(i,1)[0])}
  for(const id of[1,4,7])if(out.length<3&&!out.includes(id))out.push(id);return out}
 function hsInit(){HS.slot=Store.slot;HS.actors=hsPickIds().map((id,i)=>{const left=i%2===0,x=left?60+i*55:W-70-i*45;return{id,x,y:HS_Y0+((i*17)%(HS_Y1-HS_Y0)),tx:x,ty:0,st:'idle',tm:1+Math.random()*3,flip:!left,hop:0,sh:!!(Store.shiny&&Store.shiny[id]),s:2.1+(i===0?.3:0)}});HS.ev=null;HS.nextEv=7}
@@ -139,8 +139,8 @@ function hsDrawActor(a,t,i,gx){const hp=typeof homeHop==='function'&&i<3?homeHop
 /* petites scènes */
 function hsStartEvent(){const kinds=['grunt','catch','shiny'];HS.evN=(HS.evN||0)+1;const k=kinds[(HS.evN+Math.floor(Math.random()*2))%3];
  if(k==='grunt')HS.ev={k,t:0,x:-60,dir:1,paused:false};
- else if(k==='catch'){const pool=DEX.filter(d=>d.stage===1&&d.tier!=='legend');const id=pool[Math.floor(Math.random()*pool.length)].id,s=Math.random()<.5?-1:1;HS.ev={k,t:0,id,s,tx:SCX+s*(150+Math.random()*60),ty:HS_Y0+18}}
- else{const ids=HS.actors.map(a=>a.id),pool=DEX.filter(d=>d.stage===1&&d.tier!=='legend');HS.ev={k,t:0,id:Math.random()<.5&&ids.length?ids[Math.floor(Math.random()*ids.length)]:pool[Math.floor(Math.random()*pool.length)].id,x:W+50,trail:[]}}}
+ else if(k==='catch'){const pool=DEX.filter(d=>d.stage===1&&!isMythe(d));const id=pool[Math.floor(Math.random()*pool.length)].id,s=Math.random()<.5?-1:1;HS.ev={k,t:0,id,s,tx:SCX+s*(150+Math.random()*60),ty:HS_Y0+18}}
+ else{const ids=HS.actors.map(a=>a.id),pool=DEX.filter(d=>d.stage===1&&!isMythe(d));HS.ev={k,t:0,id:Math.random()<.5&&ids.length?ids[Math.floor(Math.random()*ids.length)]:pool[Math.floor(Math.random()*pool.length)].id,x:W+50,trail:[]}}}
 function hsEvent(dt,t,gx){const e=HS.ev;if(!e)return;e.t+=dt;
  if(e.k==='grunt'){const pause=e.x>SCX-40&&e.x<SCX+40&&e.t<9&&!e.p;if(e.x>SCX-10&&!e.p){e.p=1;e.pt=e.t}const idle=e.p===1&&e.t-e.pt<1.6;if(!idle)e.x+=70*dt;
   for(const a of HS.actors)if(Math.abs(a.x-e.x)<110&&!(a.flee>0)&&a.st!=='sleep'){a.flee=.9;a.fd=a.x<e.x?-1:1;a.st='idle';a.tm=2}

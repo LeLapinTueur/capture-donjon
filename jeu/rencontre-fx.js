@@ -8,7 +8,7 @@
    Remplace openEncounter / closeEncounter / drawEncounter / encClick de rencontre.js. */
 
 const ENC_ALERT=2.05,ENC_BAN=1.25,ENC_REV=.55;
-function encAlertKind(d,sh){return sh?'chroma':d.tier==='legend'?'legend':d.tier==='rare'?'rare':null}
+function encAlertKind(d,sh){return sh?'chroma':d.tier==='fabuleux'?'fabuleux':d.tier==='legend'?'legend':d.tier==='rare'?'rare':null}
 function encPhase(e){const t=(performance.now()-e.t0)/1000;return{t,ct:t-e.intro}}
 
 /* --- sons --- */
@@ -37,7 +37,7 @@ function encClick(p){const e=G.enc;if(!e)return;if(encSkipIntro(e))return;if(inR
 
 /* --- 1a. ALERTE --- */
 function encAlertCols(k,t){if(k==='chroma'){const h=(t*120)%360;return{a:`hsl(${h},90%,62%)`,b:`hsl(${(h+180)%360},80%,55%)`,txt:'#fff6c8'}}
- return k==='legend'?{a:'#ff3b2f',b:'#e08a2e',txt:'#f0a04a'}:{a:'#ff3b2f',b:'#8a1a1a',txt:'#7fc0ff'}}
+ return k==='fabuleux'?{a:'#ff3b9a',b:'#ff7ad8',txt:'#ffb0ec'}:k==='legend'?{a:'#ff3b2f',b:'#e08a2e',txt:'#f0a04a'}:{a:'#ff3b2f',b:'#8a1a1a',txt:'#7fc0ff'}}
 function drawEncAlert(e,t){const k=e.ak,D=e.intro,ain=Math.min(1,t/.18),aout=t>D-.3?Math.max(0,(D-t)/.3):1,A=ain*aout,C=encAlertCols(k,t),pu=.5+.5*Math.sin(t*Math.PI*2/.44);
  ctx.save();ctx.globalAlpha=A;
  ctx.fillStyle='rgba(12,2,6,.72)';ctx.fillRect(0,0,W,H);
@@ -70,7 +70,7 @@ function drawEncAlert(e,t){const k=e.ak,D=e.intro,ain=Math.min(1,t/.18),aout=t>D
  /* textes */
  const tin=Math.min(1,Math.max(0,(t-.18)/.25));ctx.globalAlpha=A*tin;
  goldTxt('ALERTE',SCX,cy+40,40,'center');
- const sub=k==='chroma'?(sp(e.id).tier==='legend'?'Légendaire chromatique !':'Créature chromatique !'):k==='legend'?'Créature légendaire':'Créature rare';
+ const sub=k==='chroma'?(sp(e.id).tier==='fabuleux'?'Fabuleux chromatique !':sp(e.id).tier==='legend'?'Légendaire chromatique !':'Créature chromatique !'):k==='fabuleux'?'Créature fabuleuse':k==='legend'?'Créature légendaire':'Créature rare';
  goldTxt(sub,SCX,cy+72,21,'center',C.txt);
  /* braises qui montent */
  for(let i=0;i<18;i++){const ph=(t*.55+i*.137)%1,x=(i*97.3)%W,y=H-ph*(H-TOP);ctx.globalAlpha=A*.6*(1-ph);ctx.fillStyle=i%3?C.a:C.b;ctx.fillRect(x+Math.sin(t*2+i)*8,y,2,2)}
@@ -100,12 +100,12 @@ function encStatusPill(e,y){const txt=e.sh?(e.shc?'✦ Déjà capturé en chroma
  ctx.save();ctx.font=FF(15);const w=ctx.measureText(txt).width+34,x=SCX-w/2,h=28;roughPath(x,y,w,h,8,31,.8);ctx.fillStyle='rgba(10,6,16,.75)';ctx.fill();ctx.strokeStyle=col+'aa';ctx.lineWidth=1.3;roughPath(x,y,w,h,8,31,.8);ctx.stroke();
  ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(txt,SCX,y+19);ctx.restore()}
 function encButton(b,label,hv,ok,t){ctx.save();ctx.globalAlpha*=ok?1:.5;woodBtn(b.x,b.y,b.w,b.h,hv||ok,false,t,10,4242);drawCupule(ctx,b.x+26,b.y+b.h/2,9,'basic',Math.sin(t*4)*.3,0);goldTxt(label,SCX+8,b.y+29,20,'center');ctx.restore()}
-function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison',acc=e.sh?`hsl(${(t*90)%360},85%,72%)`:pris?'#b8b8c8':d.tier==='legend'?'#e08a2e':tc;
+function drawEncCard(e,ct,t){const d=sp(e.id),ap=Math.min(1,ct/.35),ea=1-Math.pow(1-ap,3),c=encCard(),tc=TD[d.type].c,ti=TIERS[d.tier],pris=e.kind==='prison',acc=e.sh?`hsl(${(t*90)%360},85%,72%)`:pris?'#b8b8c8':d.tier==='fabuleux'?'#ff7ad8':d.tier==='legend'?'#e08a2e':tc;
  ctx.fillStyle=`rgba(5,3,10,${.62*(e.intro?1:ea)})`;ctx.fillRect(0,0,W,H);
  ctx.save();ctx.globalAlpha=ea;ctx.translate(SCX,c.y+c.h/2);ctx.scale(.9+.1*ea,.9+.1*ea);ctx.translate(-SCX,-(c.y+c.h/2));ctx.translate(0,(1-ea)*18);
  mPanel(c.x,c.y,c.w,c.h,null,e.sh?'#fff3a0':pris?'#b8b8c8':tc);
  /* plaque de titre centrée, à cheval sur le bord */
- {const s=e.sh?(pris?'Prisonnier chromatique':'Créature chromatique'):pris?'Prisonnier de la Team Croquette':d.tier==='legend'?'Créature légendaire':'Créature sauvage';ctx.font=FF(13.5);const tw=ctx.measureText(s).width+42;ficheTag(SCX-tw/2,c.y-10,s,acc)}
+ {const s=e.sh?(pris?'Prisonnier chromatique':'Créature chromatique'):pris?'Prisonnier de la Team Croquette':d.tier==='fabuleux'?'Créature fabuleuse':d.tier==='legend'?'Créature légendaire':'Créature sauvage';ctx.font=FF(13.5);const tw=ctx.measureText(s).width+42;ficheTag(SCX-tw/2,c.y-10,s,acc)}
  /* socle + créature : silhouette, puis révélation */
  const py=c.y+132,rv=ct>=ENC_REV;
  {const g=ctx.createRadialGradient(SCX,py,6,SCX,py,110);const hc=e.sh?'#ffe9a8':tc;g.addColorStop(0,hc+(rv?'55':'22'));g.addColorStop(1,hc+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(SCX,py,110,0,7);ctx.fill()}
