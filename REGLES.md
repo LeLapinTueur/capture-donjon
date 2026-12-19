@@ -178,3 +178,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Deux raretés à part : **Légendaire** (n° 144, 145, 146, 150 ; or ancien) et **Fabuleux** (n° 151 Croo ; rose nacré `#ff7ad8`, aura rose, alerte rose « Créature fabuleuse »).
 - **Jamais dans les rencontres classiques** : ni en salle de capture, ni en prison, ni en apparition surprise en combat, ni dans les œufs de l'autel, ni comme ennemis, gardes ou champions. Leur façon de les obtenir sera définie à part.
 - Chance de base : légendaire ×0,08, fabuleux ×0,06 ; niveau +4 à +6 (légendaire) et +5 à +7 (fabuleux) au-dessus de la référence.
+
+## Quête de Pétaix (jeu/legendaires.js, carnet complet : LEGENDAIRES.md)
+- **Couche 3** : si le **dernier coup** porté au dresseur-boss est une **attaque Électrik** (tir ou capacité, peu importe la créature), un **Orbe d'orage** vole jusqu'à la créature qui a porté le coup et s'y fixe. Message « Un orage gronde au loin… ». Une seule quête par partie.
+- L'orbe tourne autour de sa créature et s'affiche sur sa carte d'équipe. Il **ne peut pas être retiré**. Cette créature subit les attaques **Sol ×1,5** (« Orbe : faiblesse Sol »).
+- Si elle **meurt** (ou quitte l'équipe), l'orbe **se brise** : Pétaix est perdu pour la partie, rien d'autre ne se passe.
+- **Couche 5** : boss vaincu (peu importe comment) avec l'orbe intact → l'orbe monte frapper le plafond (éclair, flash), le plafond se fend (rond de lumière, pluie, cailloux) et une **tornade** se forme à gauche de l'escalier. Y entrer emporte la créature dans les airs (écran de nuages « Les Hauteurs de l'Orage », couche 6). Prendre l'escalier normal laisse passer l'orage et l'orbe disparaît.
+- La quête (état, porteur, tornade) est gardée dans la sauvegarde de la partie.
+- À venir : la couche de l'orage, le combat contre Pétaix, le marchand d'indices.
