@@ -75,10 +75,10 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **2 fils** : plus rapide, le vent de la couche entre dans la salle (rafales courtes et pauses) ;
   - **1 fil** : il appelle les éclairs sur les cases autour du joueur ; quand le dernier piquet tombe, il est libre et vulnérable ;
   - l'orbe brille pendant le combat, **sans effet**.
-- Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais**, et **plus de 5 secondes** (❓ durée, 💡 8 s ; le compte à rebours se met en pause pendant chaque essai, comme aujourd'hui).
+- Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais, sans limite de temps**. Il reste assommé jusqu'au troisième essai raté. 💡 Une Cupule lancée avant qu'il soit assommé rebondit sur lui. 💡 Pour ne jamais être bloqué sans Cupule : la salle de soin avant le combat en donne une (ou elle apparaît si l'on n'en a plus).
 - Animations ✅ :
   - apparition : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
-  - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, le compte à rebours reprend ;
+  - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, on peut relancer ;
   - réussite : « clac », silence, l'orage se calme, les nuages s'ouvrent, un rayon de soleil tombe sur la Cupule, carte de pierre et musique de victoire.
 - Fuite ✅ : s'il s'échappe, il s'envole et disparaît pour la partie, mais il **laisse un présent** qui récompense l'effort : une **plume d'orage** tombe en tournoyant et se change en **3 Super Bonbons**. La descente par les nuages s'ouvre quand même.
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
@@ -122,6 +122,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 6. Questions encore ouvertes
+- 💡 Règle commune à tous les légendaires : capture seulement une fois assommé, 3 essais, sans limite de temps.
 - ❓ Que se passe-t-il si l'on perd sur la couche légendaire : fin de partie normale, ou retour sur le chemin normal ?
 - ❓ Capture du légendaire : une fois vaincu, étourdi avec la mécanique actuelle (3 essais) ?
 - ❓ Une fois un légendaire capturé dans la sauvegarde, son chemin propose-t-il autre chose (trésor, version chromatique très rare) ?
