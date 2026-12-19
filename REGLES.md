@@ -115,6 +115,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Police lisible (Rubik) ; Pixelify Sans seulement pour les titres de 24 px et plus.
 
 ## Succès et déblocages
+- **Écran « Succès débloqué »** (jeu/succes-ecran.js) : en jeu, chaque succès obtenu met le jeu en pause sur un écran à cadre doré : médaille qui apparaît avec des rayons qui tournent et des confettis, **illustration en pixel art propre au succès** (escalier et numéro de couche, couronne, livre, bouclier, épées croisées, cage, mur fissuré, œuf, étoile, orbe, Pétaix…), nom, condition, puis la récompense débloquée avec son icône. Entrée, Espace, Échap ou clic : succès suivant (s'il y en a plusieurs) ou retour au jeu. Hors partie, l'ancien bandeau reste.
 - 15 succès par sauvegarde (menu d'accueil « Succès »). Rien ne compte en mode test.
 - Chaque succès débloque un ajout pour les parties suivantes : 6 starters (touches 4 à 9 sur l'écran de choix), 3 CT, 3 breloques, 3 modifications de tir.
 - Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.

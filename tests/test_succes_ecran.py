@@ -1,0 +1,27 @@
+# Écran « Succès débloqué » : pause, médaille illustrée, récompense, file d'attente
+import sys
+from playwright.sync_api import sync_playwright
+ok=True
+def check(c,m):
+    global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))
+    pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000);pg.evaluate('window.ACHV_OFF=false')
+    pg.evaluate("T.newGame(4);G.mode='play';G.test=false;for(const k of ['petaix','nohit','orbe'])delete Store.ach[k]");pg.wait_for_timeout(300)
+    pg.evaluate("ACH_Q.length=0;ach('petaix');ach('nohit')");pg.wait_for_timeout(300)
+    check(pg.evaluate("G.mode")=='achv','un succès met le jeu en pause sur son écran')
+    pg.wait_for_timeout(900);pg.locator('#game').screenshot(path='/tmp/ach1.png')
+    x=pg.evaluate("P.x");pg.keyboard.down('d');pg.wait_for_timeout(300);pg.keyboard.up('d');check(pg.evaluate("P.x")==x,'le jeu est bien en pause')
+    pg.keyboard.press('Enter');pg.wait_for_timeout(300)
+    check(pg.evaluate("G.mode==='achv'&&G.achv.a.id==='nohit'"),'Entrée : succès suivant')
+    pg.wait_for_timeout(900);pg.locator('#game').screenshot(path='/tmp/ach2.png')
+    pg.keyboard.press('Enter');pg.wait_for_timeout(300);check(pg.evaluate("G.mode")=='play','Entrée : retour au jeu')
+    # toutes les illustrations se dessinent sans erreur
+    bad=pg.evaluate("(()=>{const out=[];for(const a of ACH){try{ctx.save();(ACHV_ART[a.id]||(()=>{throw 'manque'}))(100,100,1);ctx.restore()}catch(e){ctx.restore();out.push(a.id+':'+e)}}return out})()")
+    check(not bad,f'chaque succès a son illustration {bad}')
+    pg.evaluate("ACH_Q.length=0;delete Store.ach.orbe;ach('orbe')");pg.wait_for_timeout(1000);pg.locator('#game').screenshot(path='/tmp/ach3.png')
+    pg.mouse.click(500,400);pg.wait_for_timeout(300);check(pg.evaluate("G.mode")=='play','clic : retour au jeu')
+    check(not errs,f'aucune erreur JS {errs[:2]}')
+    b.close()
+print('Tout est bon.' if ok else 'Au moins un échec.');sys.exit(0 if ok else 1)

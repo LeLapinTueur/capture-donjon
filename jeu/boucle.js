@@ -18,6 +18,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='intro'){introNext();return}
  if(G.mode==='trade'){tradeClick(p);return}
  if(G.mode==='brume'){brumeClick(p);return}
+ if(G.mode==='achv'){achvNext();return}
  if(G.mode==='pension'){if(G.pension&&p.x>SCX-230&&p.x<SCX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{const c=LI(i,G.mode);if(inR(p,c)&&!o.dis){if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a()}});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
@@ -47,6 +48,7 @@ window.addEventListener('keydown',e=>{
  if(BLOCK.has(e.code))e.preventDefault();if(G.mode==='play')keys[e.code]=true;if(e.repeat)return;try{uiKeySnd(e)}catch(_){}
   if(G.mode==='trade'){e.preventDefault();tradeKey(e);return}
   if(G.mode==='brume'){e.preventDefault();brumeKey(e);return}
+  if(G.mode==='achv'){e.preventDefault();if(['Enter','NumpadEnter','Space','Escape'].includes(e.code))achvNext();return}
   if(G.mode==='pension'){const n=e.code.match(/^(Digit|Numpad)(\d)$/);if(e.code==='Escape')resumePlay();else if(e.code==='KeyR')pensionKey('R');else if(n&&+n[2]>=1&&+n[2]<=3)pensionKey(+n[2]-1);return}
   if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight')introNext();return}
  if(e.code==='Backquote'||e.code==='F9'||e.key==='²'){e.preventDefault();if(G.mode==='play')openTest();else if(G.mode==='test')closeTest();return}

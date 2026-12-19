@@ -117,3 +117,5 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 6 | Fiches, sac, marchands : cadres et barres au pixel | ✅ fait |
 | 7 | Fenêtres de dialogue (confirmation, fin de partie, pension) | ✅ fait |
 | 8 | Moments forts (escalier, descente, fin), particules par couche, compteur de clés, décor Team Croquette | ✅ fait |
+
+- Écran de succès : cadre doré pixel, étiquette de titre en bronze, médaille or (anneau pixel 4 px) avec rayons et confettis festifs ; illustrations en pixel art (cartes de pixels, palette or/bronze/pierre) ; récompense dans un médaillon cerclé de doré.
