@@ -24,7 +24,9 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | | Règle | État |
 |---|---|---|
 | Déblocage | Après avoir gagné une fois avec chacune des trois créatures de départ : Plante (Feuillon), Feu (Braisou), Eau (Goutto). | ✅ |
-| Où | Un 4ᵉ marchand dans la **boutique de la couche 1**. Lui parler est facultatif. | ✅ |
+| Apparition | Il apparaît **après le combat contre le premier boss** (couche 1), **si l'on n'a pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas). | ✅ |
+| Signal | Un message « Votre valeur a été prouvée » et une **petite musique courte**. | ✅ |
+| Où | ❓ Dans la salle du boss, à côté de l'escalier, ou dans la boutique de la couche 2 ? Lui parler est facultatif. | ❓ |
 | Anti-relance | Il ne donne un **nouvel indice que si l'on a gagné depuis le dernier indice**. Sinon il répète ce qu'on sait ou raconte l'histoire des légendaires. Le savoir est gardé dans la sauvegarde. | 💡 |
 | Indices | Le joueur choisit sur quel légendaire il l'interroge. Environ **3 visites** par légendaire : indice vague → précis → condition complète. | 💡 |
 | Paiement | ❓ Gratuit, en pièces, ou une petite monnaie gardée entre les parties (« éclats de légende ») ? | ❓ |
@@ -46,10 +48,10 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 - Épreuve, étape 1 : ✅ en **couche 3**, le **dernier coup** porté au boss doit être une **attaque Électrik**. Peu importe la source : une créature Électrik, ou n'importe quelle attaque Électrik (tir, compétence, objet…).
 - Récompense : ✅ le joueur obtient un **orbe électrique**, fixé sur la créature qui a porté le coup final.
 - Pose de l'orbe : ✅ l'orbe se fixe sur la créature qui a tué le boss, **avec une animation**. Il **ne peut pas être retiré**.
-- Défaut de l'orbe : ✅ **aucun bonus**. La créature qui le porte devient **plus faible face aux attaques Sol**. ❓ De combien (💡 dégâts Sol ×1,5 en plus de sa faiblesse normale) ?
+- Défaut de l'orbe : ✅ **aucun bonus**. La créature qui le porte devient **plus faible face aux attaques Sol**. Dégâts Sol reçus **×1,5**, en plus de sa faiblesse normale.
 - Épreuve, étape 2 : ✅ en **couche 5**, on tue le boss (peu importe comment). Si l'orbe est **intact**, une **petite animation rapide fait apparaître une porte cachée** dans la salle du boss. Elle mène à la couche légendaire.
 - Chemin : ✅ la couche légendaire vient après la couche 5 et **remplace la couche 6**.
-- Perte de l'orbe : ✅ si la créature qui le porte (celle qui a vaincu le boss) **meurt**, l'orbe **se brise** : impossible d'avoir Pétaix dans cette partie. ❓ Un autre légendaire redevient-il possible ensuite ?
+- Perte de l'orbe : ✅ si la créature qui le porte (celle qui a vaincu le boss) **meurt**, l'orbe **se brise** : impossible d'avoir Pétaix dans cette partie. Pour l'instant, rien d'autre ne se passe. 💡 Plus tard, « avoir brisé un orbe » pourrait devenir une condition d'un autre secret.
 - Pension : ✅ aucune influence sur l'orbe (la pension va changer).
 - Aide du marchand : ✅ si l'on a parlé au marchand d'indices de Pétaix en début de partie, une **attaque Électrik est forcément débloquée en couche 3** (tir, compétence ou autre). Ça reste discret, sans forcer.
 - Nom de l'orbe : 💡 « Orbe d'orage ».
