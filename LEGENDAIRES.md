@@ -20,6 +20,9 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Capture | Règle commune : Cupule seulement une fois le légendaire **assommé**, **3 essais**, **sans limite de temps**. La salle de soin avant le combat **offre une Super Cupule**. | ✅ |
 | Défaite | Perdre sur la couche légendaire, c'est **game over**, comme ailleurs. | ✅ |
 | Après le légendaire | Combat gagné, **capturé ou non** : on **retombe dans la grotte** et la partie reprend à la couche suivante. | ✅ |
+| Chromatique | ✅ La **première rencontre** d'un légendaire n'est **jamais chromatique**. Une fois capturé dans la sauvegarde, chaque nouvelle rencontre peut l'être : **1 sur 16** de base, chance améliorée par **chaque salle de la couche légendaire vidée sans être touché**, jusqu'à **1 sur 4** si tout est fait sans coup. Le **Prisme** double la chance. Révélé à l'**apparition**, avec l'écran **ALERTE**. Anti-rechargement : un nombre secret est tiré à la création de la couche, comparé au seuil à l'apparition. | ✅ |
+| Rejouer le chemin | ✅ Après la capture, refaire le chemin sert à **chasser le chromatique**. Un deuxième exemplaire normal reste possible. | ✅ |
+| 4ᵉ comptine | ✅ Une fois le légendaire capturé, le marchand donne une comptine sur le chromatique. 💡 Idée de ton : « Qui traverse l'orage sans une égratignure verra briller ses ailes de toutes les couleurs. » (à mettre en rimes) | ✅ |
 | Coups de pouce | Prévoir de quoi éviter les impasses dues au hasard (créature du bon type garantie, objet d'aide…). | ✅ principe · ❓ détails |
 
 ## 2. Le marchand d'indices
@@ -125,5 +128,3 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 6. Questions encore ouvertes
-- ❓ Version chromatique des légendaires : hasard ou condition ? (discussion en cours)
-- ❓ Une fois un légendaire capturé dans la sauvegarde, son chemin propose-t-il autre chose ?
