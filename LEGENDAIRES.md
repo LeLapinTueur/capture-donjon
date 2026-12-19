@@ -27,7 +27,7 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Apparition | Il apparaît **après le combat contre le premier boss** (couche 1), **si l'on n'a pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas). | ✅ |
 | Signal | Un message « Votre valeur a été prouvée » et une **petite musique courte**. | ✅ |
 | Où | ❓ Dans la salle du boss, à côté de l'escalier, ou dans la boutique de la couche 2 ? Lui parler est facultatif. | ❓ |
-| Anti-relance | Il ne donne un **nouvel indice que si l'on a gagné depuis le dernier indice**. Sinon il répète ce qu'on sait ou raconte l'histoire des légendaires. Le savoir est gardé dans la sauvegarde. | 💡 |
+| Anti-relance | ✅ Le marchand **ne peut pas réapparaître** tant qu'on n'a pas **terminé une nouvelle partie** depuis sa dernière visite. ❓ « Terminé » = victoire uniquement ? 💡 Visite consommée seulement si l'on a vraiment reçu un indice. | ✅ |
 | Indices | Le joueur choisit sur quel légendaire il l'interroge. Environ **3 visites** par légendaire : indice vague → précis → condition complète. | 💡 |
 | Paiement | ❓ Gratuit, en pièces, ou une petite monnaie gardée entre les parties (« éclats de légende ») ? | ❓ |
 | Nom, apparence | ❓ | ❓ |
