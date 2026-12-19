@@ -146,3 +146,38 @@ function legResume(){const L=G.leg;if(!L||!skyOn()||!G.rooms)return;const lk=Obj
 /* boss quitté en plein combat : on reprend dans la salle d'avant, le combat recommencera en entrant */
 function bossResume(){const r=R();if(!r||r.type!=='boss'||r.cleared)return;for(const[dx,dy]of DIRS){const n=nb(r,dx,dy);if(n){enter((r.gx+dx)+','+(r.gy+dy),[dx,dy]);msg('Le combat contre le boss reprendra depuis le début');return}}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);if(snap)try{legResume();bossResume()}catch(e){logErr('legResume',e)}}}
+/* ================= attaque signature et succès de Pétaix =================
+   · Cerf-volant d'orage : attaque unique de Pétaix (il la connaît dès sa capture). Un cerf-volant d'orage te suit
+     5 s et foudroie l'ennemi le plus proche toutes les 0,55 s (peut paralyser). Verrouillée pour les autres créatures :
+     le succès « Maître de l'orage » la débloque en CT (offres de niveau et boutiques pour les types Électrik).
+   · Succès : Porteur d'orage (obtenir l'Orbe d'orage) → breloque Paratonnerre · Maître de l'orage (capturer Pétaix)
+     → CT Cerf-volant d'orage · Calme dans la tempête (vaincre Pétaix sans être touché pendant le combat) → Tir tempête ·
+     Foudre irisée (capturer Pétaix chromatique) → breloque Plume irisée. Rien ne compte en mode test. */
+AB.elec.push(['Cerf-volant d\'orage','kite',{m:1.1,dur:5,every:.55,fx:'para',pc:.35,range:260},14,'Un cerf-volant d\'orage te suit 5 s et foudroie les ennemis proches']);
+const SIG_PETAIX='elec:'+(AB.elec.length-1);KIND.kite='Cerf-volant';
+BRE.paratonnerre=['Paratonnerre','+10 % de cadence et 8 % de coups critiques',{rate:1.1,crit:.08},'#c8742a'];
+BRE.irisee=['Plume irisée','+10 % de dégâts et +10 % de vitesse',{dmg:1.1,spd:1.1},'#7af0ff'];
+TIRX['T:vol:1']=['Tir tempête','Tes tirs se dédoublent et un arc électrique saute vers un ennemi proche',{twin:1,chain:1}];
+[{id:'orbe',n:'Porteur d\'orage',d:'Obtenir l\'Orbe d\'orage',u:{k:'bre',id:'paratonnerre'}},
+ {id:'petaix',n:'Maître de l\'orage',d:'Capturer Pétaix',u:{k:'ct',id:SIG_PETAIX}},
+ {id:'petaixnohit',n:'Calme dans la tempête',d:'Vaincre Pétaix sans être touché pendant le combat',u:{k:'tir',id:'T:vol:1'}},
+ {id:'petaixch',n:'Foudre irisée',d:'Capturer Pétaix chromatique',u:{k:'bre',id:'irisee'}}].forEach(a=>{ACH.push(a);UNLOCK[a.u.k+':'+a.u.id]=a.id});
+/* déclencheurs */
+{const o=legBossWon;legBossWon=function(r,lh,tx,ty){const had=!!G.leg;o(r,lh,tx,ty);if(!had&&G.leg&&G.leg.st==='orbe')ach('orbe')}}
+{const o=legSpawn;legSpawn=function(){o();G.legHits0=G.bossHits||0}}
+{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild,first=!!(w&&w.leg&&!w.dazed);o();if(first&&(G.bossHits||0)===G.legHits0)ach('petaixnohit')}}
+{const o=finishCap;finishCap=function(r){const w=r.wild,leg=!!(w&&w.leg),sh=!!(w&&w.sh);o(r);if(!leg)return;ach('petaix');if(sh)ach('petaixch');
+ const m=[...G.team,G.pending].filter(Boolean).reverse().find(m=>m.id===LEGQ.petaix.id);if(m){m.ab=[SIG_PETAIX,...(m.ab||[]).filter(id=>id!==SIG_PETAIX)].slice(0,2);m.cds=[0,0];setTimeout(()=>msg(`${sp(m.id).name} connaît une attaque unique : ${abGet(SIG_PETAIX).n} (touche A)`),2600)}}}
+/* le cerf-volant d'orage */
+{const o=useAbility;useAbility=function(i){const m=act(),id=m&&m.ab&&m.ab[i],A=id&&abGet(id),before=m&&m.cds?m.cds[i]:1;o(i);if(A&&A.k==='kite'&&before<=0&&m.cds[i]>0)startKite(m,A)}}
+function startKite(m,A){const base=monDmg(m)*(G.buff.dmg>0?G.buff.dmgM:1)*(offType(m,'elec')?OFF_DMG:1);G.kite={t:A.p.dur,acc:0,dmg:base*A.p.m,p:A.p,x:P.x,y:P.y-50};atkSnd('rise');atkSnd('wind',null,null,.6);burst(P.x,P.y-30,'#7af0ff',14,120)}
+{const o=enter;enter=function(k,d){o(k,d);G.kite=null}}
+{const o=update;update=function(dt){o(dt);const K=G.kite;if(!K||G.mode!=='play')return;K.t-=dt;K.acc+=dt;const tx=P.x+22,ty=P.y-58;K.x+=(tx-K.x)*Math.min(1,dt*5);K.y+=(ty-K.y)*Math.min(1,dt*5);
+ if(K.acc>=K.p.every){K.acc=0;let best=null,bd=K.p.range;for(const e of foes()){const dd=dist(K.x,K.y,e.x,e.y);if(dd<bd){bd=dd;best=e}}if(best){(G.bolts=G.bolts||[]).push({x:best.x,y:best.y,l:.3,c:'#7af0ff'});abHit(best,K.dmg,'elec',K.p);atkSnd('zap',best.x,best.y);K.fl=.15}}
+ if(K.fl>0)K.fl-=dt;if(K.t<=0){burst(K.x,K.y,'#7af0ff',10,90);G.kite=null}}}
+function drawKite(t){const K=G.kite;if(!K)return;const p=3,a=Math.min(1,K.t/.4);ctx.save();ctx.globalAlpha=a;
+ ctx.strokeStyle='rgba(216,230,255,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(P.x,P.y-10);ctx.quadraticCurveTo((P.x+K.x)/2+8,(P.y+K.y)/2+14,K.x,K.y+12);ctx.stroke();
+ for(let k=0;k<4;k++){const y=K.y+14+k*7,x=K.x+Math.sin(t*7+k)*4-k*2;ctx.fillStyle=k%2?'#ffd84a':'#7af0ff';ctx.fillRect(Math.round(x/p)*p,Math.round(y/p)*p,p*2,p)}
+ const x0=Math.round(K.x/p)*p,y0=Math.round(K.y/p)*p,fl=K.fl>0;for(let j=-4;j<=4;j++){const w=4-Math.abs(j);for(let i=-w;i<=w;i++){const edge=Math.abs(i)===w||Math.abs(j)===4;ctx.fillStyle=fl?'#ffffff':edge?'#c8901a':(j<0&&i<0)?'#c8f6ff':j===0?'#ffd84a':'#7af0ff';ctx.fillRect(x0+i*p,y0+j*p,p,p)}}
+ if(Math.sin(t*12)>.4){ctx.fillStyle='#fff6c0';ctx.fillRect(x0+5*p,y0-2*p,p,p);ctx.fillRect(x0-6*p,y0+p,p,p)}ctx.restore()}
+{const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{drawKite(t)}catch(e){logErr('kite',e)}}}

@@ -87,6 +87,8 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - apparition (✅ avec bruitages) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
   - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, on peut relancer ;
   - réussite : « clac », silence, l'orage se calme, les nuages s'ouvrent, un rayon de soleil tombe sur la Cupule, carte de pierre et musique de victoire.
+- Attaque signature ✅ : **Cerf-volant d'orage**, connue de Pétaix dès sa capture, débloquée ensuite en CT par le succès « Maître de l'orage ».
+- Succès ✅ : Porteur d'orage · Maître de l'orage · Calme dans la tempête · Foudre irisée (voir REGLES.md).
 - Fin du combat ✅ : **dans tous les cas**, une **plume d'orage** descend en tournoyant et se transforme. **Capturé** : elle devient une **Clé d'orage**. **Échappé** (il s'envole et disparaît pour la partie) : **Clé d'orage + 3 Super Bonbons**. La Clé d'orage remplace la clé du boss de la couche 6 qu'on n'a pas croisé (la grande porte de la couche 9 demande 8 clés). La descente par les nuages s'ouvre ensuite.
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
   1. couche 3 : « Au troisième palier sommeille un gardien, / l'orage le regarde et n'attend qu'un témoin. »
