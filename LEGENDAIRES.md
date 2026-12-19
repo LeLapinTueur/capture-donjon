@@ -68,7 +68,15 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **Ennemis** : créatures Électrik et Vol, plus fortes que d'habitude. **Aucune créature Sol** : c'est le royaume de l'électricité.
   - **Rythme** : couche courte (5 à 6 salles), sans boutique, salle de capture ni prison. Une **salle de soin** avant la salle de Pétaix.
 - Retour : ✅ une fois l'orage calmé, un **trou s'ouvre dans les nuages** et l'on plonge à travers eux jusqu'à la couche 7 (animation de descente existante, avec des nuages au lieu de la roche).
-- Combat et capture : ❓
+- Apparition : ✅ il doit y avoir un **indice visuel** du fonctionnement. 💡 Pétaix descend des nuages, **plante lui-même les 3 piquets** d'un éclair chacun, les fils se tendent et **son bouclier apparaît**.
+- Combat ✅ :
+  - retenu par **3 fils** accrochés à des **piquets** dans les coins ; tant qu'un fil tient, il est **protégé** (les tirs rebondissent) ; on casse les piquets pendant qu'il attaque ;
+  - **3 fils** : il plane lentement, arcs électriques, piqués annoncés par une ombre au sol ;
+  - **2 fils** : plus rapide, le vent de la couche entre dans la salle (rafales courtes et pauses) ;
+  - **1 fil** : il appelle les éclairs sur les cases autour du joueur ; quand le dernier piquet tombe, il est libre et vulnérable ;
+  - l'orbe brille pendant le combat, **sans effet**.
+- Capture ✅ : une fois vaincu, **étourdi 5 secondes, 3 essais** (mécanique actuelle). Il faut une **animation plus marquante** à chaque essai et à la réussite. 💡 Détails : voir plus bas.
+- Fuite ✅ : s'il s'échappe, il s'envole et disparaît pour la partie, mais il **laisse un présent** qui récompense l'effort (💡 quelques **Super Bonbons**). La descente par les nuages s'ouvre quand même.
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
   1. couche 3 : « Au troisième palier sommeille un gardien, / l'orage le regarde et n'attend qu'un témoin. »
   2. attaque Électrik : « Que la foudre lui porte le tout dernier assaut, / et l'orage au vainqueur confiera son joyau. »
