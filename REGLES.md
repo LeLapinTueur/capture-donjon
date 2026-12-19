@@ -210,3 +210,4 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Sans achat, elle peut revenir à la partie suivante (si l'on remplit encore la condition). Après un achat, elle ne revient qu'après une nouvelle victoire.
   - **Onglet « Indices »** dans la fiche (F), dès qu'elle est débloquée : une ligne par légendaire, avec les comptines récoltées.
 - Les onglets de la fiche se resserrent quand il y en a 5.
+- **Mode test** : le panneau a une 4ᵉ colonne « Légendaires » : Orbe d'orage (sur la créature active), Tornade (salle du boss de la couche 5, séquence complète), Couche de l'orage, Combat contre Pétaix, Dame Brume ici, Brume débloquée (oui/non, seulement pour la partie de test) et Simuler une victoire (pour avoir une nouvelle comptine et pouvoir racheter l'aide). Les effets se lancent en fermant le panneau.

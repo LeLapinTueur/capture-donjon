@@ -2,7 +2,7 @@
 /* ================= mode test (touche ² ou F9 en jeu) =================
    Pour essayer tout le contenu sans devoir tout réussir. Une partie où il a servi est marquée « MODE TEST » :
    ses captures ne s'inscrivent pas au bestiaire, pour garder la vraie collection propre. */
-const TST_W=780,TST_H=500,TST_X=SCX-TST_W/2,TST_Y=TOP+(H-TOP-TST_H)/2;
+const TST_W=936,TST_H=500,TST_X=SCX-TST_W/2,TST_Y=TOP+(H-TOP-TST_H)/2;
 function tstMon(){return act()}
 function tstSay(t){G.tstMsg={t,t0:performance.now()}}
 const TST_ACTS=[
@@ -29,7 +29,7 @@ const TST_ACTS=[
   ['Champion dans la salle',()=>{const r=R(),c=(r.enemies||[]).filter(e=>e.kind==='mon'&&!e.boss&&!e.champ);let e=c[0];if(!e){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>160);e=mkMonEnemy(enemySpecies(),x,y,act().lvl);r.enemies.push(e);r.cleared=false}makeChampion(e,pick(Object.keys(CHAMP)));tstSay(`Champion ${CHAMP[e.champ].n} !`)}],
   ['+1 Super Bonbon',()=>{G.candies=(G.candies||0)+1;tstSay('Super Bonbon rangé dans le sac')}],
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
-function tstButtons(){const out=[],cw=(TST_W-48-24)/3;TST_ACTS.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*42,w:cw,h:34,lab,fn,st})));
+function tstButtons(){const out=[],nc=TST_ACTS.length,cw=(TST_W-48-12*(nc-1))/nc;TST_ACTS.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*42,w:cw,h:34,lab,fn,st})));
  for(let f=1;f<=9;f++)out.push({x:TST_X+24+(f-1)*((TST_W-48)/9),y:TST_Y+TST_H-86,w:(TST_W-48)/9-8,h:40,lab:f===9?'★':String(f),fl:f});return out}
 function openTest(){if(G.mode!=='play')return;G.mode='test';G.tstSpawn=null;G.tstMsg=null;for(const k in keys)keys[k]=false;mouse.down=false;uiSnd('open')}
 function closeTest(){if(G.mode!=='test')return;uiSnd('close');resumePlay();const s=G.tstSpawn;G.tstSpawn=null;if(s){const r=R();if(r.wild){msg('Une créature sauvage est déjà là');return}r.encSeen=false;G.forceShiny=s==='s';r.wsh=s==='s';spawnWild(r);G.forceShiny=false;if(r.type!=='combat'||!G.enc)openEncounter(r,'wild')}}
@@ -37,7 +37,7 @@ function tstFloor(f){G.test=true;G.floor=f-1;G.mode='play';nextFloor();G.mode='t
 function tstClick(p){for(const b of tstButtons())if(inR(p,b)){G.test=true;if(b.fl)tstFloor(b.fl);else b.fn();uiSnd('ok');saveRun();return}if(!inR(p,{x:TST_X,y:TST_Y,w:TST_W,h:TST_H}))closeTest()}
 function drawTest(){ctx.fillStyle='rgba(5,3,10,.72)';ctx.fillRect(0,0,W,H);frame(TST_X,TST_Y,TST_W,TST_H,'#ff9f68',{r:16,lw:4});
  ctx.textAlign='left';ctx.fillStyle='#ff9f68';ctx.font=F(22,700);ctx.fillText('Mode test',TST_X+24,TST_Y+40);ctx.fillStyle='#b3a6c6';ctx.font=F(12);ctx.fillText('Les captures d\'une partie de test ne comptent pas dans le bestiaire.   ² / F9 / Échap : fermer',TST_X+24,TST_Y+60);
- TST_ACTS.forEach(([sec],c)=>{const cw=(TST_W-48-24)/3;ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(sec.toUpperCase(),TST_X+24+c*(cw+12),TST_Y+86)});
+ TST_ACTS.forEach(([sec],c)=>{const nc=TST_ACTS.length,cw=(TST_W-48-12*(nc-1))/nc;ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(sec.toUpperCase(),TST_X+24+c*(cw+12),TST_Y+86)});
  ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(`ALLER À LA COUCHE (actuelle : ${G.floor>=9?'finale':G.floor})`,TST_X+24,TST_Y+TST_H-96);
  for(const b of tstButtons()){const hv=inR(mouse,b),cur=b.fl&&b.fl===G.floor;ctx.fillStyle=hv?'#3a2c52':cur?'#2c2140':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=hv?'#ff9f68':cur?'#f2c14e':'#33284a';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();
   ctx.fillStyle=b.fl?(cur?'#f2c14e':'#fff'):'#e8dff5';ctx.font=b.fl?F(16,700):F(13,600);ctx.textAlign=b.fl?'center':'left';const lab=b.lab+(b.st?b.st():'');ctx.fillText(lab,b.fl?b.x+b.w/2:b.x+12,b.y+(b.fl?26:22))}

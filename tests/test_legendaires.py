@@ -5,7 +5,7 @@ ok=True
 def check(c,m):
     global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
 BOSS="""(f=>{G.floor=f-1;G.mode='play';nextFloor();const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='boss');const r=G.rooms[k];r.init=false;r.boss=null;enter(k,[0,1]);G.talk=null;G.mode='play';G.msgs=[];return k})(%d)"""
-KILL="""(ty=>{const r=R(),tr=r.enemies.find(e=>e.kind==='trainer');r.enemies.forEach(e=>{if(e!==tr)e.hp=0});tr.shield=false;tr.hp=1;hit(tr,{dmg:999,type:ty,own:true,vx:0,vy:0},false);G.talk=null;G.mode='play'})('%s')"""
+KILL="""(ty=>{const r=R(),tr=r.enemies.find(e=>e.kind==='trainer');r.capRand=.99;r.enemies.forEach(e=>{if(e!==tr)e.hp=0});tr.shield=false;tr.hp=1;hit(tr,{dmg:999,type:ty,own:true,vx:0,vy:0},false);G.talk=null;G.mode='play'})('%s')"""
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))

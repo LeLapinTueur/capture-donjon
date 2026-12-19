@@ -124,3 +124,24 @@ function drawIndices(t){const x0=40,y0=66,w=W-80,rh=128;BRUME_LEG.forEach((l,i)=
   goldTxt(seen?sp(l.id).name:'???',x0+128,y+30,20,'left',seen?'#ffd8a0':'#c8bcd8');ctx.font=F(12);ctx.fillStyle='#a898c0';ctx.textAlign='left';ctx.fillText(cs.length?`${n} comptine${n>1?'s':''} sur ${Math.max(3,brumeMax(l.k))}`:'Dame Brume n\'en parle pas encore',x0+128,y+48);
   if(!n){ctx.font=FF(14,400);ctx.fillStyle='#6d6380';ctx.fillText(cs.length?'Rapporte une victoire à Dame Brume pour entendre sa première comptine.':'…',x0+128,y+80);return}
   ctx.font=FF(13.5,400);let yy=y+66;for(let k=0;k<n&&k<cs.length;k++){const [a,b]=cs[k].split(' / ');ctx.fillStyle=k===3?'#ffe2a0':'#e6e2d6';ctx.fillText(`${k+1}. ${a}`,x0+128+(k%2)*((w-150)/2),yy+Math.floor(k/2)*0);ctx.fillStyle=k===3?'#d8c080':'#b8b4c8';ctx.fillText(`    ${b}`,x0+128+(k%2)*((w-150)/2),yy+16);if(k%2===1)yy+=34}})}
+/* ---- mode test : colonne « Légendaires » ---- */
+function tstSky(){G.test=true;G.leg={k:'petaix',st:'ciel',inSky:true};G.floor=5;G.mode='play';G.legF=null;nextFloor();act().orb='orage'}
+function tstTornado(){G.test=true;G.leg=null;G.floor=4;G.mode='play';nextFloor();const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='boss'),r=G.rooms[k];
+ r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,'empty');r.boss={ph:'done',started:true,name:''};r.cleared=true;r.visited=true;enter(k,[0,1]);openStairs(r,k);
+ G.leg={k:'petaix',st:'orbe'};act().orb='orage';const now=performance.now(),[x,y]=torSpot(r);Object.assign(G.leg,{st:'tornade',tk:k,tx:x,ty:y,t0:now+900});G.legFx={k:'plafond',t0:now+900,x,y};msg('Test : boss de la couche 5 vaincu avec l\'orbe')}
+const TST_LEG=[
+ ['Orbe d\'orage',()=>{G.tstLeg='orbe';tstSay('L\'orbe arrive en fermant ce menu')}],
+ ['Tornade (couche 5)',()=>{G.tstLeg='tornade';tstSay('La tornade se forme en fermant ce menu')}],
+ ['Couche de l\'orage',()=>{G.tstLeg='ciel';tstSay('Envol vers la couche de l\'orage en fermant')}],
+ ['Combat contre Pétaix',()=>{G.tstLeg='petaix';tstSay('Pétaix arrive en fermant ce menu')}],
+ ['Dame Brume ici',()=>{G.tstLeg='brume';tstSay('Dame Brume apparaît en fermant ce menu')}],
+ ['Brume débloquée : ',()=>{const on=brumeUnlocked();for(const id of BRUME_START)BRUME_TEST['win:'+id]=on?0:1;tstSay(on?'Dame Brume verrouillée (test)':'Dame Brume débloquée (test)')},()=>brumeUnlocked()?'OUI':'non'],
+ ['Simuler une victoire',()=>{BRUME_TEST.win=(BRUME_TEST.win||0)+1;tstSay('Victoire simulée : nouvelle comptine et aide possibles')}]];
+TST_ACTS.push(['Légendaires',TST_LEG]);
+{const o=closeTest;closeTest=function(){const L=G.tstLeg;G.tstLeg=null;o();if(!L)return;const now=performance.now();
+ if(L==='orbe'){G.leg={k:'petaix',st:'orbe'};act().orb='orage';G.legFx={k:'pose',t0:now,x:clamp(P.x,IX0+40,IX1-40),y:Math.max(IY0+30,P.y-150),i:G.act};msg('Un orage gronde au loin…')}
+ else if(L==='tornade')tstTornado();
+ else if(L==='ciel'){tstSky();msg(`${LEGQ.petaix.sky} : le vent souffle par rafales…`)}
+ else if(L==='petaix'){if(!skyOn())tstSky();const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='legende');G.rooms[k].cleared=false;G.legF=null;enter(k,[1,0])}
+ else if(L==='brume'){G.brume={k:G.cur,x:clamp(P.x+(P.x<CX?130:-130),IX0+40,IX1-40),y:clamp(P.y,IY0+80,IY1-20),t0:now,greet:false};atkSnd('rise')}
+ saveRun()}}
