@@ -19,11 +19,11 @@ const LEG_PRE=3.6,LEG_INTRO=4.4,POST_R=16;
 {const o=genSky;genSky=function(){o();if(G.leg){G.leg.roll=Math.random();G.leg.clean=0;G.leg.nC=Object.values(G.rooms).filter(r=>r.type==='combat').length}}}
 {const o=enter;enter=function(k,d){o(k,d);if(skyOn()){G.leg.hits0=G.bossHits||0;const r=R();if(r.type==='legende'&&!r.cleared&&!(G.legF&&G.legF.r===r))legStart(r)}}}
 {const o=clearRoom;clearRoom=function(r){const was=r.cleared;o(r);if(skyOn()&&!was&&r.type==='combat'&&(G.bossHits||0)===G.leg.hits0)G.leg.clean=(G.leg.clean||0)+1}}
-{const o=packLeg;packLeg=function(){const p=o();if(p&&G.leg){p.roll=G.leg.roll;p.clean=G.leg.clean||0;p.nC=G.leg.nC||5}return p}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&r.leg&&x&&x.leg){const n=v=>Number.isFinite(+v)?+v:0;r.leg.roll=clamp(n(x.leg.roll),0,1);r.leg.clean=Math.round(clamp(n(x.leg.clean),0,9));r.leg.nC=Math.round(clamp(n(x.leg.nC)||5,1,9))}return r}}
+{const o=packLeg;packLeg=function(){const p=o();if(p&&G.leg){p.roll=G.leg.roll;p.clean=G.leg.clean||0;p.nC=G.leg.nC||5;p.fight=G.leg.fight||null;p.how=G.leg.how||null;p.keyGot=!!G.leg.keyGot}return p}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&r.leg&&x&&x.leg){const n=v=>Number.isFinite(+v)?+v:0;r.leg.roll=clamp(n(x.leg.roll),0,1);r.leg.clean=Math.round(clamp(n(x.leg.clean),0,9));r.leg.nC=Math.round(clamp(n(x.leg.nC)||5,1,9));r.leg.fight=['on','cap','done'].includes(x.leg.fight)?x.leg.fight:null;r.leg.how=['capture','fuite'].includes(x.leg.how)?x.leg.how:null;r.leg.keyGot=!!x.leg.keyGot}return r}}
 function legShinyP(){const L=G.leg,base=1/16,top=1/4,f=clamp((L.clean||0)/Math.max(1,L.nC||5),0,1),pr=(G.team||[]).some(m=>m.held==='prisme')?2:1;return Math.min(1,(base+(top-base)*f)*pr)}
 /* ---- démarrage ---- */
-function legStart(r){r.wild=null;r.cap=null;G.legF={r,ph:'intro',t0:performance.now(),posts:[],dive:null,cd:2,bolt:3,snap:[]};G.noFire=true;atkSnd('rumble',null,null,1.6)}
+function legStart(r){r.wild=null;r.cap=null;G.leg.fight='on';saveRun();G.legF={r,ph:'intro',t0:performance.now(),posts:[],dive:null,cd:2,bolt:3,snap:[]};G.noFire=true;atkSnd('rumble',null,null,1.6)}
 function legendRoom(r){/* appelé par ciel.js à chaque image dans la salle */}
 function postSpots(){return[[IX0+70,IY0+70],[IX1-70,IY0+70],[CX,IY1-60]]}
 function legSpawn(){const F=G.legF,r=F.r,Q=LEGQ.petaix,caught=!!Store.caught[Q.id];r.wsh=caught&&G.leg.roll<legShinyP();spawnWild(r,Q.id);const w=r.wild;
@@ -35,18 +35,18 @@ function legNoBall(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.daze){if(G.hintCd<=
 {const o=throwBall;throwBall=function(dx,dy){if(legNoBall()){G.hold=false;return}o(dx,dy)}}
 {const o=toggleHold;toggleHold=function(){if(!G.hold&&legNoBall())return;o()}}
 /* ---- assommé : sans limite de temps ; 3 essais ratés : il s'échappe ---- */
-{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.dazed){w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.3;w.shield=false;G.legF.dive=null;
+{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.dazed){G.leg.fight='cap';saveRun();w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.3;w.shield=false;G.legF.dive=null;
   burst(w.x,w.y,'#fff3a0',26,180);txt(w.x,w.y-50,'Assommé !','#ffe066');G.shake=.25;G.eb=[];G.strikes=[];msg(`${sp(w.id).name} est assommé : lance tes Cupules (3 essais) !`);return}
  if(w&&w.leg){legEscape(r,w);return}return o()}}
 {const o=dazeEnd;dazeEnd=function(r,w,why){if(w&&w.leg){w.daze=null;legEscape(r,w);return}o(r,w,why)}}
 function legEscape(r,w){const F=G.legF;F.flee={t0:performance.now(),x:w.x,y:w.y,id:w.id,sh:w.sh};r.wild=null;r.cap=null;cry(sp(w.id),false,1.2);atkSnd('whoosh');burst(w.x,w.y,'#7af0ff',30,220);
  msg(`${sp(w.id).name} s'échappe dans les nuages…`);clearRoom(r);legEnd(r,'fuite',w.x,w.y)}
 {const o=finishCap;finishCap=function(r){const w=r.wild;const leg=!!(w&&w.leg),x=w?w.x:CX,y=w?w.y:CY;o(r);if(leg){G.legF.calm=performance.now();legEnd(r,'capture',x,y)}}}
-function legEnd(r,how,x,y){const F=G.legF;F.ph='fin';F.how=how;F.posts=[];F.dive=null;G.wind=null;G.eb=[];G.strikes=[];G.noFire=false;
+function legEnd(r,how,x,y){const F=G.legF;G.leg.fight='done';G.leg.how=how;saveRun();F.ph='fin';F.how=how;F.posts=[];F.dive=null;G.wind=null;G.eb=[];G.strikes=[];G.noFire=false;
  setTimeout(()=>{if(R()!==r)return;F.plume={t0:performance.now(),x:clamp(x,IX0+60,IX1-60),y:clamp(y,IY0+80,IY1-60)};atkSnd('rise')},how==='capture'?1600:900)}
 function plumeLand(){const F=G.legF,p=F.plume,r=F.r;if(p.done)return;p.done=true;const kid=(G.bossOrder||BOSS_IDS)[SKYF-1];
  burst(p.x,p.y,'#7af0ff',26,180);burst(p.x,p.y,'#ffffff',14,120);atkSnd('zap');
- if(kid&&!(G.keys||[]).includes(kid)){gainKey(kid,p.x,p.y);G.stormKey=kid}
+ if(kid&&!(G.keys||[]).includes(kid)){gainKey(kid,p.x,p.y);G.stormKey=kid}G.leg.keyGot=true;
  setTimeout(()=>msg('La plume d\'orage devient la Clé d\'orage !'),400);
  if(F.how==='fuite'){for(let i=0;i<3;i++)addPick(r,p.x-40+i*40,p.y+44,'candy');setTimeout(()=>msg('… et laisse 3 Super Bonbons en souvenir de ton effort'),2000)}
  setTimeout(()=>{if(R()===r&&!G.trap){openCloudHole(r);msg('Un trou s\'ouvre dans les nuages : la grotte t\'attend en dessous')}},2600);saveRun()}
@@ -130,3 +130,19 @@ TRK.petaix={bpm:128,drum:'electro',lead:.125,echo:true,arp:'sparkle',bass:'drive
  ['Dm','D6 . . . C6 . A5 . . . F5 . A5 . D6 .'],['Bb','D6 . . . A#5 . F5 . . . D5 . F5 . . .'],['C','E5 . G5 . C6 . E6 . D6 . C6 . A#5 . G5 .'],['A','A5 . . . E5 . . . C#5 . . . - - - -']].map(([c,l])=>({c,t:l.split(' '),cm:null}))};
 {const o=drums;drums=function(kind,i,t,v){if(kind!=='electro')return o(kind,i,t,v);if(i%4===0)kick(t,.62*v);if(i===14)kick(t,.3*v);if(i===4||i===12){noise(t,.1,.24*v);noise(t+.012,.06,.12*v)}if(i%4===2)noise(t,.06,.09*v,true);else if(i%2)noise(t,.02,.035*v,true)}}
 {const o=musicWant;musicWant=function(){const F=G.legF;if(F&&G.rooms&&F.r===R()&&G.team){if(F.ph==='intro')return F.mus?'petaix':null;if(F.ph==='fight')return'petaix'}return o()}}
+
+/* ---- reprise d'une partie quittée dans la salle de Pétaix ----
+   · pendant l'apparition ou le combat : tout reprend comme avant le combat, dans la salle d'avant (la salle de soin) ;
+   · pendant la capture (assommé) : la capture est ratée, il s'échappe (Clé d'orage + 3 Super Bonbons) ;
+   · après le combat : la récompense est donnée si elle ne l'était pas, et le trou dans les nuages est rouvert. */
+function legResume(){const L=G.leg;if(!L||!skyOn()||!G.rooms)return;const lk=Object.keys(G.rooms).find(k=>G.rooms[k].type==='legende');if(!lk)return;const r=G.rooms[lk];
+ if(L.fight==='on'){r.cleared=false;r.wild=null;r.cap=null;r.init=true;r.enemies=[];if(!r.grid)genSkyGrid(r,'empty');G.legF=null;L.fight=null;
+  const sk=Object.keys(G.rooms).find(k=>G.rooms[k].type==='soin'),s0=G.rooms[sk];if(s0)enter(sk,[s0.gx-r.gx,s0.gy-r.gy]);msg('Le combat contre Pétaix reprendra depuis le début');saveRun();return}
+ const kid=(G.bossOrder||BOSS_IDS)[SKYF-1];
+ if(L.fight==='cap'){L.fight='done';L.how='fuite';msg('Pétaix s\'est échappé dans les nuages pendant ton absence…')}
+ if(L.fight==='done'){r.cleared=true;r.wild=null;r.cap=null;r.init=true;r.enemies=r.enemies||[];r.pick=r.pick||[];
+  if(!L.keyGot){if(kid&&!(G.keys||[]).includes(kid)){(G.keys=G.keys||[]).push(kid)}L.keyGot=true;if(L.how==='fuite')for(let i=0;i<3;i++)r.pick.push({x:CX-40+i*40,y:CY+70,k:'candy',t0:performance.now()});setTimeout(()=>msg('La plume d\'orage est devenue la Clé d\'orage'),1200)}
+  G.trap={k:lk,arm:1.4,x:CX,y:CY+30,side:1,t0:0,cloud:true};saveRun()}}
+/* boss quitté en plein combat : on reprend dans la salle d'avant, le combat recommencera en entrant */
+function bossResume(){const r=R();if(!r||r.type!=='boss'||r.cleared)return;for(const[dx,dy]of DIRS){const n=nb(r,dx,dy);if(n){enter((r.gx+dx)+','+(r.gy+dy),[dx,dy]);msg('Le combat contre le boss reprendra depuis le début');return}}}
+{const o=newGame;newGame=function(id,snap){o(id,snap);if(snap)try{legResume();bossResume()}catch(e){logErr('legResume',e)}}}

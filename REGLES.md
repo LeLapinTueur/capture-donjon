@@ -202,7 +202,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **3 essais ratés** : il s'échappe dans les nuages.
   - **Fin** : une **plume d'orage** descend en tournoyant et devient la **Clé d'orage** (la clé du boss de la couche 6 qu'on n'a pas croisé). S'il s'est échappé, elle laisse aussi **3 Super Bonbons**. Puis le trou dans les nuages s'ouvre.
   - **Chromatique** : jamais à la première rencontre. Une fois Pétaix capturé dans la sauvegarde : 1/16, jusqu'à 1/4 si toutes les salles de combat de la couche ont été vidées sans être touché ; Prisme ×2. Tirage secret fait à la création de la couche (gardé dans la sauvegarde).
-  - En reprenant une partie sauvegardée dans la salle de Pétaix, l'apparition recommence.
+  - **Quitter et revenir** : pendant le prélude, l'apparition ou le combat, tout reprend comme avant le combat, dans la salle de soin (le combat recommence en entrant). Pendant la capture (Pétaix assommé), la capture compte comme ratée : il s'est échappé (Clé d'orage + 3 Super Bonbons). Après le combat, la récompense est donnée si elle ne l'était pas encore, et le trou dans les nuages est toujours là.
 - **Dame Brume, la diseuse de comptines** (jeu/brume.js) :
   - Débloquée après une victoire avec chacun des trois starters : Feuillon, Braisou, Goutto (victoires comptées par emplacement de sauvegarde, jamais en mode test).
   - Elle apparaît après le boss de la **couche 1** si l'on n'a **pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas) : message « Votre valeur a été prouvée » et carillon, puis elle apparaît comme par magie à droite de l'escalier (scintillement, contour lumineux, puis elle se remplit de bas en haut).
