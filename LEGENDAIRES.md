@@ -56,7 +56,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie.
 - Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
 - Couche légendaire : ✅ un décor marquant **dans le ciel** (« Les Hauteurs de l'Orage », nom 💡).
-- Accès : ✅ au lieu d'une porte, une **ouverture** apparaît et une **tornade emporte le joueur en hauteur**. 💡 Déroulé : voir la discussion en cours.
+- Accès : ✅ au lieu d'une porte, une **ouverture** apparaît et une **tornade emporte le joueur en hauteur**. Déroulé ✅ (4 à 5 s) :
+  1. après la mort du boss de la couche 5, l'orbe monte au plafond et le frappe d'un éclair (puis revient sur sa créature) ;
+  2. le **plafond se fend** : rond de lumière au sol, pluie qui tombe dedans, cailloux ;
+  3. le vent se lève, la poussière tourne et forme une **petite tornade** sur place ;
+  4. le joueur entre dedans (ou prend l'escalier normal) : la créature tourne et monte, l'écran se remplit de nuages, arrivée sur une plateforme au-dessus des nuages.
+- Retour : ✅ une fois l'orage calmé, un **trou s'ouvre dans les nuages** et l'on plonge à travers eux jusqu'à la couche 7 (animation de descente existante, avec des nuages au lieu de la roche).
 - Combat et capture : ❓
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
   1. couche 3 : « Au troisième palier sommeille un gardien, / l'orage le regarde et n'attend qu'un témoin. »
