@@ -1,6 +1,6 @@
 # Légendaires et fabuleux — carnet de conception
 
-Ce carnet garde nos décisions sur les légendaires et le fabuleux. Rien n'est encore codé.
+Ce carnet garde nos décisions sur les légendaires et le fabuleux. **Pétaix et Dame Brume sont codés** (voir REGLES.md) ; le reste est encore à concevoir.
 Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 
 ---

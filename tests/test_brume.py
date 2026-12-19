@@ -1,0 +1,65 @@
+# Dame Brume (quête de Pétaix, étape 4) : déblocage, apparition sans coup du dresseur, comptines, aide, onglet Indices
+import sys
+from playwright.sync_api import sync_playwright
+ok=True
+def check(c,m):
+    global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
+BOSS1="""(()=>{T.newGame(4);G.mode='play';G.test=false;act().hp=act().max=40;act().evoHold=true;const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='boss');const r=G.rooms[k];r.init=false;r.boss=null;enter(k,[0,1]);G.talk=null;G.mode='play';G.msgs=[]})()"""
+KILL="""(()=>{const r=R(),tr=r.enemies.find(e=>e.kind==='trainer');r.enemies.forEach(e=>{if(e!==tr)e.hp=0});tr.shield=false;tr.hp=1;hit(tr,{dmg:999,type:'feu',own:true,vx:0,vy:0},false);G.talk=null;G.mode='play'})()"""
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))
+    pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
+    pg.evaluate("for(const k of Object.keys(Store.stat))delete Store.stat[k]")
+    pg.evaluate(BOSS1);pg.wait_for_timeout(200);pg.evaluate(KILL);pg.wait_for_timeout(3600)
+    check(pg.evaluate("!G.brume"),'pas encore débloquée : pas de Dame Brume')
+    pg.evaluate("Store.stat['win:1']=1;Store.stat['win:4']=1;Store.stat['win:7']=1;Store.stat.win=3")
+    check(pg.evaluate("brumeUnlocked()"),'victoire avec Feuillon, Braisou et Goutto : débloquée')
+    # touché par le dresseur lui-même : pas de Dame Brume
+    pg.evaluate(BOSS1);pg.wait_for_timeout(200);pg.evaluate("G.god=false;P.inv=0;G._hb={tr:1};hurt('normal',1);G._hb=null")
+    check(pg.evaluate("G.trHit===true"),'touché par le dresseur : noté')
+    pg.evaluate(KILL);pg.wait_for_timeout(3600);check(pg.evaluate("!G.brume"),'touché par le dresseur : elle n\'apparaît pas')
+    # touché seulement par ses créatures : elle apparaît
+    pg.evaluate(BOSS1);pg.wait_for_timeout(200);pg.evaluate("G.god=false;P.inv=0;hurt('normal',1)")
+    check(pg.evaluate("!G.trHit"),'touché par une créature du dresseur : ça ne compte pas')
+    pg.evaluate(KILL);pg.wait_for_timeout(3300)
+    check(pg.evaluate("!!G.brume"),'« Votre valeur a été prouvée » : Dame Brume apparaît')
+    pg.evaluate("P.x=G.brume.x+110;P.y=G.brume.y+40");pg.wait_for_timeout(900);pg.locator('#game').screenshot(path='/tmp/br_app1.png')
+    pg.wait_for_timeout(900);pg.locator('#game').screenshot(path='/tmp/br_app2.png')
+    pg.wait_for_timeout(1200);pg.locator('#game').screenshot(path='/tmp/br_app3.png')
+    pg.evaluate("P.x=G.brume.x+30;P.y=G.brume.y");pg.wait_for_timeout(300)
+    check(pg.evaluate("G.mode")=='brume','s\'approcher : sa fenêtre s\'ouvre')
+    pg.wait_for_timeout(1800);pg.locator('#game').screenshot(path='/tmp/br_win.png')
+    check(pg.evaluate("brumeRows().length")==4,'4 légendaires, pas encore d\'aide')
+    pg.evaluate("G.brumeOpen.sel=0;G.brumeOpen.t0=-1e9;brumeAct()")
+    check(pg.evaluate("bGet('bh:petaix')")==1 and 'troisième palier' in pg.evaluate("G.brumeOpen.line"),'Pétaix : première comptine')
+    pg.evaluate("G.brumeOpen.t0=-1e9;brumeAct()")
+    check(pg.evaluate("bGet('bh:petaix')")==1,'une seule comptine par victoire')
+    pg.evaluate("G.brumeOpen.sel=1;G.brumeOpen.t0=-1e9;brumeAct()")
+    check('secrets' in pg.evaluate("G.brumeOpen.line"),'les autres légendaires gardent leurs secrets')
+    check(pg.evaluate("brumeRows().length")==5,'l\'aide apparaît une fois une comptine connue')
+    pg.evaluate("G.coins=5;G.brumeOpen.sel=4;G.brumeOpen.t0=-1e9;brumeAct()")
+    check(pg.evaluate("!G.aid")and 'manque' in pg.evaluate("G.brumeOpen.line"),'pas assez de pièces')
+    check(pg.evaluate("brumeCan()"),'sans achat : elle pourra revenir')
+    pg.evaluate("G.coins=20;G.brumeOpen.t0=-1e9;brumeAct()")
+    check(pg.evaluate("G.aid")=='petaix' and pg.evaluate("G.coins")==8,'aide achetée : 10 + 2 par comptine = 12 pièces')
+    pg.wait_for_timeout(1200);pg.locator('#game').screenshot(path='/tmp/br_achat.png')
+    check(not pg.evaluate("brumeCan()"),'après un achat : elle ne revient qu\'après une nouvelle victoire')
+    pg.evaluate("brumeKey({code:'Escape'})");check(pg.evaluate("G.mode")=='play','Échap : on la quitte')
+    # l'aide en couche 3
+    pg.evaluate("G.floor=2;nextFloor();G.mode='play'")
+    ct=pg.evaluate("(()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='shop');const r=G.rooms[k];r.init=false;enter(k,[0,1]);G.mode='play';return r.items.filter(i=>i.row===2).map(i=>[i.k,i.id||''])})()")
+    check(any(k=='ct' and i.startswith('elec:') for k,i in ct),f'boutique de la couche 3 : une attaque Électrik {ct}')
+    w=pg.evaluate("(()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat');const r=G.rooms[k];enter(k,[1,0]);G.mode='play';r.enemies=[];return k})()")
+    pg.wait_for_timeout(400)
+    wi=pg.evaluate("R().wild?[sp(R().wild.id).type,sp(R().wild.id).type2||'']:null")
+    check(wi is not None and 'elec' in wi,f'couche 3 : une créature Électrik surgit {wi}')
+    # onglet Indices
+    pg.evaluate("if(G.mode==='encounter'){G.enc.r.encSeen=true;G.enc=null}G.mode='play';openMenu();G.menuTab='indices'");pg.wait_for_timeout(400)
+    check(pg.evaluate("MTABS.some(t=>t[0]==='indices')"),'onglet Indices dans la fiche')
+    pg.locator('#game').screenshot(path='/tmp/br_indices.png')
+    pg.evaluate("G.mode='play'")
+    check(pg.evaluate("G.startId")==4,'le starter de la partie est noté (victoires par starter)')
+    check(not errs,f'aucune erreur JS {errs[:2]}')
+    b.close()
+print('Tout est bon.' if ok else 'Au moins un échec.');sys.exit(0 if ok else 1)

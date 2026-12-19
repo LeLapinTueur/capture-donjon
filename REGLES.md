@@ -202,4 +202,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **Fin** : une **plume d'orage** descend en tournoyant et devient la **Clé d'orage** (la clé du boss de la couche 6 qu'on n'a pas croisé). S'il s'est échappé, elle laisse aussi **3 Super Bonbons**. Puis le trou dans les nuages s'ouvre.
   - **Chromatique** : jamais à la première rencontre. Une fois Pétaix capturé dans la sauvegarde : 1/16, jusqu'à 1/4 si toutes les salles de combat de la couche ont été vidées sans être touché ; Prisme ×2. Tirage secret fait à la création de la couche (gardé dans la sauvegarde).
   - En reprenant une partie sauvegardée dans la salle de Pétaix, l'apparition recommence.
-- À venir : le marchand d'indices.
+- **Dame Brume, la diseuse de comptines** (jeu/brume.js) :
+  - Débloquée après une victoire avec chacun des trois starters : Feuillon, Braisou, Goutto (victoires comptées par emplacement de sauvegarde, jamais en mode test).
+  - Elle apparaît après le boss de la **couche 1** si l'on n'a **pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas) : message « Votre valeur a été prouvée » et carillon, puis elle apparaît comme par magie à droite de l'escalier (scintillement, contour lumineux, puis elle se remplit de bas en haut).
+  - S'approcher ouvre sa fenêtre (portrait, parchemin, panneaux de bois) : les 4 légendaires (en silhouette tant qu'on ne les a pas vus). « Écouter » donne la comptine suivante, **gratuite**, une seule par victoire ; sinon elle répète ce qu'on sait. Pour l'instant seul Pétaix a ses comptines (3, plus une 4ᵉ sur le chromatique une fois capturé) ; les autres « gardent encore leurs secrets ».
+  - **Bénédiction de l'orage** (dès qu'on connaît une comptine de Pétaix) : 10 pièces + 2 par comptine connue. En couche 3, la première salle de combat vidée fait surgir une créature Électrik à capturer, et la boutique vend une attaque Électrik (CT).
+  - Sans achat, elle peut revenir à la partie suivante (si l'on remplit encore la condition). Après un achat, elle ne revient qu'après une nouvelle victoire.
+  - **Onglet « Indices »** dans la fiche (F), dès qu'elle est débloquée : une ligne par légendaire, avec les comptines récoltées.
+- Les onglets de la fiche se resserrent quand il y en a 5.
