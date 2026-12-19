@@ -45,14 +45,16 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 ### Pétaix — Électrik / Vol (n° 145)
 - Épreuve, étape 1 : ✅ en **couche 3**, le **dernier coup** porté au boss doit être une **attaque Électrik**. Peu importe la source : une créature Électrik, ou n'importe quelle attaque Électrik (tir, compétence, objet…).
 - Récompense : ✅ le joueur obtient un **orbe électrique**, fixé sur la créature qui a porté le coup final.
-- Épreuve, étape 2 : ✅ en **couche 5**, une **porte** (ou un accès) vers le légendaire devient visible. On ne peut l'ouvrir **que si l'on a l'orbe** de la couche 3.
+- Pose de l'orbe : ✅ l'orbe se fixe sur la créature qui a tué le boss, **avec une animation**. Il **ne peut pas être retiré**.
+- Défaut de l'orbe : ✅ **aucun bonus**. La créature qui le porte devient **plus faible face aux attaques Sol**. ❓ De combien (💡 dégâts Sol ×1,5 en plus de sa faiblesse normale) ?
+- Épreuve, étape 2 : ✅ en **couche 5**, on tue le boss (peu importe comment). Si l'orbe est **intact**, une **petite animation rapide fait apparaître une porte cachée** dans la salle du boss. Elle mène à la couche légendaire.
 - Chemin : ✅ la couche légendaire vient après la couche 5 et **remplace la couche 6**.
-- Perte de l'orbe : ✅ si la créature qui le porte (celle qui a vaincu le boss) **meurt**, l'orbe est perdu et l'épreuve est ratée.
+- Perte de l'orbe : ✅ si la créature qui le porte (celle qui a vaincu le boss) **meurt**, l'orbe **se brise** : impossible d'avoir Pétaix dans cette partie. ❓ Un autre légendaire redevient-il possible ensuite ?
+- Pension : ✅ aucune influence sur l'orbe (la pension va changer).
 - Aide du marchand : ✅ si l'on a parlé au marchand d'indices de Pétaix en début de partie, une **attaque Électrik est forcément débloquée en couche 3** (tir, compétence ou autre). Ça reste discret, sans forcer.
-- Détails de l'orbe : 💡 nom « Orbe d'orage ». Il ne peut pas changer de créature. ❓ Se brise-t-il aussi si la créature quitte l'équipe (pension) ? ❓ Petit bonus ou petit défaut tant qu'on le porte ?
-- Porte en couche 5 : ❓ forme et emplacement (salle en cul-de-sac, autel, porte d'orage scellée…).
-- Aide en couche 3 : ❓ forme exacte (créature Électrik garantie, objet donnant des tirs Électrik, compétence…).
-- Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie. 💡 Si l'orbe se perd, le verrou saute et un autre légendaire redevient possible.
+- Nom de l'orbe : 💡 « Orbe d'orage ».
+- Aide en couche 3 : ❓ forme exacte, à voir ensemble (créature Électrik garantie, objet donnant des tirs Électrik, compétence…).
+- Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie.
 - Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
 - Couche légendaire : ❓
 - Combat et capture : ❓
