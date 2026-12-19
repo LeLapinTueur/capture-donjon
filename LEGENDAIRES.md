@@ -29,7 +29,8 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Où | ✅ Dans la salle du boss, **à côté de l'escalier**. Il sort de l'ombre après le message et repart quand on descend. Lui parler est facultatif. | ✅ |
 | Anti-relance | ✅ Le marchand **ne peut pas réapparaître** tant qu'on n'a pas **gagné une nouvelle partie** depuis sa dernière visite (une défaite ne compte pas). ✅ Une visite où l'on n'a rien reçu (mort avant de lui parler, pas parlé) n'est pas consommée. 💡 Sans argent pour l'aide : visite non consommée, il peut revenir si l'on remplit de nouveau la condition, mais il ne fait que répéter l'indice déjà donné. ❓ à confirmer | ✅ |
 | Indices | ✅ On lui parle avec la touche d'action : un **panneau en bois** montre les légendaires (ceux jamais vus en silhouette). On en choisit un et il donne le prochain indice. 💡 Environ 3 indices par légendaire : vague → précis → condition complète. | ✅ |
-| Paiement | ✅ **L'indice est gratuit** (le prix, c'est la valeur prouvée). ✅ **L'aide se paie en pièces**. ❓ Prix (💡 10 à 15 pièces). | ✅ |
+| Paiement | ✅ **L'indice est gratuit** (le prix, c'est la valeur prouvée). ✅ **L'aide coûte 10 pièces**, **+2 pièces à chaque nouvel indice** reçu sur ce légendaire (10 → 12 → 14). ❓ interprétation à confirmer | ✅ |
+| Onglet Indices | ✅ Un **onglet « Indices »** (fiche du personnage) : une ligne par légendaire avec son **icône**, qui **récolte et garde** les indices obtenus. 💡 Icône en silhouette tant que le légendaire n'a jamais été vu. | ✅ |
 | Nom, apparence | ❓ | ❓ |
 
 ## 3. Aide contre le hasard
@@ -56,7 +57,10 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
 - Couche légendaire : ❓
 - Combat et capture : ❓
-- Indices du marchand (vague → précis → complet) : ❓
+- Indices du marchand : ✅ trois indices, dans cet ordre :
+  1. c'est en **couche 3** ; 💡 « L'oiseau d'orage observe le gardien du troisième étage. »
+  2. il faut l'achever avec une **attaque Électrik** ; 💡 « Seule la foudre doit abattre ce gardien. Celui qui porte le dernier éclair recevra un présent. »
+  3. il faut **garder l'orbe jusqu'à la couche 5** ; 💡 « Garde l'orbe en vie jusqu'à la chute du cinquième gardien, et le ciel s'ouvrira. »
 - Notes :
 
 ### Lupior — Psy (n° 150)
