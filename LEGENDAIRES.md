@@ -18,6 +18,8 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Pas trop tôt | Pas de chemin légendaire avant la fin de la couche 4 (couche légendaire en 5 au plus tôt). | ✅ |
 | Conditions fixes | Les conditions sont **toujours les mêmes** d'une partie à l'autre (comme dans Isaac) : une fois connues, on sait quoi faire. | ✅ |
 | Capture | Règle commune : Cupule seulement une fois le légendaire **assommé**, **3 essais**, **sans limite de temps**. La salle de soin avant le combat **offre une Super Cupule**. | ✅ |
+| Défaite | Perdre sur la couche légendaire, c'est **game over**, comme ailleurs. | ✅ |
+| Après le légendaire | Combat gagné, **capturé ou non** : on **retombe dans la grotte** et la partie reprend à la couche suivante. | ✅ |
 | Coups de pouce | Prévoir de quoi éviter les impasses dues au hasard (créature du bon type garantie, objet d'aide…). | ✅ principe · ❓ détails |
 
 ## 2. Le marchand d'indices
@@ -123,6 +125,5 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 6. Questions encore ouvertes
-- ❓ Que se passe-t-il si l'on perd sur la couche légendaire : fin de partie normale, ou retour sur le chemin normal ?
-- ❓ Capture du légendaire : une fois vaincu, étourdi avec la mécanique actuelle (3 essais) ?
-- ❓ Une fois un légendaire capturé dans la sauvegarde, son chemin propose-t-il autre chose (trésor, version chromatique très rare) ?
+- ❓ Version chromatique des légendaires : hasard ou condition ? (discussion en cours)
+- ❓ Une fois un légendaire capturé dans la sauvegarde, son chemin propose-t-il autre chose ?
