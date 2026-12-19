@@ -193,4 +193,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **Ennemis** : créatures Électrik ou Vol uniquement (jamais Sol), 5 à 7 par salle, 2 niveaux de plus, élites plus fréquents.
   - **Salle de soin** : soigne toute l'équipe et offre une Super Cupule.
   - En sortant, on plonge à travers un trou dans les nuages jusqu'à la couche 7 (« Retour dans les profondeurs de la grotte »).
-- À venir : le combat contre Pétaix, le marchand d'indices.
+- **Combat contre Pétaix** (jeu/legende.js, salle de Pétaix) :
+  - Apparition (4,4 s) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs qui plantent 3 piquets de cuivre, les fils se tendent un par un, une bulle cyan l'entoure, message « Pétaix · Légendaire », puis l'écran ALERTE.
+  - Tant qu'un fil tient, il est **protégé**. Les piquets se cassent avec les tirs (jauge de 4 pastilles sous chacun).
+  - 3 fils : il plane, lance des arcs électriques en éventail et fait des **piqués** annoncés par une ombre cerclée de rouge · 2 fils : plus rapide, le **vent** entre dans la salle · 1 fil : il appelle des **éclairs** autour de toi · 0 fil : libre et vulnérable.
+  - **Capture** : pas de Cupule tant qu'il n'est pas assommé (« il faut d'abord l'assommer ! »). Assommé : **3 essais, sans limite de temps** (∞ dans le bandeau). Chaque essai : éclair sur la Cupule, tonnerre et flash à chaque secousse ; raté : étincelles, cri, rafale. Réussi : l'orage se calme, la pluie s'arrête, un rayon de soleil tombe.
+  - **3 essais ratés** : il s'échappe dans les nuages.
+  - **Fin** : une **plume d'orage** descend en tournoyant et devient la **Clé d'orage** (la clé du boss de la couche 6 qu'on n'a pas croisé). S'il s'est échappé, elle laisse aussi **3 Super Bonbons**. Puis le trou dans les nuages s'ouvre.
+  - **Chromatique** : jamais à la première rencontre. Une fois Pétaix capturé dans la sauvegarde : 1/16, jusqu'à 1/4 si toutes les salles de combat de la couche ont été vidées sans être touché ; Prisme ×2. Tirage secret fait à la création de la couche (gardé dans la sauvegarde).
+  - En reprenant une partie sauvegardée dans la salle de Pétaix, l'apparition recommence.
+- À venir : le marchand d'indices.

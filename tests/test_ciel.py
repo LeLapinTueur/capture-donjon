@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(1500);pg.locator('#game').screenshot(path='/tmp/ciel_combat.png')
     check(pg.evaluate("(G.strikes||[]).some(s=>s.sky)||(G.scorch||[]).length>0"),'des éclairs tombent sur des cases signalées')
     # vide : on tombe
-    r=pg.evaluate("(()=>{G.god=false;R().enemies=[];G.eb=[];G.strikes=[];G.skyQ=[];const i=R().grid.findIndex(v=>v===2);const m=act();const h=m.hp;P.inv=0;G.fallCd=0;P.x=IX0+(i%COLS+.5)*TS;P.y=IY0+((i/COLS|0)+.5)*TS;return[i,h]})()")
+    r=pg.evaluate("(()=>{G.god=false;R().enemies=[];R().cleared=true;R().wild=null;G.eb=[];G.strikes=[];G.skyQ=[];const i=R().grid.findIndex(v=>v===2);const m=act();const h=m.hp;P.inv=0;G.fallCd=0;P.x=IX0+(i%COLS+.5)*TS;P.y=IY0+((i/COLS|0)+.5)*TS;return[i,h]})()")
     pg.wait_for_timeout(300)
     f=pg.evaluate("[act().hp,cellAt(R(),P.x,P.y),Math.round(P.x),Math.round(P.y),Math.round(G.skyIn.x),Math.round(G.skyIn.y)]")
     check(r[0]>=0 and f[0]==r[1]-1 and f[1]!=2,f'chute dans le vide : −1 PV et retour à l\'entrée {f}')
@@ -38,9 +38,11 @@ with sync_playwright() as p:
     check(pg.evaluate("act().hp===act().max"),'salle de soin : équipe soignée')
     check(pg.evaluate("R().pick.some(p=>p.k==='superball')"),'salle de soin : une Super Cupule offerte')
     pg.locator('#game').screenshot(path='/tmp/ciel_soin.png')
-    # salle de Pétaix (pour l'instant : la descente par les nuages s'ouvre)
-    pg.evaluate(GO%'legende');pg.wait_for_timeout(1700)
-    check(pg.evaluate("!!(G.trap&&G.trap.cloud)"),'salle de Pétaix : trou dans les nuages')
+    # salle de Pétaix : l'apparition commence ; à la fin du combat, la descente par les nuages s'ouvre
+    pg.evaluate(GO%'legende');pg.wait_for_timeout(300)
+    check(pg.evaluate("!!(G.legF&&G.legF.ph==='intro')"),'salle de Pétaix : l\'apparition commence')
+    pg.evaluate("G.legF=null;R().cleared=true;openCloudHole(R())");pg.wait_for_timeout(1400)
+    check(pg.evaluate("!!(G.trap&&G.trap.cloud)"),'trou dans les nuages')
     pg.locator('#game').screenshot(path='/tmp/ciel_trou.png')
     pg.evaluate("G.trap.arm=0;G.trap.off=1;P.x=G.trap.x;P.y=G.trap.y");pg.wait_for_timeout(2200)
     check(pg.evaluate("G.mode==='descend'&&G.desc&&G.desc.fall"),'on plonge à travers les nuages')
