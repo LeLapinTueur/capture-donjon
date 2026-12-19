@@ -17,6 +17,7 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Le chemin | Quand l'épreuve est réussie, un **deuxième escalier** apparaît plus tard. La **couche légendaire remplace la couche suivante** (la partie garde la même longueur). | ✅ |
 | Pas trop tôt | Pas de chemin légendaire avant la fin de la couche 4 (couche légendaire en 5 au plus tôt). | ✅ |
 | Conditions fixes | Les conditions sont **toujours les mêmes** d'une partie à l'autre (comme dans Isaac) : une fois connues, on sait quoi faire. | ✅ |
+| Capture | Règle commune : Cupule seulement une fois le légendaire **assommé**, **3 essais**, **sans limite de temps**. La salle de soin avant le combat **offre une Super Cupule**. | ✅ |
 | Coups de pouce | Prévoir de quoi éviter les impasses dues au hasard (créature du bon type garantie, objet d'aide…). | ✅ principe · ❓ détails |
 
 ## 2. Le marchand d'indices
@@ -75,7 +76,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **2 fils** : plus rapide, le vent de la couche entre dans la salle (rafales courtes et pauses) ;
   - **1 fil** : il appelle les éclairs sur les cases autour du joueur ; quand le dernier piquet tombe, il est libre et vulnérable ;
   - l'orbe brille pendant le combat, **sans effet**.
-- Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais, sans limite de temps**. Il reste assommé jusqu'au troisième essai raté. 💡 Une Cupule lancée avant qu'il soit assommé rebondit sur lui. 💡 Pour ne jamais être bloqué sans Cupule : la salle de soin avant le combat en donne une (ou elle apparaît si l'on n'en a plus).
+- Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais, sans limite de temps**. Il reste assommé jusqu'au troisième essai raté. 💡 Une Cupule lancée avant qu'il soit assommé rebondit sur lui. ✅ La salle de soin avant le combat **offre une Super Cupule**, pour ne jamais être bloqué.
 - Animations ✅ :
   - apparition : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
   - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, on peut relancer ;
@@ -122,7 +123,6 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 6. Questions encore ouvertes
-- 💡 Règle commune à tous les légendaires : capture seulement une fois assommé, 3 essais, sans limite de temps.
 - ❓ Que se passe-t-il si l'on perd sur la couche légendaire : fin de partie normale, ou retour sur le chemin normal ?
 - ❓ Capture du légendaire : une fois vaincu, étourdi avec la mécanique actuelle (3 essais) ?
 - ❓ Une fois un légendaire capturé dans la sauvegarde, son chemin propose-t-il autre chose (trésor, version chromatique très rare) ?
