@@ -70,3 +70,30 @@ function drawAchv(){const A=G.achv;if(!A)return;const now=performance.now(),u=(n
  /* confettis */
  const dt=Math.min(.05,(now-(A.last||now))/1000);A.last=now;for(const q of A.parts){q.vy+=520*dt;q.vx*=.99;q.x+=q.vx*dt;q.y+=q.vy*dt;if(u>.15&&q.y<H+10){ctx.fillStyle=q.c;ctx.fillRect(Math.round(q.x),Math.round(q.y),q.r,q.r)}}
  if(u>.7){ctx.globalAlpha=.6+.4*Math.sin(t*4);ctx.font=F(13);ctx.fillStyle='#b3a6c6';ctx.textAlign='center';ctx.fillText(ACH_Q.length?`Entrée / clic : succès suivant (${ACH_Q.length} de plus)`:'Entrée / clic : continuer',SCX,ACHV_Y+ACHV_H-14);ctx.globalAlpha=1}}
+/* ================= écran des succès (menu d'accueil) =================
+   4 colonnes de cartes de pierre ; médaille illustrée (en silhouette tant que le succès n'est pas obtenu) ;
+   jauge de progression en bronze ; panneau de détail du succès survolé ou choisi aux flèches. */
+const ACG={x:40,y:106,cols:4,gap:10,h:78},ACR2=i=>{const w=(W-2*ACG.x-ACG.gap*(ACG.cols-1))/ACG.cols;return{x:ACG.x+(i%ACG.cols)*(w+ACG.gap),y:ACG.y+Math.floor(i/ACG.cols)*(ACG.h+6),w,h:ACG.h}};
+function achMedal(a,cx,cy,R0,ok,t){const p=3;ctx.save();ctx.fillStyle=ok?'#1a1420':'#141018';ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.fill();
+ for(let k=0;k<40;k++){const an=k/40*6.283;ctx.fillStyle=ok?(k%4<2?'#f2c14e':'#a87a34'):'#3a3048';ctx.fillRect(Math.round((cx+Math.cos(an)*R0)/p)*p-1,Math.round((cy+Math.sin(an)*R0)/p)*p-1,p,p)}
+ ctx.beginPath();ctx.arc(cx,cy,R0-3,0,7);ctx.clip();ctx.translate(cx,cy);ctx.scale(R0/64,R0/64);if(!ok){try{ctx.filter='brightness(0) invert(.28)'}catch(_){}ctx.globalAlpha=.8}
+ try{(ACHV_ART[a.id]||((x,y)=>achvMap('star',x,y,84)))(0,0,ok?t:0)}catch(_){}ctx.restore();
+ if(!ok){const lx=cx+R0*.55,ly=cy+R0*.5;ctx.fillStyle='#2a2236';ctx.fillRect(lx-7,ly-4,14,11);ctx.fillStyle='#8a7da0';ctx.fillRect(lx-5,ly-2,10,7);ctx.fillStyle='#2a2236';ctx.fillRect(lx-1,ly,2,3);ctx.strokeStyle='#8a7da0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lx,ly-4,4,Math.PI,0);ctx.stroke()}}
+function achWrap(s,w){const out=[];let l='';for(const word of s.split(' ')){const tt=l?l+' '+word:word;if(ctx.measureText(tt).width>w&&l){out.push(l);l=word}else l=tt}if(l)out.push(l);return out}
+drawAchScreen=function(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle='rgba(8,5,12,.82)';ctx.fillRect(0,0,W,H);const got=ACH.filter(a=>Store.ach[a.id]).length,n=ACH.length;
+ goldTxt('Succès',SCX,50,32,'center');
+ {const bw=360,bx=SCX-bw/2,by=64,f=got/n;ctx.fillStyle='#120d1a';ctx.fillRect(bx,by,bw,14);ctx.fillStyle='#5a3e18';ctx.fillRect(bx-3,by-3,bw+6,3);ctx.fillRect(bx-3,by+14,bw+6,3);ctx.fillRect(bx-3,by,3,14);ctx.fillRect(bx+bw,by,3,14);
+  for(let x=0;x<bw*f;x+=3){ctx.fillStyle=(x/3)%2?'#f2c14e':'#e0a83e';ctx.fillRect(bx+x,by,3,14)}ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(bx,by,bw*f,3);
+  ctx.font=F(12,700);ctx.fillStyle='#fff4e0';ctx.textAlign='center';ctx.fillText(`${got} / ${n}`,SCX,by+11.5);ctx.font=F(12);ctx.fillStyle='#b3a6c6';ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,SCX,by+34)}
+ if(G.achSel==null||G.achSel>=n)G.achSel=0;ACH.forEach((a,i)=>{if(inR(mouse,ACR2(i))&&mouse.moved)G.achSel=i});
+ ACH.forEach((a,i)=>{const c=ACR2(i),ok=!!Store.ach[a.id],sel=i===G.achSel;pxFramed(c.x,c.y,c.w,c.h,{fill:ok?'#241c2c':'#18131f',ring:sel?['#ffe9a0','#f2c14e','#8a6a20']:ok?['#c8a050','#8a6a30','#4a3418']:['#4a3d60','#33284a','#1d1628']});
+  achMedal(a,c.x+35,c.y+c.h/2,25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
+  if(ok)goldTxt(a.n,tx,c.y+22,fs,'left');else{ctx.font=F(fs-1,700);ctx.fillStyle='#b3a6c6';ctx.textAlign='left';ctx.fillText(a.n,tx,c.y+22)}
+  ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw);L.slice(0,2).forEach((l,k)=>ctx.fillText(k===1&&L.length>2?l+'…':l,tx,c.y+37+k*12));
+  ctx.font=F(10,700);ctx.fillStyle=ok?'#7dff8a':'#6d6380';let s=(ok?'✓ ':'')+unlockName(a.u);while(ctx.measureText(s).width>tw&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,tx,c.y+c.h-10)});
+ /* détail */
+ {const a=ACH[G.achSel],ok=!!Store.ach[a.id],x=40,y=H-90,w=W-80,h=56;pxFramed(x,y,w,h,{fill:'#1c1626',ring:['#c8a050','#8a6a30','#4a3418']});
+  ctx.textAlign='left';if(ok)goldTxt(a.n,x+18,y+24,17,'left');else{ctx.font=F(16,700);ctx.fillStyle='#d8cde8';ctx.fillText(a.n,x+18,y+24)}ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.fillText(a.d,x+18,y+44);
+  ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(x+w-250,y+h/2,20,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x+w-250,y+h/2,19,0,7);ctx.clip();if(!ok){try{ctx.filter='grayscale(1) brightness(.6)'}catch(_){}}try{achvRewardIcon(a.u,x+w-250,y+h/2)}catch(_){}ctx.restore();
+  ctx.font=F(10,700);ctx.fillStyle='#9be7ff';ctx.fillText(ok?'DÉBLOQUÉ':'À DÉBLOQUER',x+w-220,y+22);ctx.font=FF(15);ctx.fillStyle=ok?'#fff4e0':'#a898c0';let s=unlockName(a.u);while(ctx.measureText(s).width>200&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,x+w-220,y+42)}
+ ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText('Flèches ou souris : parcourir     Échap ou clic : retour',SCX,H-12)};

@@ -116,6 +116,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Succès et déblocages
 - **Écran « Succès débloqué »** (jeu/succes-ecran.js) : en jeu, chaque succès obtenu met le jeu en pause sur un écran à cadre doré : médaille qui apparaît avec des rayons qui tournent et des confettis, **illustration en pixel art propre au succès** (escalier et numéro de couche, couronne, livre, bouclier, épées croisées, cage, mur fissuré, œuf, étoile, orbe, Pétaix…), nom, condition, puis la récompense débloquée avec son icône. Entrée, Espace, Échap ou clic : succès suivant (s'il y en a plusieurs) ou retour au jeu. Hors partie, l'ancien bandeau reste.
+- **Écran des succès** (menu d'accueil) : 4 colonnes de cartes de pierre ; chaque carte a sa médaille illustrée (en silhouette grise avec un cadenas tant que le succès n'est pas obtenu), le nom, la condition et la récompense ; jauge de progression en bronze ; panneau de détail en bas pour le succès survolé ou choisi aux flèches (récompense avec son icône).
 - 15 succès par sauvegarde (menu d'accueil « Succès »). Rien ne compte en mode test.
 - Chaque succès débloque un ajout pour les parties suivantes : 6 starters (touches 4 à 9 sur l'écran de choix), 3 CT, 3 breloques, 3 modifications de tir.
 - Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.
