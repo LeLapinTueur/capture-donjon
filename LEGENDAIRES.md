@@ -55,7 +55,8 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Aide achetée au marchand : ✅ en couche 3, une **créature Électrik apparaît automatiquement** à capturer, et la **boutique propose une attaque Électrik**.
 - Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie.
 - Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
-- Couche légendaire : ❓
+- Couche légendaire : ✅ un décor marquant **dans le ciel** (« Les Hauteurs de l'Orage », nom 💡).
+- Accès : ✅ au lieu d'une porte, une **ouverture** apparaît et une **tornade emporte le joueur en hauteur**. 💡 Déroulé : voir la discussion en cours.
 - Combat et capture : ❓
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
   1. couche 3 : « Au troisième palier sommeille un gardien, / l'orage le regarde et n'attend qu'un témoin. »
