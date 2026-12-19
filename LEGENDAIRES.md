@@ -75,8 +75,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **2 fils** : plus rapide, le vent de la couche entre dans la salle (rafales courtes et pauses) ;
   - **1 fil** : il appelle les éclairs sur les cases autour du joueur ; quand le dernier piquet tombe, il est libre et vulnérable ;
   - l'orbe brille pendant le combat, **sans effet**.
-- Capture ✅ : une fois vaincu, **étourdi 5 secondes, 3 essais** (mécanique actuelle). Il faut une **animation plus marquante** à chaque essai et à la réussite. 💡 Détails : voir plus bas.
-- Fuite ✅ : s'il s'échappe, il s'envole et disparaît pour la partie, mais il **laisse un présent** qui récompense l'effort (💡 quelques **Super Bonbons**). La descente par les nuages s'ouvre quand même.
+- Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais**, et **plus de 5 secondes** (❓ durée, 💡 8 s ; le compte à rebours se met en pause pendant chaque essai, comme aujourd'hui).
+- Animations ✅ :
+  - apparition : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
+  - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, le compte à rebours reprend ;
+  - réussite : « clac », silence, l'orage se calme, les nuages s'ouvrent, un rayon de soleil tombe sur la Cupule, carte de pierre et musique de victoire.
+- Fuite ✅ : s'il s'échappe, il s'envole et disparaît pour la partie, mais il **laisse un présent** qui récompense l'effort : une **plume d'orage** tombe en tournoyant et se change en **3 Super Bonbons**. La descente par les nuages s'ouvre quand même.
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
   1. couche 3 : « Au troisième palier sommeille un gardien, / l'orage le regarde et n'attend qu'un témoin. »
   2. attaque Électrik : « Que la foudre lui porte le tout dernier assaut, / et l'orage au vainqueur confiera son joyau. »
