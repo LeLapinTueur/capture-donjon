@@ -61,6 +61,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   2. le **plafond se fend** : rond de lumière au sol, pluie qui tombe dedans, cailloux ;
   3. le vent se lève, la poussière tourne et forme une **petite tornade** sur place ;
   4. le joueur entre dedans (ou prend l'escalier normal) : la créature tourne et monte, l'écran se remplit de nuages, arrivée sur une plateforme au-dessus des nuages.
+- Contenu de la couche ✅ :
+  - **Vent** : des rafales poussent le joueur et tous les tirs (ennemis compris). Chaque rafale dure **3 secondes au plus**, puis vient une **pause calme**. La direction change d'une rafale à l'autre. Feuilles et traits blancs l'annoncent une seconde avant. Poussée légère : elle gêne sans faire perdre le contrôle.
+  - **Éclairs** : ils frappent des cases signalées au sol (cercle qui se remplit) une demi-seconde avant l'impact. Ils touchent aussi les ennemis, qu'on peut y attirer.
+  - **Décor** : plateformes de pierre flottantes, du vide par endroits au lieu des murs (tomber fait perdre un peu de vie et ramène à l'entrée de la salle), nuages au sol qui ralentissent à la place de l'eau.
+  - **Ennemis** : créatures Électrik et Vol, plus fortes que d'habitude. **Aucune créature Sol** : c'est le royaume de l'électricité.
+  - **Rythme** : couche courte (5 à 6 salles), sans boutique, salle de capture ni prison. Une **salle de soin** avant la salle de Pétaix.
 - Retour : ✅ une fois l'orage calmé, un **trou s'ouvre dans les nuages** et l'on plonge à travers eux jusqu'à la couche 7 (animation de descente existante, avec des nuages au lieu de la roche).
 - Combat et capture : ❓
 - Indices du marchand : ✅ trois indices **en rimes** (style choisi pour tous les légendaires : le marchand parle en comptines), dans cet ordre :
