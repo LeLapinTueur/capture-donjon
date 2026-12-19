@@ -56,7 +56,11 @@ function legPh(F){const n=F.posts.filter(p=>p.hp>0).length;return n}
  if(F.ph==='fight'&&w&&!w.daze&&!r.cap){r.timer=1e9;w.cd=99;w.dash=0}
  o(dt);try{legFightUpd(F,r,dt)}catch(e){logErr('legende',e)}}}
 function legFightUpd(F,r,dt){const now=performance.now(),w=r.wild;
- if(F.ph==='intro'){if((now-F.t0)/1000>=LEG_INTRO)legSpawn();return}
+ if(F.ph==='intro'){const u=(now-F.t0)/1000,once=(k,f)=>{if(!F['s'+k]&&u>=k){F['s'+k]=1;f()}},Q=LEGQ.petaix;
+  once(.35,()=>{atkSnd('wind',null,null,1.4);atkSnd('whoosh')});once(1.1,()=>atkSnd('rise',null,null,.6));once(1.6,()=>{atkSnd('thud',CX,CY);cry(sp(Q.id),false,1.1);G.shake=Math.max(G.shake||0,.2)});
+  [1.7,2.15,2.6].forEach((k,i)=>once(k,()=>{atkSnd('zap');atkSnd('rumble',null,null,.6);G.shake=Math.max(G.shake||0,.15)}));
+  [3.1,3.3,3.5].forEach(k=>once(k,()=>atkSnd('ring')));once(3.8,()=>{atkSnd('buzz',null,null,.7);atkSnd('rise',null,null,.5)});once(4.15,()=>cry(sp(Q.id),false,1.25));
+  if(u>=LEG_INTRO)legSpawn();return}
  if(F.plume&&!F.plume.done&&(now-F.plume.t0)/1000>1.7)plumeLand();
  if(F.ph!=='fight'||!w)return;
  /* capture : effets des essais */
@@ -99,7 +103,7 @@ function drawShieldBubble(x,y,R0,t,a){const p=SKYP;ctx.save();ctx.globalAlpha=a;
 function legOverFx(t){const F=G.legF,r=R();if(!F||F.r!==r)return;const now=performance.now(),Q=LEGQ.petaix;
  if(F.ph==='intro'){const u=(now-F.t0)/1000,ww=worldW(),wh=worldH(),dk=Math.min(1,u/1)*(u>LEG_INTRO-.4?Math.max(0,(LEG_INTRO-u)/.4):1);ctx.fillStyle=`rgba(6,8,20,${.6*dk})`;ctx.fillRect(-200,0,ww+400,wh+200);
   const q=clamp((u-.4)/1.2,0,1),e=1-Math.pow(1-q,3),ang=(1-e)*12,hx=CX+Math.cos(ang)*(1-e)*120,hy=CY-40-(1-e)*260;if(u>.4)drawMon(ctx,sp(Q.id),hx,hy,1.45*SPR_K,{lx:Math.cos(ang),ly:Math.sin(ang)});
-  postSpots().forEach(([x,y],i)=>{const at=1.7+i*.45,v=u-at;if(v>=0&&v<.22){ctx.save();ctx.strokeStyle='#fff6c0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(CX,CY-40);for(let k=1;k<6;k++)ctx.lineTo(CX+(x-CX)*k/6+rnd(-10,10),CY-40+(y-30-CY+40)*k/6+rnd(-10,10));ctx.lineTo(x,y-30);ctx.stroke();ctx.restore();if(!F['b'+i]){F['b'+i]=1;atkSnd('zap',x,y);burst(x,y,'#fff6a0',16,160);G.skyFlash=.6}}
+  postSpots().forEach(([x,y],i)=>{const at=1.7+i*.45,v=u-at;if(v>=0&&v<.22){ctx.save();ctx.strokeStyle='#fff6c0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(CX,CY-40);for(let k=1;k<6;k++)ctx.lineTo(CX+(x-CX)*k/6+rnd(-10,10),CY-40+(y-30-CY+40)*k/6+rnd(-10,10));ctx.lineTo(x,y-30);ctx.stroke();ctx.restore();if(!F['b'+i]){F['b'+i]=1;burst(x,y,'#fff6a0',16,160);G.skyFlash=.6}}
    const s0=3.1+i*.2;if(u>s0)drawString(x,y-33,CX,CY-40,t,Math.min(1,(u-s0)/.2))});
   if(u>3.8)drawShieldBubble(CX,CY-40,40,t,Math.min(1,(u-3.8)/.3));if(u>3.8&&!F.msgd){F.msgd=1;msg(`${Q.n||'Pétaix'} · Légendaire`)}return}
  const w=r.wild;

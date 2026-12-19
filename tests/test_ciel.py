@@ -17,14 +17,12 @@ with sync_playwright() as p:
     pg.locator('#game').screenshot(path='/tmp/ciel_depart.png')
     k=pg.evaluate(GO%'combat');pg.wait_for_timeout(500)
     sp=pg.evaluate("R().enemies.map(e=>[sp(e.id).type,sp(e.id).type2||''])")
-    check(len(sp)>=5 and all(('elec' in t or 'vol' in t) and 'sol' not in t for t in sp),f'ennemis Électrik et Vol, pas de Sol ({len(sp)})')
+    check(2<=len(sp)<=3 and all(('elec' in t or 'vol' in t) and 'sol' not in t for t in sp),f'2 ou 3 ennemis Électrik et Vol, pas de Sol ({len(sp)})')
     pg.wait_for_timeout(1500);pg.locator('#game').screenshot(path='/tmp/ciel_combat.png')
     check(pg.evaluate("(G.strikes||[]).some(s=>s.sky)||(G.scorch||[]).length>0"),'des éclairs tombent sur des cases signalées')
-    # vide : on tombe
-    r=pg.evaluate("(()=>{G.god=false;R().enemies=[];R().cleared=true;R().wild=null;G.eb=[];G.strikes=[];G.skyQ=[];const i=R().grid.findIndex(v=>v===2);const m=act();const h=m.hp;P.inv=0;G.fallCd=0;P.x=IX0+(i%COLS+.5)*TS;P.y=IY0+((i/COLS|0)+.5)*TS;return[i,h]})()")
-    pg.wait_for_timeout(300)
-    f=pg.evaluate("[act().hp,cellAt(R(),P.x,P.y),Math.round(P.x),Math.round(P.y),Math.round(G.skyIn.x),Math.round(G.skyIn.y)]")
-    check(r[0]>=0 and f[0]==r[1]-1 and f[1]!=2,f'chute dans le vide : −1 PV et retour à l\'entrée {f}')
+    # vide : infranchissable (on ne tombe plus)
+    r=pg.evaluate("(()=>{G.god=false;R().enemies=[];R().cleared=true;R().wild=null;G.eb=[];G.strikes=[];G.skyQ=[];const g=R().grid;const i=g.findIndex((v,j)=>v===0&&g[j+1]===2&&(j+1)%COLS!==0);if(i<0)return null;P.x=IX0+(i%COLS+.5)*TS;P.y=IY0+((i/COLS|0)+.5)*TS;const h=act().hp;for(let k=0;k<20;k++)moveP(4,0);return[cellAt(R(),P.x,P.y),act().hp===h]})()")
+    check(r is None or (r[0]!=2 and r[1]),f'le vide bloque le passage, sans chute ni dégâts {r}')
     # nuages : on ralentit
     d=pg.evaluate("(()=>{const g=R().grid;let i=g.findIndex(v=>v===3);if(i<0){i=R().grid.findIndex(v=>v===0);g[i]=3}P.x=IX0+(i%COLS+.5)*TS;P.y=IY0+((i/COLS|0)+.5)*TS;const x0=P.x;moveP(10,0);const a=P.x-x0;return a})()")
     check(abs(d-5.5)<.01,f'les nuages ralentissent ({d})')

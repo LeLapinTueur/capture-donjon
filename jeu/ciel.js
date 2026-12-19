@@ -4,10 +4,10 @@
    · Plan court en chaîne : départ, 4 ou 5 salles de combat, salle de soin, salle de Pétaix.
    · Décor : plateformes de pierre au-dessus des nuages, vide (case 2) au lieu des murs et par endroits,
      nuages au sol (case 3) qui ralentissent, paratonnerres (case 1, comme des rochers).
-   · Vide : une créature qui n'est pas de type Vol peut y marcher et tombe : −1 PV, retour à l'entrée de la salle.
+   · Vide : infranchissable comme les trous (seul un type Vol le survole) ; on n'y tombe pas.
    · Vent : rafales de 3 s au plus, annoncées 1 s avant, puis pauses calmes ; elles poussent la créature et tous les tirs.
    · Éclairs : cases signalées une demi-seconde avant l'impact ; ils touchent aussi les ennemis.
-   · Ennemis : créatures Électrik et Vol (jamais Sol), plus fortes que d'habitude.
+   · Ennemis : créatures Électrik et Vol (jamais Sol), plus fortes que d'habitude, 2 ou 3 par salle.
    · Salle de soin : soigne l'équipe et offre une Super Cupule. */
 const SKYF=6,SKYP=3;
 const skyOn=()=>!!(G&&G.leg&&G.leg.st==='ciel'&&G.floor===SKYF);
@@ -28,7 +28,7 @@ function genSky(){const K=(x,y)=>x+','+y,nC=ri(4,5),seq=[...Array(nC).fill('comb
 {const o=initRoom;initRoom=function(r){if(!skyOn())return o(r);initSkyRoom(r)}}
 function skySpecies(){const pool=DEX.filter(d=>!isMythe(d)&&(hasT(d,'elec')||hasT(d,'vol'))&&!hasT(d,'sol')&&(d.stage||1)<=3);return pick(pool).id}
 function initSkyRoom(r){r.init=true;r.enemies=[];r.pick=[];r.items=[];genSkyGrid(r,r.type==='combat'?'normal':r.type==='start'?'light':'empty');
- if(r.type==='combat'){const n=ri(5,7);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl();r.enemies.push(mkMonEnemy(skySpecies(),x,y,L.l+2,L.elite||Math.random()<.15))}}
+ if(r.type==='combat'){const n=ri(2,3);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl();r.enemies.push(mkMonEnemy(skySpecies(),x,y,L.l+2,L.elite||Math.random()<.15))}}
  if(r.type==='soin'){r.pick.push({x:CX+90,y:CY+10,k:'superball',t0:performance.now()})}}
 /* grille : vide en bordure et par endroits, nuages, paratonnerres ; les portes et le centre restent praticables */
 function genSkyGrid(r,style){genGrid(r,'empty');const g=r.grid,mc=(COLS-1)/2,mr=(ROWS-1)/2,prot=new Set();if(style==='empty'){connected(r);return}
@@ -43,14 +43,9 @@ function genSkyGrid(r,style){genGrid(r,'empty');const g=r.grid,mc=(COLS-1)/2,mr=
   if(connected(r))return}
  g.fill(0);connected(r)}
 /* ---- se déplacer : vide et nuages ---- */
-{const o=playerMask;playerMask=function(){const m=o();return skyOn()?(m&(1<<1)):m}}
+{const o=playerMask;playerMask=function(){const m=o();return skyOn()?(m&~M_WATER):m}}
 {const o=moveP;moveP=function(dx,dy){if(skyOn()&&!hasT(sp(act().id),'vol')&&cellAt(R(),P.x,P.y)===3){dx*=.55;dy*=.55}o(dx,dy)}}
 {const o=enter;enter=function(k,d){o(k,d);if(skyOn()){G.skyIn={x:P.x,y:P.y};G.skyBoltT=1.6;G.fall=null;G.skyQ=[]}}}
-function skyFall(){const m=act(),now=performance.now();G.fall={t0:now,x:P.x,y:P.y,id:m.id,sh:m.shiny};atkSnd('whoosh',P.x,P.y);
- m.hp=Math.max(0,m.hp-1);P.hurtT=now;G.bossHits=(G.bossHits||0)+1;
- if(m.hp<=0){m.ko=true;koAdd({id:m.id,x:P.x,y:P.y,s:1.1*SPR_K,lx:P.ax,ly:P.ay,sh:m.shiny});const n=G.team.findIndex(t=>!t.ko);if(n<0){G.mode='over';G.overT=now;clearRun();jingle('over');return}msg(`${sp(m.id).name} est tombé dans le vide ! ${sp(G.team[n].id).name} prend le relais`);G.act=n}
- else msg('Tu tombes dans le vide ! −1 PV');
- const s=G.skyIn||{x:CX,y:CY};P.x=s.x;P.y=s.y;P.inv=1.4;G.fallCd=1;P.dash=null;fixPos();burst(P.x,P.y,'#dfe8f6',14,120)}
 /* ---- vent ---- */
 const WIND_DIRS=[[1,0],[-1,0],[0,1],[0,-1],[.71,.71],[-.71,.71],[.71,-.71],[-.71,-.71]];
 function windOn(r){return r&&(r.type==='combat'||r.type==='start')}
@@ -69,7 +64,6 @@ function skyRoomEvents(){const r=R();if(r.type==='soin'&&!r.healed){r.healed=tru
  if(r.type==='legende'&&typeof legendRoom==='function')legendRoom(r)}
 function openCloudHole(r){G.trap={k:G.cur,arm:1.4,x:CX,y:CY+30,side:1,t0:performance.now(),cloud:true};atkSnd('wind');burst(CX,CY+30,'#ffffff',20,140)}
 {const o=update;update=function(dt){o(dt);if(!skyOn())return;try{
- G.fallCd=Math.max(0,(G.fallCd||0)-dt);if(G.mode==='play'&&!G.fall&&!P.dash&&!(G.fallCd>0)&&!hasT(sp(act().id),'vol')&&cellAt(R(),P.x,P.y)===2)skyFall();
  if(G.fall&&performance.now()-G.fall.t0>600)G.fall=null;updWind(dt);updBolts(dt);skyRoomEvents();if(G.skyFlash>0)G.skyFlash=Math.max(0,G.skyFlash-dt*3)}catch(e){logErr('ciel',e)}}}
 /* ---- la descente par les nuages ---- */
 {const o=startDescend;startDescend=function(){const T=G.trap;o();if(G.desc&&T&&T.cloud){G.desc.fall=true;G.desc.clouds=Array.from({length:16},(_,i)=>({x:Math.random()*W,y:Math.random()*H,v:rnd(260,620),s:rnd(.6,1.5),k:i%4}))}}}

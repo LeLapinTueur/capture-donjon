@@ -186,15 +186,15 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Couche 5** : boss vaincu (peu importe comment) avec l'orbe intact → l'orbe monte frapper le plafond (éclair, flash), le plafond se fend (rond de lumière, pluie, cailloux) et une **tornade** se forme à gauche de l'escalier. Y entrer emporte la créature dans les airs (écran de nuages « Les Hauteurs de l'Orage », couche 6). Prendre l'escalier normal laisse passer l'orage et l'orbe disparaît.
 - La quête (état, porteur, tornade) est gardée dans la sauvegarde de la partie.
 - **Couche de l'orage** (jeu/ciel.js, remplace la couche 6) : plan court en chaîne (départ, 4-5 combats, salle de soin, salle de Pétaix). Plateformes de pierre au-dessus des nuages, ponts de pierre vers les salles voisines (barrière électrique tant que la salle n'est pas vidée), paratonnerres à la place des rochers.
-  - **Vide** : une créature non Vol peut y marcher et tombe : −1 PV et retour à l'entrée de la salle.
+  - **Vide** : infranchissable comme les trous (seul un type Vol le survole) ; on n'y tombe pas.
   - **Nuages au sol** : ralentissent (×0,55).
   - **Vent** : rafales de 3 s au plus, annoncées 1 s avant par des traits blancs, puis 3 à 4,5 s de calme ; elles poussent la créature et tous les tirs (salles de départ et de combat).
   - **Éclairs** : dans les salles de combat, une case signalée (souvent près de toi) est frappée 0,55 s plus tard ; ils blessent aussi les ennemis.
-  - **Ennemis** : créatures Électrik ou Vol uniquement (jamais Sol), 5 à 7 par salle, 2 niveaux de plus, élites plus fréquents.
+  - **Ennemis** : créatures Électrik ou Vol uniquement (jamais Sol), 2 ou 3 par salle, 2 niveaux de plus, élites plus fréquents.
   - **Salle de soin** : soigne toute l'équipe et offre une Super Cupule.
   - En sortant, on plonge à travers un trou dans les nuages jusqu'à la couche 7 (« Retour dans les profondeurs de la grotte »).
 - **Combat contre Pétaix** (jeu/legende.js, salle de Pétaix) :
-  - Apparition (4,4 s) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs qui plantent 3 piquets de cuivre, les fils se tendent un par un, une bulle cyan l'entoure, message « Pétaix · Légendaire », puis l'écran ALERTE.
+  - Apparition (4,4 s) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs qui plantent 3 piquets de cuivre, les fils se tendent un par un, une bulle cyan l'entoure, message « Pétaix · Légendaire », puis l'écran ALERTE. Bruitages : vent et souffle à la descente, choc et cri à l'arrivée, éclair et tonnerre pour chaque piquet, tintement pour chaque fil, bourdonnement du bouclier, second cri juste avant l'alerte.
   - Tant qu'un fil tient, il est **protégé**. Les piquets se cassent avec les tirs (jauge de 4 pastilles sous chacun).
   - 3 fils : il plane, lance des arcs électriques en éventail et fait des **piqués** annoncés par une ombre cerclée de rouge · 2 fils : plus rapide, le **vent** entre dans la salle · 1 fil : il appelle des **éclairs** autour de toi · 0 fil : libre et vulnérable.
   - **Capture** : pas de Cupule tant qu'il n'est pas assommé (« il faut d'abord l'assommer ! »). Assommé : **3 essais, sans limite de temps** (∞ dans le bandeau). Chaque essai : éclair sur la Cupule, tonnerre et flash à chaque secousse ; raté : étincelles, cri, rafale. Réussi : l'orage se calme, la pluie s'arrête, un rayon de soleil tombe.

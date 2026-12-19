@@ -71,8 +71,8 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Contenu de la couche ✅ :
   - **Vent** : des rafales poussent le joueur et tous les tirs (ennemis compris). Chaque rafale dure **3 secondes au plus**, puis vient une **pause calme**. La direction change d'une rafale à l'autre. Feuilles et traits blancs l'annoncent une seconde avant. Poussée légère : elle gêne sans faire perdre le contrôle.
   - **Éclairs** : ils frappent des cases signalées au sol (cercle qui se remplit) une demi-seconde avant l'impact. Ils touchent aussi les ennemis, qu'on peut y attirer.
-  - **Décor** : plateformes de pierre flottantes, du vide par endroits au lieu des murs (tomber fait perdre un peu de vie et ramène à l'entrée de la salle), nuages au sol qui ralentissent à la place de l'eau.
-  - **Ennemis** : créatures Électrik et Vol, plus fortes que d'habitude. **Aucune créature Sol** : c'est le royaume de l'électricité.
+  - **Décor** : plateformes de pierre flottantes, du vide par endroits au lieu des murs (✅ modifié : **on ne tombe plus**, le vide bloque comme les trous), nuages au sol qui ralentissent à la place de l'eau.
+  - **Ennemis** : créatures Électrik et Vol, plus fortes que d'habitude, **3 au plus par salle** (✅ modifié). **Aucune créature Sol** : c'est le royaume de l'électricité.
   - **Rythme** : couche courte (5 à 6 salles), sans boutique, salle de capture ni prison. Une **salle de soin** avant la salle de Pétaix.
 - Retour : ✅ une fois l'orage calmé, un **trou s'ouvre dans les nuages** et l'on plonge à travers eux jusqu'à la couche 7 (animation de descente existante, avec des nuages au lieu de la roche).
 - Apparition : ✅ il doit y avoir un **indice visuel** du fonctionnement. 💡 Pétaix descend des nuages, **plante lui-même les 3 piquets** d'un éclair chacun, les fils se tendent et **son bouclier apparaît**.
@@ -84,7 +84,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - l'orbe brille pendant le combat, **sans effet**.
 - Capture ✅ : **impossible de lancer une Cupule tant qu'il n'est pas assommé** (vaincu). Une fois assommé : **3 essais, sans limite de temps**. Il reste assommé jusqu'au troisième essai raté. 💡 Une Cupule lancée avant qu'il soit assommé rebondit sur lui. ✅ La salle de soin avant le combat **offre une Super Cupule**, pour ne jamais être bloqué.
 - Animations ✅ :
-  - apparition : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
+  - apparition (✅ avec bruitages) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs vers les coins où se plantent les piquets, les fils se tendent un par un, une bulle cyan l'entoure (bouclier), message « Pétaix · Légendaire » en or ancien ;
   - essai : la Cupule l'aspire dans un éclair, tremble 3 fois avec tonnerre et flash à chaque secousse ; raté : elle éclate en étincelles, il crie, une rafale balaie la salle, on peut relancer ;
   - réussite : « clac », silence, l'orage se calme, les nuages s'ouvrent, un rayon de soleil tombe sur la Cupule, carte de pierre et musique de victoire.
 - Fin du combat ✅ : **dans tous les cas**, une **plume d'orage** descend en tournoyant et se transforme. **Capturé** : elle devient une **Clé d'orage**. **Échappé** (il s'envole et disparaît pour la partie) : **Clé d'orage + 3 Super Bonbons**. La Clé d'orage remplace la clé du boss de la couche 6 qu'on n'a pas croisé (la grande porte de la couche 9 demande 8 clés). La descente par les nuages s'ouvre ensuite.
