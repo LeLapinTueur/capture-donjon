@@ -185,4 +185,12 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Si elle **meurt** (ou quitte l'équipe), l'orbe **se brise** : Pétaix est perdu pour la partie, rien d'autre ne se passe.
 - **Couche 5** : boss vaincu (peu importe comment) avec l'orbe intact → l'orbe monte frapper le plafond (éclair, flash), le plafond se fend (rond de lumière, pluie, cailloux) et une **tornade** se forme à gauche de l'escalier. Y entrer emporte la créature dans les airs (écran de nuages « Les Hauteurs de l'Orage », couche 6). Prendre l'escalier normal laisse passer l'orage et l'orbe disparaît.
 - La quête (état, porteur, tornade) est gardée dans la sauvegarde de la partie.
-- À venir : la couche de l'orage, le combat contre Pétaix, le marchand d'indices.
+- **Couche de l'orage** (jeu/ciel.js, remplace la couche 6) : plan court en chaîne (départ, 4-5 combats, salle de soin, salle de Pétaix). Plateformes de pierre au-dessus des nuages, ponts de pierre vers les salles voisines (barrière électrique tant que la salle n'est pas vidée), paratonnerres à la place des rochers.
+  - **Vide** : une créature non Vol peut y marcher et tombe : −1 PV et retour à l'entrée de la salle.
+  - **Nuages au sol** : ralentissent (×0,55).
+  - **Vent** : rafales de 3 s au plus, annoncées 1 s avant par des traits blancs, puis 3 à 4,5 s de calme ; elles poussent la créature et tous les tirs (salles de départ et de combat).
+  - **Éclairs** : dans les salles de combat, une case signalée (souvent près de toi) est frappée 0,55 s plus tard ; ils blessent aussi les ennemis.
+  - **Ennemis** : créatures Électrik ou Vol uniquement (jamais Sol), 5 à 7 par salle, 2 niveaux de plus, élites plus fréquents.
+  - **Salle de soin** : soigne toute l'équipe et offre une Super Cupule.
+  - En sortant, on plonge à travers un trou dans les nuages jusqu'à la couche 7 (« Retour dans les profondeurs de la grotte »).
+- À venir : le combat contre Pétaix, le marchand d'indices.
