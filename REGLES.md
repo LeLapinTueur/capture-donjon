@@ -194,6 +194,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **Salle de soin** : soigne toute l'équipe et offre une Super Cupule.
   - En sortant, on plonge à travers un trou dans les nuages jusqu'à la couche 7 (« Retour dans les profondeurs de la grotte »).
 - **Combat contre Pétaix** (jeu/legende.js, salle de Pétaix) :
+  - **Prélude** (3,6 s) : en entrant, la musique se fige et le ciel s'assombrit ; un éclair (bruitage), puis un second plus fort ; la **musique électro sombre de Pétaix** démarre (morceau propre, 128 bpm, batterie électro) ; une série d'éclairs tombe dans la salle. Elle continue pendant tout le combat.
   - Apparition (4,4 s) : le ciel s'assombrit, il descend en tournoyant, lance 3 éclairs qui plantent 3 piquets de cuivre, les fils se tendent un par un, une bulle cyan l'entoure, message « Pétaix · Légendaire », puis l'écran ALERTE. Bruitages : vent et souffle à la descente, choc et cri à l'arrivée, éclair et tonnerre pour chaque piquet, tintement pour chaque fil, bourdonnement du bouclier, second cri juste avant l'alerte.
   - Tant qu'un fil tient, il est **protégé**. Les piquets se cassent avec les tirs (jauge de 4 pastilles sous chacun).
   - 3 fils : il plane, lance des arcs électriques en éventail et fait des **piqués** annoncés par une ombre cerclée de rouge · 2 fils : plus rapide, le **vent** entre dans la salle · 1 fil : il appelle des **éclairs** autour de toi · 0 fil : libre et vulnérable.

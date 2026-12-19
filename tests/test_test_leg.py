@@ -24,7 +24,7 @@ with sync_playwright() as p:
     check(pg.evaluate("G.floor===6&&biomeOf(6)==='orage'"),'Couche de l\'orage : on y est')
     use(pg,"Combat contre");pg.wait_for_timeout(300)
     check(pg.evaluate("R().type==='legende'&&G.legF&&G.legF.ph==='intro'"),'Combat contre Pétaix : l\'apparition commence')
-    pg.wait_for_timeout(4600);check(pg.evaluate("G.mode")=='encounter','… puis l\'alerte')
+    pg.wait_for_timeout(8400);check(pg.evaluate("G.mode")=='encounter','… puis l\'alerte')
     pg.evaluate("if(G.mode==='encounter'){G.enc.r.encSeen=true;G.enc=null;resumePlay()}")
     use(pg,"Brume d");check(pg.evaluate("brumeUnlocked()"),'Brume débloquée (test)')
     use(pg,"Dame Brume ici");pg.wait_for_timeout(2800);pg.locator('#game').screenshot(path='/tmp/tl_brume.png')

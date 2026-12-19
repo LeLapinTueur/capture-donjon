@@ -14,7 +14,7 @@
      plus 3 Super Bonbons s'il s'est échappé ; puis le trou dans les nuages s'ouvre.
    · Chromatique : jamais à la première rencontre ; ensuite 1/16, jusqu'à 1/4 si toutes les salles de combat de la
      couche ont été vidées sans être touché ; Prisme ×2 ; tirage secret fait à la création de la couche. */
-const LEG_INTRO=4.4,POST_R=16;
+const LEG_PRE=3.6,LEG_INTRO=4.4,POST_R=16;
 /* ---- tirage secret et salles sans coup ---- */
 {const o=genSky;genSky=function(){o();if(G.leg){G.leg.roll=Math.random();G.leg.clean=0;G.leg.nC=Object.values(G.rooms).filter(r=>r.type==='combat').length}}}
 {const o=enter;enter=function(k,d){o(k,d);if(skyOn()){G.leg.hits0=G.bossHits||0;const r=R();if(r.type==='legende'&&!r.cleared&&!(G.legF&&G.legF.r===r))legStart(r)}}}
@@ -56,7 +56,10 @@ function legPh(F){const n=F.posts.filter(p=>p.hp>0).length;return n}
  if(F.ph==='fight'&&w&&!w.daze&&!r.cap){r.timer=1e9;w.cd=99;w.dash=0}
  o(dt);try{legFightUpd(F,r,dt)}catch(e){logErr('legende',e)}}}
 function legFightUpd(F,r,dt){const now=performance.now(),w=r.wild;
- if(F.ph==='intro'){const u=(now-F.t0)/1000,once=(k,f)=>{if(!F['s'+k]&&u>=k){F['s'+k]=1;f()}},Q=LEGQ.petaix;
+ if(F.ph==='intro'){const u0=(now-F.t0)/1000,u=u0-LEG_PRE,once=(k,f)=>{if(!F['s'+k]&&u>=k){F['s'+k]=1;f()}},Q=LEGQ.petaix;
+  if(u0<LEG_PRE){const pre=(k,f)=>{if(!F['p'+k]&&u0>=k){F['p'+k]=1;f()}};
+   pre(.9,()=>legBolt(CX-140+rnd(-40,40),CY+rnd(-60,40),1));pre(1.8,()=>legBolt(CX+150+rnd(-40,40),CY+rnd(-60,40),1.4));pre(2.3,()=>{F.mus=true});
+   [2.55,2.75,2.95,3.1,3.25,3.4].forEach((k,i)=>pre(k,()=>{const[x,y]=freeCell(F.r);legBolt(x,y,.7)}));return}
   once(.35,()=>{atkSnd('wind',null,null,1.4);atkSnd('whoosh')});once(1.1,()=>atkSnd('rise',null,null,.6));once(1.6,()=>{atkSnd('thud',CX,CY);cry(sp(Q.id),false,1.1);G.shake=Math.max(G.shake||0,.2)});
   [1.7,2.15,2.6].forEach((k,i)=>once(k,()=>{atkSnd('zap');atkSnd('rumble',null,null,.6);G.shake=Math.max(G.shake||0,.15)}));
   [3.1,3.3,3.5].forEach(k=>once(k,()=>atkSnd('ring')));once(3.8,()=>{atkSnd('buzz',null,null,.7);atkSnd('rise',null,null,.5)});once(4.15,()=>cry(sp(Q.id),false,1.25));
@@ -93,7 +96,7 @@ function drawPost(p,t){const P2=SKYP,x=Math.round(p.x/P2)*P2,y=Math.round(p.y/P2
  ctx.fillStyle='#fff6c0';ctx.fillRect(x-P2,y-11*P2,P2*2,P2*2);
  const k=Math.ceil(p.hp/p.max*4);for(let i=0;i<4;i++){ctx.fillStyle=i<k?'#7af0ff':'#2a3348';ctx.fillRect(x-11+i*6,y+16,4,3)}}
 function legFloorFx(r,t){const F=G.legF;if(!F||F.r!==r)return;const now=performance.now();
- if(F.ph==='intro'){const u=(now-F.t0)/1000;postSpots().forEach(([x,y],i)=>{const at=1.7+i*.45;if(u>=at)drawPost({x,y,hp:1,max:1},t)})}
+ if(F.ph==='intro'){const u=(now-F.t0)/1000-LEG_PRE;postSpots().forEach(([x,y],i)=>{const at=1.7+i*.45;if(u>=at)drawPost({x,y,hp:1,max:1},t)})}
  for(const p of F.posts)drawPost(p,t);
  if(F.dive&&F.dive.st==='aim'){const D=F.dive,q=D.t/.8;ctx.fillStyle=`rgba(10,14,30,${.2+.35*q})`;ctx.beginPath();ctx.ellipse(D.x,D.y,14+22*q,6+9*q,0,0,7);ctx.fill();ctx.strokeStyle=`rgba(255,80,64,${.4+.5*q})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(D.x,D.y,36,15,0,0,7);ctx.stroke()}}
 function drawString(x1,y1,x2,y2,t,a){const sag=Math.min(40,dist(x1,y1,x2,y2)*.12);ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='#d8e6ff';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<=12;k++){const q=k/12,x=x1+(x2-x1)*q,y=y1+(y2-y1)*q+Math.sin(q*Math.PI)*sag;ctx.lineTo(x,y)}ctx.stroke();
@@ -101,8 +104,8 @@ function drawString(x1,y1,x2,y2,t,a){const sag=Math.min(40,dist(x1,y1,x2,y2)*.12
 function drawShieldBubble(x,y,R0,t,a){const p=SKYP;ctx.save();ctx.globalAlpha=a;const g=ctx.createRadialGradient(x,y,R0*.4,x,y,R0);g.addColorStop(0,'rgba(122,240,255,0)');g.addColorStop(1,'rgba(122,240,255,.22)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.fill();
  for(let k=0;k<64;k++){const an=k/64*6.283,wob=Math.sin(an*5+t*4)*2,xx=Math.round((x+Math.cos(an)*(R0+wob))/p)*p,yy=Math.round((y+Math.sin(an)*(R0+wob))/p)*p;ctx.fillStyle=(k+Math.floor(t*12))%8<2?'#ffffff':'#7af0ff';ctx.fillRect(xx,yy,p,p)}ctx.restore()}
 function legOverFx(t){const F=G.legF,r=R();if(!F||F.r!==r)return;const now=performance.now(),Q=LEGQ.petaix;
- if(F.ph==='intro'){const u=(now-F.t0)/1000,ww=worldW(),wh=worldH(),dk=Math.min(1,u/1)*(u>LEG_INTRO-.4?Math.max(0,(LEG_INTRO-u)/.4):1);ctx.fillStyle=`rgba(6,8,20,${.6*dk})`;ctx.fillRect(-200,0,ww+400,wh+200);
-  const q=clamp((u-.4)/1.2,0,1),e=1-Math.pow(1-q,3),ang=(1-e)*12,hx=CX+Math.cos(ang)*(1-e)*120,hy=CY-40-(1-e)*260;if(u>.4)drawMon(ctx,sp(Q.id),hx,hy,1.45*SPR_K,{lx:Math.cos(ang),ly:Math.sin(ang)});
+ if(F.ph==='intro'){const u0=(now-F.t0)/1000,u=u0-LEG_PRE,ww=worldW(),wh=worldH(),dk=Math.min(1,u0/1.2)*(u>LEG_INTRO-.4?Math.max(0,(LEG_INTRO-u)/.4):1);ctx.fillStyle=`rgba(6,8,20,${.6*dk})`;ctx.fillRect(-200,0,ww+400,wh+200);
+  const q=clamp((u-.4)/1.2,0,1),e=1-Math.pow(1-q,3),ang=(1-e)*12,hx=CX+Math.cos(ang)*(1-e)*120,hy=CY-40-(1-e)*260;if(u<0)return;if(u>.4)drawMon(ctx,sp(Q.id),hx,hy,1.45*SPR_K,{lx:Math.cos(ang),ly:Math.sin(ang)});
   postSpots().forEach(([x,y],i)=>{const at=1.7+i*.45,v=u-at;if(v>=0&&v<.22){ctx.save();ctx.strokeStyle='#fff6c0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(CX,CY-40);for(let k=1;k<6;k++)ctx.lineTo(CX+(x-CX)*k/6+rnd(-10,10),CY-40+(y-30-CY+40)*k/6+rnd(-10,10));ctx.lineTo(x,y-30);ctx.stroke();ctx.restore();if(!F['b'+i]){F['b'+i]=1;burst(x,y,'#fff6a0',16,160);G.skyFlash=.6}}
    const s0=3.1+i*.2;if(u>s0)drawString(x,y-33,CX,CY-40,t,Math.min(1,(u-s0)/.2))});
   if(u>3.8)drawShieldBubble(CX,CY-40,40,t,Math.min(1,(u-3.8)/.3));if(u>3.8&&!F.msgd){F.msgd=1;msg(`${Q.n||'Pétaix'} · Légendaire`)}return}
@@ -118,3 +121,12 @@ function drawPlume(x,y,rot,t){const p=SKYP;ctx.save();ctx.translate(x,y);ctx.rot
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{legOverFx(t)}catch(e){logErr('legOF',e)}}}
 /* pluie et vent s'arrêtent quand il est capturé */
 {const o=drawAmbiance;drawAmbiance=function(r,t){const F=G.legF;if(F&&F.r===r&&F.calm&&skyOn()){const ww=worldW(),wh=worldH();ctx.fillStyle='rgba(255,240,200,.05)';ctx.fillRect(-200,0,ww+400,wh+200);return}o(r,t)}}
+
+/* ---- prélude : éclairs et musique ---- */
+function legBolt(x,y,k){(G.bolts=G.bolts||[]).push({x,y,l:k>=1?.55:.3,c:'#fff6a0'});if(k>=1)(G.bolts).push({x:x+rnd(-16,16),y,l:.4,c:'#7af0ff'});burst(x,y,'#fff6a0',Math.round(14*k),160*k);burst(x,y,'#7af0ff',Math.round(8*k),120*k);
+ G.skyFlash=Math.min(1,.6*k+.2);G.shake=Math.max(G.shake||0,.12*k);(G.scorch=G.scorch||[]).push({x,y,t0:performance.now(),k:G.cur});atkSnd('zap',x,y);if(k>=1){SND['asrumble']=0;atkSnd('rumble',null,null,.9*k)}}
+TRK.petaix={bpm:128,drum:'electro',lead:.125,echo:true,arp:'sparkle',bass:'drive',gain:.62,bars:[
+ ['Dm','D5 . . . F5 . A5 . . . G5 . F5 . E5 .'],['Bb','F5 . . . D5 . . . F5 . G5 . A5 . . .'],['Gm','G5 . . . A#5 . D6 . . . C6 . A#5 . A5 .'],['A','A5 . . . C#6 . . . E6 . . . - - - -'],
+ ['Dm','D6 . . . C6 . A5 . . . F5 . A5 . D6 .'],['Bb','D6 . . . A#5 . F5 . . . D5 . F5 . . .'],['C','E5 . G5 . C6 . E6 . D6 . C6 . A#5 . G5 .'],['A','A5 . . . E5 . . . C#5 . . . - - - -']].map(([c,l])=>({c,t:l.split(' '),cm:null}))};
+{const o=drums;drums=function(kind,i,t,v){if(kind!=='electro')return o(kind,i,t,v);if(i%4===0)kick(t,.62*v);if(i===14)kick(t,.3*v);if(i===4||i===12){noise(t,.1,.24*v);noise(t+.012,.06,.12*v)}if(i%4===2)noise(t,.06,.09*v,true);else if(i%2)noise(t,.02,.035*v,true)}}
+{const o=musicWant;musicWant=function(){const F=G.legF;if(F&&G.rooms&&F.r===R()&&G.team){if(F.ph==='intro')return F.mus?'petaix':null;if(F.ph==='fight')return'petaix'}return o()}}
