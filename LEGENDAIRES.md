@@ -43,8 +43,14 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 ## 4. Les légendaires, un par un
 
 ### Pétaix — Électrik / Vol (n° 145)
-- Épreuve : 💡 couche 3, vaincre le boss avec une créature Électrik (coup final).
-- Chemin : 💡 deuxième escalier à la fin de la couche 4 → remplace la couche 5.
+- Épreuve, étape 1 : ✅ le **dernier coup** porté au boss doit être une **attaque Électrik**. ❓ Couche 3 ou couche 5 (à confirmer).
+- Récompense : ✅ le joueur obtient un **orbe électrique**, fixé sur la créature qui a porté le coup final.
+- Épreuve, étape 2 : ✅ cette créature doit être **encore en vie** en arrivant à la porte du légendaire. Elle **présente l'orbe** devant cette porte, qui mène à la couche du légendaire.
+- Chemin : ❓ où se trouve la porte (fin de couche 4, ou salle spéciale en couche 5) ?
+- Détails de l'orbe : 💡 nom « Orbe d'orage ». Il ne peut pas changer de créature. Il se brise si sa créature tombe K.O. ou quitte l'équipe. ❓ Faut-il un petit bonus ou un petit défaut tant qu'on le porte ?
+- Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie. 💡 Si l'orbe se brise, le verrou saute et un autre légendaire redevient possible.
+- Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
+- Anti-hasard : 💡 une créature Électrik capturable garantie avant le boss de l'épreuve.
 - Couche légendaire : ❓
 - Combat et capture : ❓
 - Indices du marchand (vague → précis → complet) : ❓
