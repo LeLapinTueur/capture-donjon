@@ -32,13 +32,10 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Paiement | ✅ **L'indice est gratuit** (le prix, c'est la valeur prouvée). ✅ **L'aide se paie en pièces**. ❓ Prix (💡 10 à 15 pièces). | ✅ |
 | Nom, apparence | ❓ | ❓ |
 
-## 3. Créature garantie
+## 3. Aide contre le hasard
 
-❓ Comment éviter qu'une épreuve soit impossible faute du bon type ?
-- 💡 **C (conseillée)** : une créature Électrik toujours garantie avant la couche 3 (première épreuve), rien d'imposé ensuite.
-- A : stèle facultative dans la salle de départ pour choisir le type garanti.
-- B : rotation automatique entre les légendaires dont on connaît la condition.
-- 💡 En plus : un objet d'aide vendu par le marchand d'indices (ex. « Plume d'orage » : la créature qui la tient tire des tirs Électrik).
+✅ L'aide passe par le marchand d'indices : on l'**achète en pièces** pour le légendaire choisi. Elle garantit, plus tard dans la partie, ce qu'il faut pour réussir l'épreuve. Chaque légendaire a sa propre aide (voir sa fiche).
+Sans l'aide, l'épreuve reste possible avec un peu de chance.
 
 ---
 
