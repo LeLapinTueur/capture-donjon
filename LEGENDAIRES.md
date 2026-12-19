@@ -38,7 +38,7 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Paiement | ✅ **L'indice est gratuit** (le prix, c'est la valeur prouvée). ✅ **L'aide coûte 10 pièces**, **+2 pièces à chaque nouvel indice** reçu sur ce légendaire (10 → 12 → 14). ❓ interprétation à confirmer | ✅ |
 | Onglet Indices | ✅ Un **onglet « Indices »** (fiche du personnage) : une ligne par légendaire avec son **icône**, qui **récolte et garde** les indices obtenus. 💡 Icône en silhouette tant que le légendaire n'a jamais été vu. | ✅ |
 | Apparition visuelle | ✅ Il apparaît **comme par magie**, passant d'**invisible à visible** (scintillement, silhouette qui se dessine). | ✅ |
-| Nom, apparence | ❓ propositions en cours | ❓ |
+| Nom, apparence | ✅ **Dame Brume** : silhouette drapée de voiles gris perle, visage à moitié caché, lanterne de brume ; elle semble faite de brouillard qui se condense. | ✅ |
 
 ## 3. Aide contre le hasard
 
