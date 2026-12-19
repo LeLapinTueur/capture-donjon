@@ -26,10 +26,10 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 | Déblocage | Après avoir gagné une fois avec chacune des trois créatures de départ : Plante (Feuillon), Feu (Braisou), Eau (Goutto). | ✅ |
 | Apparition | Il apparaît **après le combat contre le premier boss** (couche 1), **si l'on n'a pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas). | ✅ |
 | Signal | Un message « Votre valeur a été prouvée » et une **petite musique courte**. | ✅ |
-| Où | ❓ Dans la salle du boss, à côté de l'escalier, ou dans la boutique de la couche 2 ? Lui parler est facultatif. | ❓ |
-| Anti-relance | ✅ Le marchand **ne peut pas réapparaître** tant qu'on n'a pas **terminé une nouvelle partie** depuis sa dernière visite. ❓ « Terminé » = victoire uniquement ? 💡 Visite consommée seulement si l'on a vraiment reçu un indice. | ✅ |
-| Indices | Le joueur choisit sur quel légendaire il l'interroge. Environ **3 visites** par légendaire : indice vague → précis → condition complète. | 💡 |
-| Paiement | ❓ Gratuit, en pièces, ou une petite monnaie gardée entre les parties (« éclats de légende ») ? | ❓ |
+| Où | ✅ Dans la salle du boss, **à côté de l'escalier**. Il sort de l'ombre après le message et repart quand on descend. Lui parler est facultatif. | ✅ |
+| Anti-relance | ✅ Le marchand **ne peut pas réapparaître** tant qu'on n'a pas **gagné une nouvelle partie** depuis sa dernière visite (une défaite ne compte pas). ✅ Une visite où l'on n'a rien reçu (mort avant de lui parler, pas parlé) n'est pas consommée. 💡 Sans argent pour l'aide : visite non consommée, il peut revenir si l'on remplit de nouveau la condition, mais il ne fait que répéter l'indice déjà donné. ❓ à confirmer | ✅ |
+| Indices | ✅ On lui parle avec la touche d'action : un **panneau en bois** montre les légendaires (ceux jamais vus en silhouette). On en choisit un et il donne le prochain indice. 💡 Environ 3 indices par légendaire : vague → précis → condition complète. | ✅ |
+| Paiement | ✅ **L'indice est gratuit** (le prix, c'est la valeur prouvée). ✅ **L'aide se paie en pièces**. ❓ Prix (💡 10 à 15 pièces). | ✅ |
 | Nom, apparence | ❓ | ❓ |
 
 ## 3. Créature garantie
@@ -53,9 +53,8 @@ Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 - Chemin : ✅ la couche légendaire vient après la couche 5 et **remplace la couche 6**.
 - Perte de l'orbe : ✅ si la créature qui le porte (celle qui a vaincu le boss) **meurt**, l'orbe **se brise** : impossible d'avoir Pétaix dans cette partie. Pour l'instant, rien d'autre ne se passe. 💡 Plus tard, « avoir brisé un orbe » pourrait devenir une condition d'un autre secret.
 - Pension : ✅ aucune influence sur l'orbe (la pension va changer).
-- Aide du marchand : ✅ si l'on a parlé au marchand d'indices de Pétaix en début de partie, une **attaque Électrik est forcément débloquée en couche 3** (tir, compétence ou autre). Ça reste discret, sans forcer.
 - Nom de l'orbe : 💡 « Orbe d'orage ».
-- Aide en couche 3 : ❓ forme exacte, à voir ensemble (créature Électrik garantie, objet donnant des tirs Électrik, compétence…).
+- Aide achetée au marchand : ✅ en couche 3, une **créature Électrik apparaît automatiquement** à capturer, et la **boutique propose une attaque Électrik**.
 - Verrouillage : 💡 obtenir l'orbe fixe Pétaix comme légendaire de la partie.
 - Signal : 💡 coup de tonnerre, éclair à l'écran, message « Un orage gronde au loin… ».
 - Couche légendaire : ❓
