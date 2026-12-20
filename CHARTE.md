@@ -119,3 +119,5 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 8 | Moments forts (escalier, descente, fin), particules par couche, compteur de clés, décor Team Croquette | ✅ fait |
 
 - Écran de succès : cadre doré pixel, étiquette de titre en bronze, médaille or (anneau pixel 4 px) avec rayons et confettis festifs ; illustrations en pixel art (cartes de pixels, palette or/bronze/pierre) ; récompense dans un médaillon cerclé de doré.
+
+- Carnet (bestiaire, encyclopédie, fiche d'une créature, panneaux HTML) : même charte que le jeu. Cadre pixel doré sur fond de pierre, police pixel, titres sur plaque de bronze avec jauge de progression, onglets et boutons en planches de bois (doré = sélection), champs en pierre creusée, cartes de pierre carrées dont le liseré prend la couleur de rareté (or ancien légendaire, rose nacré fabuleux), bordure arc-en-ciel avec halo changeant pour les chromatiques, médaillons dorés pour les icônes de l'encyclopédie.
