@@ -27,7 +27,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='test'){tstClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
- if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
+ if(G.mode==='rules'){guideClick(p);return}if(G.mode==='erase'){eraseClick(p);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
  if(G.mode==='title'){titleClick(p);return}
  if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
@@ -57,7 +57,7 @@ window.addEventListener('keydown',e=>{
  if(MENUS[G.mode]){const it=MENUS[G.mode](),mv=d=>{for(let k=0;k<it.length;k++){G.msel=((G.msel||0)+d+it.length)%it.length;if(!it[G.msel].dis)break}};
   if(e.code==='ArrowUp'||e.code==='KeyW')mv(-1);else if(e.code==='ArrowDown'||e.code==='KeyS')mv(1);else if((e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='KeyA'||e.code==='KeyD')&&it[G.msel||0]&&it[G.msel||0].adj)it[G.msel||0].adj(e.code==='ArrowLeft'||e.code==='KeyA'?-1:1);else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){const o=it[G.msel||0];if(o&&!o.dis)o.a()}else if(e.code==='Escape'&&BACK[G.mode])BACK[G.mode]();return}
  if(G.mode==='slots'){if(e.code==='ArrowLeft'||e.code==='KeyA')G.msel=(G.msel+2)%3;else if(e.code==='ArrowRight'||e.code==='KeyD')G.msel=(G.msel+1)%3;else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')pickSlot(G.msel+1);else if(e.code==='Escape')G={mode:'home',msel:0};return}
- if(G.mode==='rules'){backRules();return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
+ if(G.mode==='rules'){e.preventDefault();guideKey(e);return}if(G.mode==='erase'){e.preventDefault();eraseKey(e);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
 if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(G.mode==='talk'){if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Escape'||ARROW[e.code])advanceTalk();return}
  const m=e.code.match(/^(Digit|Numpad)(\d)$/),n=m?+m[2]:0;

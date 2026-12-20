@@ -219,3 +219,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **Onglet « Indices »** dans la fiche (F), dès qu'elle est débloquée : une ligne par légendaire, avec les comptines récoltées.
 - Les onglets de la fiche se resserrent quand il y en a 5.
 - **Mode test** : le panneau a une 4ᵉ colonne « Légendaires » : Orbe d'orage (sur la créature active), Tornade (salle du boss de la couche 5, séquence complète), Couche de l'orage, Combat contre Pétaix, Dame Brume ici, Brume débloquée (oui/non, seulement pour la partie de test) et Simuler une victoire (pour avoir une nouvelle comptine et pouvoir racheter l'aide). Les effets se lancent en fermant le panneau.
+
+## Tout dans le jeu (jeu/guide.js)
+- La page ne montre plus que le jeu : le titre, les boutons « Nouvelle partie » et « Sauvegardes », la liste des touches, les encadrés de règles et les deux tableaux (créatures corrompues, types) ne sont plus affichés autour du canevas.
+- **Guide** (menu de départ et pause, ouvert sur les commandes) : 4 onglets en planches de bois. **Commandes** (chaque touche dessinée comme une touche de clavier) · **Le jeu** (histoire et règles, à jour avec la capture actuelle) · **Types** (table des 18 types ; la ligne et la colonne survolées s'éclairent et le résultat s'écrit dessous) · **Corrompus** (déplacement, annonce et attaque de chaque type). ← → ou clic : onglet · ↑ ↓ ou molette : défiler · Échap : retour.
+- **Effacer la sauvegarde** : nouvelle entrée du menu d'une sauvegarde, avec un écran de confirmation dans le jeu (cadre rouge, « Annuler » choisi par défaut). Seul cet emplacement est effacé.
