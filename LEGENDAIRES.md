@@ -113,11 +113,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Notes :
 
 ### Oumoark — Feu / Vol (n° 146)
-- Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ❓ Équipe 100 % Feu pendant toute la couche, ou au moment du boss seulement ?
-- Récompense : ✅ un **Orbe de feu**, fixé sur une créature (❓ celle qui achève le boss, comme pour Pétaix ?).
-- Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**.
-- Effet de l'orbe : ✅ tant qu'on le tient, **plus de chances de rencontrer des créatures Feu** à capturer. ❓ Un défaut, comme la faiblesse Sol de l'orbe d'orage (💡 faiblesse Eau ×1,5) ?
-- Épreuve, étape 2 : ❓ où s'ouvre le passage (💡 boss de la couche 4 → le volcan remplace la couche 5).
+- Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
+- Récompense : ✅ un **Orbe de feu**, fixé sur **la créature qui porte le coup final** (comme pour Pétaix).
+- Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
+- Effet de l'orbe : ✅ tant qu'on le tient, **une rencontre sur deux** (salles de capture, prisons, apparitions surprises) est une **créature Feu**, sans toucher aux raretés. ✅ **Aucun défaut.**
+- Épreuve, étape 2 : ✅ boss de la **couche 4** vaincu avec l'orbe intact → le passage s'ouvre ; la couche d'Oumoark **remplace la couche 5**.
+- ⚠️ À trancher : on ne peut pas se séparer de son starter. Sans moyen de relâcher une créature, seule une partie avec un starter Feu (Braisou) peut tenter Oumoark.
 - Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat. ⚠️ Son épreuve (couche 2) arrive avant celle de Pétaix (couche 3) : la réussir ferme Pétaix pour la partie.
 - Couche légendaire : ❓
 - Combat et capture : ❓
