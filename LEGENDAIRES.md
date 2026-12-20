@@ -113,9 +113,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Notes :
 
 ### Oumoark — Feu / Vol (n° 146)
-- Épreuve : ✅ principe : **vaincre une couche précise avec uniquement des créatures Feu dans l'équipe**. ❓ Quelle couche, du début à la fin ou seulement le boss, nombre minimum de créatures, pension.
-- Chemin : ❓ (💡 le passage s'ouvre tout de suite dans la salle du boss de cette couche, sans objet à porter).
-- Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat.
+- Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ❓ Équipe 100 % Feu pendant toute la couche, ou au moment du boss seulement ?
+- Récompense : ✅ un **Orbe de feu**, fixé sur une créature (❓ celle qui achève le boss, comme pour Pétaix ?).
+- Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**.
+- Effet de l'orbe : ✅ tant qu'on le tient, **plus de chances de rencontrer des créatures Feu** à capturer. ❓ Un défaut, comme la faiblesse Sol de l'orbe d'orage (💡 faiblesse Eau ×1,5) ?
+- Épreuve, étape 2 : ❓ où s'ouvre le passage (💡 boss de la couche 4 → le volcan remplace la couche 5).
+- Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat. ⚠️ Son épreuve (couche 2) arrive avant celle de Pétaix (couche 3) : la réussir ferme Pétaix pour la partie.
 - Couche légendaire : ❓
 - Combat et capture : ❓
 - Indices : ❓
