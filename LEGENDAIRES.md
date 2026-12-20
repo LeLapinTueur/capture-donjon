@@ -113,8 +113,9 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Notes :
 
 ### Oumoark — Feu / Vol (n° 146)
-- Épreuve : 💡 couche 6, vider toutes les salles avec une créature Feu dans l'équipe.
-- Chemin : 💡 fin de la couche 7 → remplace la couche 8.
+- Épreuve : ✅ principe : **vaincre une couche précise avec uniquement des créatures Feu dans l'équipe**. ❓ Quelle couche, du début à la fin ou seulement le boss, nombre minimum de créatures, pension.
+- Chemin : ❓ (💡 le passage s'ouvre tout de suite dans la salle du boss de cette couche, sans objet à porter).
+- Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat.
 - Couche légendaire : ❓
 - Combat et capture : ❓
 - Indices : ❓
