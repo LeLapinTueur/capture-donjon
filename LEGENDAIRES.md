@@ -118,8 +118,8 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
 - Effet de l'orbe : ✅ tant qu'on le tient, **une rencontre sur deux** (salles de capture, prisons, apparitions surprises) est une **créature Feu**, sans toucher aux raretés. ✅ **Aucun défaut.**
 - Épreuve, étape 2 : ✅ boss de la **couche 4** vaincu avec l'orbe intact → le passage s'ouvre ; la couche d'Oumoark **remplace la couche 5**.
-- ✅ **Relâcher** : on ajoute au jeu la possibilité de relâcher une créature quand on veut (fiche F, avec confirmation, sauf la dernière), starter compris. Oumoark devient possible avec tous les starters, au prix d'un sacrifice.
-- ❓ Échange de créatures (comme dans Pokémon) : en discussion.
+- ✅ **Échange et relâche** (nouveau, pour tout le jeu) : un **marchand de la boutique** propose un **échange, une seule fois**, contre des créatures d'**espèces déjà capturées** (sinon ce n'est pas drôle). Le même personnage permet de **relâcher** une créature (starter compris, sauf la dernière), avec une **récompense qui dépend du niveau, du stade d'évolution et de la rareté**. Oumoark devient possible avec tous les starters : la boutique de la couche 1 permet de se séparer des créatures qui ne sont pas Feu.
+- ❓ Détails de l'échange et de la relâche : voir la section 7.
 - Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat. ⚠️ Son épreuve (couche 2) arrive avant celle de Pétaix (couche 3) : la réussir ferme Pétaix pour la partie.
 - Couche légendaire : ❓
 - Combat et capture : ❓
@@ -137,3 +137,14 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 6. Questions encore ouvertes
+
+---
+
+## 7. Échange et relâche (boutique)
+- ✅ Dans la boutique, un marchand propose : **un échange** (une seule fois) et **la relâche**.
+- ✅ Créatures proposées à l'échange : seulement des **espèces déjà capturées** au bestiaire.
+- ✅ Relâche : récompense selon **niveau**, **stade d'évolution** et **rareté**.
+- ❓ « Une seule fois » : par boutique (donc par couche) ou par partie ?
+- ❓ Nombre de créatures proposées, règle d'équivalence (rareté, niveau).
+- ❓ Récompenses exactes de la relâche ; peut-on relâcher un légendaire ou un chromatique ?
+- ❓ Nouveau 4ᵉ marchand ou l'un des trois actuels ; nom et apparence.
