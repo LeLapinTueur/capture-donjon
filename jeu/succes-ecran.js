@@ -97,3 +97,57 @@ drawAchScreen=function(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle=
   ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(x+w-250,y+h/2,20,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x+w-250,y+h/2,19,0,7);ctx.clip();if(!ok){try{ctx.filter='grayscale(1) brightness(.6)'}catch(_){}}try{achvRewardIcon(a.u,x+w-250,y+h/2)}catch(_){}ctx.restore();
   ctx.font=F(10,700);ctx.fillStyle='#9be7ff';ctx.fillText(ok?'DÉBLOQUÉ':'À DÉBLOQUER',x+w-220,y+22);ctx.font=FF(15);ctx.fillStyle=ok?'#fff4e0':'#a898c0';let s=unlockName(a.u);while(ctx.measureText(s).width>200&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,x+w-220,y+42)}
  ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText('Flèches ou souris : parcourir     Échap ou clic : retour',SCX,H-12)};
+/* ================= succès agrandi (clic sur une carte, ou Entrée) =================
+   La carte s'agrandit : grande médaille, ce qu'est le défi, comment l'obtenir, et ce qu'il débloque (avec la
+   description de la récompense). ← → : succès voisin · Échap, Entrée ou clic à côté : fermer. */
+const ACH_TIP={couche2:'Vaincs le boss de la première couche, puis prends l\'escalier qui apparaît au centre de sa salle.',
+ couche5:'Survis jusqu\'au bout de la couche 4 : vaincs son boss et descends.',
+ couche8:'Tiens jusqu\'à la couche 8 : garde une équipe variée et des soins pour les combats de boss.',
+ final:'Réunis les 8 clés des boss et ouvre la grande porte de la couche 9 pour affronter le Grand Croquetteur.',
+ finalhard:'Le même défi que « Libératrice », mais en choisissant la difficulté Aguerrie au début de la partie.',
+ dex10:'Chaque espèce capturée s\'ajoute au bestiaire, d\'une partie à l\'autre : capture, fais éclore des œufs, explore les salles de capture.',
+ dex40:'Chaque espèce capturée s\'ajoute au bestiaire, d\'une partie à l\'autre : varie tes captures d\'une couche à l\'autre.',
+ legend:'Les légendaires n\'apparaissent jamais par hasard : il faut remplir leur condition pendant une partie. Les comptines de Dame Brume te mettront sur la voie.',
+ shiny:'Une créature sur 64 est chromatique (1 sur 32 avec la breloque Prisme). L\'alerte l\'annonce : ne la laisse pas filer !',
+ champ10:'Les champions sont des ennemis d\'élite, plus forts que les autres. Le compte se cumule d\'une partie à l\'autre.',
+ nohit:'Pendant un combat de boss, ne prends aucun coup, ni du dresseur ni de ses créatures. Le premier boss est le plus abordable.',
+ secret3:'Les murs fissurés cachent des salles secrètes : ouvre-les avec une Baie Boum ou le Tir éboulis. Le compte se cumule.',
+ prison:'Les prisons de la Team Croquette sont gardées : vaincs les gardes et leurs créatures enchaînées, et la cage s\'ouvrira.',
+ arene:'Entre dans une arène et remporte ses 3 vagues d\'ennemis.',
+ oeuf:'Prends l\'œuf posé sur l\'autel et garde-le avec toi : il éclot après quelques salles vidées.',
+ orbe:'Un orage se prépare quand un certain gardien tombe sous la foudre… Les comptines de Dame Brume en disent plus.',
+ petaix:'Pétaix, l\'oiseau de l\'orage, vit au-dessus des nuages. Remplis sa condition, traverse sa couche, puis assomme-le avant de lancer tes Cupules.',
+ petaixnohit:'Pendant le combat contre Pétaix, de son apparition jusqu\'à ce qu\'il soit assommé, ne prends aucun coup.',
+ petaixch:'Une fois Pétaix capturé, il peut revenir chromatique : vide les salles de sa couche sans être touché pour augmenter tes chances.'};
+function achRewardInfo(u){try{if(u.k==='starter'){const d=sp(u.id);return{t:`Nouveau starter : ${d.name}`,d:`Type ${TD[d.type].n}${d.type2?' / '+TD[d.type2].n:''}. Tu pourras le choisir comme créature de départ au début d'une partie.`}}
+ if(u.k==='bre')return{t:`Breloque : ${BRE[u.id][0]}`,d:`${BRE[u.id][1]}. Elle pourra apparaître dans les récompenses et les boutiques de tes prochaines parties.`};
+ if(u.k==='ct'){const A=abGet(u.id);return{t:`CT : ${A.n}`,d:`${A.desc}. Capacité de type ${TD[A.ty].n}, recharge ${A.cd} s. Elle pourra être proposée à tes créatures de ce type, en montée de niveau et en boutique.`}}
+ if(u.k==='tir'){const T=pasGet(u.id);return{t:`Tir : ${T?T.n:'?'}`,d:`${T?T.desc:''}. Ce tir spécial pourra être proposé à tes créatures de type ${TD[u.id.split(':')[1]]?TD[u.id.split(':')[1]].n:''}.`}}}catch(_){}return{t:unlockName(u),d:''}}
+const AZ={w:700,h:464};
+function achZoomOpen(i){G.achZoom=i;G.achSel=i;G.achZt=performance.now();try{uiSnd('open')}catch(_){}}
+function achZoomClose(){G.achZoom=null;try{uiSnd('back')}catch(_){}}
+function achClick(p){if(G.achZoom!=null){const x=SCX-AZ.w/2,y=(H-AZ.h)/2;if(!inR(p,{x,y,w:AZ.w,h:AZ.h}))achZoomClose();return}for(let i=0;i<ACH.length;i++)if(inR(p,ACR2(i))){achZoomOpen(i);return}G={mode:'slotmenu',msel:4}}
+function achKey(e){const n=ACH.length;if(G.achZoom!=null){if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='KeyQ'){achZoomOpen((G.achZoom-1+n)%n);return}if(e.code==='ArrowRight'||e.code==='KeyD'){achZoomOpen((G.achZoom+1)%n);return}if(['Escape','Enter','Space','NumpadEnter','Backspace'].includes(e.code))achZoomClose();return}
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4,KeyA:-1,KeyQ:-1,KeyD:1,KeyW:-4,KeyZ:-4,KeyS:4}[e.code];if(d){G.achSel=clamp((G.achSel||0)+d,0,n-1);try{uiSnd('move')}catch(_){}return}
+ if(['Enter','Space','NumpadEnter'].includes(e.code)){achZoomOpen(G.achSel||0);return}if(e.code==='Escape')G={mode:'slotmenu',msel:4}}
+{const o=drawAchScreen;drawAchScreen=function(){const z=G.achZoom;if(z!=null)mouse.moved=false;o();if(z!=null)drawAchZoom()}}
+function drawAchZoom(){const i=G.achZoom,a=ACH[i];if(!a)return;const ok=!!Store.ach[a.id],now=performance.now(),t=now/1000,u=Math.min(1,(now-G.achZt)/240),e=1-Math.pow(1-u,3),c=ACR2(i),
+ tx=SCX-AZ.w/2,ty=(H-AZ.h)/2,x=c.x+(tx-c.x)*e,y=c.y+(ty-c.y)*e,w=c.w+(AZ.w-c.w)*e,h=c.h+(AZ.h-c.h)*e;
+ ctx.save();ctx.fillStyle=`rgba(6,4,10,${.7*e})`;ctx.fillRect(0,0,W,H);pxFramed(x,y,w,h,{fill:ok?'#221a2a':'#17121e',ring:ok?['#ffe9a0','#f2c14e','#8a6a20']:['#6a5d80','#4a3d60','#241c30']});
+ if(u<1){ctx.restore();return}
+ /* médaille */
+ const mx=tx+150,my=ty+128;if(ok){ctx.save();ctx.translate(mx,my);ctx.rotate(t*.4);for(let k=0;k<12;k++){ctx.rotate(Math.PI/6);ctx.fillStyle=k%2?'rgba(242,193,78,.14)':'rgba(255,246,220,.06)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-12,-110);ctx.lineTo(12,-110);ctx.closePath();ctx.fill()}ctx.restore()}
+ achMedal(a,mx,my,72,ok,t);
+ {const lab=ok?'OBTENU':'À DÉBLOQUER';ctx.font=F(13,700);const lw=ctx.measureText(lab).width+28;ctx.fillStyle=ok?'#5a3e18':'#2a2236';ctx.fillRect(mx-lw/2,my+84,lw,24);ctx.fillStyle=ok?'#f2c14e':'#4a3d60';ctx.fillRect(mx-lw/2,my+84,lw,3);ctx.fillRect(mx-lw/2,my+105,lw,3);ctx.fillStyle=ok?'#fff4e0':'#a898c0';ctx.textAlign='center';ctx.fillText(lab,mx,my+101)}
+ ctx.font=F(11);ctx.fillStyle='#7d7290';ctx.textAlign='center';ctx.fillText(`Succès ${i+1} sur ${ACH.length}`,mx,my+128);
+ /* textes */
+ const rx=tx+290,rw=AZ.w-320;ctx.textAlign='left';if(ok)goldTxt(a.n,rx,ty+50,26,'left');else{ctx.font=F(24,700);ctx.fillStyle='#e6dcf2';ctx.fillText(a.n,rx,ty+50)}
+ ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('LE DÉFI',rx,ty+80);ctx.font=FF(16);ctx.fillStyle='#fff4e0';achWrap(a.d,rw).forEach((l,k)=>ctx.fillText(l,rx,ty+100+k*20));
+ let yy=ty+100+achWrap(a.d,rw).length*20+14;ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('COMMENT L\'OBTENIR',rx,yy);yy+=20;ctx.font=F(13);ctx.fillStyle='#d8cde8';for(const l of achWrap(ACH_TIP[a.id]||a.d,rw)){ctx.fillText(l,rx,yy);yy+=18}
+ /* récompense */
+ const by=ty+AZ.h-158;ctx.fillStyle='#5a3e18';for(let xx=tx+30;xx<tx+AZ.w-30;xx+=8)ctx.fillRect(xx,by-14,4,3);
+ const R=achRewardInfo(a.u),ix=tx+70,iy=by+46;ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(ix,iy,36,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(ix,iy,34,0,7);ctx.clip();
+  ctx.translate(ix,iy);ctx.scale(1.55,1.55);if(!ok){try{ctx.filter='grayscale(1) brightness(.7)'}catch(_){}}try{achvRewardIcon(a.u,0,0)}catch(_){}ctx.restore();
+ ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.textAlign='left';ctx.fillText(ok?'CE QU\'IL A DÉBLOQUÉ':'CE QU\'IL DÉBLOQUE',tx+124,by+12);goldTxt(R.t,tx+124,by+36,19,'left',ok?null:'#c8bcd8');
+ ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';achWrap(R.d,AZ.w-160).slice(0,4).forEach((l,k)=>ctx.fillText(l,tx+124,by+58+k*17));
+ ctx.font=F(12);ctx.fillStyle='#6d6380';ctx.textAlign='center';ctx.fillText('← → : succès voisin     Échap / clic à côté : fermer',SCX,ty+AZ.h-16);ctx.restore()}

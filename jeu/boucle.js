@@ -22,7 +22,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='pension'){if(G.pension&&p.x>SCX-230&&p.x<SCX+230&&p.y>160&&p.y<230){pensionKey('R');return}for(let k=0;k<3;k++)if(inR(p,PC(k))){pensionKey(k);return}return}
  if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{const c=LI(i,G.mode);if(inR(p,c)&&!o.dis){if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a()}});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
- if(G.mode==='ach'){G={mode:'slotmenu',msel:4};return}
+ if(G.mode==='ach'){achClick(p);return}
  if(G.mode==='encounter'){encClick(p);return}
  if(G.mode==='test'){tstClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
@@ -67,7 +67,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
  if(e.code==='KeyF'&&G.mode==='play'){openMenu();return}
  if(G.mode==='release'){if(n>=1&&n<=5)release(n-1);return}
- if(G.mode==='ach'){const n=ACH.length,d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4,KeyA:-1,KeyQ:-1,KeyD:1,KeyW:-4,KeyZ:-4,KeyS:4}[e.code];if(d){e.preventDefault();G.achSel=clamp((G.achSel||0)+d,0,n-1);try{uiSnd('move')}catch(_){}return}if(['Escape','Enter','Space','NumpadEnter'].includes(e.code))G={mode:'slotmenu',msel:4};return}
+ if(G.mode==='ach'){e.preventDefault();achKey(e);return}
  if(G.mode==='encounter'){if(['Space','Enter','NumpadEnter','Escape'].includes(e.code))closeEncounter();e.preventDefault();return}
  if(G.mode==='descend'){if(e.code==='Space'||e.code==='Enter'||e.code==='Escape')skipDescend();return}
  if(G.mode==='menu'){e.preventDefault();const clr=()=>{G.pendCard=null;G.pendCT=null;G.pendCTm=null;G.invSel=null;G.drag=null};
