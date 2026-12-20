@@ -31,7 +31,7 @@ function encyCats(){const ab=[],pa=[];for(const t in AB)AB[t].forEach((a,i)=>ab.
  {k:'bre',n:'Breloques',list:Object.keys(BRE).map(k=>({key:'b:'+k,n:BRE[k][0],d:BRE[k][1],ic:()=>drawCharm(k,32,32,1.9),c:BRE[k][3]}))},
  {k:'cap',n:'Capacités',list:ab.map(id=>{const A=abGet(id);return{key:'c:'+id,n:A.n,d:A.desc,tag:`${TD[A.ty].n} · ${KIND[A.k]} · ${isHealAb(A)?'recharge en salles':'recharge '+A.cd+' s'}`,c:TD[A.ty].c,ic:()=>drawCT(id,32,32,1.9)}})},
  {k:'pas',n:'Passifs et tirs',list:pa.map(id=>{const A=pasGet(id);return{key:'c:'+id,n:A.n,d:A.desc,tag:`${TD[A.ty].n} · ${A.tir?'tir modifié':'passif'}`,c:TD[A.ty].c,ic:()=>drawCT(id,32,32,1.9)}})},
- {k:'vit',n:'Vitamines',list:VIT.map((v,i)=>({key:'v:'+i,n:v.n,d:v.d,ic:()=>drawVit(32,32,2.2,i),c:v.good?'#7dff8a':'#d08aff'}))}]}
+ {k:'vit',n:'Vitamines',list:VIT.map((v,i)=>({key:'v:'+i,n:v.n,d:v.d,tag:'Couleur différente à chaque partie',ic:()=>drawVitNeutral(32,32,i),c:v.good===1?'#7dff8a':v.good===2?'#ffe066':'#d08aff'}))}]}
 /* icônes dessinées avec les fonctions du jeu, le temps d'un instant, sur un coin du canevas */
 const encyIcons=new Map();
 function encyIcon(e){let c=encyIcons.get(e.key);if(c)return c;c=document.createElement('canvas');c.width=c.height=64;
@@ -48,3 +48,12 @@ function encyRender(){const box=document.getElementById('encyList');if(!box)retu
   const tx=document.createElement('div'),nm=document.createElement('b');nm.textContent=ok?e.n:'???';if(ok&&e.c)nm.style.color=e.c;tx.append(nm);
   if(ok&&e.tag){const tg=document.createElement('span');tg.className='etag';tg.textContent=e.tag;tx.append(tg)}
   const d=document.createElement('p');d.textContent=ok?e.d:(encyLock(e.key)||'Pas encore découvert : obtiens-le une fois pour le voir ici.');tx.append(d);it.append(tx);box.append(it)}}
+
+/* vitamine de l'encyclopédie : gélule neutre (l'apparence réelle est mélangée à chaque partie, on ne la montre donc
+   jamais ici), avec une flèche verte pour un bonus, violette pour un malus, un « ? » pour la vitamine mystère */
+function drawVitNeutral(x,y,i){const v=VIT[i];ctx.save();ctx.translate(x-4,y-3);ctx.rotate(-.6);ctx.scale(1.9,1.9);ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(1,6,8,2.5,0,0,7);ctx.fill();
+ const cap=()=>{ctx.beginPath();ctx.moveTo(-4.5,-4.5);ctx.lineTo(4.5,-4.5);ctx.arc(4.5,0,4.5,-Math.PI/2,Math.PI/2);ctx.lineTo(-4.5,4.5);ctx.arc(-4.5,0,4.5,Math.PI/2,Math.PI*1.5);ctx.closePath()};
+ ctx.save();cap();ctx.clip();ctx.fillStyle='#e8e4f0';ctx.fillRect(-10,-6,10,12);ctx.fillStyle='#9a94aa';ctx.fillRect(0,-6,10,12);ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillRect(-8,-4,9,1.6);ctx.restore();
+ cap();ctx.strokeStyle='#3a3048';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+ ctx.save();ctx.translate(x+11,y+11);ctx.scale(1.25,1.25);if(v.good===2){ctx.fillStyle='#ffe066';ctx.strokeStyle='#1a1420';ctx.lineWidth=3;ctx.font='700 17px "Pixelify Sans",sans-serif';ctx.textAlign='center';ctx.strokeText('?',0,6);ctx.fillText('?',0,6)}
+ else{ctx.fillStyle=v.good?'#7dff8a':'#d08aff';ctx.beginPath();if(v.good){ctx.moveTo(0,-7);ctx.lineTo(7,2);ctx.lineTo(-7,2)}else{ctx.moveTo(0,7);ctx.lineTo(7,-2);ctx.lineTo(-7,-2)}ctx.closePath();ctx.fill();ctx.strokeStyle='#1a1420';ctx.lineWidth=1.5;ctx.stroke()}ctx.restore()}

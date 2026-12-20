@@ -32,6 +32,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Vitamines
 - 11 vitamines (5 bonnes, 5 mauvaises, 1 mystère à effet aléatoire), effet de **±1 sur une seule stat** (Force, Cadence, Vitesse, Vitesse des tirs ou PV max).
 - Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
+- Dans l'encyclopédie, elles sont dessinées en gélule neutre (blanche et grise) avec une flèche verte (bonus), violette (malus) ou un « ? » (mystère), et la mention « Couleur différente à chaque partie » : l'encyclopédie ne montre jamais leur vraie couleur, pour ne rien dévoiler de la partie en cours.
 - On les **stocke dans le sac** ; dans F → Sac, on en choisit une puis la créature qui l'avale, sans savoir ce qu'elle fera.
 - Sources : butin rare, coffres, fin de salle, boutique (6 pièces, une fois sur deux).
 
