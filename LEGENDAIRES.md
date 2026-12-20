@@ -118,7 +118,8 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
 - Effet de l'orbe : ✅ tant qu'on le tient, **une rencontre sur deux** (salles de capture, prisons, apparitions surprises) est une **créature Feu**, sans toucher aux raretés. ✅ **Aucun défaut.**
 - Épreuve, étape 2 : ✅ boss de la **couche 4** vaincu avec l'orbe intact → le passage s'ouvre ; la couche d'Oumoark **remplace la couche 5**.
-- ⚠️ À trancher : on ne peut pas se séparer de son starter. Sans moyen de relâcher une créature, seule une partie avec un starter Feu (Braisou) peut tenter Oumoark.
+- ✅ **Relâcher** : on ajoute au jeu la possibilité de relâcher une créature quand on veut (fiche F, avec confirmation, sauf la dernière), starter compris. Oumoark devient possible avec tous les starters, au prix d'un sacrifice.
+- ❓ Échange de créatures (comme dans Pokémon) : en discussion.
 - Notes : 💡 thème : descendre au cœur du volcan (contraste avec le ciel de Pétaix) ; mécanique de renaissance pendant le combat. ⚠️ Son épreuve (couche 2) arrive avant celle de Pétaix (couche 3) : la réussir ferme Pétaix pour la partie.
 - Couche légendaire : ❓
 - Combat et capture : ❓
