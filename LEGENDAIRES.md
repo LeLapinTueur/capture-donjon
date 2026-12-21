@@ -104,7 +104,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes : 💡 histoire possible : créé ou corrompu par la Team Croquette.
 
-### Quazuix — Glace / Vol (n° 144) — ✅ conception terminée · étapes 1 (cascade, grotte, orbe), 2 (gardien Salzuor, mur de glace), 3 (glissade, Cœur du Glacier) et 4 (combat) codées
+### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
 - **La grotte** ✅ : derrière, de l'**eau glaciale** infranchissable pour tous (même Eau ou Vol) tant qu'elle n'est pas gelée. On la gèle case par case avec des attaques Glace ; la glace **tient pour toujours**. Au bout : l'**Orbe de glace incomplète**.
 - **L'orbe incomplète** ✅ : portée par **n'importe quelle créature** et **transférable** d'une créature à l'autre (fiche). Le porteur subit le **Feu ×1,5** et inflige la **Glace ×1,3**. Elle **se brise si son porteur est K.O.**
@@ -126,7 +126,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - Phase 3 (< 30 %) : **blizzard** (vue réduite), pluie de **stalactites**, piqués annoncés par une ombre.
   - Capture : règles communes ; une gerbe de givre à chaque secousse ; capturé : l'aurore illumine la salle. Ensuite (capturé ou enfui) la glace fond, la salle devient praticable, l'escalier apparaît au milieu. **Plume de givre** → clé de la couche 8 ; + 3 Super Bonbons s'il s'enfuit.
 - **Attaque signature** ✅ : **Miroir de givre** : crée un reflet de ta créature qui attire les tirs ennemis 4 s et renvoie ceux qui le touchent. CT via « Maître du givre ».
-- **Succès** ✅ : Porteur de givre (obtenir l'orbe incomplète) · Maître du givre (capturer Quazuix) · Reflet fidèle (traverser la phase des miroirs sans toucher un faux reflet) · Givre irisé (le capturer chromatique). Récompenses à choisir au codage.
+- **Succès** ✅ : Porteur de givre (obtenir l'orbe incomplète) · Maître du givre (capturer Quazuix) · Reflet fidèle (traverser la phase des miroirs sans toucher un faux reflet) · Givre irisé (le capturer chromatique). Récompenses (choisies au codage) : breloque Cœur de givre · CT Miroir de givre · Tir miroir · breloque Plume boréale.
 - **Salle de la cascade** ✅ : une salle de combat de la couche 4 (tirée à la création de la couche) porte une **cascade** sur un mur sans porte (eau bleue animée, écume). Indice discret : un éclat de givre scintille parfois dans l'eau. Une attaque Glace la **fige en arche de glace** et révèle le passage ; la salle derrière apparaît sur la carte. **La grotte** : bassin d'eau glaciale qui fume, l'orbe incomplète sur un îlot au fond ; chaque attaque Glace gèle les cases d'eau touchées.
 - **Gardien Salzuor (couche 7)** ✅ : en entrant, l'orbe vibre, le sol givre, Salzuor surgit (énorme, sombre, éclat bleu incrusté au front). Attaques : **vague** qui traverse la salle avec un trou pour passer · **pics de glace** en ligne, annoncés · **bulles gelantes** qui laissent des flaques glissantes. Sous 50 % : il **plonge sous la glace** et ressurgit sous toi (ombre qui grossit). Défaite : la corruption s'échappe en fumée, il redevient normal, l'éclat file compléter l'orbe, il s'incline et s'en va (pas de capture) ; la salle refroidit, les murs gèlent, le pan de mur s'ouvre.
 - **Comptines** ✅ (style mixte) :
@@ -135,7 +135,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. « Confie l'éclat à qui tu veux, mais garde-le en vie ; / le gardien du septième en détient l'autre partie. »
   4. « Glisse sur le glacier sans qu'un éclat ne te touche ; / ses ailes porteront l'aurore, irisée et farouche. »
 - **Aide « Bénédiction du givre »** ✅ : en couche 4, la boutique vend à coup sûr une CT Glace, à prix doux.
-- ✅ **Conception terminée** — reste à coder.
+- ✅ **Terminé.**
 
 ### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.

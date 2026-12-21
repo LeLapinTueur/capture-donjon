@@ -312,3 +312,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Assommé** : règles communes ; une gerbe de givre à chaque secousse ; raté : il crie et lance 8 éclats. **Capturé** : l'aurore illumine la salle. **3 essais ratés** : il s'envole dans l'aurore.
 - **Fin** (capturé ou enfui) : la glace fond en 3 s, la salle devient praticable (ni glace ni piliers) ; une **plume de givre** devient la **Clé de givre** (couche 8) ; + 3 Super Bonbons s'il s'est échappé ; l'escalier s'ouvre au milieu.
 - **Chromatique, reprise** : comme Pétaix et Oumoark (reprise dans la salle de soin ; capture quittée = ratée).
+
+## Quazuix, étape 5 (jeu/quazuix-fin.js) : comptines, aide, Miroir de givre, succès, mode test
+- **Dame Brume** : 4 comptines (la 4e, sur le chromatique, seulement une fois Quazuix capturé). Son aide, la **Bénédiction du givre** (10 pièces + 2 par comptine connue) : la boutique de la couche 4 vend à coup sûr une **CT Glace** (une capacité, utilisable par n'importe quelle créature pour figer la cascade) à **8 pièces**. Sa fenêtre resserre ses lignes quand les trois aides sont affichées.
+- **Miroir de givre** (attaque unique de Quazuix, recharge 13 s) : un reflet apparaît devant la créature pendant 4 s ; il attire les tirs ennemis à moins de 280 px et renvoie ceux qui le touchent vers l'ennemi le plus proche (dégâts Glace ×1,2, ralentit). Il n'attire ni les ondes, ni les frappes au sol. CT verrouillée jusqu'à « Maître du givre ».
+- **Succès** (rien ne compte en mode test) :
+  - Porteur de givre — obtenir l'orbe incomplète → breloque **Cœur de givre** (capacités rechargées 15 % plus vite, +8 % de dégâts).
+  - Maître du givre — capturer Quazuix → CT **Miroir de givre**.
+  - Reflet fidèle — traverser la phase des miroirs sans toucher un faux reflet (il faut y être resté au moins 1 s) → **Tir miroir** (type Glace : rebondit 2 fois et se brise en 2 éclats).
+  - Givre irisé — capturer Quazuix chromatique → breloque **Plume boréale** (premier coup de chaque salle annulé, +8 % de vitesse).
+- **Mode test**, colonne « Quazuix » : aller à la cascade (avec une capacité Glace), orbe de glace, gardien Salzuor, mur de glace, glissade, couche du glacier, combat.
+- Les attaques uniques des trois légendaires ont leur propre icône.
