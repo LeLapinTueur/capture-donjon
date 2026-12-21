@@ -112,7 +112,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes :
 
-### Oumoark — Feu / Vol (n° 146)
+### Oumoark — Feu / Vol (n° 146) — ✅ conception terminée (à coder avec Barnabé)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
 - Récompense : ✅ un **Orbe de feu**, fixé sur **la créature qui porte le coup final** (comme pour Pétaix).
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
@@ -138,7 +138,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. garder l'orbe jusqu'à la couche 4 : « Porte la braise vive jusqu'au quatrième gardien ; / qu'un cœur sans flamme te rejoigne, et elle ne vaut plus rien. »
   4. chromatique : « Traverse la fournaise sans qu'une flamme t'effleure, / ses ailes brilleront d'une étrange couleur. »
 - Aide de Dame Brume ✅ : **Bénédiction des braises** (10 pièces + 2 par comptine connue) : une **créature Feu à capturer en couche 2**, dans la première salle de combat vidée.
-- Attaque signature ❓ : **Couronne solaire** (six flammes tournent autour de la créature 5 s et brûlent les ennemis touchés) ou **Renaissance** (passif : une fois par couche, renaît avec un tiers de sa vie après un K.O.). Débloquée en CT par le succès « Maître du soleil ».
+- Attaque signature ✅ : **Renaissance**, capacité passive : **une fois par couche**, si la créature tombe K.O., elle renaît avec **un tiers de sa vie** (flammes qui jaillissent d'un petit tas de cendres). Connue d'Oumoark dès sa capture, débloquée ensuite en CT par le succès « Maître du soleil ».
 - Succès ✅ : **Porteur de braise** (obtenir l'Orbe de feu) · **Maître du soleil** (capturer Oumoark → CT de l'attaque signature) · **Cendres froides** (éteindre les 3 braises pendant la renaissance) · **Soleil irisé** (capturer Oumoark chromatique). Récompenses des trois autres à choisir au moment de coder.
 - ✅ **Échange et relâche** (nouveau, pour tout le jeu) : un **marchand de la boutique** propose un **échange, une seule fois**, contre des créatures d'**espèces déjà capturées** (sinon ce n'est pas drôle). Le même personnage permet de **relâcher** une créature (starter compris, sauf la dernière), avec une **récompense qui dépend du niveau, du stade d'évolution et de la rareté**. Oumoark devient possible avec tous les starters : la boutique de la couche 1 permet de se séparer des créatures qui ne sont pas Feu.
 - ❓ Détails de l'échange et de la relâche : voir la section 7.
