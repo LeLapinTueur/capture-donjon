@@ -43,13 +43,13 @@ function oumAsh(F,r,w){F.life=2;F.ph='ash';F.ax=clamp(w.x,IX0+4*TS,IX1-4*TS);F.a
  msg(`${sp(w.id).name} retombe en cendres… Éteins les braises avant qu'elles ne reviennent !`)}
 function oumEscape(r,w){const F=G.oumF;F.flee={t0:performance.now(),x:w.x,y:w.y,id:w.id,sh:w.sh};r.wild=null;r.cap=null;cry(sp(w.id),false,1.2);atkSnd('whoosh');burst(w.x,w.y,'#ff8a2a',30,220);
  msg(`${sp(w.id).name} s'envole par la cheminée du volcan…`);clearRoom(r);oumEnd(r,'fuite',w.x,w.y)}
-function oumEnd(r,how,x,y){const F=G.oumF;G.leg.fight='done';G.leg.how=how;saveRun();F.ph='fin';F.how=how;oumClear(F);F.embers=[];G.noFire=false;
+function oumEnd(r,how,x,y){const F=G.oumF;if(!F.cool)F.cool=performance.now();G.leg.fight='done';G.leg.how=how;saveRun();F.ph='fin';F.how=how;oumClear(F);F.embers=[];G.noFire=false;
  setTimeout(()=>{if(R()!==r||!G.oumF)return;F.plume={t0:performance.now(),x:clamp(x,IX0+3*TS,IX1-3*TS),y:IY1-TS*2.6};atkSnd('rise')},how==='capture'?1600:900)}
 function oumPlume(){const F=G.oumF,p=F.plume,r=F.r;if(p.done)return;p.done=true;const kid=(G.bossOrder||BOSS_IDS)[VOLF-1];
  burst(p.x,p.y,'#ff8a2a',26,180);burst(p.x,p.y,'#ffd060',14,120);atkSnd('souffle');
  if(kid&&!(G.keys||[]).includes(kid))gainKey(kid,p.x,p.y);G.leg.keyGot=true;setTimeout(()=>msg('La plume de feu devient la Clé de braise !'),400);
  if(F.how==='fuite'){for(let i=0;i<3;i++)addPick(r,p.x-40+i*40,p.y+40,'candy');setTimeout(()=>msg('… et laisse 3 Super Bonbons en souvenir de ton effort'),2000)}
- setTimeout(()=>{if(R()===r&&!G.trap){G.trap={k:G.cur,arm:1.4,x:CX,y:IY1-TS*1.5,side:1,t0:performance.now()};atkSnd('thud');msg('Un escalier s\'ouvre dans le basalte')}},2600);saveRun()}
+ setTimeout(()=>{if(R()===r&&!G.trap){G.trap={k:G.cur,arm:1.4,x:CX,y:CY,side:1,t0:performance.now()};atkSnd('thud');msg('Un escalier s\'ouvre au milieu de la salle')}},2600);saveRun()}
 /* ---- la boucle du combat ---- */
 {const o=update;update=function(dt){const F=G.oumF,r=F&&F.r;if(!F||R()!==r){if(F)G.oumF=null;o(dt);return}const w=r.wild;
  if(w&&!w.daze&&!r.cap&&(F.ph==='fight'||F.ph==='ash'||F.ph==='reborn')){r.timer=1e9;w.cd=99;w.dash=0}
@@ -62,6 +62,7 @@ function oumUpd(F,r,dt){const now=performance.now(),w=r.wild,Q=LEGQ.oumoark;F.er
   once(.2,()=>{atkSnd('rumble',null,null,1.8);atkSnd('bulle',CX,CY,1.2)});once(.9,()=>{oumErupt(CX,CY,true);cry(sp(OUM_ID()),false,1)});once(2.1,()=>{atkSnd('souffle');atkSnd('whoosh');G.shake=Math.max(G.shake||0,.3);burst(CX,CY-20,'#ff8a2a',30,240);burst(CX,CY-20,'#ffd060',16,180)});
   once(3.3,()=>cry(sp(OUM_ID()),false,1.25));if(u>=OUM_INTRO)oumSpawn();return}
  if(F.plume&&!F.plume.done&&(now-F.plume.t0)/1000>1.7)oumPlume();
+ if(F.cool&&!F.solid&&now-F.cool>3000){F.solid=1;oumSolidify(r,true)}
  oumHaz(F,dt);
  if(F.ph==='ash'){if(w){w.x=-9999;w.y=-9999}oumEmbers(F,r,dt);return}
  if(F.ph==='reborn'){if(w){w.x=-9999;w.y=-9999}F.rb-=dt;if(F.rb<=0&&w){F.ph='fight';F.hx=F.ax;F.hy=F.ay;w.x=F.ax;w.y=F.ay;F.cd=1.2;burst(w.x,w.y,'#ffd060',30,240);burst(w.x,w.y,'#ff8a2a',24,200);cry(sp(w.id),false,1.3);G.shake=.35;
@@ -116,7 +117,7 @@ function oumResume(){const L=G.leg;if(!L||!volOn()||!G.rooms)return;const lk=Obj
  if(L.fight==='cap'){L.fight='done';L.how='fuite';msg('Oumoark s\'est envolé par la cheminée du volcan pendant ton absence…')}
  if(L.fight==='done'){r.cleared=true;r.wild=null;r.cap=null;r.pick=r.pick||[];G.oumF=null;
   if(!L.keyGot){if(kid&&!(G.keys||[]).includes(kid))(G.keys=G.keys||[]).push(kid);L.keyGot=true;if(L.how==='fuite')for(let i=0;i<3;i++)r.pick.push({x:CX-40+i*40,y:IY1-TS*2,k:'candy',t0:performance.now()});setTimeout(()=>msg('La plume de feu est devenue la Clé de braise'),1200)}
-  G.trap={k:lk,arm:1.4,x:CX,y:IY1-TS*1.5,side:1,t0:0};saveRun()}}
+  oumSolidify(r,false);G.trap={k:lk,arm:1.4,x:CX,y:CY,side:1,t0:0};saveRun()}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);if(snap)try{oumResume()}catch(e){logErr('oumResume',e)}}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&r.leg&&x&&x.leg)r.leg.cold=!!x.leg.cold;return r}}
 {const o=packLeg;packLeg=function(){const p=o();if(p&&G.leg)p.cold=!!G.leg.cold;return p}}
@@ -137,10 +138,12 @@ function drawEmber(e,t){const p=OP,x=Math.round(e.x/p)*p,y=Math.round(e.y/p)*p,p
  const k=Math.ceil(e.hp/e.max*3);for(let i=0;i<3;i++){ctx.fillStyle='#1a0604';ctx.fillRect(x-11+i*8,y+23,7,5);ctx.fillStyle=i<k?'#ffd060':'#4a1a10';ctx.fillRect(x-10+i*8,y+24,5,3)}}
 function drawAshPile(x,y,t,glow){const p=OP,R0=mulberry(9);ctx.fillStyle='rgba(20,6,4,.55)';ctx.beginPath();ctx.ellipse(x,y+2,40,12,0,0,7);ctx.fill();for(let j=0;j<9;j++)for(let i=-12+j;i<=12-j;i++){const n=R0();ctx.fillStyle=n<.12+glow*.2?(Math.sin(t*6+i+j)>0?'#ff8a2a':'#b8320e'):n<.5?'#5a5450':n<.8?'#6e6864':'#8a8480';ctx.fillRect(Math.round(x/p)*p+i*p,Math.round(y/p)*p-j*p,p,p)}
  const g=ctx.createRadialGradient(x,y-6,2,x,y-6,34);g.addColorStop(0,`rgba(255,110,30,${.15+.35*glow})`);g.addColorStop(1,'rgba(255,110,30,0)');ctx.fillStyle=g;ctx.fillRect(x-34,y-40,68,68)}
-function oumCool(r,a){const p=OP;ctx.save();ctx.globalAlpha=a*.88;for(let i=0;i<r.grid.length;i++){if(r.grid[i]!==2)continue;const x0=IX0+(i%COLS)*TS,y0=IY0+(i/COLS|0)*TS;for(let y=0;y<TS;y+=p*2)for(let x=0;x<TS;x+=p*2){const n=volNoise((x0+x)>>2,(y0+y)>>2,5);ctx.fillStyle=n<.08?'#8a2a10':n<.5?'#2a1a16':'#201412';ctx.fillRect(x0+x,y0+y,p*2,p*2)}}ctx.restore()}
+/* la lave du lac a refroidi : toute la salle devient praticable */
+function oumSolidify(r,fx){if(!r.grid)return;let n=0;for(let i=0;i<r.grid.length;i++)if(r.grid[i]===2){r.grid[i]=0;n++}r.edge=null;connected(r);if(fx&&n){G.shake=Math.max(G.shake||0,.2);atkSnd('thud');burst(CX,CY,'#5a5450',24,180);msg('La lave a refroidi : tu peux marcher partout')}saveRun()}
+function oumCool(r,a){const p=OP;ctx.save();ctx.globalAlpha=Math.min(1,a);for(let i=0;i<r.grid.length;i++){if(r.grid[i]!==2)continue;const x0=IX0+(i%COLS)*TS,y0=IY0+(i/COLS|0)*TS;for(let y=0;y<TS;y+=p*2)for(let x=0;x<TS;x+=p*2){const n=volNoise((x0+x)>>2,(y0+y)>>2,5);ctx.fillStyle=n<.08?'#8a2a10':n<.5?'#2a1a16':'#201412';ctx.fillRect(x0+x,y0+y,p*2,p*2)}}ctx.restore()}
 /* au sol : traînées, ombres de la pluie, cendres, lac qui refroidit */
 function oumFloorFx(r,t){const F=G.oumF;if(!F||F.r!==r)return;const now=performance.now(),p=OP;
- if(F.cool)oumCool(r,Math.min(1,(now-F.cool)/3000));else if(G.leg.how==='capture')oumCool(r,1);
+ if(F.cool)oumCool(r,Math.min(1,(now-F.cool)/3000));else if(G.leg.fight==='done')oumCool(r,1);
  for(const q of F.trail){const a=Math.min(1,q.t/.6);ctx.globalAlpha=a;for(let k=0;k<4;k++){const ox=Math.sin(t*12+q.x+k*2)*5,oy=-((t*40+k*7+q.y)%14);ctx.fillStyle=k%2?'#ff8a2a':'#ffd060';ctx.fillRect(Math.round((q.x+ox)/p)*p,Math.round((q.y+oy)/p)*p,p*2,p*2)}ctx.fillStyle='rgba(30,10,4,.5)';ctx.fillRect(Math.round(q.x/p)*p-6,Math.round(q.y/p)*p+2,12,4)}ctx.globalAlpha=1;
  for(const q of F.rain){if(q.t<=0)continue;const k=1-q.t/q.d;ctx.fillStyle=`rgba(255,80,64,${.15+.3*k})`;ctx.beginPath();ctx.ellipse(q.x,q.y,26,13,0,0,7);ctx.fill();ctx.strokeStyle=`rgba(255,80,64,${.5+.4*k})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q.x,q.y,26*(1-k*.5)+4,13*(1-k*.5)+2,0,0,7);ctx.stroke()}
  if(F.ph==='ash'||F.ph==='reborn'){drawAshPile(F.ax,F.ay+10,t,F.ph==='reborn'?1:F.back/3);for(const e of F.embers)if(e.st==='back'){ctx.strokeStyle='rgba(255,138,42,.25)';ctx.setLineDash([3,6]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(F.ax,F.ay);ctx.stroke();ctx.setLineDash([])}}
@@ -172,7 +175,7 @@ function drawFirePlume(x,y,rot,t){const p=OP;ctx.save();ctx.translate(x,y);ctx.r
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);try{oumFloorFx(r,t)}catch(e){logErr('oumF',e)}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{oumOverFx(t)}catch(e){logErr('oumO',e)}}}
 /* une fois capturé, le lac reste refroidi (même après une reprise) */
-{const o=drawSpecial;drawSpecial=function(r,t){o(r,t);if(!G.oumF&&volOn()&&r.type==='legende'&&G.leg.how==='capture')try{oumCool(r,1)}catch(e){}}}
+{const o=drawSpecial;drawSpecial=function(r,t){o(r,t);if(!G.oumF&&volOn()&&r.type==='legende'&&G.leg.fight==='done')try{oumCool(r,1)}catch(e){}}}
 /* ---- mode test ---- */
 TST_OUM.push(['Combat contre Oumoark',()=>{G.tstOum='combat';tstSay('Oumoark arrive en fermant ce menu')}]);
 {const o=closeTest;closeTest=function(){const L=G.tstOum;if(L!=='combat'){o();return}G.tstOum=null;o();if(!volOn())tstVolcan();const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='legende');G.rooms[k].cleared=false;G.oumF=null;G.leg.fight=null;enter(k,[1,0]);saveRun()}}

@@ -256,8 +256,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Vie 1** (PV ×1,5), il plane au-dessus du lac : rayons de soleil en spirale · charge annoncée par une ligne rouge pointillée, qui laisse une traînée de feu 2,6 s · cône de flammes annoncé par un secteur rouge (2 salves).
 - **Renaissance** : à 0 PV, il retombe en cendres ; 3 braises filent vers 3 des 4 coins puis reviennent lentement. Un tir les éteint (elles ont des PV). Chaque braise revenue lui rend 1/3 de ses PV (au moins 10 % si aucune ne revient). Pas de Cupule pendant les cendres.
 - **Vie 2** : plus rapide ; + rayon solaire tournant (ligne rouge 1 s, puis balayage de 2,2 s) ; + pluie de braises annoncée au sol.
-- **Assommé** : règles communes (3 essais, sans limite de temps). Une éruption sur la Cupule au lancer, un geyser à chaque secousse, trois s'il se libère. Capturé : la lave du lac refroidit (et le reste). 3 essais ratés : il s'envole par la cheminée.
-- **Fin** : une plume de feu devient la Clé de braise (clé du boss de la couche 5) ; + 3 Super Bonbons s'il s'est échappé ; puis l'escalier s'ouvre.
+- **Assommé** : règles communes (3 essais, sans limite de temps). Une éruption sur la Cupule au lancer, un geyser à chaque secousse, trois s'il se libère. 3 essais ratés : il s'envole par la cheminée. Capturé ou enfui, la lave du lac refroidit en 3 s : toute la salle devient praticable (même après une reprise).
+- **Fin** : une plume de feu devient la Clé de braise (clé du boss de la couche 5) ; + 3 Super Bonbons s'il s'est échappé ; puis l'escalier s'ouvre au milieu de la salle.
 - **Chromatique** : comme Pétaix (jamais à la première rencontre ; 1/16 à 1/4 ; Prisme ×2 ; tirage à la création de la couche).
 - **Reprise** : combat quitté → il recommence depuis la salle de soin ; capture quittée → ratée (fuite).
 - Dégâts : spirale, cône et charge sont de type Feu ; traînée, rayon et pluie sont neutres.

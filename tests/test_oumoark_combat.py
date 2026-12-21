@@ -54,12 +54,14 @@ with sync_playwright() as p:
     check(pg.evaluate("!!G.oumF.cool"),'capturé : la lave du lac refroidit')
     pg.wait_for_timeout(6200)
     check(pg.evaluate("(G.keys||[]).includes((G.bossOrder||BOSS_IDS)[4])"),'la plume de feu devient la Clé de braise')
-    check(pg.evaluate("!!G.trap"),'l’escalier s’ouvre')
+    check(pg.evaluate("!!G.trap&&G.trap.x===CX&&G.trap.y===CY"),'l’escalier s’ouvre au milieu de la salle')
+    check(pg.evaluate("!R().grid.includes(2)"),'la lave a refroidi : toute la salle est praticable')
     # fuite après 3 essais
     pg.evaluate(START);spawn(pg)
     pg.evaluate("G.oumF.life=2;R().wild.hp=0;wildFaint();dazeEnd(R(),R().wild,'tries')")
     check(pg.evaluate("[G.leg.how,!!G.oumF.flee,R().cleared]")==['fuite',True,True],'3 essais ratés : il s’envole')
     pg.wait_for_timeout(3600);check(pg.evaluate("R().pick.filter(p=>p.k==='candy').length")==3,'s’il s’échappe : 3 Super Bonbons')
+    check(pg.evaluate("!R().grid.includes(2)"),'enfui aussi : la lave refroidit')
     # reprise en plein combat
     pg.evaluate(START);spawn(pg)
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);return[R().type,G.leg.fight,Object.values(G.rooms).find(r=>r.type==='legende').cleared]})()")
@@ -69,6 +71,7 @@ with sync_playwright() as p:
     pg.evaluate("G.oumF.life=2;R().wild.hp=0;wildFaint()")
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);return[G.leg.fight,G.leg.how,(G.keys||[]).includes((G.bossOrder||BOSS_IDS)[4]),!!G.trap]})()")
     check(s==['done','fuite',True,True],f'quitter pendant la capture : capture ratée, clé et escalier {s}')
+    check(pg.evaluate("!Object.values(G.rooms).find(r=>r.type==='legende').grid.includes(2)&&G.trap.x===CX&&G.trap.y===CY"),'après reprise : salle praticable, escalier au centre')
     # Pétaix non concerné
     check(pg.evaluate("!G.legF"),'le combat de Pétaix ne se déclenche pas')
     check(not errs,f'aucune erreur JS {errs[:2]}')
