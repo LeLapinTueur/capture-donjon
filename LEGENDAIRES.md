@@ -102,7 +102,15 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - **Autres quêtes** ✅ : elles ne bloquent pas Lupior. On peut affronter un autre légendaire en chemin, mais **le capturer rompt l'épreuve**.
 - **Après le boss final** ✅ : silence, les torches s'éteignent une à une, lumière rouge et alarme, un pan de mur coulisse sur un **ascenseur en métal**. Choix : sortie normale (fin de partie) ou descendre. Descente non jouable : la créature seule dans la cabine, les étages défilent, les cuves apparaissent par la vitre. Destination : le **laboratoire secret de la Team Croquette**.
 - **Perdre en bas** ✅ : pas une défaite, seulement un **échec de capture**. La victoire est déjà acquise (succès, starters, Dame Brume) ; écran de victoire normal.
-- Couche, combat, comptines, signature, succès : ❓
+- **Couche « Projet L »** ✅ (après la couche finale) :
+  - Décor : carrelage blanc et gris, murs en métal riveté, néons qui grésillent, câbles, **cuves de verre** au liquide violet avec des silhouettes, quelques-unes brisées.
+  - Ambiance : calme et malaise ; musique lente, nappes et bips ; écrans avec des bribes de notes (« Sujet L : refuse toute équipe »…).
+  - Taille : un étage **plus grand** que les autres couches légendaires, avec de grandes salles (nombre exact 💡 7 ou 8), dont une salle de soin avec Super Cupule.
+  - **Créatures rares** : avec un peu de chance, une créature rare à rencontrer ; **une seule capture par partie** dans le labo.
+  - Mécaniques : **lasers de sécurité** qui balaient à rythme fixe · **dalles de téléportation** par paires de couleur.
+  - Ennemis : créatures corrompues échappées des cuves (surtout Psy, Spectre, Ténèbres), 2 ou 3 par salle, et **drones** de la Team Croquette.
+- 💡 La créature rare capturée part au bestiaire sans rejoindre l'équipe (le duel reste un contre un).
+- Combat, comptines, signature, succès : ❓
 
 ### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
