@@ -5,7 +5,8 @@ from playwright.sync_api import sync_playwright
 ok=True
 def check(c,m):
     global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
-SHOP="(()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='shop');enter(k,null);G.mode='play';const B=barnSpot(R());P.x=B.x;P.y=B.y-30})()"
+SHOP="(()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='shop');enter(k,null);G.mode='play';G.enterT=0;G.barnZ=null;const B=barnSpot(R());P.x=B.bx;P.y=B.by-20})()"
+AT="(i=>{G.mode='play';G.barnT=null;G.barnZ=null;G.barnSay=null;const B=barnSpot(R());P.x=basketX(B,i);P.y=B.y-32;update(.016)})"
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))
@@ -19,8 +20,15 @@ with sync_playwright() as p:
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));const f=s.fl;return f&&Object.values(f.rooms).find(r=>r.type==='shop').barnO})()")
     norm=lambda L:[(o['id'],o['sh']) if o else None for o in L]
     check(norm(s)==norm(O),'les paniers sont gardés dans la sauvegarde (pas de nouveau tirage en rechargeant)')
-    pg.evaluate(SHOP);pg.wait_for_timeout(800)
-    check(pg.evaluate("G.mode")=='barna','s’approcher du stand ouvre la fenêtre')
+    pg.evaluate(SHOP);pg.evaluate("update(.016)")
+    check(pg.evaluate("G.mode")=='barna' and pg.evaluate("G.barnT.step")=='menu','s’approcher de Barnabé ouvre sa fenêtre complète')
+    # devant un panier : proposition directe, ou bulle si impossible
+    pg.evaluate(AT+"(1)");check(pg.evaluate("G.mode")=='play' and 'Peu commun' in pg.evaluate("(G.barnSay||{}).s||''"),'panier sans créature de même rareté : Barnabé le dit dans une bulle')
+    pg.evaluate(AT+"(2)");check(pg.evaluate("G.mode")=='play' and 'vide' in pg.evaluate("(G.barnSay||{}).s||''"),'panier vide : bulle')
+    pg.evaluate(AT+"(0)");check(pg.evaluate("[G.mode,G.barnT&&G.barnT.step,G.barnT&&G.barnT.bi]")==['barna','pickT',0],'devant un panier : l’échange de cette créature est proposé tout de suite')
+    pg.evaluate("barnKey({code:'Escape'})");check(pg.evaluate("G.mode")=='play','Échap : la proposition se ferme')
+    pg.evaluate("update(.016)");check(pg.evaluate("G.mode")=='play','elle ne se rouvre pas tant qu’on reste devant le panier')
+    pg.evaluate(SHOP);pg.evaluate("update(.016)")
     # échange : panier commun contre une créature commune
     pg.evaluate("G.barnT.t0=-1e9;G.barnT.sel=0;barnAct()")
     check(pg.evaluate("G.barnT.step")=='pickB','choisir un panier')
@@ -32,6 +40,8 @@ with sync_playwright() as p:
     check(pg.evaluate("[G.team[1].id,G.team[1].lvl,G.trades]")==[want,lv,1],'échange : la créature du panier arrive au niveau de celle donnée')
     check(pg.evaluate("[R().barnO[0].id,R().barnO[0].got]")==[give,True],'la créature donnée prend sa place dans le panier')
     pg.evaluate("G.barnT.step='menu';G.barnT.sel=0;barnAct()");check('Un échange par boutique' in pg.evaluate("G.barnT.line"),'un seul échange par boutique')
+    pg.evaluate("barnKey({code:'Escape'})");pg.evaluate(AT+"(1)");check(pg.evaluate("G.mode")=='play' and 'boutique' in pg.evaluate("(G.barnSay||{}).s||''"),'déjà échangé ici : la bulle le dit')
+    pg.evaluate(SHOP);pg.evaluate("update(.016)")
     pg.evaluate("G.barnF=0;G.trades=3;G.barnT.step='menu';G.barnT.sel=0;barnAct()");check('trois échanges' in pg.evaluate("G.barnT.line"),'trois échanges au plus par partie')
     # chromatique possible si déjà capturé chromatique
     sh=pg.evaluate("(()=>{Store.shiny[4]=true;Store.shiny[1]=true;Store.shiny[7]=true;Store.shiny[10]=true;Store.shiny[13]=true;Store.shiny[16]=true;Store.shiny[37]=true;Store.shiny[58]=true;let n=0;for(let k=0;k<200;k++){const o=barnRoll();if(o[0]&&o[0].sh)n++}return n})()")

@@ -6,8 +6,11 @@
      d'espèces déjà capturées au bestiaire, jamais légendaires ni fabuleuses. Une créature n'est chromatique que si
      l'espèce a déjà été capturée en chromatique. Panier vide si aucune espèce de cette rareté n'a été capturée.
      On les voit de loin ; en approchant, leur nom et leur type s'affichent au-dessus des paniers.
-   · Échanger : 3 au plus par partie, un par boutique. On choisit un panier, puis une créature de l'équipe de la même
-     rareté ; la créature du panier arrive au niveau de celle qu'on donne, qui prend sa place dans le panier.
+   · Échanger : 3 au plus par partie, un par boutique. S'approcher d'un panier (devant le comptoir) propose directement
+     l'échange de cette créature : on choisit une créature de l'équipe de la même rareté ; la créature du panier arrive au
+     niveau de celle qu'on donne, qui prend sa place dans le panier. Si l'échange est impossible (déjà fait ici, plus
+     d'échange, panier vide, aucune créature de cette rareté), Barnabé le dit dans une bulle, sans ouvrir de fenêtre.
+   · S'approcher de Barnabé lui-même ouvre sa fenêtre complète (échanger ou relâcher).
    · Relâcher : n'importe quelle créature (starter compris), sauf la dernière de l'équipe et les légendaires/fabuleux.
      Récompense : rareté (Commun 3, Peu commun 5, Rare 8) + 1 pièce tous les 3 niveaux + 3 par stade d'évolution,
      doublée pour une chromatique (double confirmation) ; un Super Bonbon en plus à partir de 15 pièces.
@@ -29,10 +32,15 @@ const barnBaskets=r=>{if(!Array.isArray(r.barnO))r.barnO=barnRoll();return r.bar
 /* ---- le stand : en bas, au milieu (à gauche si une porte est en bas) ---- */
 function barnSpot(r){if(r.barn&&r.barnG===COLS+'x'+ROWS)return r.barn;const x=nb(r,0,1)?Math.max(IX0+190,CX-240):CX,y=IY1-98;r.barn={x,y,bx:x-138,by:y+16};r.barnG=COLS+'x'+ROWS;return r.barn}
 const basketX=(B,i)=>B.x+(i-1)*BARN_GAP;
-function barnNearTalk(B){return(P.x>B.x-112&&P.x<B.x+112&&P.y>B.y-44&&P.y<B.y-20)||dist(P.x,P.y,B.bx,B.by-14)<52}
+/* zones : devant chaque panier (b0, b1, b2) et près de Barnabé (bn) */
+function barnZone(B){if(dist(P.x,P.y,B.bx,B.by-14)<52)return'bn';if(P.y>B.y-44&&P.y<B.y-20)for(let i=0;i<3;i++)if(Math.abs(P.x-basketX(B,i))<30)return'b'+i;return null}
+function barnNearTalk(B){return!!barnZone(B)}
+/* ce que Barnabé répond devant un panier, ou null si l'échange est possible */
+function barnWhyNot(r,i){const b=barnBaskets(r)[i],c=barnCan(),tn=TIERS[BARN_TIERS[i]].n;if(!b)return BARN.empty;if(b.got)return BARN.given;if(!c.run)return BARN.noRun;if(!c.shop)return BARN.noShop;if(!G.team.some(m=>barnFits(m,BARN_TIERS[i])))return`Il me faudrait un ${tn} en échange, et tu n'en as pas dans ton équipe.`;return null}
+function barnSay(s){G.barnSay={s,t0:performance.now()};msg(`${BARN.n} : « ${s} »`);try{uiSnd('tab')}catch(_){}}
 {const o=shopUpdate;shopUpdate=function(r,dt){o(r,dt);if(G.mode!=='play')return;const B=barnSpot(r),pr=P.r*.8;
  for(const q of[{x0:B.x-104,x1:B.x+104,y0:B.y-28,y1:IY1+20},{x0:B.bx-20,x1:B.bx+20,y0:B.by-40,y1:IY1+20}]){if(P.x>q.x0-pr&&P.x<q.x1+pr&&P.y>q.y0-pr&&P.y<q.y1+pr){const dl=P.x-(q.x0-pr),dr=(q.x1+pr)-P.x,du=P.y-(q.y0-pr),m=Math.min(dl,dr,du);if(m===du)P.y=q.y0-pr;else if(m===dl)P.x=q.x0-pr;else P.x=q.x1+pr}}
- if(!barnNearTalk(B)){G.barnLock=false;return}if(G.barnLock||performance.now()-(G.enterT||0)<500)return;openBarn(r)}}
+ const z=barnZone(B);if(z!==G.barnZ&&performance.now()-(G.enterT||0)>=500){G.barnZ=z;if(!z)return;if(z==='bn'){openBarn(r);return}const i=+z[1],why=barnWhyNot(r,i);if(why){barnSay(why);return}openBarnBasket(r,i)}else if(!z)G.barnZ=null}}
 /* ---- dessin du stand (grille de 3 px) ---- */
 function drawBarnStand(r,t){const B=barnSpot(r),p=3,O=barnBaskets(r),x0=B.x-102,y0=B.y-22,w=204,h=40;
  ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(x0+4,y0+h,w,8);
@@ -58,7 +66,8 @@ function drawBarnLabels(r,t){if(G.mode!=='play')return;const B=barnSpot(r),dd=di
   const d=sp(b.id),nm=d.name+(b.sh?' ✦':''),ty=TD[d.type].n+(d.type2?' / '+TD[d.type2].n:'');ctx.font=F(11,700);const w1=ctx.measureText(nm).width;ctx.font=F(9.5);const w2=ctx.measureText(ty).width,ww=Math.max(w1,w2)+14,gc=TIERS[b.tier]?TIERS[b.tier].c:'#ccc';
   ctx.fillStyle='rgba(18,13,26,.88)';rr(bx-ww/2,ly-2,ww,30,6);ctx.fill();ctx.strokeStyle=b.got?'#6a7ab8':gc;ctx.lineWidth=1.5;rr(bx-ww/2,ly-2,ww,30,6);ctx.stroke();
   ctx.font=F(11,700);ctx.fillStyle=b.sh?`hsl(${(t*90)%360},90%,75%)`:'#fff4e0';ctx.fillText(nm,bx,ly+11);ctx.font=F(9.5);ctx.fillStyle=TD[d.type].c||'#c8bcd8';ctx.fillText(ty,bx,ly+23)});
- if(barnNearTalk(B)===false&&dd<170){ctx.font=F(12,700);ctx.fillStyle='#e8f4d8';ctx.globalAlpha=a*(.6+.4*Math.sin(t*4));ctx.textAlign='right';ctx.fillText(BARN.n,B.bx+18,B.by-58)}ctx.restore()}
+ if(G.barnSay&&performance.now()-G.barnSay.t0<3200){const S=G.barnSay,u=(performance.now()-S.t0)/1000,aa=Math.min(1,u*4,(3.2-u)*3);ctx.save();ctx.globalAlpha=aa;ctx.font=FF(13,400);const L=achWrap(S.s,230),bw=Math.max(...L.map(l=>ctx.measureText(l).width))+20,bh=L.length*16+12,bx0=clamp(B.bx-30,IX0+4,IX1-bw-4),by0=B.by-70-bh;roughPath(bx0,by0,bw,bh,8,51,1);ctx.fillStyle='#e6e2d6';ctx.fill();ctx.strokeStyle='#4a5a3a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#e6e2d6';ctx.beginPath();ctx.moveTo(B.bx-6,by0+bh-1);ctx.lineTo(B.bx+6,by0+bh-1);ctx.lineTo(B.bx,by0+bh+9);ctx.closePath();ctx.fill();ctx.fillStyle='#2a2a3a';ctx.textAlign='left';L.forEach((l,k)=>ctx.fillText(l,bx0+10,by0+20+k*16));ctx.restore()}
+ if(!barnNearTalk(B)&&dd<170&&!(G.barnSay&&performance.now()-G.barnSay.t0<3200)){ctx.font=F(12,700);ctx.fillStyle='#e8f4d8';ctx.globalAlpha=a*(.6+.4*Math.sin(t*4));ctx.textAlign='right';ctx.fillText(BARN.n,B.bx+18,B.by-58)}ctx.restore()}
 {const o=drawShop;drawShop=function(r,t){o(r,t);try{drawBarnStand(r,t)}catch(e){logErr('barnD',e)}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);const r=R();if(r&&r.type==='shop')try{drawBarnLabels(r,t)}catch(e){logErr('barnL',e)}}}
 /* ---- état sauvegardé : échanges faits, boutique déjà utilisée ---- */
@@ -72,15 +81,16 @@ function barnReward(m){const d=sp(m.id),base={commun:3,peu:5,rare:8}[d.tier]||3,
 function onTeamJoin(m){/* les quêtes (orbe de feu…) s'y accrochent */}
 /* ---- fenêtre ---- */
 const BWW={x:80,y:104,w:800,h:500},BLL=k=>({x:BWW.x+262,y:BWW.y+124+k*84,w:BWW.w-286,h:76});
+function openBarnBasket(r,i){const b=barnBaskets(r)[i],d=sp(b.id);openBarn(r);const T=G.barnT;T.step='pickT';T.bi=i;T.direct=true;T.sel=Math.max(0,G.team.findIndex(m=>barnFits(m,BARN_TIERS[i])));T.line=`${d.name}${b.sh?' ✦':''} te plaît ? Confie-moi une créature ${TIERS[BARN_TIERS[i]].n} à sa place, elle prendra son panier.`}
 function openBarn(r){G.mode='barna';G.barnT={r,step:'menu',sel:0,line:pickL(BARN.hi),t0:performance.now()};for(const k in keys)keys[k]=false;mouse.down=false;try{uiSnd('open')}catch(_){}}
-function closeBarn(){G.barnT=null;G.barnLock=true;resumePlay();msg(`${BARN.n} : « ${BARN.bye} »`)}
+function closeBarn(){G.barnT=null;resumePlay();msg(`${BARN.n} : « ${BARN.bye} »`)}
 function sayBarn(s){const T=G.barnT;T.line=s;T.t0=performance.now()}
 function barnRows(){const T=G.barnT,c=barnCan(),O=barnBaskets(T.r);if(T.step==='menu')return[{k:'trade',dis:!c.run||!c.shop},{k:'rel'}];
  if(T.step==='pickB')return O.map((b,i)=>({k:'bsk',i,dis:!b||b.got||!G.team.some(m=>barnFits(m,BARN_TIERS[i]))}));
  if(T.step==='pickT'){const t=BARN_TIERS[T.bi];return G.team.map((m,i)=>({k:'mon',i,dis:!barnFits(m,t)}))}
  if(T.step==='pickR')return G.team.map((m,i)=>({k:'mon',i,dis:isMythe(sp(m.id))||G.team.length<=1}));
  if(T.step==='conf'||T.step==='conf2')return[{k:'yes'},{k:'no'}];return[]}
-function barnBack(){const T=G.barnT;if(T.step==='menu'){closeBarn();return}if(T.step==='pickT'){T.step='pickB';T.sel=T.bi||0;sayBarn(BARN.pickB);return}if(T.step==='conf'||T.step==='conf2'){T.step='pickR';T.sel=0;return}T.step='menu';T.sel=0;sayBarn(pickL(BARN.hi))}
+function barnBack(){const T=G.barnT;if(T.step==='menu'||(T.step==='pickT'&&T.direct)){closeBarn();return}if(T.step==='pickT'){T.step='pickB';T.sel=T.bi||0;sayBarn(BARN.pickB);return}if(T.step==='conf'||T.step==='conf2'){T.step='pickR';T.sel=0;return}T.step='menu';T.sel=0;sayBarn(pickL(BARN.hi))}
 function barnAct(){const T=G.barnT,rows=barnRows(),row=rows[T.sel];if(!row)return;const O=barnBaskets(T.r);
  if(T.step==='menu'){if(row.k==='trade'){const c=barnCan();if(!c.run){sayBarn(BARN.noRun);return}if(!c.shop){sayBarn(BARN.noShop);return}T.step='pickB';T.sel=Math.max(0,O.findIndex((b,i)=>b&&!b.got&&G.team.some(m=>barnFits(m,BARN_TIERS[i]))));sayBarn(BARN.pickB);return}T.step='pickR';T.sel=0;sayBarn(BARN.pickR);return}
  if(T.step==='pickB'){const b=O[row.i];if(!b){sayBarn(BARN.empty);return}if(b.got){sayBarn(BARN.given);return}if(row.dis){sayBarn(BARN.noMatch);return}T.bi=row.i;T.step='pickT';T.sel=Math.max(0,G.team.findIndex(m=>barnFits(m,BARN_TIERS[row.i])));sayBarn(BARN.pickT);return}
@@ -89,7 +99,7 @@ function barnAct(){const T=G.barnT,rows=barnRows(),row=rows[T.sel];if(!row)retur
  if(T.step==='conf'||T.step==='conf2'){if(row.k==='no'){barnBack();return}const m=G.team[T.rel];if(m.shiny&&T.step==='conf'){T.step='conf2';T.sel=1;sayBarn(BARN.shiny);return}barnRelease(T.rel)}}
 function barnTrade(i,bi){const T=G.barnT,O=barnBaskets(T.r),b=O[bi],old=G.team[i],nm=makeMon(b.id,old.lvl);if(b.sh){nm.shiny=true;nm.chroma=rollChroma()}if(old.held){G.charms.push(old.held);old.held=null}nm.fx=old.fx||P.x;nm.fy=old.fy||P.y;
  G.team[i]=nm;O[bi]={id:old.id,tier:b.tier,sh:!!old.shiny,got:true,lvl:old.lvl};G.trades=(G.trades||0)+1;G.barnF=G.floor;try{jingle('capture')}catch(_){}const B=barnSpot(T.r);burst(basketX(B,bi),B.y-20,'#e8f4d8',18,140);burst(P.x,P.y,'#e8f4d8',14,120);onTeamJoin(nm);
- T.step='menu';T.sel=1;sayBarn(BARN.traded);const left=BARN_TRADES-G.trades;msg(`Échange : ${sp(old.id).name} prend place dans le panier, ${sp(nm.id).name}${nm.shiny?' ✦':''} rejoint l'équipe (${left} échange${left>1?'s':''} restant${left>1?'s':''})`);saveRun()}
+ T.step='menu';T.direct=false;T.sel=1;sayBarn(BARN.traded);const left=BARN_TRADES-G.trades;msg(`Échange : ${sp(old.id).name} prend place dans le panier, ${sp(nm.id).name}${nm.shiny?' ✦':''} rejoint l'équipe (${left} échange${left>1?'s':''} restant${left>1?'s':''})`);saveRun()}
 function barnRelease(i){const T=G.barnT,cur=G.team[G.act],gone=G.team.splice(i,1)[0],R0=barnReward(gone);if(gone.held){G.charms.push(gone.held);gone.held=null}let a=G.team.indexOf(cur);if(a<0||G.team[a].ko)a=G.team.findIndex(t=>!t.ko);G.act=Math.max(0,a);
  G.coins+=R0.coins;if(R0.candy)addPick(T.r,P.x+30,P.y+20,'candy');try{jingle('level')}catch(_){}burst(P.x,P.y,'#ffd84a',16,140);T.step='menu';T.sel=1;sayBarn(BARN.release);
  msg(`${sp(gone.id).name} part à la surface avec Barnabé : +${R0.coins} pièces${R0.candy?' et un Super Bonbon':''}`);saveRun()}
