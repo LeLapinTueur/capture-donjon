@@ -99,8 +99,9 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ### Lupior — Psy (n° 150) — 🛠 conception en cours
 - **Épreuve** ✅ : jouer **toute la partie avec sa seule créature de départ** et battre le boss final avec elle. Interdit : capturer, échanger, faire éclore un œuf, libérer un prisonnier (toute créature qui rejoint l'équipe rompt l'épreuve). Autorisé : évolution, CT, vitamines, breloques, Super Bonbons.
 - **Aucun message ni symbole** en jeu (ni avertissement avant de rompre, ni rappel) et **aucune aide** : c'est l'épreuve ultime ✅.
-- **Destination** 💡 : après le boss final, un ascenseur caché descend au **laboratoire secret de la Team Croquette** ; Lupior au fond, vrai dernier combat du jeu, un contre un.
-- 💡 Ne doit pas être fermée par les autres quêtes : Braisou seul réussit forcément l'épreuve d'Oumoark (couche 2), et une créature Électrik celle de Pétaix.
+- **Autres quêtes** ✅ : elles ne bloquent pas Lupior. On peut affronter un autre légendaire en chemin, mais **le capturer rompt l'épreuve**.
+- **Après le boss final** ✅ : silence, les torches s'éteignent une à une, lumière rouge et alarme, un pan de mur coulisse sur un **ascenseur en métal**. Choix : sortie normale (fin de partie) ou descendre. Descente non jouable : la créature seule dans la cabine, les étages défilent, les cuves apparaissent par la vitre. Destination : le **laboratoire secret de la Team Croquette**.
+- **Perdre en bas** ✅ : pas une défaite, seulement un **échec de capture**. La victoire est déjà acquise (succès, starters, Dame Brume) ; écran de victoire normal.
 - Couche, combat, comptines, signature, succès : ❓
 
 ### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
