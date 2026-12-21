@@ -72,11 +72,21 @@ function drawCascadeAt(r,t){const d=r.casc,p=QP,hw=DH+6,[wx,wy]=cascWall(r),vert
  if(vert){ctx.fillStyle='rgba(90,170,230,.2)';ctx.beginPath();ctx.ellipse(wx-d[0]*12,wy,14,hw,0,0,7);ctx.fill();for(let k=0;k<12;k++){const a=(k/11-.5)*hw*1.8,o=Math.abs(Math.sin(t*5+k*2.1))*8;ctx.fillStyle=k%2?'#ffffff':'#bfe8ff';ctx.globalAlpha=.8;ctx.fillRect(Math.round((wx-d[0]*(4+o))/p)*p,Math.round((wy+a)/p)*p,p,p)}ctx.globalAlpha=1}
  /* l'éclat de givre qui scintille parfois dans l'eau */
  if(Math.sin(t*1.3)>.93){const x=x0+w/2+Math.sin(t*5)*w*.25,y=y0+h*.4;ctx.fillStyle='#ffffff';ctx.fillRect(Math.round(x/p)*p,Math.round(y/p)*p-p,p,p*3);ctx.fillRect(Math.round(x/p)*p-p,Math.round(y/p)*p,p*3,p)}}
-function drawIceArch(cx,cy,d,t,u){const p=QP,hw=DH+8,vert=d[0]!==0,a0=Math.min(1,u);
- for(let a=-hw;a<hw;a+=p)for(let s=0;s<WT;s+=p){const fr=Math.abs(a)>hw-p*4||s<p*2,hole=!fr;if(hole)continue;const j=Math.sin(a*1.7+s*2.3);ctx.fillStyle=j>.6?'#ffffff':j>0?'#cfefff':'#8ccff0';ctx.globalAlpha=a0;
-  if(vert)ctx.fillRect(cx+(d[0]>0?s:-s-p),cy+a,p,p);else ctx.fillRect(cx+a,cy+(d[1]>0?s:-s-p),p,p)}
- if(!vert)for(let k=0;k<6;k++){const a=(k-2.5)*14,len=6+(k*7)%10;for(let l=0;l<len;l+=p){ctx.fillStyle='#e8fbff';ctx.globalAlpha=a0*(1-l/len);ctx.fillRect(cx+a,cy+(d[1]>0?-l:l),p,p)}}
- ctx.globalAlpha=1;if(Math.sin(t*2+cx)>.8){ctx.fillStyle='#ffffff';ctx.fillRect(Math.round((cx+(vert?0:hw-8))/p)*p,Math.round((cy+(vert?hw-8:0))/p)*p,p,p)}}
+/* l'arche de glace épouse l'arche de pierre : a = le long du mur, s = profondeur dans le mur (0 = bord de la salle).
+   Deux montants et un cintre au fond, sur le mur ; rien au sol, le passage reste ouvert. */
+function drawIceArch(cx,cy,d,t,u){const p=QP,vert=d[0]!==0,k0=Math.min(1,u),A=57,S=63,ai=39,si=45,E=2.7,sg=vert?d[0]:d[1];
+ const put=(a,s,c)=>{ctx.fillStyle=c;if(vert)ctx.fillRect(cx+(sg>0?s:-s-p),cy+a,p,p);else ctx.fillRect(cx+a,cy+(sg>0?s:-s-p),p,p)};
+ const F=(a,s,x,y)=>Math.pow(Math.abs(a+p/2)/x,E)+Math.pow((s+p/2)/y,E);
+ ctx.save();for(let a=-60;a<60;a+=p)for(let s=0;s<66;s+=p){const o=F(a,s,A,S),i=F(a,s,ai,si);if(o>1||i<1)continue;
+  /* le givre monte des montants jusqu'au sommet du cintre */
+  const h=Math.max(0,1-Math.abs(a)/A)*.6+s/S*.4;if(h>k0*1.05)continue;ctx.globalAlpha=1;
+  const ang=Math.atan2(s,a),bl=Math.abs(((ang*4.2)%1+1)%1-.5)>.44,edO=F(a+(a<0?-p:p),s+p,A,S)>1,edI=F(a-(a<0?-p:p),s-p,ai,si)<1,n=Math.sin(a*1.7+s*2.3);
+  put(a,s,edO?'#3a78a8':edI?'#5aa6d4':bl?'#7abde4':o>.72?(n>.2?'#ffffff':'#e8fbff'):n>.75?'#ffffff':i<1.7?'#9bd4f0':'#c4eafb')}
+ /* stalactites sous le cintre : elles pendent vers le bas de l'écran */
+ if(k0>=1){if(!vert&&sg<0)for(const[a,L]of[[-27,9],[-15,15],[-3,9],[9,18],[21,12]]){const e=si*Math.pow(1-Math.pow(Math.abs(a)/ai,E),1/E);for(let l=0;l<L;l+=p)put(a,Math.round((e-l)/p)*p-p,l>L-p*2?'#ffffff':'#bfe6fa')}
+  if(vert)for(const[s,L]of[[6,9],[15,15],[24,9],[33,12]]){const e=ai*Math.pow(1-Math.pow(s/si,E),1/E);for(let l=0;l<L;l+=p)put(Math.round((-e+l)/p)*p,s,l>L-p*2?'#ffffff':'#bfe6fa')}
+  if(Math.sin(t*2+cx)>.7){const q=Math.floor(t/3)%3,a=[-48,0,45][q],s=[21,51,24][q];for(const[i,j]of[[0,0],[p,0],[-p,0],[0,p],[0,-p]])put(a+i,s+j,'#ffffff')}}
+ ctx.restore()}
 {const o=drawCrack;drawCrack=function(cx,cy,rot,hits,seek,t){const r=R(),g=grottoOf(r);if(g&&g.hidden){const d=r.casc,ex=d[0]?(d[0]<0?IX0-WT/2:IX1+WT/2):CX,ey=d[1]?(d[1]<0?IY0-WT/2:IY1+WT/2):CY;if(Math.abs(ex-cx)<2&&Math.abs(ey-cy)<2)return}return o(cx,cy,rot,hits,seek,t)}}
 {const o=drawRoom;drawRoom=function(r){o(r);const t=performance.now()/1000;try{const g=grottoOf(r);if(g){if(g.hidden)drawCascadeAt(r,t);else{const[x,y]=cascWall(r);drawIceArch(x,y,r.casc,t,r.cascT?(performance.now()-r.cascT)/600:1)}}
  if(r.type==='grotte')drawGrotto(r,t)}catch(e){logErr('cascD',e)}}}

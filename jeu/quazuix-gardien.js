@@ -107,8 +107,10 @@ function drawIceDoor(t){const L=G.leg,u=(performance.now()-(L.t0||0))/1000,fr=Ma
  /* givre sur tous les murs */
  ctx.save();ctx.globalAlpha=.75*fr;const R0=mulberry(77);for(let k=0;k<160;k++){const side=k%4,s=R0(),dep=R0()*WT*fr;let x,y;if(side===0){x=IX0+s*(IX1-IX0);y=IY0-dep}else if(side===1){x=IX0+s*(IX1-IX0);y=IY1+dep}else if(side===2){x=IX0-dep;y=IY0+s*(IY1-IY0)}else{x=IX1+dep;y=IY0+s*(IY1-IY0)}ctx.fillStyle=k%3?'#e8fbff':'#9be7ff';ctx.fillRect(Math.round(x/p)*p,Math.round(y/p)*p,p*2,p*2)}ctx.restore();
  /* le passage dans le mur */
- if(op>0){const[x,y]=iceDoorPt(),dx=L.dx||0,dy=L.dy||(dx?0:-1),vert=dx!==0,hw=Math.round(30*op/p)*p+p*2;for(let a=-hw-p*3;a<hw+p*3;a+=p)for(let s=0;s<WT;s+=p){const rim=Math.abs(a)>=hw,j=Math.sin(a*1.3+s*2.1);const c=rim?(j>.3?'#ffffff':'#bfe6fa'):(s/WT<.3?'#1a3a5a':s/WT<.7?'#0e2238':'#08121e');
-   if(vert)ctx.fillStyle=c,ctx.fillRect(x+(dx>0?s:-s-p),y+a,p,p);else ctx.fillStyle=c,ctx.fillRect(x+a,y+(dy>0?s:-s-p),p,p)}
+ if(op>0){const[x,y]=iceDoorPt(),dx=L.dx||0,dy=L.dy||(dx?0:-1),vert=dx!==0,hw=36;
+  /* l'ouverture sombre, en forme d'arche, puis l'arche de glace autour (même dessin que la cascade figée) */
+  for(let a=-42;a<42;a+=p)for(let s=0;s<48;s+=p){if(Math.pow(Math.abs(a+p/2)/(42*op+1),2.7)+Math.pow((s+p/2)/(48*op+1),2.7)>1)continue;ctx.fillStyle=s<15?'#1a3a5a':s<33?'#0e2238':'#08121e';if(vert)ctx.fillRect(x+(dx>0?s:-s-p),y+a,p,p);else ctx.fillRect(x+a,y+(dy>0?s:-s-p),p,p)}
+  drawIceArch(x,y,[dx,dy],t,op);
   for(let k=0;k<10;k++){const q=(t*.5+k/10)%1;ctx.globalAlpha=(1-q)*.5;ctx.fillStyle='#e8f6ff';const xx=x-(dx*q*40)+(vert?0:Math.sin(k*2)*hw*.8),yy=y-(dy*q*40)+(vert?Math.sin(k*2)*hw*.8:0);ctx.fillRect(Math.round(xx/p)*p,Math.round(yy/p)*p,p*2,p)}ctx.globalAlpha=1;
   if(op>=1&&L.st==='porte'&&dist(P.x,P.y,x,y)<170){ctx.globalAlpha=.6+.4*Math.sin(t*4);ctx.fillStyle='#e8fbff';ctx.font=F(12,700);ctx.textAlign='center';ctx.fillText('Entrer dans le passage gelé',x-dx*80,y-dy*60+(dx?-46:0));ctx.globalAlpha=1}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{guardFx(t)}catch(e){logErr('gardienD',e)}}}
