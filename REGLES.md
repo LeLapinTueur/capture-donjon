@@ -274,3 +274,10 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Soleil irisé — capturer Oumoark chromatique → breloque **Plume solaire** (survit une fois par couche à un coup fatal avec 1 PV, +10 % de dégâts).
 - Les déclencheurs de Pétaix ne réagissent plus à Oumoark (orbe, capture, chromatique, sans coup).
 - Menu des succès : au-delà de 20 succès, les cartes se resserrent (une ligne de description) pour tout garder à l'écran.
+
+## Quazuix, étape 1 (jeu/quazuix.js) : la cascade, la grotte et l'orbe de glace
+- **Couche 4** : à la création de la couche, une salle de combat reçoit une **grotte cachée** derrière un de ses murs sans porte (la grotte ne touche que cette salle ; si aucun mur ne convient, le plan de la couche est refait). Sur ce mur coule une **cascade** animée (filets d'eau, écume, petit bassin ; un éclat de givre y scintille parfois).
+- **Ouvrir** : une **attaque Glace** la fige en arche de glace et ouvre le passage : un tir de type Glace qui la touche, ou une capacité Glace lancée à moins de 240 px, quel que soit le type de la créature. Les bombes et les autres tirs ne font rien. Si une autre quête légendaire est en cours : « L'eau reste sourde à ton appel… ».
+- **La grotte** : un bassin d'eau glaciale que **personne ne franchit**, même un type Eau ou Vol. Chaque tir Glace **gèle la case d'eau** qu'il touche (le tir s'arrête) ; une capacité Glace gèle l'eau à moins de 130 px. La glace **tient pour toujours** (gardée dans la sauvegarde). Au fond, sur un îlot de glace : l'**Orbe de glace incomplète** (demi-sphère fêlée), ramassée en marchant dessus par la créature active.
+- **L'orbe** : le porteur subit le **Feu ×1,5** et inflige la **Glace ×1,3**. **Fiche, touche O** : la confier à la créature sélectionnée (pas à une créature K.O.). Elle **se brise si son porteur est K.O.**
+- La suite (gardien Salzuor en couche 7) arrive à l'étape 2.

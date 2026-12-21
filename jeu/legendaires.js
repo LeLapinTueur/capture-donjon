@@ -12,10 +12,11 @@
    · 'fini'    : la couche de l'orage est terminée.
    Une seule quête par partie : la première épreuve réussie fixe le légendaire. */
 const LEGQ={petaix:{id:145,orbF:3,doorF:5,ty:'elec',orb:'Orbe d\'orage',c:'#7af0ff',c2:'#ffd84a',sky:'Les Hauteurs de l\'Orage'},
- oumoark:{id:146,orbF:2,doorF:4,ty:'feu',orb:'Orbe de feu',c:'#ff8a2a',c2:'#ffe08a',sky:'Le Cœur du Volcan'}};
+ oumoark:{id:146,orbF:2,doorF:4,ty:'feu',orb:'Orbe de feu',c:'#ff8a2a',c2:'#ffe08a',sky:'Le Cœur du Volcan'},
+ quazuix:{id:144,orbF:4,doorF:7,ty:'glace',orb:'Orbe de glace',c:'#9be7ff',c2:'#ffffff',sky:'Le Cœur du Glacier'}};
 /* couleurs de l'orbe selon la quête : m.orb = 'orage' ou 'feu' */
-const ORBC={orage:{c:'#7af0ff',hi:'#e8fdff',g:'122,240,255',sp:'#ffd84a'},feu:{c:'#ff8a2a',hi:'#ffe08a',g:'255,140,50',sp:'#ff5040'}};
-const orbK=()=>G.leg&&G.leg.k==='oumoark'?'feu':'orage';
+const ORBC={orage:{c:'#7af0ff',hi:'#e8fdff',g:'122,240,255',sp:'#ffd84a'},feu:{c:'#ff8a2a',hi:'#ffe08a',g:'255,140,50',sp:'#ff5040'},glace:{c:'#9be7ff',hi:'#ffffff',g:'155,231,255',sp:'#e8fbff'}};
+const orbK=()=>G.leg&&G.leg.k==='oumoark'?'feu':G.leg&&G.leg.k==='quazuix'?'glace':'orage';
 const LEGP=3,TOR_T=2.9;
 /* ---- qui a porté le dernier coup au dresseur ---- */
 {const o=hit;hit=function(t,b,wild){if(t&&t.kind==='trainer'&&b&&b.own)G.lastTr={ty:b.type,i:G.act,t:performance.now()};return o(t,b,wild)}}
@@ -32,7 +33,8 @@ function legBossWon(r,lh,tx,ty){const now=performance.now(),Q=LEGQ.petaix;
 /* emplacement de la tornade : à gauche de l'escalier central, sur une case libre */
 function torSpot(r){const x=Math.max(IX0+70,CX-230),y=CY;if(r&&r.grid){const c0=Math.floor((x-40-IX0)/TS),c1=Math.floor((x+40-IX0)/TS),w0=Math.floor((y-40-IY0)/TS),w1=Math.floor((y+40-IY0)/TS);for(let w=w0;w<=w1;w++)for(let c=c0;c<=c1;c++)if(c>=0&&c<COLS&&w>=0&&w<ROWS)r.grid[w*COLS+c]=0}return[x,y]}
 /* ---- l'orbe se brise si sa créature meurt ou quitte l'équipe ---- */
-function breakOrb(m,why){const L=G.leg;L.st='brise';if(L.k==='oumoark'){if(m)m.orb=null;burst(P.x,P.y,'#ff8a2a',26,200);burst(P.x,P.y,'#3a3a3a',14,120);atkSnd('souffle');G.shake=Math.max(G.shake||0,.2);msg(why||'L\'Orbe de feu s\'éteint… La braise n\'est plus que cendre');saveRun();return}
+function breakOrb(m,why){const L=G.leg;L.st='brise';if(L.k==='quazuix'){if(m)m.orb=null;burst(P.x,P.y,'#9be7ff',26,200);burst(P.x,P.y,'#ffffff',14,140);atkSnd('tink');atkSnd('ring');G.shake=Math.max(G.shake||0,.2);msg(why||'L\'Orbe de glace se brise… L\'hiver s\'éloigne');saveRun();return}
+ if(L.k==='oumoark'){if(m)m.orb=null;burst(P.x,P.y,'#ff8a2a',26,200);burst(P.x,P.y,'#3a3a3a',14,120);atkSnd('souffle');G.shake=Math.max(G.shake||0,.2);msg(why||'L\'Orbe de feu s\'éteint… La braise n\'est plus que cendre');saveRun();return}
  if(m)m.orb=null;burst(P.x,P.y,'#7af0ff',26,200);burst(P.x,P.y,'#ffffff',12,120);atkSnd('ring');G.shake=Math.max(G.shake||0,.2);
  msg('L\'Orbe d\'orage se brise… L\'orage s\'éloigne');saveRun()}
 function legUpd(dt){const L=G.leg;if(!L)return;
@@ -112,7 +114,7 @@ function legRoomOver(t){const L=G.leg,now=performance.now(),F0=G.legFx;
 /* l'orbe : petite sphère cyan cerclée d'or, pixel art */
 function drawOrbPx(x,y,s,t,a,k){const O=ORBC[k||orbK()]||ORBC.orage,p=s>=1.1?3:2,R=s>=1.6?4:3;ctx.save();ctx.globalAlpha=a;
  const g=ctx.createRadialGradient(x,y,1,x,y,p*R*2.6);g.addColorStop(0,`rgba(${O.g},.45)`);g.addColorStop(1,`rgba(${O.g},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,p*R*2.6,0,7);ctx.fill();
- const x0=Math.round(x/p)*p,y0=Math.round(y/p)*p;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d>R+.3)continue;ctx.fillStyle=d>R-.7?'#c8901a':(i<0&&j<0&&d<R-.6)?'#ffffff':d<1.3?O.hi:O.c;ctx.fillRect(x0+i*p,y0+j*p,p,p)}
+ const x0=Math.round(x/p)*p,y0=Math.round(y/p)*p,half=(k||orbK())==='glace'&&!(G.leg&&G.leg.k==='quazuix'&&G.leg.full);for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d>R+.3)continue;if(half&&i>((j&1)?0:1))continue;if(half&&i===((j&1)?0:1)&&d<=R-.7){ctx.fillStyle='#ffffff';ctx.fillRect(x0+i*p,y0+j*p,p,p);continue}ctx.fillStyle=d>R-.7?'#c8901a':(i<0&&j<0&&d<R-.6)?'#ffffff':d<1.3?O.hi:O.c;ctx.fillRect(x0+i*p,y0+j*p,p,p)}
  if(Math.sin(t*9+x)>.6){ctx.fillStyle=O.sp;ctx.fillRect(x0+(R+1)*p,y0-p,p,p);ctx.fillRect(x0+(R+2)*p,y0,p,p)}ctx.restore()}
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);try{legRoomFloor(r,t)}catch(e){logErr('legF',e)}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{legRoomOver(t)}catch(e){logErr('legO',e)}}}
