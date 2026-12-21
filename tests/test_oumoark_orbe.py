@@ -46,7 +46,7 @@ with sync_playwright() as p:
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);return[G.leg.st,G.leg.tk===G.cur||!!G.rooms[G.leg.tk]]})()")
     check(s==['porte',True],'la porte ouverte reste ouverte après une reprise')
     pg.evaluate("enter(G.leg.tk,null);G.enterT=0;G.mode='play';G.leg.t0=performance.now()-5000;const[x,y]=lavaDoorPt();P.x=clamp(x,IX0+P.r,IX1-P.r);P.y=clamp(y,IY0+P.r,IY1-P.r);update(0.016)")
-    check(pg.evaluate("[G.mode,G.leg.st]")==['descend','volcan'],'entrer dans le passage mène au volcan')
+    check(pg.evaluate("[G.mode,!!(G.desc&&G.desc.ash)]")==['descend',True],'entrer dans le passage lance le chemin de cendre')
     # prendre l'escalier normal
     pg.evaluate("T.newGame(4);G.mode='play';G.floor=4;G.leg={k:'oumoark',st:'porte',tk:'x',dx:1,dy:0};nextFloor()")
     check(pg.evaluate("G.leg.st")=='passe','l’escalier normal : la lave se refige')

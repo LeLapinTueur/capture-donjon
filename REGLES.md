@@ -238,3 +238,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche ; l'encadrement rougit, fond en lave et s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.
 - Réussir cette épreuve fixe le légendaire de la partie : celle de Pétaix est fermée.
 - Le passage mène à la couche du volcan (étape 3) ; en attendant, il descend vers la couche 5 normale.
+
+## Oumoark, étape 3 (jeu/volcan.js) : le chemin de cendre et « Le Cœur du Volcan »
+- **Chemin de cendre** : entrer dans le passage de lave lance une animation non jouable (la créature entre dans le mur, puis marche sur un chemin de cendre au-dessus d'une rivière de lave, cendres et braises). Espace la passe.
+- **La couche 5 est remplacée** (son boss aussi) : départ, 2 ou 3 salles de combat, salle de soin, salle d'Oumoark (5 à 6 salles en chaîne). Musique du volcan.
+- **Décor** : chemins de basalte noir aux bords rougeoyants, lave tout autour (infranchissable sauf pour un type Vol ; les créatures Feu n'y marchent pas), rochers d'obsidienne. Pas d'eau.
+- **Geysers** (2 ou 3 par salle de combat, sur la lave au bord des chemins) : bouillonnement 1 s, puis colonne de feu 0,9 s qui blesse à côté.
+- **Souffle du volcan** : toutes les 8 à 10 s, annoncé 1 s avant (grondement, lueur rouge), la lave déborde 3 s sur les cases de chemin qui la touchent. Geysers et débordement sont actifs tant que la salle n'est pas nettoyée ; leurs dégâts sont neutres (une créature Feu n'y résiste pas).
+- **Ennemis** : Feu, Roche ou Sol, jamais Eau ; 2 ou 3 par salle, 2 niveaux de plus.
+- **Salle de soin** : une source chaude soigne l'équipe et offre une Super Cupule.
+- **Salle d'Oumoark** : un lac de lave entouré d'un anneau de basalte. En attendant le combat (étape 4), elle donne la clé de la couche 5 et ouvre l'escalier.
+- **Mode test**, colonne « Oumoark » : orbe de feu, porte de lave, chemin de cendre, couche du volcan, équipe tout Feu.
