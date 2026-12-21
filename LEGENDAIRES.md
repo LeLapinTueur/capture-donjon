@@ -111,7 +111,13 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - **Couche 7** ✅ : le boss habituel est remplacé par un **gardien : Salzuor** (Eau / Glace), en version géante et corrompue, l'autre moitié de l'orbe incrustée. **Pas de capture** du gardien. Il donne la **clé de la couche 7**. Le vaincre **complète l'orbe**.
 - **Passage** ✅ : l'orbe complétée refroidit la pièce et gèle les murs ; un **pan de mur opposé à l'entrée** s'ouvre vers la couche de glace, qui **remplace la couche 8**. Quazuix donne la **clé de la couche 8**.
 - **Aide de Dame Brume** ✅ : une attaque Glace garantie en couche 4.
-- Couche légendaire, transition, combat, comptines, attaque signature, succès : ❓ à concevoir.
+- **Transition** ✅ (non jouable) : le mur ouvert donne sur un tunnel de glace en pente ; la créature glisse à toute vitesse comme sur un toboggan (parois bleu translucide, stalactites qui défilent, éclats de givre), puis débouche sur une immense caverne gelée, titre « COUCHE 8 · Le Cœur du Glacier ».
+- **Couche « Le Cœur du Glacier »** ✅ (remplace la couche 8) : caverne de glace bleue et blanche, cristaux luisants dans les murs, reflets d'aurore au plafond. **Pas de trous** : à la place, davantage de **zones de glace qui glissent** et de **rochers**.
+  - **Sol de glace** : on glisse avec de l'inertie, freiner prend du temps.
+  - **Stalactites** : elles tombent du plafond, annoncées par une ombre.
+  - **Blizzard** : par moments, une bourrasque réduit la vue autour de toi quelques secondes.
+  - **Ennemis** : Glace, Eau et Vol, jamais Feu ; 3 par salle au plus. 5 à 6 salles, salle de soin avec Super Cupule.
+- Combat, comptines, attaque signature, succès, combat du gardien Salzuor, salle de la cascade : ❓ à concevoir.
 
 ### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
