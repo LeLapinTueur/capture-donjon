@@ -96,13 +96,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. garder l'orbe jusqu'à la couche 5 : « Veille sur ce joyau jusqu'au cinquième seuil : / s'il se brise en chemin, le ciel prendra le deuil. »
 - Notes :
 
-### Lupior — Psy (n° 150)
-- Épreuve : 💡 couche 4, vaincre le boss sans être touché avec une créature Psy dans l'équipe.
-- Chemin : 💡 fin de la couche 5 → remplace la couche 6.
-- Couche légendaire : ❓
-- Combat et capture : ❓
-- Indices : ❓
-- Notes : 💡 histoire possible : créé ou corrompu par la Team Croquette.
+### Lupior — Psy (n° 150) — 🛠 conception en cours
+- **Épreuve** ✅ : jouer **toute la partie avec sa seule créature de départ** et battre le boss final avec elle. Interdit : capturer, échanger, faire éclore un œuf, libérer un prisonnier (toute créature qui rejoint l'équipe rompt l'épreuve). Autorisé : évolution, CT, vitamines, breloques, Super Bonbons.
+- **Aucun message ni symbole** en jeu (ni avertissement avant de rompre, ni rappel) et **aucune aide** : c'est l'épreuve ultime ✅.
+- **Destination** 💡 : après le boss final, un ascenseur caché descend au **laboratoire secret de la Team Croquette** ; Lupior au fond, vrai dernier combat du jeu, un contre un.
+- 💡 Ne doit pas être fermée par les autres quêtes : Braisou seul réussit forcément l'épreuve d'Oumoark (couche 2), et une créature Électrik celle de Pétaix.
+- Couche, combat, comptines, signature, succès : ❓
 
 ### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
