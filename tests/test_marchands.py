@@ -10,7 +10,7 @@ with sync_playwright() as p:
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]))
     pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
     pg.evaluate("T.newGame(4);G.mode='play';G.test=true");pg.wait_for_timeout(200)
-    pg.evaluate("()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='shop');G.shopK=k;enter(k,null);G.coins=100;G.enterT=0;P.x=CX;P.y=CY+120}")
+    pg.evaluate("()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='shop');G.shopK=k;enter(k,null);G.coins=100;G.enterT=0;P.x=CX;P.y=CY+30}")
     pg.wait_for_timeout(300)
     st=pg.evaluate("shopStalls(R()).map(s=>[s.x,s.y])")
     check(len(st)==3,'trois étals')

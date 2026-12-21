@@ -180,3 +180,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Cendres froides → Tir des cendres (type Sol : tirs ondulants qui explosent à l'impact).
 - Soleil irisé → breloque Plume solaire (survit une fois par couche à un coup fatal avec 1 PV, +10 % de dégâts).
 - Si les 3 braises sont éteintes, il renaît quand même avec 10 % de ses PV.
+
+
+### Barnabé — stand à trois paniers (révision)
+- Les offres ne dépendent plus de la créature donnée : trois paniers (Commun, Peu commun, Rare) tirés à la création de la couche, visibles de loin. On donne une créature de même rareté (règle 1 validée) ; la créature reçue arrive à son niveau.
