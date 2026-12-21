@@ -281,3 +281,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **La grotte** : un bassin d'eau glaciale que **personne ne franchit**, même un type Eau ou Vol. Chaque tir Glace **gèle la case d'eau** qu'il touche (le tir s'arrête) ; une capacité Glace gèle l'eau à moins de 130 px. La glace **tient pour toujours** (gardée dans la sauvegarde). Au fond, sur un îlot de glace : l'**Orbe de glace incomplète** (demi-sphère fêlée), ramassée en marchant dessus par la créature active.
 - **L'orbe** : le porteur subit le **Feu ×1,5** et inflige la **Glace ×1,3**. **Fiche, touche O** : la confier à la créature sélectionnée (pas à une créature K.O.). Elle **se brise si son porteur est K.O.**
 - La suite (gardien Salzuor en couche 7) arrive à l'étape 2.
+
+## Quazuix, étape 2 (jeu/quazuix-gardien.js) : le gardien Salzuor et le mur de glace
+- **Couche 7** : entrer dans la salle du boss avec l'Orbe de glace incomplète (porteur en vie) remplace le boss par le **gardien Salzuor** (Eau / Glace), géant et corrompu, l'éclat bleu de l'orbe au front. Pas de capture. Sans orbe (ou orbe brisée), le boss habituel.
+- **Apparition (3 s)** : l'orbe vibre, la musique se fige, le givre gagne le sol, Salzuor surgit de la glace ; puis la musique de boss. Bandeau du gardien (barre de vie glacée).
+- **Attaques** : **vague** qui traverse la salle (annoncée 0,9 s en rouge, la brèche marquée en vert) · **pics de glace** en 2 ou 3 lignes vers toi, annoncés · **bulles gelantes** qui laissent des **flaques glissantes** (9 s ; on y garde son élan). Contact : dégâts Eau.
+- **Sous 50 %** : rugissement ; il **plonge sous la glace** (intouchable), une ombre te suit 1,7 s, puis il ressurgit (dégâts au centre, anneau de pics).
+- **Défaite** : la corruption s'échappe en fumée, il redevient normal, l'**éclat** file vers le porteur et **complète l'orbe**, il s'incline et s'en va ; il laisse la **clé de la couche 7**. Puis **les murs gèlent** et le pan de mur **opposé à l'entrée** (ou un autre mur libre) **s'ouvre** ; l'escalier normal apparaît au centre (le prendre laisse passer le chemin).
+- **Glisser** (G.sv) : sur une surface glacée, le déplacement voulu ne compte qu'à 14 % et l'élan de l'image précédente à 86 % (accélération lente, glissade). Les types Vol ne glissent pas. Servira au sol de glace de la couche de Quazuix.
+- **Reprise** : combat quitté → on reprend dans la salle d'avant, le gardien attend.
+- Le passage mène à la couche de glace (étape 3) ; en attendant, il descend vers la couche 8 normale.

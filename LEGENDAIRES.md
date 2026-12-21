@@ -104,7 +104,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes : 💡 histoire possible : créé ou corrompu par la Team Croquette.
 
-### Quazuix — Glace / Vol (n° 144) — ✅ conception terminée · étape 1 codée (cascade, grotte, orbe)
+### Quazuix — Glace / Vol (n° 144) — ✅ conception terminée · étapes 1 (cascade, grotte, orbe) et 2 (gardien Salzuor, mur de glace) codées
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
 - **La grotte** ✅ : derrière, de l'**eau glaciale** infranchissable pour tous (même Eau ou Vol) tant qu'elle n'est pas gelée. On la gèle case par case avec des attaques Glace ; la glace **tient pour toujours**. Au bout : l'**Orbe de glace incomplète**.
 - **L'orbe incomplète** ✅ : portée par **n'importe quelle créature** et **transférable** d'une créature à l'autre (fiche). Le porteur subit le **Feu ×1,5** et inflige la **Glace ×1,3**. Elle **se brise si son porteur est K.O.**
