@@ -141,10 +141,12 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 7. Échange et relâche (boutique)
-- ✅ Dans la boutique, un marchand propose : **un échange** (une seule fois) et **la relâche**.
-- ✅ Créatures proposées à l'échange : seulement des **espèces déjà capturées** au bestiaire.
-- ✅ Relâche : récompense selon **niveau**, **stade d'évolution** et **rareté**.
-- ❓ « Une seule fois » : par boutique (donc par couche) ou par partie ?
-- ❓ Nombre de créatures proposées, règle d'équivalence (rareté, niveau).
-- ❓ Récompenses exactes de la relâche ; peut-on relâcher un légendaire ou un chromatique ?
-- ❓ Nouveau 4ᵉ marchand ou l'un des trois actuels ; nom et apparence.
+- ✅ Dans la boutique, un **4ᵉ marchand** : un **vieux soigneur au grand sac**, qui accueille les créatures relâchées et les ramène à la surface. Il propose **l'échange** et **la relâche**. ❓ Nom.
+- **Échange**
+  - ✅ **3 créatures proposées**, de la **même rareté** que celle qu'on donne, toujours d'**espèces déjà capturées** au bestiaire. Une créature proposée n'est **chromatique** que si l'on a déjà capturé cette espèce en chromatique.
+  - ✅ Elles arrivent au niveau de la créature donnée ; leur type est visible. Jamais de légendaire ni de fabuleux.
+  - ❓ Limite : échanges à certaines couches seulement, ou **3 échanges au plus par partie** (à voir).
+- **Relâche**
+  - ✅ Récompense en pièces : base selon la rareté (Commun 3, Peu commun 5, Rare 8), +1 pièce tous les 3 niveaux, +3 pièces par stade d'évolution. Au-delà d'un certain total, un objet en plus (Super Bonbon, vitamine…).
+  - ✅ Légendaires et fabuleux **ne peuvent pas** être relâchés. Un chromatique peut l'être : récompense doublée, **double confirmation**.
+  - ✅ Starter compris, sauf la dernière créature de l'équipe.
