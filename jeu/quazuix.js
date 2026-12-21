@@ -3,8 +3,8 @@
    Voir LEGENDAIRES.md. G.leg = {k:'quazuix', st:'orbe'} une fois l'orbe ramassée.
    · Couche 4 : à la création de la couche, une salle de combat reçoit une grotte cachée derrière un de ses murs sans porte
      (salle 'grotte', cachée comme une salle secrète, mais qu'on n'ouvre pas à la bombe). Sur ce mur coule une cascade.
-   · Une attaque Glace (tir de type Glace, ou capacité Glace lancée près d'elle), quel que soit le type de la créature,
-     fige la cascade en arche de glace et ouvre le passage. Si une autre quête légendaire est en cours, elle ne réagit pas.
+   · Hors combat seulement (salle nettoyée), une attaque Glace (tir de type Glace, ou capacité Glace lancée près d'elle),
+     quel que soit le type de la créature, fige la cascade en arche de glace et ouvre le passage. Si une autre quête légendaire est en cours, elle ne réagit pas.
    · La grotte : un bassin d'eau glaciale que personne ne franchit (même Eau ou Vol). Chaque tir Glace gèle la case d'eau
      qu'il touche ; une capacité Glace gèle l'eau autour de soi. La glace tient pour toujours. Au fond, sur un îlot :
      l'Orbe de glace incomplète.
@@ -35,7 +35,7 @@ const cellXY=i=>[IX0+(i%COLS+.5)*TS,IY0+((i/COLS|0)+.5)*TS];
 function freezeCell(r,i,fx){if(r.grid[i]!==3)return false;r.grid[i]=0;if(!r.ice.includes(i))r.ice.push(i);r.iceT=r.iceT||{};r.iceT[i]=performance.now();const[x,y]=cellXY(i);if(fx){burst(x,y,'#e8fbff',10,110);burst(x,y,'#9be7ff',6,80)}return true}
 /* ---- geler : la cascade et l'eau de la grotte ---- */
 function cascWall(r){const d=r.casc;return[d[0]?(d[0]<0?IX0:IX1):CX,d[1]?(d[1]<0?IY0:IY1):CY]}
-function freezeCascade(r,n){if(G.leg){if(!r.cascDeaf){r.cascDeaf=1;msg('L\'eau reste sourde à ton appel…')}return}if(!n.hidden)return;n.hidden=false;n.found=true;r.cascT=performance.now();const[x,y]=cascWall(r);
+function freezeCascade(r,n){if(!r.cleared){if(G.hintCd<=0){msg('Le froid se perd dans le tumulte du combat… La cascade coule toujours.');G.hintCd=2}const[x,y]=cascWall(r);burst(x,y,'#9be7ff',5,70);return}if(G.leg){if(!r.cascDeaf){r.cascDeaf=1;msg('L\'eau reste sourde à ton appel…')}return}if(!n.hidden)return;n.hidden=false;n.found=true;r.cascT=performance.now();const[x,y]=cascWall(r);
  G.shake=Math.max(G.shake||0,.3);burst(x,y,'#e8fbff',30,220);burst(x,y,'#9be7ff',20,170);atkSnd('tink');atkSnd('ring');try{jingle('level')}catch(_){}msg('La cascade se fige en une arche de glace… un passage s\'ouvre !');saveRun()}
 {const o=crackHit;crackHit=function(r,b,force){let d=null;const w=DH+10;if(b.x<IX0&&Math.abs(b.y-CY)<w)d=[-1,0];else if(b.x>IX1&&Math.abs(b.y-CY)<w)d=[1,0];else if(b.y<IY0&&Math.abs(b.x-CX)<w)d=[0,-1];else if(b.y>IY1&&Math.abs(b.x-CX)<w)d=[0,1];
  if(d&&r.casc&&d[0]===r.casc[0]&&d[1]===r.casc[1]){const n=grottoOf(r);if(n&&n.hidden){if(!force&&b.type==='glace')freezeCascade(r,n);else{const[x,y]=cascWall(r);burst(x,y,'#9be7ff',4,60)}return}}o(r,b,force)}}

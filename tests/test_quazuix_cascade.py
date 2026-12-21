@@ -18,8 +18,9 @@ with sync_playwright() as p:
     check(pg.evaluate("grottoOf(R()).hidden"),'un tir normal ne fait rien')
     pg.evaluate("objets_bomb=0;R().casc&&crackHit(R(),(([x,y])=>({x:x+R().casc[0]*5,y:y+R().casc[1]*5}))(cascWall(R())),true)")
     check(pg.evaluate("grottoOf(R()).hidden"),'une bombe ne l’ouvre pas')
-    pg.evaluate("const d=R().casc;"+SHOT+"(P.x,P.y,d[0]*600,d[1]*600)");pg.wait_for_timeout(800)
-    check(not pg.evaluate("grottoOf(R()).hidden"),'un tir Glace fige la cascade et ouvre le passage')
+    check(pg.evaluate("(()=>{const r=R();r.cleared=false;freezeCascade(r,grottoOf(r));const h=grottoOf(r).hidden;r.cleared=true;return h})()"),'pendant le combat (salle pas nettoyée) : la cascade ne se fige pas')
+    pg.evaluate("R().cleared=true;const d=R().casc;"+SHOT+"(P.x,P.y,d[0]*600,d[1]*600)");pg.wait_for_timeout(800)
+    check(not pg.evaluate("grottoOf(R()).hidden"),'hors combat, un tir Glace fige la cascade et ouvre le passage')
     # autre quête en cours : la cascade reste sourde
     pg.evaluate(PREP+";G.leg={k:'petaix',st:'orbe'};act().orb='orage'")
     pg.evaluate("const d=R().casc;"+SHOT+"(P.x,P.y,d[0]*600,d[1]*600)");pg.wait_for_timeout(800)
