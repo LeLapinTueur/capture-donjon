@@ -405,6 +405,39 @@ def orsin(s, p, an, f):
     face(s, {'eye': 'shut' if f == 3 else 'glow', 'mouth': 'none', 'shadow': 1}, cx, cy)
     s.line([(cx - 4, cy - 7), (cx, cy - 9), (cx + 4, cy - 7)], 'trim', w=1)
 
+def barnabe(s, p, an, f):
+    b = p.get('b', 0)
+    # grand sac de toile dans le dos
+    s.poly([(18, 12 + b), (46, 12 + b), (49, 44 + b), (15, 44 + b)], 'sack', ('sackD', 'sackL'), sh=SH)
+    s.line([(22, 12 + b), (24, 8 + b), (40, 8 + b), (42, 12 + b)], 'sackD', ol=True, w=1)
+    s.rect(30, 9 + b, 34, 12 + b, 'rope', ('ropeD', None))
+    for (px_, py_) in ((20, 30), (44, 22), (21, 18)): s.px([(px_, py_ + b), (px_ + 1, py_ + b)], 'sackD')
+    legs(s, p, b)
+    torso(s, b, 'top', 2, 39)
+    for yy in range(22, 38, 3): s.px([(32, yy + b)], 'btn')
+    s.line([(32, 21 + b), (32, 38 + b)], 'topD', w=1)
+    # bras qui bercent une petite créature endormie
+    sw = [0, 1, 2, 1][f]
+    limb(s, 23, 22 + b, 20, 8, 95, 8, 'top', 4, 3, -1, 'skin', 1.9, colD='top')
+    limb(s, 41, 22 + b, 20, 8, 95, 8, 'top', 4, 3, 1, 'skin', 1.9, colD='top')
+    cy0 = 32 + b + sw * .5
+    s.ell(32, cy0, 5, 3.4, 'mon', ('monD', 'monL'), sh=SH)
+    s.ell(29, cy0 - 3, 1.6, 2.2, 'mon', ('monD', None)); s.ell(35, cy0 - 3, 1.6, 2.2, 'mon', ('monD', None))
+    s.px([(30, cy0), (31, cy0), (33, cy0), (34, cy0)], 'monD')
+    if f == 2: s.px([(38, cy0 - 6), (39, cy0 - 7)], 'z')
+    neck(s, b)
+    cx, cy = head(s, p, b)
+    # barbe et cheveux blancs en broussaille
+    s.poly([(cx - 6, cy + 1), (cx + 6, cy + 1), (cx + 6, cy + 5), (cx + 3, cy + 9), (cx, cy + 10), (cx - 3, cy + 9), (cx - 6, cy + 5)], 'beard', ('beardD', 'w'), sh=SH)
+    face(s, dict(p, mouth='none', eye='shut' if f == 3 else p.get('eye')), cx, cy, brow='beard')
+    s.px([(cx - 1, cy + 2), (cx, cy + 2)], 'nose')
+    for (gx, gy) in ((cx - 3, cy), (cx + 2, cy)):
+        s.px([(gx - 1, gy - 1), (gx, gy - 1), (gx + 1, gy - 1), (gx - 1, gy + 1), (gx, gy + 1), (gx + 1, gy + 1), (gx - 2, gy), (gx + 2, gy)], 'glass')
+    s.px([(cx - 1, cy), (cx, cy)], 'glass')
+    for k in range(7):
+        s.ell(cx - 6 + k * 2, cy - 6 - (1 if k % 2 else 0), 2.2, 1.8, 'beard', ('beardD', None))
+    s.ell(cx - 7, cy - 1, 1.8, 2.6, 'beard', ('beardD', None)); s.ell(cx + 6, cy - 1, 1.8, 2.6, 'beard', ('beardD', None))
+
 MERCHANTS = {
  'm0': (gaspard, C(top='#6a4a2a', topD='#40281a', topL='#8a6a48', apron='#a8743c', apronD='#6e4820', apronL='#d0a060', beard='#f0ece6', beardD='#b8b0a8', nose='#d87a6a', cap='#c08a3a', capD='#6a4a1a', capL='#f2c878',
         wood='#6a4a1a', steel='#a8b4c4', steelD='#5a6474', steelL='#e8eef8', spark='#fff6a0', pants='#3a3028', pantsD='#221a14', pantsL='#544638', boot='#2a1a10', bootD='#140c06', bootL='#4a3020', hairD='#d0c8c0')),
@@ -412,6 +445,9 @@ MERCHANTS = {
         blush='#f09a9a', hair='#c8603a', hairD='#8a3c1c', leaf='#7ad15a', leafD='#3e8a3a', flower='#ff9ad5', iris='#3a7a4a')),
  'm2': (orsin, C(top='#4a2e6a', topD='#2a1844', topL='#6a4a8e', trim='#d8b860', scarf='#8a2a3a', scarfD='#5a1a24', bag='#6a4a2a', bagD='#40281a', bagL='#8a6a48', strapD='#3a2414', pot='#c87aff', potD='#7a3aa8', scroll='#e8d8b0',
         glove='#3a2a20', gloveD='#20160e', steelD='#3a3440', flame='#ffcf6a', flameL='#fff0a0', shadow='#120a1a', glow='#ffd86a')),
+ 'm3': (barnabe, C(top='#4a6a3a', topD='#2e4424', topL='#6a8a52', btn='#d8b860', sack='#c8b088', sackD='#8a7450', sackL='#e8d8b0', rope='#8a5a2e', ropeD='#5a3a1a',
+        beard='#f4f0ea', beardD='#c0b8ae', nose='#d88a7a', glass='#3a3a48', mon='#ffd0a0', monD='#c89060', monL='#fff0d8', z='#bfe8ff',
+        pants='#5a4a3a', pantsD='#3a2e22', pantsL='#7a6650', boot='#3a2618', bootD='#20140a', bootL='#5a3e28', hairD='#c0b8ae'))
 }
 
 def cape(s, p, an, f):
