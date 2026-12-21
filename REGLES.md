@@ -302,3 +302,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Ennemis** : Glace, Eau ou Vol, jamais Feu ; 2 ou 3 par salle, 2 niveaux de plus.
 - **Salle de soin** : une source tiède soigne l'équipe et offre une Super Cupule.
 - **Salle de Quazuix** : un grand lac gelé au centre, quatre rochers aux coins. En attendant le combat (étape 4), elle donne la clé de la couche 8 et ouvre l'escalier au centre.
+
+## Quazuix, étape 4 (jeu/quazuix-combat.js) : le combat
+- **Prélude (3,2 s)** : la musique se fige, le givre envahit les bords de l'écran en aiguilles, craquements ; puis sa **valse glacée** (TRK.quazuix : 3/4, la mineur, 150 bpm). Le moteur de musique accepte désormais un nombre de pas par mesure (`steps`) et un style `valse` (basse sur le 1er temps, accords sur les 2e et 3e).
+- **Apparition (3,8 s)** : la neige s'épaissit, une **aurore boréale** se déploie au plafond, il descend à travers en déployant ses ailes de glace ; les **4 piliers de glace** jaillissent aux coins ; écran ALERTE.
+- **Phase 1** (100–60 %), il plane au-dessus du lac gelé : éclats de glace en éventail · **souffle glacé** annoncé par une ligne rouge, qui laisse une **traînée de glace** glissante.
+- **Phase 2** (60–30 %) : **les miroirs**. 3 faux reflets devant les piliers ; seul le vrai prend des dégâts. Indice : lui seul a une ombre, une aura et une buée de souffle (les reflets miroitent). Toucher un faux reflet le **brise** en 3 éclats renvoyés vers toi. Chaque image tire un éclat toutes les 1,6 s. Les reflets se redistribuent toutes les 6 s (éclair blanc).
+- **Phase 3** (< 30 %) : **blizzard** (vue réduite), **pluie de stalactites**, **piqués** annoncés par une ombre.
+- **Assommé** : règles communes ; une gerbe de givre à chaque secousse ; raté : il crie et lance 8 éclats. **Capturé** : l'aurore illumine la salle. **3 essais ratés** : il s'envole dans l'aurore.
+- **Fin** (capturé ou enfui) : la glace fond en 3 s, la salle devient praticable (ni glace ni piliers) ; une **plume de givre** devient la **Clé de givre** (couche 8) ; + 3 Super Bonbons s'il s'est échappé ; l'escalier s'ouvre au milieu.
+- **Chromatique, reprise** : comme Pétaix et Oumoark (reprise dans la salle de soin ; capture quittée = ratée).

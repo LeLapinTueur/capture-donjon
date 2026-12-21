@@ -97,8 +97,9 @@ function schedule(){const a=SND.ctx;if(!a||a.state!=='running')return;
  const bpm=(V.bpm||T.bpm)*(SND.bpmK||1),s16=60/bpm/4,g0=T.gain||1,tr=Math.pow(2,(V.tr||0)/12),lw=V.lead!=null?V.lead:T.lead!=null?T.lead:.25,ec=!!(V.echo||T.echo),arp=V.arp||T.arp||'std',hot=!!SND.intense;
  const drum=V.drum||(hot&&T.idrum?T.idrum:T.drum);
  SND.music.gain.setTargetAtTime(g0*OPT.mv*(SND.duck>a.currentTime?.25:(G.mode==='pause'||G.mode==='options'?.45:1)),a.currentTime,.08);
- while(SND.next<a.currentTime+.12){const st=SND.step,i=st%16,t=SND.next;let bi;
-  if(T.sec){if(!SND.ord||SND.ordCur!==SND.cur){SND.ordCur=SND.cur;SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}bi=SND.ord[Math.floor(st/16)%SND.ord.length]}else bi=Math.floor(st/16)%T.bars.length;
+ const NS=T.steps||16;
+ while(SND.next<a.currentTime+.12){const st=SND.step,i=st%NS,t=SND.next;let bi;
+  if(T.sec){if(!SND.ord||SND.ordCur!==SND.cur){SND.ordCur=SND.cur;SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}bi=SND.ord[Math.floor(st/NS)%SND.ord.length]}else bi=Math.floor(st/NS)%T.bars.length;
   const b=T.bars[bi],tok=b.t[i],cn=(c,o)=>chordNotes(c,o).map(f=>f*tr);
   if(T.amb){
    if(tok&&tok!=='.'&&tok!=='-'&&Math.random()<.85){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,'triangle',.13,ec)}
@@ -108,6 +109,9 @@ function schedule(){const a=SND.ctx;if(!a||a.state!=='running')return;
    if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.97,lw,.14,ec)}
    if(i===0){cn(b.c,4).forEach(f=>tone(t,f,16*s16*.99,.5,.035));cn(b.c,3).forEach(f=>tone(t,f,16*s16*.99,'triangle',.06));tone(t,cn(b.c,2)[0],16*s16*.99,'triangle',.16)}
    if(i===8)tone(t,cn(b.c,2)[0]*2,8*s16*.95,'triangle',.07)}
+  else if(T.style==='valse'){/* valse à trois temps : basse sur le 1er temps, accords sur les 2e et 3e */
+   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lw,.15,ec)}
+   const ch=cn(b.c,4),r0=cn(b.c,2)[0];if(i===0)tone(t,r0,s16*3.6,'triangle',.24);if(i===4||i===8)ch.forEach(f=>tone(t,f,s16*1.4,.5,.04));if(i%2===0)tone(t,ch[(i/2)%3]*4,s16*.5,.125,.022)}
   else{
    if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lw,.16,ec)}
    if(b.cm){const c2=b.cm[i];if(c2&&c2!=='.'&&c2!=='-'){let n=1;while(b.cm[i+n]==='.')n++;tone(t,nf(c2)*tr,n*s16*.95,.5,.065)}}
@@ -119,7 +123,7 @@ function schedule(){const a=SND.ctx;if(!a||a.state!=='running')return;
    if(bs==='drive')tone(t,i%2?r0*2:r0,s16*.9,'triangle',.22);
    else if(i%2===0)tone(t,i%4===2?r0*2:r0,s16*1.8,'triangle',.22)}
   drums(drum,i,t,1);
-  SND.next+=s16;SND.step=st+1;if(SND.step>=T.bars.length*16){SND.step=0;if(T.sec)SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}}}
+  SND.next+=s16;SND.step=st+1;if(SND.step>=T.bars.length*NS){SND.step=0;if(T.sec)SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}}}
 /* bruitages d'impact */
 function sfx(k,x){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const t=a.currentTime+.005;
  if(k==='hurt'){const o=a.createOscillator(),g=a.createGain();o.setPeriodicWave(SND.pw[.5]);o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(70,t+.18);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(SND.fx||SND.master);o.start(t);o.stop(t+.22);

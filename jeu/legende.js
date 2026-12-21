@@ -35,13 +35,13 @@ function legNoBall(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.daze){if(G.hintCd<=
 {const o=throwBall;throwBall=function(dx,dy){if(legNoBall()){G.hold=false;return}o(dx,dy)}}
 {const o=toggleHold;toggleHold=function(){if(!G.hold&&legNoBall())return;o()}}
 /* ---- assommé : sans limite de temps ; 3 essais ratés : il s'échappe ---- */
-{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.oum&&!w.dazed){G.leg.fight='cap';saveRun();w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.3;w.shield=false;G.legF.dive=null;
+{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&w.leg&&!w.oum&&!w.qua&&!w.dazed){G.leg.fight='cap';saveRun();w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.3;w.shield=false;G.legF.dive=null;
   burst(w.x,w.y,'#fff3a0',26,180);txt(w.x,w.y-50,'Assommé !','#ffe066');G.shake=.25;G.eb=[];G.strikes=[];msg(`${sp(w.id).name} est assommé : lance tes Cupules (3 essais) !`);return}
- if(w&&w.leg&&!w.oum){legEscape(r,w);return}return o()}}
-{const o=dazeEnd;dazeEnd=function(r,w,why){if(w&&w.leg&&!w.oum){w.daze=null;legEscape(r,w);return}o(r,w,why)}}
+ if(w&&w.leg&&!w.oum&&!w.qua){legEscape(r,w);return}return o()}}
+{const o=dazeEnd;dazeEnd=function(r,w,why){if(w&&w.leg&&!w.oum&&!w.qua){w.daze=null;legEscape(r,w);return}o(r,w,why)}}
 function legEscape(r,w){const F=G.legF;F.flee={t0:performance.now(),x:w.x,y:w.y,id:w.id,sh:w.sh};r.wild=null;r.cap=null;cry(sp(w.id),false,1.2);atkSnd('whoosh');burst(w.x,w.y,'#7af0ff',30,220);
  msg(`${sp(w.id).name} s'échappe dans les nuages…`);clearRoom(r);legEnd(r,'fuite',w.x,w.y)}
-{const o=finishCap;finishCap=function(r){const w=r.wild;const leg=!!(w&&w.leg&&!w.oum),x=w?w.x:CX,y=w?w.y:CY;o(r);if(leg){G.legF.calm=performance.now();legEnd(r,'capture',x,y)}}}
+{const o=finishCap;finishCap=function(r){const w=r.wild;const leg=!!(w&&w.leg&&!w.oum&&!w.qua),x=w?w.x:CX,y=w?w.y:CY;o(r);if(leg){G.legF.calm=performance.now();legEnd(r,'capture',x,y)}}}
 function legEnd(r,how,x,y){const F=G.legF;G.leg.fight='done';G.leg.how=how;saveRun();F.ph='fin';F.how=how;F.posts=[];F.dive=null;G.wind=null;G.eb=[];G.strikes=[];G.noFire=false;
  setTimeout(()=>{if(R()!==r)return;F.plume={t0:performance.now(),x:clamp(x,IX0+60,IX1-60),y:clamp(y,IY0+80,IY1-60)};atkSnd('rise')},how==='capture'?1600:900)}
 function plumeLand(){const F=G.legF,p=F.plume,r=F.r;if(p.done)return;p.done=true;const kid=(G.bossOrder||BOSS_IDS)[SKYF-1];
@@ -165,8 +165,8 @@ TIRX['T:vol:1']=['Tir tempête','Tes tirs se dédoublent et un arc électrique s
 /* déclencheurs */
 {const o=legBossWon;legBossWon=function(r,lh,tx,ty){const had=!!G.leg;o(r,lh,tx,ty);if(!had&&G.leg&&G.leg.k==='petaix'&&G.leg.st==='orbe')ach('orbe')}}
 {const o=legSpawn;legSpawn=function(){o();G.legHits0=G.bossHits||0}}
-{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild,first=!!(w&&w.leg&&!w.oum&&!w.dazed);o();if(first&&(G.bossHits||0)===G.legHits0)ach('petaixnohit')}}
-{const o=finishCap;finishCap=function(r){const w=r.wild,leg=!!(w&&w.leg&&!w.oum),sh=!!(w&&w.sh);o(r);if(!leg)return;ach('petaix');if(sh)ach('petaixch');
+{const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild,first=!!(w&&w.leg&&!w.oum&&!w.qua&&!w.dazed);o();if(first&&(G.bossHits||0)===G.legHits0)ach('petaixnohit')}}
+{const o=finishCap;finishCap=function(r){const w=r.wild,leg=!!(w&&w.leg&&!w.oum&&!w.qua),sh=!!(w&&w.sh);o(r);if(!leg)return;ach('petaix');if(sh)ach('petaixch');
  const m=[...G.team,G.pending].filter(Boolean).reverse().find(m=>m.id===LEGQ.petaix.id);if(m){m.ab=[SIG_PETAIX,...(m.ab||[]).filter(id=>id!==SIG_PETAIX)].slice(0,2);m.cds=[0,0];setTimeout(()=>msg(`${sp(m.id).name} connaît une attaque unique : ${abGet(SIG_PETAIX).n} (touche A)`),2600)}}}
 /* le cerf-volant d'orage */
 {const o=useAbility;useAbility=function(i){const m=act(),id=m&&m.ab&&m.ab[i],A=id&&abGet(id),before=m&&m.cds?m.cds[i]:1;o(i);if(A&&A.k==='kite'&&before<=0&&m.cds[i]>0)startKite(m,A)}}
