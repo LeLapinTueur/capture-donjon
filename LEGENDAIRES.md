@@ -141,11 +141,11 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ---
 
 ## 7. Échange et relâche (boutique)
-- ✅ Dans la boutique, un **4ᵉ marchand** : un **vieux soigneur au grand sac**, qui accueille les créatures relâchées et les ramène à la surface. Il propose **l'échange** et **la relâche**. ❓ Nom.
+- ✅ Dans la boutique, un **4ᵉ marchand** : un **vieux soigneur au grand sac**, qui accueille les créatures relâchées et les ramène à la surface : **Barnabé**. Il propose **l'échange** et **la relâche**.
 - **Échange**
   - ✅ **3 créatures proposées**, de la **même rareté** que celle qu'on donne, toujours d'**espèces déjà capturées** au bestiaire. Une créature proposée n'est **chromatique** que si l'on a déjà capturé cette espèce en chromatique.
   - ✅ Elles arrivent au niveau de la créature donnée ; leur type est visible. Jamais de légendaire ni de fabuleux.
-  - ❓ Limite : échanges à certaines couches seulement, ou **3 échanges au plus par partie** (à voir).
+  - ✅ **3 échanges au plus par partie**, un par boutique au plus. Le joueur choisit quand les utiliser.
 - **Relâche**
   - ✅ Récompense en pièces : base selon la rareté (Commun 3, Peu commun 5, Rare 8), +1 pièce tous les 3 niveaux, +3 pièces par stade d'évolution. Au-delà d'un certain total, un objet en plus (Super Bonbon, vitamine…).
   - ✅ Légendaires et fabuleux **ne peuvent pas** être relâchés. Un chromatique peut l'être : récompense doublée, **double confirmation**.
