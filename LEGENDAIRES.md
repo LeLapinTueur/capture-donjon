@@ -117,7 +117,17 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **Stalactites** : elles tombent du plafond, annoncées par une ombre.
   - **Blizzard** : par moments, une bourrasque réduit la vue autour de toi quelques secondes.
   - **Ennemis** : Glace, Eau et Vol, jamais Feu ; 3 par salle au plus. 5 à 6 salles, salle de soin avec Super Cupule.
-- Combat, comptines, attaque signature, succès, combat du gardien Salzuor, salle de la cascade : ❓ à concevoir.
+- **Combat** ✅ :
+  - Prélude : la musique se fige, le givre envahit les bords de l'écran, craquement ; musique propre **cristalline et envoûtante** (valse à trois temps, clochettes, basse grave).
+  - Apparition : la neige s'épaissit, une **aurore boréale** se déploie au plafond, il descend à travers en déployant ses ailes ; **4 piliers de glace** jaillissent aux coins ; écran ALERTE.
+  - Salle : grand **lac gelé** (glissant) au centre ; les piliers servent d'abri et de miroirs.
+  - Phase 1 (100–60 %) : éclats de glace en éventail, **souffle glacé** en ligne qui laisse une traînée de glace.
+  - Phase 2 (60–30 %) : **les miroirs** : 3 reflets identiques ; seul le vrai prend des dégâts (indice : son ombre au sol / la buée de son souffle). Toucher un faux reflet le brise en éclats renvoyés vers toi. Les reflets se redistribuent régulièrement.
+  - Phase 3 (< 30 %) : **blizzard** (vue réduite), pluie de **stalactites**, piqués annoncés par une ombre.
+  - Capture : règles communes ; une gerbe de givre à chaque secousse ; capturé : l'aurore illumine la salle. Ensuite (capturé ou enfui) la glace fond, la salle devient praticable, l'escalier apparaît au milieu. **Plume de givre** → clé de la couche 8 ; + 3 Super Bonbons s'il s'enfuit.
+- **Attaque signature** ✅ : **Miroir de givre** : crée un reflet de ta créature qui attire les tirs ennemis 4 s et renvoie ceux qui le touchent. CT via « Maître du givre ».
+- **Succès** ✅ : Porteur de givre (obtenir l'orbe incomplète) · Maître du givre (capturer Quazuix) · Reflet fidèle (traverser la phase des miroirs sans toucher un faux reflet) · Givre irisé (le capturer chromatique). Récompenses à choisir au codage.
+- Combat du gardien Salzuor, salle de la cascade, comptines, aide : ❓ à concevoir.
 
 ### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
