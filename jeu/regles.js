@@ -80,7 +80,7 @@ const canEvo=m=>{const L=evoLevel(m.id);return L!=null&&m.lvl>=L&&!m.evoHold&&!m
 function evoQueue(){if(!G.team)return;G.evoQ=G.team.filter(canEvo);if(G.evoQ.length&&G.mode==='play')startEvo()}
 function startEvo(){const m=G.evoQ.shift();if(!m)return;const to=evoNext(m.id,m);if(!to)return;G.evo={m,from:m.id,to,t0:performance.now(),ph:'anim'};G.mode='evolve';for(const k in keys)keys[k]=false;mouse.down=false;markSeen(to);jingle('level')}
 function finishEvo(cancel){const E2=G.evo;if(!E2)return;const m=E2.m;if(cancel){m.evoHold=true;E2.ph='cancel';E2.t1=performance.now();return}
- const dh=sp(E2.to).st.hp-sp(E2.from).st.hp+1;m.id=E2.to;m.max=Math.max(1,m.max+dh);m.hp=Math.min(m.max,m.hp+Math.max(1,dh));refreshOffer(m);
+ const s0=sp(E2.from).st,s1=sp(E2.to).st,dh=s1.hp-s0.hp+1;E2.gain=[['Force',s1.dmg/s0.dmg-1,1],['PV max',dh,0],['Cadence',s0.rate/s1.rate-1,1],['Vitesse',s1.spd/s0.spd-1,1]].filter(x=>Math.abs(x[1])>=.01);m.id=E2.to;m.max=Math.max(1,m.max+dh);m.hp=Math.min(m.max,m.hp+Math.max(1,dh));refreshOffer(m);
  if(!Store.caught[E2.to]){Store.caught[E2.to]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(E2.to);updCount()}}
  E2.ph='done';E2.t1=performance.now();jingle('capture');burst(P.x,P.y,'#ffffff',30,200)}
 function endEvo(){G.evo=null;resumePlay();if(G.evoQ&&G.evoQ.length)startEvo()}
@@ -95,7 +95,8 @@ function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2
    const gl=ctx.createRadialGradient(cx,cy-30,5,cx,cy-30,140);gl.addColorStop(0,`rgba(255,255,255,${.15+u*.35})`);gl.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(cx,cy-30,140,0,7);ctx.fill();txt1=`Quoi ? ${A.name} évolue !`;txt2='Échap : arrêter l\'évolution'}
   else{const f=Math.min(1,(t-4.6)/.35);ctx.fillStyle=`rgba(255,255,255,${1-f*.2})`;ctx.fillRect(0,TOP,W,H-TOP);if(f>=1)finishEvo(false)}}
  else if(E2.ph==='done'){const u=Math.min(1,(performance.now()-E2.t1)/500);drawMon(ctx,Bn,cx,cy,4,{still:true,dir:'front',sh:E2.m&&E2.m.shiny});if(u<1){ctx.fillStyle=`rgba(255,255,255,${1-u})`;ctx.fillRect(0,TOP,W,H-TOP)}
-  txt1=`Félicitations ! ${A.name} a évolué en ${Bn.name} !`;if(u>=1)txt2='Espace ou clic pour continuer'}
+  txt1=`Félicitations ! ${A.name} a évolué en ${Bn.name} !`;
+  if(u>=1&&E2.gain){ctx.save();ctx.font=F(15,700);const L=E2.gain.map(([n,v,pc])=>({s:`${n} ${v>0?'+':'−'}${pc?Math.abs(Math.round(v*100))+' %':Math.abs(v)}`,c:v>0?'#7ad15a':'#ff8a8a'})),ws=L.map(l=>ctx.measureText(l.s).width+24),tw=ws.reduce((a,b)=>a+b+10,-10);let x=cx-tw/2;L.forEach((l,i)=>{ctx.fillStyle='rgba(12,9,18,.85)';rr(x,H-158,ws[i],28,8);ctx.fill();ctx.strokeStyle=l.c;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=l.c;ctx.textAlign='center';ctx.fillText(l.s,x+ws[i]/2,H-138.5);x+=ws[i]+10});ctx.restore()}if(u>=1)txt2='Espace ou clic pour continuer'}
  else{drawMon(ctx,A,cx,cy,4,{still:true,dir:'front',sh:E2.m&&E2.m.shiny});txt1=`Hein ? ${A.name} a arrêté d'évoluer.`;txt2='Espace ou clic pour continuer · il réessaiera au prochain niveau'}
  ctx.textAlign='center';ctx.fillStyle='rgba(12,9,18,.85)';rr(cx-330,H-118,660,74,12);ctx.fill();ctx.strokeStyle='#8e5bd6';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#efe9f7';ctx.font=F(20,600);ctx.fillText(txt1,cx,H-86);if(txt2){ctx.fillStyle='#9be7ff';ctx.font=F(13,600);ctx.fillText(txt2,cx,H-60)}}
 function evoKey(cancelKey){const E2=G.evo;if(!E2)return;if(E2.ph==='anim'){if(cancelKey){const t=(performance.now()-E2.t0)/1000;if(t>=1&&t<4.6)finishEvo(true)}return}if(performance.now()-(E2.t1||0)>350)endEvo()}
@@ -149,7 +150,13 @@ const Store={custom:{},caught:{},slots:{1:{},2:{},3:{}},seenSlots:{1:{},2:{},3:{
 const revealed=id=>Store.creator||!!Store.caught[id],seenMon=id=>revealed(id)||!!Store.seen[id];
 function markSeen(id){if(!id||Store.seen[id]||Store.caught[id])return;Store.seen[id]=true;Store.seenDirty=true;if(typeof updateCard==='function')updateCard(id);if(typeof updCount==='function')updCount()}
 setInterval(()=>{if(Store.seenDirty){Store.seenDirty=false;Store.saveProgress()}},4000);
-function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d})}
+/* chaque évolution se sent : au moins +20 % de Force (et de dégâts par seconde si la cadence change) et +2 PV de base
+   par rapport au stade d'avant ; une espèce qui gagne déjà plus garde ses stats */
+const EVO_DMG=1.2,EVO_HP=2,evoPrev=id=>{const e=EVO[id];return e&&e.stage>1?(e.root===133?133:id-1):0};
+function evoBoost(id,st){const p=evoPrev(id),a=p&&DEX[p-1]&&DEX[p-1].st;if(!a)return st;return{...st,hp:Math.max(st.hp,a.hp+EVO_HP),dmg:Math.max(st.dmg,a.dmg*EVO_DMG,a.dmg/a.rate*EVO_DMG*st.rate)}}
+/* une créature sans évolution gagne à la place 1 point de stats en plus tous les 3 niveaux */
+const SOLO_LV=3,isSolo=id=>!!EVO[id]&&EVO[id].len===1,soloPts=(id,lvl)=>isSolo(id)?Math.floor(lvl/SOLO_LV):0;
+function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d});for(const d of DEX)d.st=evoBoost(d.id,d.st)}
 const sp=id=>DEX[id-1];
 const spriteCache=new Map();
 const spriteCC=new Map();function spriteC(d){const b=sprite(d);let e=spriteCC.get(d.id);if(!e||e.b!==b||e.k!==b.dataset?.k){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32);e={b,c};spriteCC.set(d.id,e)}return e.c}

@@ -5,6 +5,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Créatures
 - Toutes les créatures sont **originales** (inspirées du genre, jamais copiées).
 - Évolution à un niveau fixé, déclenchée **à la fin d'une salle**, annulable avec Échap (reproposée au niveau suivant).
+- **Chaque évolution se sent** : par rapport au stade d'avant, au moins **+20 % de Force** (et de dégâts par seconde si la cadence change avec le type) et **+2 PV de base** (+3 PV réels, l'évolution donnant déjà 1 PV en plus). Une espèce qui gagne déjà davantage garde ses stats. Les points déjà dépensés sont conservés. L'écran d'évolution affiche les gains.
+- **Sans évolution** (légendaires et fabuleux compris) : 1 point de stats **en plus** tous les 3 niveaux (niveaux 3, 6, 9…), déjà compté pour une créature capturée à un niveau plus haut.
 - Sprites ×1,5 en combat. Zone de touche du joueur **fixe (16 px)** quel que soit le stade, montrée en combat.
 - Vol : survole eau, trous et rochers. Les doubles types cumulent les avantages des deux types.
 

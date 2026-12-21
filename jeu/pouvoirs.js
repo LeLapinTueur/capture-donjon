@@ -251,7 +251,7 @@ function typeChips(x,y,maxX,list,lbl,col){ctx.font=FF(14);ctx.textAlign='left';c
 function drawIdBand(m){const d=sp(m.id),x=40,y=132,w=W-80,h=74;mPanel(x,y,w,h,null,TD[d.type].c);drawMon(ctx,d,x+48,y+50,1.25,{dir:'front',sh:m.shiny});
  ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font=F(20,700);ctx.fillText(d.name,x+96,y+30);let bx=x+104+ctx.measureText(d.name).width;bx+=badge(bx,y+25,d.type,true,12)+5;if(d.type2)badge(bx,y+25,d.type2,true,12);
  ctx.fillStyle='#b3a6c6';ctx.font=F(13,600);ctx.fillText(`Nv ${m.lvl}`,x+96,y+56);mBar(x+140,y+46,150,10,m.hp/m.max,'#ff4d6a','#ff8a9a');ctx.fillStyle='#d8cde8';ctx.font=F(12,600);ctx.fillText(`${m.hp}/${m.max} PV`,x+298,y+56);
- const L=evoLevel(m.id);ctx.textAlign='right';ctx.font=F(13,600);ctx.fillStyle=L==null?'#6d6380':m.lvl>=L?'#f2c14e':'#9be7ff';ctx.fillText(L==null?'Forme finale':m.lvl>=L?(m.evoHold?'Évolution reportée au prochain niveau':'Prête à évoluer !'):`Évolue au Nv ${L}`,x+w-18,y+30);
+ const L=evoLevel(m.id);ctx.textAlign='right';ctx.font=F(13,600);ctx.fillStyle=L==null?'#6d6380':m.lvl>=L?'#f2c14e':'#9be7ff';ctx.fillText(L==null?(isSolo(m.id)?'Sans évolution':'Forme finale'):m.lvl>=L?(m.evoHold?'Évolution reportée au prochain niveau':'Prête à évoluer !'):`Évolue au Nv ${L}`,x+w-18,y+30);
  const nl=learnLevels(d).find(l=>l>m.lvl);ctx.fillStyle=m.offers.length?'#f2c14e':'#b3a6c6';ctx.fillText(m.offers.length?`★ ${m.offers.length} pouvoir${m.offers.length>1?'s':''} à choisir`:nl?`Prochain pouvoir au Nv ${nl}`:'Tous les pouvoirs proposés',x+w-18,y+56)}
 function drawFiche(m){const d=sp(m.id),t=performance.now()/1000,tc=TD[d.type].c;
  // carte portrait
@@ -266,7 +266,7 @@ function drawFiche(m){const d=sp(m.id),t=performance.now()/1000,tc=TD[d.type].c;
  {const w=[],r=[],z=[];for(const a of TK){const e=effOn(a,d);if(e>1)w.push([a,e>2?' ×4':'']);else if(e===0)z.push([a]);else if(e<1)r.push([a])}let yy=ly+378;yy=typeChips(lx+20,yy,lx+lw-14,w,'Faible :','#ff9f68');yy=typeChips(lx+20,yy,lx+lw-14,r,'Résiste :','#7ad15a');if(z.length)typeChips(lx+20,yy,lx+lw-14,z,'Immunisé :','#9be7ff')}
  // évolution
  const rx=338,rw=W-rx-30;const L=evoLevel(m.id),nx=L!=null&&evoNext(m.id,m);mPanel(rx,132,rw,132,'Évolution',L==null?'#8a7da0':'#f2c14e');
- if(L==null){drawMon(ctx,d,rx+70,232,1.6,{still:true,sh:m.shiny});goldTxt('Forme finale',rx+130,200,19,'left');ctx.textAlign='left';ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(`${d.name} n'évolue plus : chaque niveau renforce ses statistiques.`,rx+130,224)}
+ if(L==null){drawMon(ctx,d,rx+70,232,1.6,{still:true,sh:m.shiny});goldTxt(isSolo(m.id)?'Sans évolution':'Forme finale',rx+130,200,19,'left');ctx.textAlign='left';ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(isSolo(m.id)?`${d.name} n'évolue pas : +1 point de stats bonus tous les 3 niveaux.`:`${d.name} n'évolue plus : chaque niveau renforce ses statistiques.`,rx+130,224)}
  else{const known=nx&&(Store.creator||Store.caught[nx]||(Store.seen&&Store.seen[nx]));drawMon(ctx,d,rx+62,236,1.5,{still:true,sh:m.shiny});
   ctx.fillStyle='#f2c14e';const ax=rx+112;for(let k=0;k<3;k++){ctx.globalAlpha=.35+.65*((Math.sin(t*4-k)+1)/2);ctx.beginPath();ctx.moveTo(ax+k*12,206);ctx.lineTo(ax+k*12+8,214);ctx.lineTo(ax+k*12,222);ctx.fill()}ctx.globalAlpha=1;
   if(nx){if(known)drawMon(ctx,sp(nx),rx+190,236,1.5,{still:true,sh:m.shiny});else silMon(sp(nx),rx+190,236,1.5)}

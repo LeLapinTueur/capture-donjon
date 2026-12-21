@@ -86,13 +86,13 @@ function setMode(m){if(!E)return;E.mode=m;$('edView').hidden=m!=='view';$('edEdi
  if(m==='view'){renderView();const b=$('edModB');if(b)b.focus()}else $('edName').focus()}
 const SHOTN={single:'Tir simple',duo:'Double tir',bounce:'Tir rebondissant',big:'Gros projectile',rapid:'Rafale rapide',punch:'Coup de poing',home:'Tir à tête chercheuse',twin:'Tirs jumeaux',pierce:'Tir perçant'};
 let statMax=null;
-function stMax(){if(statMax)return statMax;const m={hp:0,spd:0,dmg:0,cad:0,ss:0,rng:0};for(let i=1;i<=151;i++){const s=statsOf(sp(i));m.hp=Math.max(m.hp,s.hp);m.spd=Math.max(m.spd,s.spd);m.dmg=Math.max(m.dmg,s.dmg);m.cad=Math.max(m.cad,1/s.rate);m.ss=Math.max(m.ss,s.ss);m.rng=Math.max(m.rng,s.ss*s.range)}return statMax=m}
+function stMax(){if(statMax)return statMax;const m={hp:0,spd:0,dmg:0,cad:0,ss:0,rng:0};for(let i=1;i<=151;i++){const s=sp(i).st;m.hp=Math.max(m.hp,s.hp);m.spd=Math.max(m.spd,s.spd);m.dmg=Math.max(m.dmg,s.dmg);m.cad=Math.max(m.cad,1/s.rate);m.ss=Math.max(m.ss,s.ss);m.rng=Math.max(m.rng,s.ss*s.range)}return statMax=m}
 function evoChain(id){const e=EVO[id],root=e.root;if(root===133)return{line:[133],branch:[134,135,136]};const l=[];for(let i=root;i<root+e.len;i++)l.push(i);return{line:l,branch:null}}
 function monThumb(id,sh){const c=document.createElement('canvas');c.width=c.height=144;const g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);const d=sp(id);
  if(revealed(id))drawMon(g,d,36,46,1.05,{still:true,dir:'front',sh});else if(seenMon(id))greyMon(g,d);else{g.fillStyle='#241c30';g.beginPath();g.arc(36,38,22,0,7);g.fill();g.fillStyle='#5d5470';g.font='700 30px sans-serif';g.textAlign='center';g.fillText('?',36,49)}return c}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function typeChip(t){const c=el('span','chip',TD[t].n);c.style.background=TD[t].c;return c}
-function renderView(){const v=$('edView'),id=E.id,d=sp(id),st=statsOf(d),M=stMax(),cap=!!Store.caught[id],shc=!!(Store.shiny&&Store.shiny[id]);v.textContent='';
+function renderView(){const v=$('edView'),id=E.id,d=sp(id),st=d.st,M=stMax(),cap=!!Store.caught[id],shc=!!(Store.shiny&&Store.shiny[id]);v.textContent='';
  // identité
  {const s=el('div','vsec'),c=el('div','chips');[d.type,d.type2].filter(Boolean).forEach(t=>c.append(typeChip(t)));const ti=el('span','chip o',TIERS[d.tier].n);ti.style.color=TIERS[d.tier].c;c.append(ti);
   c.append(el('span','chip o',cap?'✓ Capturée':'Pas encore capturée'));if(shc){const x=el('span','chip o','✦ Capturée en chromatique');x.style.color='#ffd84a';c.append(x)}s.append(c);
@@ -131,7 +131,7 @@ function renderEd(){if(!E||edEl.hidden)return;const c=$('edPrev'),g=c.getContext
   [['front','De face'],['back','De dos'],['side','Profil droit'],['side','Profil gauche',1]].forEach(([dir,lab,fl],i)=>{const x=75+i*150;ag.fillStyle='rgba(0,0,0,.25)';ag.fillRect(x-62,38,124,134);drawMon(ag,d,x,132,2.1,{dir,flip:fl,walk:true,noShadow:false,sh:E.mode==='view'&&E.sh});ag.fillStyle='#b3a6c6';ag.font=F(15);ag.textAlign='center';ag.fillText(lab,x,196)})}}
  if(!$('pI').hidden){const ic=$('imgPrev'),ig=ic.getContext('2d');ig.clearRect(0,0,480,480);for(let y=0;y<480;y+=30)for(let x=0;x<480;x+=30){ig.fillStyle=(x+y)/30%2?'#241c30':'#1c1626';ig.fillRect(x,y,30,30)}
   const e=E.d.img&&loadImg(imgSrc(E.d));if(e&&e.st==='ok'){const fr=imgFrame(e,performance.now()/1000),k=Math.min(440/e.w,440/e.h),w=e.w*k,h=e.h*k;ig.imageSmoothingEnabled=Math.max(e.w,e.h)>64;ig.drawImage(fr,240-w/2,240-h/2,w,h)}}
- const k=E.id+E.d.type+E.d.type2+E.d.tier;if(k!==stKey){stKey=k;const st=statsOf({...E.d,id:E.id});$('edStats').textContent='';[`${tname(E.d)} · ${TIERS[E.d.tier].n} · ${st.hp} PV de base`,(()=>{const b=BASE[E.id-1];return b.stage>1?`Stade ${b.stage} de sa lignée (commence au #${String(b.root).padStart(3,'0')} ${sp(b.root).name})`:EVO[E.id].len>1?'Premier stade de sa lignée':'Pas de lignée d\'évolution'})(),weakText(E.d),`Jouée : ${PLAY[E.d.type]}`,`Familier : ${FAM[E.d.type]}`,Store.caught[E.id]?'Déjà capturée':'Pas encore capturée'].forEach(t=>{const s=document.createElement('span');s.textContent=t;$('edStats').append(s)})}}
+ const k=E.id+E.d.type+E.d.type2+E.d.tier;if(k!==stKey){stKey=k;const st=evoBoost(E.id,statsOf({...E.d,id:E.id}));$('edStats').textContent='';[`${tname(E.d)} · ${TIERS[E.d.tier].n} · ${st.hp} PV de base`,(()=>{const b=BASE[E.id-1];return b.stage>1?`Stade ${b.stage} de sa lignée (commence au #${String(b.root).padStart(3,'0')} ${sp(b.root).name})`:EVO[E.id].len>1?'Premier stade de sa lignée':'Pas de lignée d\'évolution'})(),weakText(E.d),`Jouée : ${PLAY[E.d.type]}`,`Familier : ${FAM[E.d.type]}`,Store.caught[E.id]?'Déjà capturée':'Pas encore capturée'].forEach(t=>{const s=document.createElement('span');s.textContent=t;$('edStats').append(s)})}}
 setInterval(renderEd,33);
 /* pixel art */
 const px=$('px'),pg=px.getContext('2d');
