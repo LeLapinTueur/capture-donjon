@@ -104,13 +104,14 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes : 💡 histoire possible : créé ou corrompu par la Team Croquette.
 
-### Quazuix — Glace / Vol (n° 144)
-- Épreuve : 💡 couche 5, vaincre le boss avec une créature Glace.
-- Chemin : 💡 fin de la couche 6 → remplace la couche 7.
-- Couche légendaire : ❓
-- Combat et capture : ❓
-- Indices : ❓
-- Notes :
+### Quazuix — Glace / Vol (n° 144) — 🛠 conception en cours
+- **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
+- **La grotte** ✅ : derrière, de l'**eau glaciale** infranchissable pour tous (même Eau ou Vol) tant qu'elle n'est pas gelée. On la gèle case par case avec des attaques Glace ; la glace **tient pour toujours**. Au bout : l'**Orbe de glace incomplète**.
+- **L'orbe incomplète** ✅ : portée par **n'importe quelle créature** et **transférable** d'une créature à l'autre (fiche). Le porteur subit le **Feu ×1,5** et inflige la **Glace ×1,3**. Elle **se brise si son porteur est K.O.**
+- **Couche 7** ✅ : le boss habituel est remplacé par un **gardien : Salzuor** (Eau / Glace), en version géante et corrompue, l'autre moitié de l'orbe incrustée. **Pas de capture** du gardien. Il donne la **clé de la couche 7**. Le vaincre **complète l'orbe**.
+- **Passage** ✅ : l'orbe complétée refroidit la pièce et gèle les murs ; un **pan de mur opposé à l'entrée** s'ouvre vers la couche de glace, qui **remplace la couche 8**. Quazuix donne la **clé de la couche 8**.
+- **Aide de Dame Brume** ✅ : une attaque Glace garantie en couche 4.
+- Couche légendaire, transition, combat, comptines, attaque signature, succès : ❓ à concevoir.
 
 ### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
