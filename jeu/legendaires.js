@@ -124,7 +124,7 @@ function drawOrbPx(x,y,s,t,a,k){const O=ORBC[k||orbK()]||ORBC.orage,p=s>=1.1?3:2
 function packLeg(){const L=G.leg;if(!L)return null;return{k:L.k,st:L.st,tk:L.tk||null,tx:L.tx||0,ty:L.ty||0,dx:L.dx||0,dy:L.dy||0}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.leg=packLeg();s.orbI=G.team.findIndex(m=>m.orb);s.orbP=!!(G.pension&&G.pension.orb);Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(!r||!x||typeof x!=='object')return r;const L=x.leg;
- if(L&&typeof L==='object'&&LEGQ[L.k]&&['orbe','brise','tornade','ciel','fini','passe','porte','volcan'].includes(L.st))r.leg={k:L.k,st:L.st,tk:typeof L.tk==='string'?L.tk:null,tx:Number.isFinite(+L.tx)?+L.tx:0,ty:Number.isFinite(+L.ty)?+L.ty:0,dx:clamp(Math.round(+L.dx)||0,-1,1),dy:clamp(Math.round(+L.dy)||0,-1,1)};
+ if(L&&typeof L==='object'&&LEGQ[L.k]&&['orbe','brise','tornade','ciel','fini','passe','porte','volcan','glacier'].includes(L.st))r.leg={k:L.k,st:L.st,tk:typeof L.tk==='string'?L.tk:null,tx:Number.isFinite(+L.tx)?+L.tx:0,ty:Number.isFinite(+L.ty)?+L.ty:0,dx:clamp(Math.round(+L.dx)||0,-1,1),dy:clamp(Math.round(+L.dy)||0,-1,1)};
  r.orbI=Number.isInteger(x.orbI)&&x.orbI>=0&&x.orbI<r.team.length?x.orbI:-1;r.orbP=!!x.orbP;return r}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.legFx=null;G.lastTr=null;G.leg=snap&&snap.leg?{...snap.leg}:null;
  if(snap&&G.team){if(snap.orbI>=0&&G.team[snap.orbI])G.team[snap.orbI].orb=orbK();if(snap.orbP&&G.pension)G.pension.orb=orbK()}

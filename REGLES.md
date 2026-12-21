@@ -291,3 +291,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Glisser** (G.sv) : sur une surface glacée, le déplacement voulu ne compte qu'à 14 % et l'élan de l'image précédente à 86 % (accélération lente, glissade). Les types Vol ne glissent pas. Servira au sol de glace de la couche de Quazuix.
 - **Reprise** : combat quitté → on reprend dans la salle d'avant, le gardien attend.
 - Le passage mène à la couche de glace (étape 3) ; en attendant, il descend vers la couche 8 normale.
+
+## Quazuix, étape 3 (jeu/glacier.js) : la glissade et « Le Cœur du Glacier »
+- **Glissade** (non jouable) : entrer dans le passage gelé ; la créature entre dans le mur, l'écran blanchit, puis elle glisse au fond d'un tunnel de glace (anneaux qui défilent, stalactites, éclats de givre), titre « COUCHE 8 · Le Cœur du Glacier ». Espace la passe.
+- **La couche 8 est remplacée** (son boss aussi) : départ, 2 ou 3 salles de combat, salle de soin, salle de Quazuix (5 à 6 salles en chaîne). Musique de la caverne de cristal.
+- **Décor** : caverne de glace (sol gris-bleu enneigé), **zones de glace luisante qui glissent** (on y garde son élan ; les types Vol ne glissent pas), **rochers de glace**, cristaux qui luisent dans les murs, reflets d'aurore, neige. **Ni trous ni eau.**
+- **Stalactites** : une ombre grossit 1 s (cercle rouge), puis la stalactite tombe et blesse à côté (dégâts neutres).
+- **Blizzard** : toutes les 9 à 12 s, annoncé 1 s avant (vent), la vue se réduit à un cercle autour de toi pendant 4 s.
+- Stalactites et blizzard sont actifs tant que la salle de combat n'est pas nettoyée.
+- **Ennemis** : Glace, Eau ou Vol, jamais Feu ; 2 ou 3 par salle, 2 niveaux de plus.
+- **Salle de soin** : une source tiède soigne l'équipe et offre une Super Cupule.
+- **Salle de Quazuix** : un grand lac gelé au centre, quatre rochers aux coins. En attendant le combat (étape 4), elle donne la clé de la couche 8 et ouvre l'escalier au centre.

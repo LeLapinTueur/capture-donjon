@@ -48,7 +48,7 @@ with sync_playwright() as p:
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);return[G.leg.st,G.leg.full]})()")
     check(s==['porte',True],f'tout est gardé dans la sauvegarde {s}')
     pg.evaluate("enter(G.leg.tk,null);G.enterT=0;G.mode='play';G.leg.t0=performance.now()-5000;const[x,y]=iceDoorPt();P.x=clamp(x,IX0+P.r,IX1-P.r);P.y=clamp(y,IY0+P.r,IY1-P.r);update(.016)")
-    check(pg.evaluate("[G.mode,G.leg.st]")==['descend','glacier'],'entrer dans le passage gelé mène vers la couche de glace')
+    check(pg.evaluate("[G.mode,!!(G.desc&&G.desc.tobo)]")==['descend',True],'entrer dans le passage gelé lance la glissade vers la couche de glace')
     # l'orbe brisée avant la couche 7 : boss habituel
     pg.evaluate(GO+"(false)");pg.evaluate("T.newGame(4);G.mode='play';G.floor=6;nextFloor();G.mode='play';G.leg={k:'quazuix',st:'brise'};const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='boss');enter(k,[1,0]);G.mode='play'")
     check(not pg.evaluate("R().boss.guard"),'orbe brisée : le boss habituel')
