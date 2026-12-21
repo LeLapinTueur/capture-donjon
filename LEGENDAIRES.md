@@ -112,7 +112,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes :
 
-### Oumoark — Feu / Vol (n° 146) — ✅ conception terminée (à coder avec Barnabé)
+### Oumoark — Feu / Vol (n° 146) — ✅ conception terminée (à coder avec Barnabé) — étapes 1 (Barnabé) et 2 (orbe de feu, porte de lave) codées.
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
 - Récompense : ✅ un **Orbe de feu**, fixé sur **la créature qui porte le coup final** (comme pour Pétaix).
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).

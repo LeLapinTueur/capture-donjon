@@ -230,3 +230,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Échanger** : 3 fois au plus par partie, une fois par boutique. On choisit une créature de l'équipe ; il en propose 3 de la **même rareté**, toujours d'**espèces déjà capturées** au bestiaire, au même niveau. Une proposition n'est chromatique que si l'espèce a déjà été capturée en chromatique. Jamais de légendaire ni de fabuleux.
 - **Relâcher** : n'importe quelle créature, starter compris, sauf la dernière de l'équipe et les légendaires/fabuleux. Récompense : rareté (Commun 3, Peu commun 5, Rare 8) + 1 pièce tous les 3 niveaux + 3 par stade d'évolution ; doublée pour une chromatique (avec une seconde confirmation) ; un Super Bonbon en plus à partir de 15 pièces.
 - La breloque tenue revient dans le sac. Les échanges faits et la boutique déjà utilisée sont gardés dans la sauvegarde.
+
+## Oumoark, étape 2 (jeu/oumoark.js) : l'orbe de feu et la porte de lave
+- **Épreuve** : passer toute la couche 2 avec une équipe composée uniquement de créatures de type Feu (G.fireOK, vérifié à chaque image), puis vaincre le boss. Le dernier coup peut être de n'importe quel type : l'**Orbe de feu** se fixe sur la créature qui l'a porté.
+- **Perte** : l'orbe s'éteint si sa créature est K.O., ou dès qu'une créature non Feu est dans l'équipe, par n'importe quel moyen (capture, œuf, échange chez Barnabé, retour de pension…). La pension ne compte pas.
+- **Effet** : tant que l'orbe brille, une rencontre sur deux est Feu (salles de capture, prisons, créatures surprises ; même rareté), sans inconvénient.
+- **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche ; l'encadrement rougit, fond en lave et s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.
+- Réussir cette épreuve fixe le légendaire de la partie : celle de Pétaix est fermée.
+- Le passage mène à la couche du volcan (étape 3) ; en attendant, il descend vers la couche 5 normale.

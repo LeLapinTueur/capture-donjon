@@ -11,7 +11,11 @@
    · 'ciel'    : la couche 6 est remplacée par la couche de l'orage (étape 2).
    · 'fini'    : la couche de l'orage est terminée.
    Une seule quête par partie : la première épreuve réussie fixe le légendaire. */
-const LEGQ={petaix:{id:145,orbF:3,doorF:5,ty:'elec',orb:'Orbe d\'orage',c:'#7af0ff',c2:'#ffd84a',sky:'Les Hauteurs de l\'Orage'}};
+const LEGQ={petaix:{id:145,orbF:3,doorF:5,ty:'elec',orb:'Orbe d\'orage',c:'#7af0ff',c2:'#ffd84a',sky:'Les Hauteurs de l\'Orage'},
+ oumoark:{id:146,orbF:2,doorF:4,ty:'feu',orb:'Orbe de feu',c:'#ff8a2a',c2:'#ffe08a',sky:'Le Cœur du Volcan'}};
+/* couleurs de l'orbe selon la quête : m.orb = 'orage' ou 'feu' */
+const ORBC={orage:{c:'#7af0ff',hi:'#e8fdff',g:'122,240,255',sp:'#ffd84a'},feu:{c:'#ff8a2a',hi:'#ffe08a',g:'255,140,50',sp:'#ff5040'}};
+const orbK=()=>G.leg&&G.leg.k==='oumoark'?'feu':'orage';
 const LEGP=3,TOR_T=2.9;
 /* ---- qui a porté le dernier coup au dresseur ---- */
 {const o=hit;hit=function(t,b,wild){if(t&&t.kind==='trainer'&&b&&b.own)G.lastTr={ty:b.type,i:G.act,t:performance.now()};return o(t,b,wild)}}
@@ -28,7 +32,8 @@ function legBossWon(r,lh,tx,ty){const now=performance.now(),Q=LEGQ.petaix;
 /* emplacement de la tornade : à gauche de l'escalier central, sur une case libre */
 function torSpot(r){const x=Math.max(IX0+70,CX-230),y=CY;if(r&&r.grid){const c0=Math.floor((x-40-IX0)/TS),c1=Math.floor((x+40-IX0)/TS),w0=Math.floor((y-40-IY0)/TS),w1=Math.floor((y+40-IY0)/TS);for(let w=w0;w<=w1;w++)for(let c=c0;c<=c1;c++)if(c>=0&&c<COLS&&w>=0&&w<ROWS)r.grid[w*COLS+c]=0}return[x,y]}
 /* ---- l'orbe se brise si sa créature meurt ou quitte l'équipe ---- */
-function breakOrb(m){const L=G.leg;L.st='brise';if(m)m.orb=null;burst(P.x,P.y,'#7af0ff',26,200);burst(P.x,P.y,'#ffffff',12,120);atkSnd('ring');G.shake=Math.max(G.shake||0,.2);
+function breakOrb(m,why){const L=G.leg;L.st='brise';if(L.k==='oumoark'){if(m)m.orb=null;burst(P.x,P.y,'#ff8a2a',26,200);burst(P.x,P.y,'#3a3a3a',14,120);atkSnd('souffle');G.shake=Math.max(G.shake||0,.2);msg(why||'L\'Orbe de feu s\'éteint… La braise n\'est plus que cendre');saveRun();return}
+ if(m)m.orb=null;burst(P.x,P.y,'#7af0ff',26,200);burst(P.x,P.y,'#ffffff',12,120);atkSnd('ring');G.shake=Math.max(G.shake||0,.2);
  msg('L\'Orbe d\'orage se brise… L\'orage s\'éloigne');saveRun()}
 function legUpd(dt){const L=G.leg;if(!L)return;
  if(L.st==='orbe'){const c=orbCarrier();if(!c||c.ko)breakOrb(c);return}
@@ -37,7 +42,7 @@ function legUpd(dt){const L=G.leg;if(!L)return;
 {const o=update;update=function(dt){o(dt);try{legUpd(dt)}catch(e){logErr('leg',e)}}}
 /* ---- passage d'une couche à l'autre ---- */
 {const o=nextFloor;nextFloor=function(){const L=G.leg;
- if(L&&(L.st==='tornade'||(L.st==='orbe'&&G.floor>=LEGQ.petaix.doorF))){L.st='passe';const c=orbCarrier();if(c)c.orb=null;setTimeout(()=>msg('L\'orage s\'est éloigné sans toi…'),2600)}
+ if(L&&(L.st==='tornade'||(L.st==='orbe'&&G.floor>=LEGQ[L.k].doorF)||L.st==='porte')){const fe=L.k==='oumoark';L.st='passe';const c=orbCarrier();if(c)c.orb=null;setTimeout(()=>msg(fe?'Derrière toi, la lave se refige et referme le passage…':'L\'orage s\'est éloigné sans toi…'),2600)}
  else if(L&&L.st==='ciel'&&G.floor>=6&&!L.inSky){L.st='fini';const c=orbCarrier();if(c)c.orb=null}
  if(L)L.inSky=false;o()}}
 /* ---- la tornade : on s'envole ---- */
@@ -91,7 +96,7 @@ function legRoomFloor(r,t){const L=G.leg;if(!L||L.st!=='tornade'||G.cur!==L.tk)r
 function legRoomOver(t){const L=G.leg,now=performance.now(),F0=G.legFx;
  if(F0&&F0.k==='pose'){const u=(now-F0.t0)/1000,m=G.team[F0.i];if(u>2||!m){G.legFx=null}else{const q=Math.min(1,u/1.2),e=q*q*(3-2*q),tx=G.act===F0.i?P.x:m.fx,ty=G.act===F0.i?P.y:m.fy,x=F0.x+(tx-F0.x)*e,y=F0.y+(ty-F0.y)*e-Math.sin(q*Math.PI)*90;
    if(q<1){for(let k=1;k<6;k++){const qq=Math.max(0,q-k*.03),ee=qq*qq*(3-2*qq);drawOrbPx(F0.x+(tx-F0.x)*ee,F0.y+(ty-F0.y)*ee-Math.sin(qq*Math.PI)*90,1.6-k*.22,t,.5-k*.08)}drawOrbPx(x,y,1.8,t,1)}
-   else{const v=(u-1.2)/.8;ctx.strokeStyle=`rgba(122,240,255,${1-v})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(tx,ty,14+v*60,0,7);ctx.stroke();if(!F0.hit){F0.hit=1;burst(tx,ty,'#7af0ff',24,180);burst(tx,ty,'#ffd84a',10,120);atkSnd('zap');G.shake=Math.max(G.shake||0,.15)}}}}
+   else{const v=(u-1.2)/.8;ctx.strokeStyle=`rgba(${ORBC[orbK()].g},${1-v})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(tx,ty,14+v*60,0,7);ctx.stroke();if(!F0.hit){F0.hit=1;burst(tx,ty,ORBC[orbK()].c,24,180);burst(tx,ty,ORBC[orbK()].sp,10,120);atkSnd(orbK()==='feu'?'souffle':'zap');G.shake=Math.max(G.shake||0,.15)}}}}
  if(F0&&F0.k==='plafond'){const u=(now-F0.t0)/1000;if(u>TOR_T+.4)G.legFx=null;else if(u>0){const c=orbCarrier(),cx=c&&G.team[G.act]===c?P.x:c?c.fx:P.x,cy=c&&G.team[G.act]===c?P.y:c?c.fy:P.y;
    if(u<.6){const q=u/.6,e=q*q;drawOrbPx(cx+(F0.x-cx)*e,cy+(F0.y-cy)*e-150*e,1.6+e,t,1)}
    else if(u<.95){if(!F0.bolt){F0.bolt=1;atkSnd('zap');atkSnd('rumble',null,null,1);G.shake=Math.max(G.shake||0,.45);burst(F0.x,F0.y,'#ffffff',30,240);burst(F0.x,F0.y,'#8a7a5a',18,160)}
@@ -103,23 +108,23 @@ function legRoomOver(t){const L=G.leg,now=performance.now(),F0=G.legFx;
    ctx.fillStyle=`rgba(210,228,255,${.6*op})`;for(let k=0;k<26;k++){const s=(k*0.137+t*1.9)%1,rx=x-60+((k*37)%120),ry=top+(y-top)*s;ctx.fillRect(Math.round(rx/LEGP)*LEGP,Math.round(ry/LEGP)*LEGP,LEGP,LEGP*3)}
    if(u>TOR_T&&dist(P.x,P.y,x,y)<140){ctx.globalAlpha=Math.min(1,(u-TOR_T)*2)*(.6+.4*Math.sin(t*4));ctx.fillStyle='#d8e6ff';ctx.font=F(12,700);ctx.textAlign='center';ctx.fillText('Entrer dans la tornade',x,y-150);ctx.globalAlpha=1}}}
  /* l'orbe tourne autour de la créature qui le porte */
- if(L&&(L.st==='orbe'||L.st==='tornade'||L.st==='ciel')&&!(F0&&F0.k==='pose')){G.team.forEach((m,i)=>{if(!m.orb||m.ko)return;const me=i===G.act,x=me?P.x:m.fx,y=me?P.y:m.fy,an=t*2.6+i,rr=me?24:17;drawOrbPx(x+Math.cos(an)*rr,y-6+Math.sin(an)*rr*.45,me?1.2:.9,t,1)})}}
+ if(L&&(L.st==='orbe'||L.st==='tornade'||L.st==='ciel'||L.st==='porte')&&!(F0&&F0.k==='pose')){G.team.forEach((m,i)=>{if(!m.orb||m.ko)return;const me=i===G.act,x=me?P.x:m.fx,y=me?P.y:m.fy,an=t*2.6+i,rr=me?24:17;drawOrbPx(x+Math.cos(an)*rr,y-6+Math.sin(an)*rr*.45,me?1.2:.9,t,1,m.orb)})}}
 /* l'orbe : petite sphère cyan cerclée d'or, pixel art */
-function drawOrbPx(x,y,s,t,a){const p=s>=1.1?3:2,R=s>=1.6?4:3;ctx.save();ctx.globalAlpha=a;
- const g=ctx.createRadialGradient(x,y,1,x,y,p*R*2.6);g.addColorStop(0,'rgba(122,240,255,.45)');g.addColorStop(1,'rgba(122,240,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,p*R*2.6,0,7);ctx.fill();
- const x0=Math.round(x/p)*p,y0=Math.round(y/p)*p;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d>R+.3)continue;ctx.fillStyle=d>R-.7?'#c8901a':(i<0&&j<0&&d<R-.6)?'#ffffff':d<1.3?'#e8fdff':'#7af0ff';ctx.fillRect(x0+i*p,y0+j*p,p,p)}
- if(Math.sin(t*9+x)>.6){ctx.fillStyle='#ffd84a';ctx.fillRect(x0+(R+1)*p,y0-p,p,p);ctx.fillRect(x0+(R+2)*p,y0,p,p)}ctx.restore()}
+function drawOrbPx(x,y,s,t,a,k){const O=ORBC[k||orbK()]||ORBC.orage,p=s>=1.1?3:2,R=s>=1.6?4:3;ctx.save();ctx.globalAlpha=a;
+ const g=ctx.createRadialGradient(x,y,1,x,y,p*R*2.6);g.addColorStop(0,`rgba(${O.g},.45)`);g.addColorStop(1,`rgba(${O.g},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,p*R*2.6,0,7);ctx.fill();
+ const x0=Math.round(x/p)*p,y0=Math.round(y/p)*p;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d>R+.3)continue;ctx.fillStyle=d>R-.7?'#c8901a':(i<0&&j<0&&d<R-.6)?'#ffffff':d<1.3?O.hi:O.c;ctx.fillRect(x0+i*p,y0+j*p,p,p)}
+ if(Math.sin(t*9+x)>.6){ctx.fillStyle=O.sp;ctx.fillRect(x0+(R+1)*p,y0-p,p,p);ctx.fillRect(x0+(R+2)*p,y0,p,p)}ctx.restore()}
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);try{legRoomFloor(r,t)}catch(e){logErr('legF',e)}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{legRoomOver(t)}catch(e){logErr('legO',e)}}}
 /* ---- icône de l'orbe sur la carte d'équipe ---- */
-{const o=hudTeam;hudTeam=function(t){o(t);if(!G.team)return;G.team.forEach((m,i)=>{if(m.orb)drawOrbPx(8+i*81+75-11,6+12,.75,t,1)})}}
+{const o=hudTeam;hudTeam=function(t){o(t);if(!G.team)return;G.team.forEach((m,i)=>{if(m.orb)drawOrbPx(8+i*81+75-11,6+12,.75,t,1,m.orb)})}}
 /* ---- sauvegarde de la partie ---- */
-function packLeg(){const L=G.leg;if(!L)return null;return{k:L.k,st:L.st,tk:L.tk||null,tx:L.tx||0,ty:L.ty||0}}
+function packLeg(){const L=G.leg;if(!L)return null;return{k:L.k,st:L.st,tk:L.tk||null,tx:L.tx||0,ty:L.ty||0,dx:L.dx||0,dy:L.dy||0}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.leg=packLeg();s.orbI=G.team.findIndex(m=>m.orb);s.orbP=!!(G.pension&&G.pension.orb);Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(!r||!x||typeof x!=='object')return r;const L=x.leg;
- if(L&&typeof L==='object'&&LEGQ[L.k]&&['orbe','brise','tornade','ciel','fini','passe'].includes(L.st))r.leg={k:L.k,st:L.st,tk:typeof L.tk==='string'?L.tk:null,tx:Number.isFinite(+L.tx)?+L.tx:0,ty:Number.isFinite(+L.ty)?+L.ty:0};
+ if(L&&typeof L==='object'&&LEGQ[L.k]&&['orbe','brise','tornade','ciel','fini','passe','porte','volcan'].includes(L.st))r.leg={k:L.k,st:L.st,tk:typeof L.tk==='string'?L.tk:null,tx:Number.isFinite(+L.tx)?+L.tx:0,ty:Number.isFinite(+L.ty)?+L.ty:0,dx:clamp(Math.round(+L.dx)||0,-1,1),dy:clamp(Math.round(+L.dy)||0,-1,1)};
  r.orbI=Number.isInteger(x.orbI)&&x.orbI>=0&&x.orbI<r.team.length?x.orbI:-1;r.orbP=!!x.orbP;return r}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.legFx=null;G.lastTr=null;G.leg=snap&&snap.leg?{...snap.leg}:null;
- if(snap&&G.team){if(snap.orbI>=0&&G.team[snap.orbI])G.team[snap.orbI].orb='orage';if(snap.orbP&&G.pension)G.pension.orb='orage'}
+ if(snap&&G.team){if(snap.orbI>=0&&G.team[snap.orbI])G.team[snap.orbI].orb=orbK();if(snap.orbP&&G.pension)G.pension.orb=orbK()}
  const L=G.leg;if(L&&L.st==='tornade'){if(!L.tk||!G.rooms[L.tk]){L.st='passe'}else L.t0=performance.now()-TOR_T*1000}
  if(L&&L.st==='orbe'&&!orbCarrier())L.st='brise'}}
