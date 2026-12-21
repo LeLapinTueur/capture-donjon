@@ -163,7 +163,7 @@ TIRX['T:vol:1']=['Tir tempête','Tes tirs se dédoublent et un arc électrique s
  {id:'petaixnohit',n:'Calme dans la tempête',d:'Vaincre Pétaix sans être touché pendant le combat',u:{k:'tir',id:'T:vol:1'}},
  {id:'petaixch',n:'Foudre irisée',d:'Capturer Pétaix chromatique',u:{k:'bre',id:'irisee'}}].forEach(a=>{ACH.push(a);UNLOCK[a.u.k+':'+a.u.id]=a.id});
 /* déclencheurs */
-{const o=legBossWon;legBossWon=function(r,lh,tx,ty){const had=!!G.leg;o(r,lh,tx,ty);if(!had&&G.leg&&G.leg.st==='orbe')ach('orbe')}}
+{const o=legBossWon;legBossWon=function(r,lh,tx,ty){const had=!!G.leg;o(r,lh,tx,ty);if(!had&&G.leg&&G.leg.k==='petaix'&&G.leg.st==='orbe')ach('orbe')}}
 {const o=legSpawn;legSpawn=function(){o();G.legHits0=G.bossHits||0}}
 {const o=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild,first=!!(w&&w.leg&&!w.oum&&!w.dazed);o();if(first&&(G.bossHits||0)===G.legHits0)ach('petaixnohit')}}
 {const o=finishCap;finishCap=function(r){const w=r.wild,leg=!!(w&&w.leg&&!w.oum),sh=!!(w&&w.sh);o(r);if(!leg)return;ach('petaix');if(sh)ach('petaixch');

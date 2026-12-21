@@ -112,7 +112,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - Indices : ❓
 - Notes :
 
-### Oumoark — Feu / Vol (n° 146) — ✅ conception terminée (à coder avec Barnabé) — étapes 1 (Barnabé), 2 (orbe de feu, porte de lave) 3 (chemin de cendre, couche du volcan) et 4 (combat) codées.
+### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
 - Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
 - Récompense : ✅ un **Orbe de feu**, fixé sur **la créature qui porte le coup final** (comme pour Pétaix).
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
@@ -172,3 +172,11 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - ✅ Récompense en pièces : base selon la rareté (Commun 3, Peu commun 5, Rare 8), +1 pièce tous les 3 niveaux, +3 pièces par stade d'évolution. Au-delà d'un certain total, un objet en plus (Super Bonbon, vitamine…).
   - ✅ Légendaires et fabuleux **ne peuvent pas** être relâchés. Un chromatique peut l'être : récompense doublée, **double confirmation**.
   - ✅ Starter compris, sauf la dernière créature de l'équipe.
+
+
+### Oumoark — récompenses des succès (choisies au codage)
+- Porteur de braise → breloque Cœur de braise (+30 % de dégâts à la moitié des PV ou moins, +8 % de cadence).
+- Maître du soleil → CT Renaissance.
+- Cendres froides → Tir des cendres (type Sol : tirs ondulants qui explosent à l'impact).
+- Soleil irisé → breloque Plume solaire (survit une fois par couche à un coup fatal avec 1 PV, +10 % de dégâts).
+- Si les 3 braises sont éteintes, il renaît quand même avec 10 % de ses PV.

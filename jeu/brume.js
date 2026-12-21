@@ -18,7 +18,7 @@ const BRUME_LEG=[{k:'petaix',id:145},{k:'lupior',id:150},{k:'quazuix',id:144},{k
 const BRUME_C={petaix:['Au troisième palier sommeille un gardien, / l\'orage le regarde et n\'attend qu\'un témoin.','Que la foudre lui porte le tout dernier assaut, / et l\'orage au vainqueur confiera son joyau.','Veille sur ce joyau jusqu\'au cinquième seuil : / s\'il se brise en chemin, le ciel prendra le deuil.','Traverse la tempête sans une égratignure, / ses ailes brilleront de couleurs vives et pures.']};
 const BRUME_L={hi:['Approche sans crainte, la brume est mon logis ; / qui prouve sa valeur entend ce que je dis.','Je viens et je repars au gré des nuées ; / choisis un légendaire, je dirai sa destinée.'],
  rep:'Une comptine par victoire, pas une de plus ; / reviens victorieux, et tu en sauras plus.',none:'Celui-là dort encore au creux de mes secrets ; / reviens bien plus tard, quand la brume sera prête.',all:'Tu sais tout de lui, je n\'ai plus rien à chanter ; / va donc à sa rencontre, le ciel va t\'écouter.',
- buy:'Que l\'orage te guide et te soit favorable ; / en couche trois, la foudre te sera secourable.',poor:'Il te manque {n} pièce{s} ; la brume a un prix, / reviens les poches pleines, et tout sera permis.',got:'Ma bénédiction veille déjà sur ta route.',bye:'La brume se referme… à ta prochaine victoire.'};
+ buy:'Que l\'orage te guide et te soit favorable ; / en couche trois, la foudre te sera secourable.',buyO:'Que la braise te garde au creux de ta main ; / au deuxième palier, une flamme est en chemin.',poor:'Il te manque {n} pièce{s} ; la brume a un prix, / reviens les poches pleines, et tout sera permis.',got:'Ma bénédiction veille déjà sur ta route.',bye:'La brume se referme… à ta prochaine victoire.'};
 /* ---- sauvegarde (par emplacement, jamais en mode test) ---- */
 const BRUME_TEST={};
 const bGet=k=>((typeof G!=='undefined'&&G.test)?BRUME_TEST:Store.stat)[k]||0;
@@ -30,7 +30,7 @@ const brumePrice=k=>10+2*bGet('bh:'+k);
 /* ---- victoires par starter ---- */
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.startId=snap?(snap.startId||0):id;G.aid=snap&&snap.aid||null;G.aidC=!!(snap&&snap.aidC);G.brume=null}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.startId=G.startId||0;s.aid=G.aid||null;s.aidC=!!G.aidC;Store.saveProgress()}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){r.startId=Number.isInteger(x.startId)&&x.startId>=1&&x.startId<=151?x.startId:0;r.aid=x.aid==='petaix'?'petaix':null;r.aidC=!!x.aidC}return r}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){r.startId=Number.isInteger(x.startId)&&x.startId>=1&&x.startId<=151?x.startId:0;r.aid=['petaix','oumoark'].includes(x.aid)?x.aid:null;r.aidC=!!x.aidC}return r}}
 {const o=finalWin;finalWin=function(r,tr){o(r,tr);statAdd('win');if(G.startId)statAdd('win:'+G.startId)}}
 /* ---- coups du dresseur lui-même (pas ceux de ses créatures) ---- */
 {const o=updTrainer;updTrainer=function(r,e,dt){const A=[G.eb,G.strikes,G.rings,G.lobs,G.haz],n=A.map(a=>a?a.length:0);o(r,e,dt);[G.eb,G.strikes,G.rings,G.lobs,G.haz].forEach((a,i)=>{if(a)for(let k=a===A[i]?n[i]:0;k<a.length;k++)a[k].tr=1})}}
@@ -74,8 +74,9 @@ function drawBrumeWorld(t){const B=G.brume;if(!B||G.cur!==B.k)return;const u=(pe
   if(dist(P.x,P.y,B.x,B.y)<120&&!G.brumeOpen){ctx.fillStyle='#e8f4ff';ctx.font=F(12,700);ctx.textAlign='center';ctx.globalAlpha=.6+.4*Math.sin(t*4);ctx.fillText('Dame Brume',B.x,B.y-98);ctx.globalAlpha=1}}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{drawBrumeWorld(t)}catch(e){logErr('brumeD',e)}}}
 /* ---- la fenêtre ---- */
-const BW={x:80,y:104,w:800,h:500},BL=k=>({x:BW.x+262,y:BW.y+122+k*72,w:BW.w-286,h:66});
-function brumeRows(){const rows=BRUME_LEG.map(l=>({type:'leg',key:l.k,id:l.id}));if(bGet('bh:petaix')>0)rows.push({type:'aid',leg:'petaix'});return rows}
+const BW={x:80,y:104,w:800,h:500},BL=k=>{const st=brumeRows().length>5?60:72;return{x:BW.x+262,y:BW.y+(st<72?118:122)+k*st,w:BW.w-286,h:st-6}};
+const BRUME_AID={petaix:['Bénédiction de l\'orage','Couche 3 : une créature et une attaque Électrik','#c8f6ff','#7af0ff','orage'],oumoark:['Bénédiction des braises','Couche 2 : une créature Feu à capturer','#ffd8a0','#ff8a2a','feu']};
+function brumeRows(){const rows=BRUME_LEG.map(l=>({type:'leg',key:l.k,id:l.id}));for(const k of['petaix','oumoark'])if(bGet('bh:'+k)>0)rows.push({type:'aid',leg:k});return rows}
 function openBrume(){const B=G.brume;G.mode='brume';G.brumeOpen={sel:0,line:pickL(BRUME_L.hi),t0:performance.now()};for(const k in keys)keys[k]=false;mouse.down=false;try{uiSnd('open')}catch(_){}}
 function closeBrume(){const T=G.brumeOpen;G.brumeOpen=null;if(G.brume)G.brume.lock=true;resumePlay();msg(`Dame Brume : « ${BRUME_L.bye} »`)}
 function sayBrume(s){const T=G.brumeOpen;T.line=s;T.t0=performance.now()}
@@ -85,7 +86,7 @@ function brumeAct(){const T=G.brumeOpen;if(!T)return;const row=brumeRows()[T.sel
   if(n<mx&&bGet('bHintW')!==w+1){bSet('bh:'+key,n+1);bSet('bHintW',w+1);sayBrume(cs[n]);try{jingle('level')}catch(_){}msg(`Nouvelle comptine sur ${sp(row.id).name} (onglet Indices de la fiche)`);return}
   if(n===0){sayBrume(BRUME_L.rep);return}if(n>=mx){sayBrume(T.lastAll?cs[Math.floor(Math.random()*n)]:BRUME_L.all);T.lastAll=!T.lastAll;return}sayBrume(cs[n-1]+'  —  '+BRUME_L.rep.split(' / ')[0]);return}
  if(row.type==='aid'){if(G.aid===row.leg){sayBrume(BRUME_L.got);return}const pr=brumePrice(row.leg);if(G.coins<pr){const m=pr-G.coins;sayBrume(BRUME_L.poor.replace('{n}',m).replace('{s}',m>1?'s':''));T.flash=performance.now();return}
-  G.coins-=pr;G.aid=row.leg;bSet('bBuyW',bGet('win')+1);sayBrume(BRUME_L.buy);try{jingle('capture')}catch(_){}burst(P.x,P.y,'#7af0ff',18,140);saveRun()}}
+  G.coins-=pr;G.aid=row.leg;bSet('bBuyW',bGet('win')+1);sayBrume(row.leg==='oumoark'?BRUME_L.buyO:BRUME_L.buy);try{jingle('capture')}catch(_){}burst(P.x,P.y,'#7af0ff',18,140);saveRun()}}
 function brumeKey(e){const T=G.brumeOpen;if(!T)return;const c=e.code,n=brumeRows().length;
  if(c==='Escape'||c==='Backspace'||c==='KeyQ'||c==='KeyA'||c==='ArrowLeft'){closeBrume();return}
  if(c==='ArrowUp'||c==='KeyZ'||c==='KeyW'){T.sel=(T.sel-1+n)%n;try{uiSnd('move')}catch(_){}return}
@@ -104,12 +105,12 @@ function drawBrume(){const T=G.brumeOpen;if(!T)return;const t=performance.now()/
   const n=Math.floor((performance.now()-T.t0)*.05),s=T.line.slice(0,n);ctx.font=FF(16,400);ctx.fillStyle='#2a2a3a';ctx.textAlign='left';let yy=by+28;for(const part of s.split(' / ')){let line='';for(const w of part.split(' ')){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>bw-36&&line){ctx.fillText(line,bx+18,yy);line=w;yy+=20}else line=tt}ctx.fillText(line,bx+18,yy);yy+=22}ctx.restore()}
  rows.forEach((row,k)=>{const c=BL(k),sel=k===T.sel;drawPlate(c.x,c.y,c.w,c.h,sel,false,t,10,700+k*29);
   if(sel){ctx.save();ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.moveTo(c.x-12,c.y+c.h/2-7);ctx.lineTo(c.x-3,c.y+c.h/2);ctx.lineTo(c.x-12,c.y+c.h/2+7);ctx.closePath();ctx.fill();ctx.restore()}
-  ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(c.x+38,c.y+c.h/2,25,0,7);ctx.fill();ctx.strokeStyle=row.type==='aid'?'#7af0ff':'#e08a2e';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(c.x+38,c.y+c.h/2,24,0,7);ctx.clip();
-  if(row.type==='leg')drawLegIcon(row.id,c.x+38,c.y+c.h/2+6,.62*SPR_K);else drawOrbPx(c.x+38,c.y+c.h/2,1.6,t,1);ctx.restore();
+  ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(c.x+38,c.y+c.h/2,25,0,7);ctx.fill();ctx.strokeStyle=row.type==='aid'?BRUME_AID[row.leg][3]:'#e08a2e';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(c.x+38,c.y+c.h/2,24,0,7);ctx.clip();
+  if(row.type==='leg')drawLegIcon(row.id,c.x+38,c.y+c.h/2+6,.62*SPR_K);else drawOrbPx(c.x+38,c.y+c.h/2,1.6,t,1,BRUME_AID[row.leg][4]);ctx.restore();
   if(row.type==='leg'){const seen=!!Store.seen[row.id],key=row.key,n=bGet('bh:'+key),mx=brumeMax(key);goldTxt(seen?sp(row.id).name:'???',c.x+76,c.y+28,19,'left',seen?'#ffd8a0':'#c8bcd8');
    ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_C[key]?`Comptines connues : ${n} / ${Math.max(mx,3)}`:'Garde encore ses secrets…',c.x+76,c.y+49);
    ctx.font=FF(15);ctx.fillStyle=sel?'#f2c14e':'#a898c0';ctx.textAlign='right';ctx.fillText('Écouter',c.x+c.w-18,c.y+c.h/2+5)}
-  else{const pr=brumePrice(row.leg),own=G.aid===row.leg,poor=!own&&G.coins<pr;goldTxt('Bénédiction de l\'orage',c.x+76,c.y+28,19,'left','#c8f6ff');ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText('Couche 3 : une créature et une attaque Électrik',c.x+76,c.y+48);
+  else{const pr=brumePrice(row.leg),own=G.aid===row.leg,poor=!own&&G.coins<pr;goldTxt(BRUME_AID[row.leg][0],c.x+76,c.y+28,19,'left',BRUME_AID[row.leg][2]);ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_AID[row.leg][1],c.x+76,c.y+48);
    if(own){ctx.font=FF(16);ctx.fillStyle='#7ad15a';ctx.textAlign='right';ctx.fillText('Acquise',c.x+c.w-18,c.y+c.h/2+6)}else{const s=`${pr}`;ctx.font=FF(20);const sw=ctx.measureText(s).width;coin(c.x+c.w-32-sw,c.y+c.h/2-2,9);goldTxt(s,c.x+c.w-18,c.y+c.h/2+6,20,'right',poor?'#ff8a8a':null)}}});
  ctx.save();ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('↑ ↓ : choisir     Entrée / clic : écouter ou acheter     Échap : partir',BW.x+BW.w/2,BW.y+BW.h-12);ctx.restore()}
 /* ---- l'aide de Pétaix ---- */

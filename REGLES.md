@@ -262,3 +262,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Reprise** : combat quitté → il recommence depuis la salle de soin ; capture quittée → ratée (fuite).
 - Dégâts : spirale, cône et charge sont de type Feu ; traînée, rayon et pluie sont neutres.
 - Mode test : « Combat contre Oumoark ».
+
+## Oumoark, étape 5 (jeu/oumoark-fin.js) : comptines, aide, Renaissance, succès
+- **Dame Brume** : 4 comptines d'Oumoark (la 4e, sur le chromatique, seulement une fois Oumoark capturé). Son aide, la **Bénédiction des braises** (10 pièces + 2 par comptine connue) : en couche 2, une créature Feu à capturer surgit dans la première salle de combat nettoyée. Sa fenêtre peut afficher les deux aides (lignes resserrées).
+- **Renaissance** (attaque unique d'Oumoark, passive) : une fois par couche, la créature qui la porte et tombe K.O. revient avec 1/3 de ses PV. Sa touche ne fait que rappeler l'effet. Verrouillée pour les autres créatures jusqu'au succès « Maître du soleil » (CT pour les types Feu).
+- **Succès** (rien ne compte en mode test) :
+  - Porteur de braise — obtenir l'Orbe de feu → breloque **Cœur de braise** (+30 % de dégâts à la moitié des PV ou moins, +8 % de cadence).
+  - Maître du soleil — capturer Oumoark → CT **Renaissance**.
+  - Cendres froides — éteindre les 3 braises de sa renaissance → **Tir des cendres** (type Sol : les tirs ondulent et explosent à l'impact).
+  - Soleil irisé — capturer Oumoark chromatique → breloque **Plume solaire** (survit une fois par couche à un coup fatal avec 1 PV, +10 % de dégâts).
+- Les déclencheurs de Pétaix ne réagissent plus à Oumoark (orbe, capture, chromatique, sans coup).
+- Menu des succès : au-delà de 20 succès, les cartes se resserrent (une ligne de description) pour tout garder à l'écran.

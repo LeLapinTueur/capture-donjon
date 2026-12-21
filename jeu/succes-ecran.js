@@ -73,7 +73,7 @@ function drawAchv(){const A=G.achv;if(!A)return;const now=performance.now(),u=(n
 /* ================= écran des succès (menu d'accueil) =================
    4 colonnes de cartes de pierre ; médaille illustrée (en silhouette tant que le succès n'est pas obtenu) ;
    jauge de progression en bronze ; panneau de détail du succès survolé ou choisi aux flèches. */
-const ACG={x:40,y:106,cols:4,gap:10,h:78},ACR2=i=>{const w=(W-2*ACG.x-ACG.gap*(ACG.cols-1))/ACG.cols;return{x:ACG.x+(i%ACG.cols)*(w+ACG.gap),y:ACG.y+Math.floor(i/ACG.cols)*(ACG.h+6),w,h:ACG.h}};
+const ACG={x:40,y:106,cols:4,gap:10};Object.defineProperty(ACG,'h',{get(){return Math.min(78,Math.floor(436/Math.ceil(ACH.length/ACG.cols))-6)}});const ACR2_=0,ACR2=i=>{const w=(W-2*ACG.x-ACG.gap*(ACG.cols-1))/ACG.cols;return{x:ACG.x+(i%ACG.cols)*(w+ACG.gap),y:ACG.y+Math.floor(i/ACG.cols)*(ACG.h+6),w,h:ACG.h}};
 function achMedal(a,cx,cy,R0,ok,t){const p=3;ctx.save();ctx.fillStyle=ok?'#1a1420':'#141018';ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.fill();
  for(let k=0;k<40;k++){const an=k/40*6.283;ctx.fillStyle=ok?(k%4<2?'#f2c14e':'#a87a34'):'#3a3048';ctx.fillRect(Math.round((cx+Math.cos(an)*R0)/p)*p-1,Math.round((cy+Math.sin(an)*R0)/p)*p-1,p,p)}
  ctx.beginPath();ctx.arc(cx,cy,R0-3,0,7);ctx.clip();ctx.translate(cx,cy);ctx.scale(R0/64,R0/64);if(!ok){try{ctx.filter='brightness(0) invert(.28)'}catch(_){}ctx.globalAlpha=.8}
@@ -87,9 +87,9 @@ drawAchScreen=function(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle=
   ctx.font=F(12,700);ctx.fillStyle='#fff4e0';ctx.textAlign='center';ctx.fillText(`${got} / ${n}`,SCX,by+11.5);ctx.font=F(12);ctx.fillStyle='#b3a6c6';ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,SCX,by+34)}
  if(G.achSel==null||G.achSel>=n)G.achSel=0;ACH.forEach((a,i)=>{if(inR(mouse,ACR2(i))&&mouse.moved)G.achSel=i});
  ACH.forEach((a,i)=>{const c=ACR2(i),ok=!!Store.ach[a.id],sel=i===G.achSel;pxFramed(c.x,c.y,c.w,c.h,{fill:ok?'#241c2c':'#18131f',ring:sel?['#ffe9a0','#f2c14e','#8a6a20']:ok?['#c8a050','#8a6a30','#4a3418']:['#4a3d60','#33284a','#1d1628']});
-  achMedal(a,c.x+35,c.y+c.h/2,25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
-  if(ok)goldTxt(a.n,tx,c.y+22,fs,'left');else{ctx.font=F(fs-1,700);ctx.fillStyle='#b3a6c6';ctx.textAlign='left';ctx.fillText(a.n,tx,c.y+22)}
-  ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw);L.slice(0,2).forEach((l,k)=>ctx.fillText(k===1&&L.length>2?l+'…':l,tx,c.y+37+k*12));
+  const sm=c.h<72;achMedal(a,c.x+35,c.y+c.h/2,sm?Math.max(18,c.h/2-8):25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
+  if(ok)goldTxt(a.n,tx,c.y+(sm?19:22),fs,'left');else{ctx.font=F(fs-1,700);ctx.fillStyle='#b3a6c6';ctx.textAlign='left';ctx.fillText(a.n,tx,c.y+(sm?19:22))}
+  ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw),nl=sm?1:2;L.slice(0,nl).forEach((l,k)=>ctx.fillText(k===nl-1&&L.length>nl?l.replace(/.$/,'')+'…':l,tx,c.y+(sm?34:37)+k*12));
   ctx.font=F(10,700);ctx.fillStyle=ok?'#7dff8a':'#6d6380';let s=(ok?'✓ ':'')+unlockName(a.u);while(ctx.measureText(s).width>tw&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,tx,c.y+c.h-10)});
  /* détail */
  {const a=ACH[G.achSel],ok=!!Store.ach[a.id],x=40,y=H-90,w=W-80,h=56;pxFramed(x,y,w,h,{fill:'#1c1626',ring:['#c8a050','#8a6a30','#4a3418']});
