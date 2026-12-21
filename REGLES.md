@@ -247,5 +247,18 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Souffle du volcan** : toutes les 8 à 10 s, annoncé 1 s avant (grondement, lueur rouge), la lave déborde 3 s sur les cases de chemin qui la touchent. Geysers et débordement sont actifs tant que la salle n'est pas nettoyée ; leurs dégâts sont neutres (une créature Feu n'y résiste pas).
 - **Ennemis** : Feu, Roche ou Sol, jamais Eau ; 2 ou 3 par salle, 2 niveaux de plus.
 - **Salle de soin** : une source chaude soigne l'équipe et offre une Super Cupule.
-- **Salle d'Oumoark** : un lac de lave entouré d'un anneau de basalte. En attendant le combat (étape 4), elle donne la clé de la couche 5 et ouvre l'escalier.
+- **Salle d'Oumoark** : un lac de lave entouré d'un anneau de basalte, où se déroule le combat (étape 4).
 - **Mode test**, colonne « Oumoark » : orbe de feu, porte de lave, chemin de cendre, couche du volcan, équipe tout Feu.
+
+## Oumoark, étape 4 (jeu/oumoark-combat.js) : le combat
+- **Prélude (3,2 s)** : la musique se fige, deux grandes éruptions sortent du lac, puis sa musique rock (TRK.oumoark, 152 bpm, mi mineur) démarre sous une série d'éruptions.
+- **Apparition (3,8 s)** : un remous dans le lac, il en sort, déploie ses ailes de feu (éclair de lumière), crie, puis l'écran ALERTE.
+- **Vie 1** (PV ×1,5), il plane au-dessus du lac : rayons de soleil en spirale · charge annoncée par une ligne rouge pointillée, qui laisse une traînée de feu 2,6 s · cône de flammes annoncé par un secteur rouge (2 salves).
+- **Renaissance** : à 0 PV, il retombe en cendres ; 3 braises filent vers 3 des 4 coins puis reviennent lentement. Un tir les éteint (elles ont des PV). Chaque braise revenue lui rend 1/3 de ses PV (au moins 10 % si aucune ne revient). Pas de Cupule pendant les cendres.
+- **Vie 2** : plus rapide ; + rayon solaire tournant (ligne rouge 1 s, puis balayage de 2,2 s) ; + pluie de braises annoncée au sol.
+- **Assommé** : règles communes (3 essais, sans limite de temps). Une éruption sur la Cupule au lancer, un geyser à chaque secousse, trois s'il se libère. Capturé : la lave du lac refroidit (et le reste). 3 essais ratés : il s'envole par la cheminée.
+- **Fin** : une plume de feu devient la Clé de braise (clé du boss de la couche 5) ; + 3 Super Bonbons s'il s'est échappé ; puis l'escalier s'ouvre.
+- **Chromatique** : comme Pétaix (jamais à la première rencontre ; 1/16 à 1/4 ; Prisme ×2 ; tirage à la création de la couche).
+- **Reprise** : combat quitté → il recommence depuis la salle de soin ; capture quittée → ratée (fuite).
+- Dégâts : spirale, cône et charge sont de type Feu ; traînée, rayon et pluie sont neutres.
+- Mode test : « Combat contre Oumoark ».

@@ -44,9 +44,10 @@ with sync_playwright() as p:
     # soin
     pg.evaluate("act().hp=1;const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='soin');enter(k,[1,0]);G.mode='play';update(.02)")
     check(pg.evaluate("act().hp===act().max&&R().pick.some(p=>p.k==='superball')"),'salle de soin : soin et Super Cupule')
-    # salle d'Oumoark (en attendant le combat) puis sortie
+    # salle d'Oumoark puis sortie
     pg.evaluate("const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='legende');enter(k,[1,0]);G.mode='play';update(.02)")
-    check(pg.evaluate("(G.keys||[]).includes((G.bossOrder||BOSS_IDS)[4])"),'la clé de la couche 5 est donnée')
+    check(pg.evaluate("!!(G.oumF&&G.oumF.ph==='intro')"),'la salle d’Oumoark lance le combat')
+    pg.evaluate("G.oumF=null;G.leg.fight=null")
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));return s&&s.leg&&s.leg.st})()")
     check(s=='volcan','la couche du volcan est gardée dans la sauvegarde')
     pg.evaluate("G.mode='play';nextFloor()");check(pg.evaluate("[G.floor,G.leg.st,BIO().n!=='Cœur du Volcan']")==[6,'fini',True],'en sortant : couche 6 normale')
