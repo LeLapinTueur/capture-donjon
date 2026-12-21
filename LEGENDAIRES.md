@@ -109,8 +109,16 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - **Créatures rares** : avec un peu de chance, une créature rare à rencontrer ; **une seule capture par partie** dans le labo.
   - Mécaniques : **lasers de sécurité** qui balaient à rythme fixe · **dalles de téléportation** par paires de couleur.
   - Ennemis : créatures corrompues échappées des cuves (surtout Psy, Spectre, Ténèbres), 2 ou 3 par salle, et **drones** de la Team Croquette.
-- 💡 La créature rare capturée part au bestiaire sans rejoindre l'équipe (le duel reste un contre un).
-- Combat, comptines, signature, succès : ❓
+- **8 salles** ✅ : hall de l'ascenseur, 4 combats (dont 2 grandes salles), salle des cuves, salle de soin, salle de Lupior.
+- **Salle des cuves** ✅ : une cuve contient toujours une créature encore vivante (tirée à la création de l'étage) : 1 fois sur 3 une **rare**, sinon une créature **au hasard avec plus de chances d'être chromatique** (💡 1/16, 1/8 avec le Prisme). Une seule capture par partie dans le labo. Elle va **directement au bestiaire**, sans rejoindre l'équipe.
+- **Combat** ✅ (un contre un, **beaucoup de PV** : il doit durer ; 💡 environ 2 à 3 minutes, à régler en mesurant) :
+  - Apparition : grande salle blanche, une cuve au centre ; il ouvre les yeux, les néons éclatent un par un, le verre se fissure et explose ; silence ; il flotte et te regarde ; ALERTE.
+  - Phase 1 (100–60 %), il observe : sphères psychiques en orbite puis lancées, téléportations, onde annoncée qui repousse les tirs.
+  - Phase 2 (60–25 %), il copie : forme de ta créature (sprite violet), tes tirs modifiés, tes deux capacités.
+  - Phase 3 (< 25 %), la corruption : attaques violentes et désordonnées, lasers, failles au sol. À 0 PV la corruption s'échappe.
+  - Capture : règles communes, 3 essais ; il ne se débat plus.
+- **Musique** ✅ : piano lent et nappes, électronique et nerveuse en phase 2, chaotique en phase 3.
+- Comptines, signature, succès : ❓
 
 ### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
