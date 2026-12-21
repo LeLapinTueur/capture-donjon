@@ -47,7 +47,7 @@ function lavaCell(u,v,c){const L=G.leg,dx=L.dx||0,dy=L.dy||(dx?0:-1),[x0,y0]=lav
  if(dx===1){x=x0+v*LP;y=y0+u*LP}else if(dx===-1){x=x0-LP-v*LP;y=y0+u*LP}else if(dy===1){x=x0+u*LP;y=y0+v*LP}else{x=x0+u*LP;y=y0-LP-v*LP}ctx.fillStyle=c;ctx.fillRect(x,y,LP,LP)}
 function lavaWorld(u,v){const L=G.leg,dx=L.dx||0,dy=L.dy||(dx?0:-1),[x0,y0]=lavaDoorPt();return dx===1?[x0+v*LP,y0+u*LP]:dx===-1?[x0-v*LP,y0+u*LP]:dy===1?[x0+u*LP,y0+v*LP]:[x0+u*LP,y0-v*LP]}
 function drawLavaDoor(t){const L=G.leg;if(!L||L.k!=='oumoark'||!['porte','volcan'].includes(L.st)||G.cur!==L.tk)return;const now=performance.now(),u0=(now-(L.t0||0))/1000,F0=G.lavaFx;
- const melt=clamp((u0-LAVA_T.fly)/(LAVA_T.melt-LAVA_T.fly),0,1),open=clamp((u0-LAVA_T.melt)/(LAVA_T.open-LAVA_T.melt),0,1),depth=Math.round(WT/LP),U=14,OU=9,ou=[-U-3,Math.round(depth*.45)];
+ const melt=clamp((u0-LAVA_T.fly)/(LAVA_T.melt-LAVA_T.fly),0,1),open=clamp((u0-LAVA_T.melt)/(LAVA_T.open-LAVA_T.melt),0,1),OU=11,ou=[0,18];/* l'orbe s'incruste à la clé de voûte, au sommet de l'arche */
  /* l'orbe vole depuis sa créature */
  if(F0&&u0<LAVA_T.fly+.05){if(u0>0){const m=G.team[F0.ci],cx=m&&G.act===F0.ci?P.x:m?m.fx:P.x,cy=m&&G.act===F0.ci?P.y:m?m.fy:P.y,[ex,ey]=lavaWorld(...ou),q=clamp(u0/LAVA_T.fly,0,1),e=q*q*(3-2*q);
    for(let k=1;k<6;k++){const qq=Math.max(0,q-k*.035),ee=qq*qq*(3-2*qq);drawOrbPx(cx+(ex-cx)*ee,cy+(ey-cy)*ee-Math.sin(qq*Math.PI)*110,1.5-k*.2,t,.5-k*.08,'feu')}drawOrbPx(cx+(ex-cx)*e,cy+(ey-cy)*e-Math.sin(q*Math.PI)*110,1.8,t,1,'feu')}
@@ -55,16 +55,20 @@ function drawLavaDoor(t){const L=G.leg;if(!L||L.k!=='oumoark'||!['porte','volcan
  if(F0&&!F0.hit){F0.hit=1;const[ex,ey]=lavaWorld(...ou);atkSnd('thud');atkSnd('rumble',null,null,1.4);G.shake=Math.max(G.shake||0,.4);burst(ex,ey,'#ff8a2a',26,200);burst(ex,ey,'#ffd060',12,140);burst(ex,ey,'#4a3a30',14,120);
   setTimeout(()=>{if(G.leg&&G.leg.st==='porte')msg('La roche fond… un passage s\'ouvre dans le mur !')},900)}
  if(F0&&F0.hit&&!F0.op&&open>=1){F0.op=1;atkSnd('souffle');G.shake=Math.max(G.shake||0,.25);G.lavaFx=null}
- /* la roche rougit puis fond en partant de l'orbe : un encadrement irrégulier, un trou aux bords déchiquetés */
- const R0=mulberry(31),edge=[];for(let v=-3;v<depth;v++){const n1=R0(),n2=R0();edge.push([Math.round(OU+(n1-.5)*2.2+(v<2?1:0)),Math.round(U+(n2-.5)*3)])}
- const glow=(.5+.5*Math.sin(t*2.2));
+ /* la roche rougit puis fond en partant de l'orbe : une arche de lave (montants et cintre sur le mur), rien au sol */
+ ctx.save();const R0=mulberry(31),glow=.5+.5*Math.sin(t*2.2),E=2.6;
  {const[gx,gy]=lavaWorld(0,-2),rad=70+50*melt;const g=ctx.createRadialGradient(gx,gy,4,gx,gy,rad);g.addColorStop(0,`rgba(255,110,30,${(.18+.22*open)*melt*(.85+.15*glow)})`);g.addColorStop(1,'rgba(255,110,30,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(gx,gy,rad,0,7);ctx.fill()}
- for(let v=0;v<depth;v++){const[eo,ef]=edge[v+3];for(let uu=-ef-1;uu<=ef+1;uu++){const au=Math.abs(uu),j=R0(),dd=Math.hypot(uu-ou[0],(v-ou[1])*1.2)/(2*U+10);if(melt<=0||melt<dd)continue;
-  const fade=Math.min(1,(melt-dd)*5),inHole=au<=eo,rim=au>ef;
-  if(rim){if(j<.4){ctx.globalAlpha=fade*.7;lavaCell(uu,v,'#3a1a10')}continue}
-  if(inHole&&open>0&&open>=(au/(eo+1))*.95){const dep=v/depth;ctx.globalAlpha=1;lavaCell(uu,v,dep<.2?'#4a1208':dep<.5?'#260806':dep<.8?'#140404':'#080202');continue}
-  const lv=.5+.5*Math.sin(t*3.2+uu*.8+v*1.1+j*6),cool=!inHole&&j<.13,k=cool?0:Math.min(4,Math.floor(1+lv*2.2+(au>=ef-1?-0.6:0.4)+(inHole?.6:0)));
-  ctx.globalAlpha=fade;lavaCell(uu,v,cool?'#2a1410':LAVAC[Math.max(1,k)])}}
+ if(melt>0)for(let v=0;v<23;v++)for(let uu=-21;uu<=20;uu++){const j=R0(),n=.5+.5*Math.sin(uu*1.9+v*2.7+j*2),X=Math.abs(uu+.5)*LP,Y=(v+.5)*LP;
+  const fo=Math.pow(X/(54+n*5),E)+Math.pow(Y/(60+n*5),E),fi=Math.pow(X/(37+n*4),E)+Math.pow(Y/(43+n*4),E);if(fo>1.25)continue;
+  const dd=Math.hypot(uu,(v-ou[1])*1.1)/29;if(melt<dd)continue;const fade=Math.min(1,(melt-dd)*5),hole=fi<1;
+  if(fo>1){if(j<.45){ctx.globalAlpha=fade*.75;lavaCell(uu,v,'#3a1a10')}continue}
+  if(hole&&open>0&&open>=X/42*.95){ctx.globalAlpha=1;lavaCell(uu,v,Y<12?'#4a1208':Y<24?'#260806':Y<36?'#140404':'#080202');continue}
+  /* la lave coule du sommet vers les pieds ; croûte sombre au bord extérieur */
+  const fl=.5+.5*Math.sin(t*3.4+Math.atan2(v,Math.abs(uu)+.1)*9+j*3),crust=!hole&&(fo>.86?j<.5:j<.1),k=Math.min(4,Math.floor(1+fl*2.3+(fo>.8?-.5:.5)+(hole?.6:0)));
+  ctx.globalAlpha=fade;lavaCell(uu,v,crust?'#2a1410':LAVAC[Math.max(1,k)])}
+ ctx.globalAlpha=1;
+ /* gouttes de lave qui tombent du cintre */
+ if(open>=1)for(let k=0;k<4;k++){const q=(t*.7+k*.27)%1,uu=[-7,-2,4,8][k],L=G.leg;if(L.dx){const[ex,ey]=lavaWorld(-9,4+k*2);ctx.fillStyle=k%2?'#ffd060':'#ff8a2a';ctx.globalAlpha=1-q*.6;ctx.fillRect(Math.round(ex/LP)*LP,Math.round((ey+q*48)/LP)*LP,LP,LP*2)}else if(L.dy<0){ctx.globalAlpha=1-q*.6;const v=Math.round(13*(1-q));lavaCell(uu,v,k%2?'#ffd060':'#ff8a2a');lavaCell(uu,v+1,'#e8501a')}}
  ctx.globalAlpha=1;
  /* une langue de lave coule dans la salle au pied du passage */
  if(open>0){const R1=mulberry(77);for(let v=-1;v>=-5;v--){const w=Math.round((OU+3)*(1+v*.16)*Math.min(1,open*1.4));for(let uu=-w;uu<=w;uu++){if(R1()<.25*(-v)/5)continue;const lv=.5+.5*Math.sin(t*2.6+uu*.9-v*1.3);ctx.globalAlpha=Math.min(1,open*2)*(1+v*.12);lavaCell(uu,v,LAVAC[Math.min(4,1+Math.floor(lv*2.6))])}}

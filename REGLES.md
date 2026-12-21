@@ -238,7 +238,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Épreuve** : passer toute la couche 2 avec une équipe composée uniquement de créatures de type Feu (G.fireOK, vérifié à chaque image), puis vaincre le boss. Le dernier coup peut être de n'importe quel type : l'**Orbe de feu** se fixe sur la créature qui l'a porté.
 - **Perte** : l'orbe s'éteint si sa créature est K.O., ou dès qu'une créature non Feu est dans l'équipe, par n'importe quel moyen (capture, œuf, échange chez Barnabé, retour de pension…). La pension ne compte pas.
 - **Effet** : tant que l'orbe brille, une rencontre sur deux est Feu (salles de capture, prisons, créatures surprises ; même rareté), sans inconvénient.
-- **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche ; l'encadrement rougit, fond en lave et s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.
+- **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche à la clé de voûte ; la roche rougit et fond à partir de lui en une arche de lave (montants et cintre sur le mur), qui s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.
 - Réussir cette épreuve fixe le légendaire de la partie : celle de Pétaix est fermée.
 - Le passage mène à la couche du volcan (étape 3) ; en attendant, il descend vers la couche 5 normale.
 
