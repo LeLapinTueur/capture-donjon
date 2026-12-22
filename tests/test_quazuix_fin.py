@@ -25,10 +25,7 @@ with sync_playwright() as p:
     pg.evaluate("T.newGame(4);G.mode='play';G.god=true;const r=R();r.enemies=[];r.grid=new Array(COLS*ROWS).fill(0);act().ab=[SIG_QUA,null];act().cds=[0,0];P.x=CX;P.y=CY;P.ax=1;P.ay=0;useAbility(0)")
     check(pg.evaluate("!!G.mirror&&act().cds[0]>0"),'Miroir de givre : un reflet apparaît')
     pg.evaluate("const e=mkMonEnemy(10,CX+70,CY-190,3);e.hp=e.max=500;e.spd=0;R().enemies=[e];window.tstE=e;G.eb=[{x:CX+70,y:CY-160,vx:-110,vy:110,r:6,l:4,c:'#fff',home:false,ty:'feu',lv:3}]")
-    seen=False
-    for _ in range(20):
-        pg.wait_for_timeout(100);E=pg.evaluate("[G.mirror&&G.mirror.n,tstE.hp]")
-        if E[1]<500:seen=True;break
+    seen=pg.evaluate("(()=>{for(let i=0;i<240&&G.mirror;i++){tstE.para=9e9;update(1/60);if(tstE.hp<500)return true}return false})()")
     check(seen,'il attire un tir ennemi et le renvoie sur l’ennemi')
     pg.evaluate("if(G.mirror)G.mirror.t=.01");pg.wait_for_timeout(200);check(pg.evaluate("G.mirror===null"),'puis il se brise')
     check(pg.evaluate("(()=>{act().cds=[0,0];useAbility(0);const k=Object.keys(G.rooms).find(k=>k!==G.cur);enter(k,null);return G.mirror===null})()"),'il ne suit pas dans une autre salle')

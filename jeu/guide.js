@@ -53,16 +53,17 @@ function drawGuide(){const t=performance.now()/1000,tab=G.gtab||0;if(G.team){ctx
 /* entrées de menu */
 {const o=MENUS.home;MENUS.home=()=>o().map(it=>it.t==='Règles'?{t:'Guide',sub:'Commandes, règles, types, créatures',a:()=>guideOpen(0,'home')}:it)}
 {const o=MENUS.pause;MENUS.pause=()=>o().map(it=>it.t==='Règles'?{t:'Guide',sub:'Commandes, règles, types, créatures',a:()=>guideOpen(0,'pause')}:it)}
-{const o=MENUS.slotmenu;MENUS.slotmenu=()=>{const L=o(),n=Store.slot,has=!!runOf(n)||Object.keys(Store.caught||{}).length>0||Object.keys(Store.ach||{}).length>0;L.splice(L.length-1,0,{t:'Effacer la sauvegarde',dis:!has,sub:has?'Repartir de zéro sur cet emplacement':'Emplacement vide',a:()=>{G={mode:'erase',msel:1,slot:n}}});return L}}
+{const o=MENUS.slotmenu;MENUS.slotmenu=()=>{const L=o(),n=Store.slot,has=slotUsed(n);L.splice(L.length-1,0,{t:'Effacer la sauvegarde',dis:!has,sub:has?'Repartir de zéro sur cet emplacement':'Emplacement vide',a:()=>{G={mode:'erase',msel:1,slot:n}}});return L}}
 MICON.unshift(['Guide','book'],['Commandes','gear'],['Effacer','door']);
 {const o=backRules;backRules=function(){if(G.back==='pause'&&G.team)G.mode='pause';else G={mode:'home',msel:1}}}
 /* confirmation d'effacement, dans le jeu */
 const ERB=i=>({x:SCX-200+i*210,y:388,w:190,h:52});
 function drawErase(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle='rgba(8,5,12,.82)';ctx.fillRect(0,0,W,H);const x=SCX-300,y=170,w=600,h=300;
- pxFramed(x,y,w,h,{fill:'#1c1420',ring:['#ff8070','#c03a2e','#5a1a14']});goldTxt(`Effacer la sauvegarde ${G.slot} ?`,SCX,y+62,26,'center','#ffb0a0');
- ctx.font=F(14);ctx.fillStyle='#d8cde8';ctx.textAlign='center';['La partie en cours, le bestiaire, l\'encyclopédie, les succès','et les comptines de Dame Brume de cet emplacement seront perdus.','Les deux autres sauvegardes ne sont pas touchées.'].forEach((l,k)=>ctx.fillText(l,SCX,y+104+k*22));
- ['Effacer','Annuler'].forEach((n,i)=>{const r=ERB(i),sel=G.msel===i;drawPlate(r.x,r.y,r.w,r.h,sel,false,t,10,900+i*13);ctx.font=FF(19);ctx.fillStyle=sel?(i?'#f2c14e':'#ff8070'):'#fff4e0';ctx.fillText(n,r.x+r.w/2,r.y+r.h/2+7)});
+ pxFramed(x,y,w,h,{fill:'#1c1420',ring:['#ff8070','#c03a2e','#5a1a14']});goldTxt(G.looks?'Réinitialiser les apparences ?':`Effacer la sauvegarde ${G.slot} ?`,SCX,y+62,26,'center','#ffb0a0');
+ ctx.font=F(14);ctx.fillStyle='#d8cde8';ctx.textAlign='center';(G.looks?['Toutes les créatures redessinées dans le bestiaire','reprendront leur apparence d\'origine, dans les trois sauvegardes.','Les captures et les parties ne sont pas touchées.']:['La partie en cours, le bestiaire, l\'encyclopédie, les succès, les statistiques','et les comptines de Dame Brume de cet emplacement seront perdus.','Les deux autres sauvegardes ne sont pas touchées.']).forEach((l,k)=>ctx.fillText(l,SCX,y+104+k*22));
+ [G.looks?'Réinitialiser':'Effacer','Annuler'].forEach((n,i)=>{const r=ERB(i),sel=G.msel===i;drawPlate(r.x,r.y,r.w,r.h,sel,false,t,10,900+i*13);ctx.font=FF(19);ctx.fillStyle=sel?(i?'#f2c14e':'#ff8070'):'#fff4e0';ctx.fillText(n,r.x+r.w/2,r.y+r.h/2+7)});
  ctx.font=F(12);ctx.fillStyle='#6d6380';ctx.fillText('← → : choisir     Entrée : valider     Échap : annuler',SCX,H-16)}
-async function eraseGo(){const n=G.slot;G={mode:'slots',msel:n-1};await eraseSlot(n);try{uiSnd('back')}catch(_){}}
-function eraseKey(e){const c=e.code;if(c==='ArrowLeft'||c==='ArrowRight'||c==='KeyA'||c==='KeyD'||c==='KeyQ'){G.msel=1-G.msel;try{uiSnd('move')}catch(_){}return}if(c==='Escape'||c==='Backspace'){G={mode:'slotmenu',msel:0};return}if(['Enter','Space','NumpadEnter'].includes(c)){if(G.msel===0)eraseGo();else G={mode:'slotmenu',msel:0}}}
-function eraseClick(p){if(inR(p,ERB(0))){G.msel=0;eraseGo();return}if(inR(p,ERB(1))||true)G={mode:'slotmenu',msel:0}}
+function eraseBack(){if(G.back==='saves')openSaves(G.bsel);else G={mode:'slotmenu',msel:0}}
+async function eraseGo(){const n=G.slot,looks=G.looks;if(G.back==='saves')G={mode:'saves',msel:looks?7:n-1};else G={mode:'slots',msel:n-1};if(looks)await resetLooks();else await eraseSlot(n);try{uiSnd('back')}catch(_){}}
+function eraseKey(e){const c=e.code;if(c==='ArrowLeft'||c==='ArrowRight'||c==='KeyA'||c==='KeyD'||c==='KeyQ'){G.msel=1-G.msel;try{uiSnd('move')}catch(_){}return}if(c==='Escape'||c==='Backspace'){eraseBack();return}if(['Enter','Space','NumpadEnter'].includes(c)){if(G.msel===0)eraseGo();else eraseBack()}}
+function eraseClick(p){if(inR(p,ERB(0))){G.msel=0;eraseGo();return}eraseBack()}

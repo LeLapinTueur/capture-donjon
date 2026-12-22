@@ -7,7 +7,7 @@ const MENUS={
  options:()=>optItems(),
  pause:()=>[{t:'Reprendre',sub:`Difficulté : ${DF().n}`,a:()=>resumePlay()},{t:'Options',sub:'Volumes, tremblements',a:()=>{G.optBack='pause';G.mode='options';G.msel=0}},{t:'Règles',a:()=>{G.mode='rules';G.back='pause'}},{t:'Menu principal',sub:'La partie reprendra à la dernière salle nettoyée',a:()=>{G={mode:'home',msel:0}}}]};
 const BACK={home:null,slotmenu:()=>{G={mode:'slots',msel:Store.slot-1}},options:()=>optBack(),pause:()=>resumePlay()};
-const LI=(i,mode)=>mode==='slotmenu'?{x:SCX-190,y:178+i*64,w:380,h:54}:({x:SCX-190,y:(mode==='home'?236:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
+const LI=(i,mode)=>mode==='slotmenu'?{x:SCX-190,y:163+i*56,w:380,h:48}:({x:SCX-190,y:(mode==='home'?236:mode==='pause'?250:mode==='options'?114:236)+i*(mode==='options'?57:70),w:380,h:mode==='options'?50:58});
 const SC=i=>({x:SCX-370+i*250,y:196,w:240,h:250});
 function pickSlot(n){switchSlot(n);G={mode:'slotmenu',msel:runOf(n)?0:1}}
 function backRules(){if(G.back==='pause'&&G.team)G.mode='pause';else G={mode:'home',msel:1}}

@@ -37,7 +37,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 #game:focus-visible{box-shadow:0 0 0 3px var(--gold)}
 </style>
 <div class="wrap">
-<header><h1>Capture Donjon</h1><p>Prototype jouable : un roguelike à la Isaac où l'on capture des créatures rares</p><button id="newRun" type="button">Nouvelle partie</button><button id="dataB" type="button">Sauvegardes</button></header>
+<header><h1>Capture Donjon</h1><p>Prototype jouable : un roguelike à la Isaac où l'on capture des créatures rares</p><button id="newRun" type="button">Nouvelle partie</button></header>
 <div class="cab"><canvas id="game" width="960" height="640" tabindex="0" aria-label="Zone de jeu"></canvas></div>
 
 <style>
@@ -221,11 +221,6 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <div class="row" style="justify-content:flex-end"><button id="edCancel" type="button">Annuler</button><button id="edSave" class="save" type="button">Enregistrer</button></div>
 </div></div></div></div></div>
 
-<div id="dataBox" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="dataT">
-<div class="edbox" style="max-width:640px"><h3 id="dataT" style="font-size:24px;margin-bottom:6px">Sauvegardes</h3><p class="hint" style="margin-bottom:12px">Chaque sauvegarde garde ses propres créatures capturées. L'apparence des créatures (éditeur du bestiaire) est commune aux trois.</p>
-<div id="slotRows"></div>
-<div class="row" style="border-top:1px solid var(--line);padding-top:14px"><span style="flex:1;color:var(--mut)" id="lookInfo"></span><button id="resetLooks" type="button">Réinitialiser les apparences</button></div>
-<div class="row" style="justify-content:flex-end"><button id="dataClose" type="button">Fermer</button></div></div></div>
 <div id="box" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="boxT">
 <div class="edbox" style="max-width:700px"><h3 id="boxT" style="font-size:24px;margin-bottom:8px"></h3><p id="boxP" class="hint" style="margin-bottom:10px"></p><textarea id="boxTa" aria-label="Données du bestiaire"></textarea>
 <div class="row" style="justify-content:flex-end"><button id="boxCancel" type="button">Fermer</button><button id="boxOk" class="save" type="button">Appliquer</button></div></div></div>
@@ -303,6 +298,7 @@ header p{margin:0;color:var(--mut);flex:1 1 280px}
 <script src="jeu/croo-ciel.js"></script>
 <script src="jeu/croo-monde.js"></script>
 <script src="jeu/croo-fin.js"></script>
+<script src="jeu/statistiques.js"></script>
 <script src="jeu/bestiaire.js"></script>
 <script src="jeu/encyclo.js"></script>
 <script src="jeu/da-carnet.js"></script>

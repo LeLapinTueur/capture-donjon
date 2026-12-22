@@ -9,7 +9,7 @@ const step10=(v,d)=>Math.max(0,Math.min(1,Math.round((v+d*.1)*10)/10));
 function optItems(){const fromPause=G.optBack==='pause',vol=(t,sub,get,set)=>({t:`${t} : ${Math.round(get()*100)} %`,sub,bar:get(),adj:d=>{set(step10(get(),d));if(!SND.on)SND.on=true;saveAudio();saveOpts();uiSnd('move')},a:()=>{set(get()>=1?0:step10(get(),1));if(!SND.on)SND.on=true;saveAudio();saveOpts();uiSnd('ok')}});
  const L=[vol('Volume général','← → pour régler',()=>SND.vol,v=>SND.vol=v),vol('Musique','Touche M : couper ou remettre',()=>OPT.mv,v=>OPT.mv=v),vol('Effets sonores','Tirs, coups, ramassages',()=>OPT.fv,v=>OPT.fv=v),vol('Sons d\'interface','Menus et boutons',()=>OPT.uv,v=>OPT.uv=v),
   {t:`Tremblements d'écran : ${OPT.shake?'activés':'désactivés'}`,sub:'Coups, explosions, boss',a:()=>{OPT.shake=!OPT.shake;saveOpts()},adj:()=>{OPT.shake=!OPT.shake;saveOpts()}}];
- if(!fromPause)L.push({t:'Sauvegardes',sub:'Effacer ou réinitialiser',a:()=>{renderData();$('dataBox').hidden=false;$('dataClose').focus()}});
+ if(!fromPause)L.push({t:'Sauvegardes',sub:'Ouvrir, effacer, réinitialiser',a:()=>openSaves()});
  L.push({t:'Retour',a:optBack});return L}
 function optBack(){if(G.optBack==='pause'){G.optBack=null;G.mode='pause';G.msel=1}else G={mode:'home',msel:2}}
 
