@@ -25,7 +25,7 @@ let LABW=null;/* état du laboratoire pendant le chargement d'une partie : les s
 function winNow(){G.lab=null;G.desc=null;G.mode='win';G.endT=performance.now();clearRun();jingle('floor')}
 function finalBye(r,tr){r.bye={ph:'fall',t:0,x:tr.x,y:tr.y,face:tr.face||1,solo:!!G.solo&&soloHolds()};jingle('capture');
  /* succès acquis tout de suite (même si on quitte), mais montrés après les derniers mots */
- const n=ACH_Q.length;ach('final');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
+ const n=ACH_Q.length;ach('final');if(r.bye.solo)ach('lupsolo');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
  if(r.bye.solo){G.lab={st:'asc'};saveRun()}else clearRun()}
 function byeUpd(dt){const r=R(),B=r&&r.bye;if(!B||G.mode!=='play')return;B.t+=dt;const once=(k,f)=>{if(!B['s'+k]&&B.t>=k){B['s'+k]=1;f()}};
  if(B.ph==='fall'){if(B.t>=1){bossTalk(r,B.solo?LAB_LINE.solo:LAB_LINE.team,()=>{for(const k in B)if(/^s\d/.test(k))delete B[k];B.ph='down';B.t=0;G.shake=.5;burst(B.x,B.y,'#f2c14e',60,300);burst(B.x,B.y,'#ffffff',40,240);atkSnd('thud',B.x,B.y);msg('Le Grand Croquetteur est vaincu ! La grotte est libérée !');ACH_Q.push(...(B.q||[]))});if(G.talk)G.talk.hint='continuer'}return}
@@ -121,6 +121,5 @@ function labShaft(){if(LSH)return LSH;const p=LUP,c=document.createElement('canv
  if(t>EL_CLOSE+1&&t<EL_RIDE){ctx.fillStyle='#8a90a0';ctx.font=F(12);ctx.fillText('Espace : passer',SCX,H-14)}
  if(t>=EL_STOP){const u=(t-EL_STOP)/(EL_END-EL_STOP),k=ease(Math.min(1,u/.45)),w=Math.round(W/2*k);ctx.fillStyle='#f0ecfa';ctx.fillRect(SCX-w,0,w*2,H);ctx.fillStyle='#4a505c';ctx.fillRect(SCX-w-9,0,9,H);ctx.fillRect(SCX+w,0,9,H);if(u>.35){ctx.globalAlpha=Math.min(1,(u-.35)*5);ctx.fillStyle='#4a2a8a';ctx.font=F(16,700);ctx.fillText('SOUS-SOL',SCX,H/2-34);ctx.fillStyle='#1e1236';ctx.font=F(54,700);ctx.fillText('Projet L',SCX,H/2+20);ctx.globalAlpha=1}}}}
 /* ---- mode test ---- */
-TST_ACTS[0][1].push(['Fin en solo (Lupior)',()=>{G.tstLup='fin';tstSay('Le boss final tombe en fermant ce menu')}]);
 function tstSoloEnd(){G.test=true;G.leg=null;G.pension=null;G.team=[act()];G.act=0;G.solo=true;G.keys=[...(G.bossOrder||BOSS_IDS)];G.floor=8;G.mode='play';nextFloor();const k='0,-1',r=G.rooms[k];initRoom(r);r.enemies=[];r.cleared=true;r.fin={ph:'open',open:1,w:6,gone:performance.now()-1e5};r.boss={ph:'done',final:true,admin:true,bk:'chef',name:BOSSES.chef.n};enter(k,[0,-1]);P.x=CX;P.y=CY+60;G.won=true;r.bye={ph:'fall',t:0,x:CX,y:IY0+130,face:1,solo:true}}
 {const o=closeTest;closeTest=function(){const L=G.tstLup;G.tstLup=null;o();if(L==='fin')tstSoloEnd()}}

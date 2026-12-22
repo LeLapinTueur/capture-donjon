@@ -231,7 +231,5 @@ TRK.labo={bpm:70,drum:'none',idrum:'soft',amb:true,echo:true,lead:'triangle',gai
 TRK.labo.bars=TRK.labo.bars.map(([c,l,m])=>({c,t:l.split(' '),cm:m?m.split(' '):null}));
 {const o=musicWant;musicWant=function(){const m=o();if(!labOn()||!G.team||!['play','talk','test','menu','pause','rules','options','achv'].includes(G.mode)||m===null)return m;const r=G.rooms&&R();if(!r||r.wild)return m;SND.intense=!r.cleared&&!!(r.enemies&&r.enemies.some(e=>e.hp>0));if(r.type==='legende')return null;return'labo'}}
 /* ---- mode test ---- */
-TST_ACTS[0][1].push(['Étage Projet L',()=>{G.tstLup='labo';tstSay('Tu arrives au sous-sol en fermant ce menu')}]);
-TST_ACTS[2][1].push(['Salle des cuves (Projet L)',()=>{G.tstLup='cuves';tstSay('La salle des cuves s\'ouvre en fermant ce menu')}]);
 function tstLab(type){G.test=true;G.leg=null;G.pension=null;G.team=[act()];G.act=0;enterLab();if(type){const r=Object.values(G.rooms).find(r=>r.type===type);G.labIn=0;enter(r.gx+','+r.gy,null);P.y=IY1-50}}
 {const o=closeTest;closeTest=function(){const L=G.tstLup;if(L!=='labo'&&L!=='cuves'){o();return}G.tstLup=null;o();tstLab(L==='cuves'?'cuves':null)}}

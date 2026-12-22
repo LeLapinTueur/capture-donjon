@@ -170,6 +170,4 @@ for(const k of['lupior','lupior2','lupior3'])TRK[k].bars=TRK[k].bars.map(([c,l,m
  else{if(L.fight==='cap')L.how='fuite';L.fight='done';r.cleared=true;G.lupOut=L.how==='capture'?'cap':'fuite'}}catch(e){logErr('lupResume',e)}}}
 {const o=update;update=function(dt){if(G.lupOut&&labOn()&&G.mode==='play'){const h=G.lupOut;G.lupOut=null;labOut(h);return}o(dt)}}
 /* ---- mode test ---- */
-TST_ACTS[2][1][TST_ACTS[2][1].length-1]=['Salle des cuves',TST_ACTS[2][1][TST_ACTS[2][1].length-1][1]];
-TST_ACTS[3][1].push(['Combat contre Lupior',()=>{G.tstLup='combat';tstSay('Il se réveille en fermant ce menu')}]);
 {const o=closeTest;closeTest=function(){if(G.tstLup!=='combat'){o();return}G.tstLup=null;o();tstLab('legende')}}

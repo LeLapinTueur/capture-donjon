@@ -138,7 +138,7 @@ const TST_LEG=[
  ['Dame Brume ici',()=>{G.tstLeg='brume';tstSay('Dame Brume apparaît en fermant ce menu')}],
  ['Brume débloquée : ',()=>{const on=brumeUnlocked();for(const id of BRUME_START)BRUME_TEST['win:'+id]=on?0:1;tstSay(on?'Dame Brume verrouillée (test)':'Dame Brume débloquée (test)')},()=>brumeUnlocked()?'OUI':'non'],
  ['Simuler une victoire',()=>{BRUME_TEST.win=(BRUME_TEST.win||0)+1;tstSay('Victoire simulée : nouvelle comptine et aide possibles')}]];
-TST_ACTS.push(['Légendaires',TST_LEG]);
+TST_ACTS.push(['Pétaix et Brume',TST_LEG]);
 {const o=closeTest;closeTest=function(){const L=G.tstLeg;G.tstLeg=null;o();if(!L)return;const now=performance.now();
  if(L==='orbe'){G.leg={k:'petaix',st:'orbe'};act().orb='orage';G.legFx={k:'pose',t0:now,x:clamp(P.x,IX0+40,IX1-40),y:Math.max(IY0+30,P.y-150),i:G.act};msg('Un orage gronde au loin…')}
  else if(L==='tornade')tstTornado();

@@ -5,7 +5,7 @@ ok=True
 def check(c,m):
     global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
 def use(pg,lab):
-    pg.evaluate("openTest()");pg.evaluate(f"(()=>{{const b=tstButtons().find(b=>b.lab.startsWith({lab!r}));tstClick({{x:b.x+5,y:b.y+5}})}})()");pg.evaluate("closeTest()")
+    pg.evaluate("openTest()");pg.evaluate(f"(()=>{{const b=tstFind({lab!r});tstClick({{x:b.x+5,y:b.y+5}})}})()");pg.evaluate("closeTest()")
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))

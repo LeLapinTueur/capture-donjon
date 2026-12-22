@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg.evaluate("G.brumeOpen.t0=-1e9;brumeAct()")
     check(pg.evaluate("bGet('bh:petaix')")==1,'une seule comptine par victoire')
     pg.evaluate("G.brumeOpen.sel=1;G.brumeOpen.t0=-1e9;brumeAct()")
-    check('secrets' in pg.evaluate("G.brumeOpen.line"),'les autres légendaires gardent leurs secrets')
+    check('Une comptine par victoire' in pg.evaluate("G.brumeOpen.line") and pg.evaluate("bGet('bh:lupior')")==0,'pas de comptine sur Lupior sans nouvelle victoire')
     check(pg.evaluate("brumeRows().length")==5,'l\'aide apparaît une fois une comptine connue')
     pg.evaluate("G.coins=5;G.brumeOpen.sel=4;G.brumeOpen.t0=-1e9;brumeAct()")
     check(pg.evaluate("!G.aid")and 'manque' in pg.evaluate("G.brumeOpen.line"),'pas assez de pièces')

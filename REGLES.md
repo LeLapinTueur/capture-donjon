@@ -220,7 +220,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Sans achat, elle peut revenir à la partie suivante (si l'on remplit encore la condition). Après un achat, elle ne revient qu'après une nouvelle victoire.
   - **Onglet « Indices »** dans la fiche (F), dès qu'elle est débloquée : une ligne par légendaire, avec les comptines récoltées.
 - Les onglets de la fiche se resserrent quand il y en a 5.
-- **Mode test** : le panneau a une 4ᵉ colonne « Légendaires » : Orbe d'orage (sur la créature active), Tornade (salle du boss de la couche 5, séquence complète), Couche de l'orage, Combat contre Pétaix, Dame Brume ici, Brume débloquée (oui/non, seulement pour la partie de test) et Simuler une victoire (pour avoir une nouvelle comptine et pouvoir racheter l'aide). Les effets se lancent en fermant le panneau.
+- **Mode test** : l'onglet « Légendaires » a une colonne « Pétaix et Brume » : Orbe d'orage (sur la créature active), Tornade (salle du boss de la couche 5, séquence complète), Couche de l'orage, Combat contre Pétaix, Dame Brume ici, Brume débloquée (oui/non, seulement pour la partie de test) et Simuler une victoire (pour avoir une nouvelle comptine et pouvoir racheter l'aide). Les effets se lancent en fermant le panneau.
 
 ## Tout dans le jeu (jeu/guide.js)
 - La page ne montre plus que le jeu : le titre, les boutons « Nouvelle partie » et « Sauvegardes », la liste des touches, les encadrés de règles et les deux tableaux (créatures corrompues, types) ne sont plus affichés autour du canevas.
@@ -333,7 +333,6 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **En solo** : les torches s'éteignent une à une, l'alarme sonne, puis deux sorties : à gauche l'air libre (fin de la partie), à droite l'ascenseur (descente non jouable, Espace pour passer).
 - Quitter à ce moment-là : on reprend devant les deux sorties, la victoire n'est pas recomptée.
 - Lupior n'est jamais le champion légendaire du combat final.
-- **Mode test**, colonne « Créature active » : « Fin en solo (Lupior) ».
 
 ## Lupior, étape 2 (jeu/labo.js) : l'étage « Projet L »
 - **8 salles** : hall de l'ascenseur, 4 combats (dont 2 grandes salles), salle des cuves (en impasse), salle de soin, salle de Lupior. L'ascenseur se verrouille : on ne remonte pas.
@@ -344,7 +343,6 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Écrans muraux** : 7 pages du carnet du laboratoire, à lire en s'approchant.
 - **Salle de soin** : soigne et offre une Super Cupule.
 - **K.O.** : pas une défaite, une lueur violette ramène à la surface puis écran de victoire.
-- **Mode test** : « Étage Projet L » (Créature active) et « Salle des cuves (Projet L) » (Salle et carte).
 
 ## Lupior, étape 3 (jeu/lupior-combat.js) : le combat
 - **Réveil (9 s)** : yeux ouverts, néons qui éclatent un par un, verre fissuré puis explosé, silence, ALERTE.
@@ -356,4 +354,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Capture** : la corruption s'échappe, 3 essais sans limite de temps, il ne se débat pas. Capturé, raté ou K.O. : toujours l'écran de victoire.
 - **Chromatique** : une fois Lupior déjà capturé, 1/16 à 1/4 selon les salles du labo nettoyées sans une plaie (×2 avec le Prisme).
 - **Quitter** : pendant le combat, on reprend depuis la salle de soin ; pendant la capture, il s'est rendormi.
-- **Mode test** : « Combat contre Lupior » (colonne Légendaires).
+
+## Lupior, étape 4 (jeu/lupior-fin.js) : comptines, Double psychique, succès
+- **Dame Brume** : 4 comptines (la 4e, sur le chromatique, une fois Lupior capturé). Elle ne vend aucune aide pour lui : quand on connaît toutes les comptines, elle le dit.
+- **Double psychique** (attaque unique, type Psy, recharge 14 s) : pendant 6 s, un double violet se place de l'autre côté de l'ennemi le plus proche et répète tous les tirs, à 70 % des dégâts.
+- **Succès et récompenses** :
+  - Seuls contre tous (vaincre le boss final avec sa seule créature de départ) → breloque **Lien d'âme** : tenue, +20 % de dégâts si la créature est seule dans l'équipe.
+  - Maître de l'esprit (capturer Lupior) → CT **Double psychique**.
+  - Plus fort que soi (vaincre la copie sans être touché) → **Tir hanté** : les tirs traversent et repartent vers l'ennemi suivant, jusqu'à 3 fois (−20 % de dégâts à chaque fois).
+  - Esprit irisé (Lupior chromatique) → breloque **Troisième œil** : 15 % d'esquive, capacités 10 % plus rapides.
+- **Mode test** : deux onglets, « Général » et « Légendaires » (une colonne par légendaire). La colonne Lupior va de la fin en solo à la phase corrompue.

@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('canvas').focus()");pg.keyboard.press('F9');pg.wait_for_timeout(200)
     print('ouvert',pg.evaluate("T.G.mode"))
     pg.query_selector('canvas').screenshot(path='/tmp/modetest.png')
-    def btn(lab):return pg.evaluate(f"(()=>{{const b=tstButtons().find(b=>b.lab.startsWith({lab!r}));const c=document.querySelector('canvas').getBoundingClientRect();window.scrollTo(0,0);return[c.x+(b.x+b.w/2)*c.width/960,c.y+(b.y+b.h/2)*c.height/640]}})()")
+    def btn(lab):return pg.evaluate(f"(()=>{{const b=tstFind({lab!r});const c=document.querySelector('canvas').getBoundingClientRect();window.scrollTo(0,0);return[c.x+(b.x+b.w/2)*c.width/960,c.y+(b.y+b.h/2)*c.height/640]}})()")
     lv=pg.evaluate("T.act().lvl");pg.mouse.click(*btn('+5 niveaux'));pg.mouse.click(*btn('Invincible'));pg.mouse.click(*btn('Rendre chromatique'))
     print('niveaux',lv,'->',pg.evaluate("T.act().lvl"),'god',pg.evaluate("T.G.god"),'shiny',pg.evaluate("T.act().shiny"))
     pg.mouse.click(*btn('5'));pg.wait_for_timeout(200);print('couche',pg.evaluate("[T.G.floor,T.G.mode]"))
