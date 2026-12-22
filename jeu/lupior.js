@@ -15,10 +15,11 @@ const LUP=3,LAB_OPEN=5.2;
 /* ---- l'épreuve : une seule créature, celle du départ ---- */
 const evoRoot=id=>EVO[id]?EVO[id].root:id;
 function soloHolds(){return!!(G.team&&G.team.length===1&&!G.pension&&!G.pending&&G.startId&&evoRoot(G.team[0].id)===evoRoot(G.startId))}
-{const o=newGame;newGame=function(id,snap){o(id,snap);G.lab=null;if(!snap)G.solo=true;else G.solo=typeof snap.solo==='boolean'?snap.solo:soloHolds()&&!G.captures&&!G.rescues;
- if(snap&&snap.lab)try{labResume()}catch(e){logErr('labResume',e)}}}
-{const o=saveRun;saveRun=function(){if(G.won&&!G.lab)return;/* partie déjà gagnée : rien à reprendre */o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.solo=!!G.solo;s.lab=G.lab?{st:G.lab.st}:null;Store.saveProgress()}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){if(typeof x.solo==='boolean')r.solo=x.solo;r.lab=x.lab&&x.lab.st==='asc'?{st:'asc'}:null}return r}}
+let LABW=null;/* état du laboratoire pendant le chargement d'une partie : les salles en ont besoin dès leur création */
+{const o=newGame;newGame=function(id,snap){LABW=snap&&snap.lab&&snap.lab.st==='lab'?{...snap.lab}:null;try{o(id,snap)}finally{G.lab=LABW;LABW=null}if(G.lab)G.won=true;if(!snap)G.solo=true;else G.solo=typeof snap.solo==='boolean'?snap.solo:soloHolds()&&!G.captures&&!G.rescues;
+ if(snap&&snap.lab&&snap.lab.st==='asc')try{labResume()}catch(e){logErr('labResume',e)}}}
+{const o=saveRun;saveRun=function(){if(G.won&&!G.lab)return;/* partie déjà gagnée : rien à reprendre */o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.solo=!!G.solo;s.lab=G.lab?{...G.lab}:null;Store.saveProgress()}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){if(typeof x.solo==='boolean')r.solo=x.solo;const L=x.lab,n=(v,b)=>Number.isFinite(+v)?clamp(+v,0,b):0;r.lab=!L?null:L.st==='asc'?{st:'asc'}:L.st==='lab'?{st:'lab',cap:!!L.cap,roll:n(L.roll,1),clean:Math.round(n(L.clean,9)),nC:4}:null}return r}}
 {const o=barnTrade;barnTrade=function(i,b){o(i,b);G.solo=false}}
 /* ---- la fin de partie ---- */
 function winNow(){G.lab=null;G.desc=null;G.mode='win';G.endT=performance.now();clearRun();jingle('floor')}

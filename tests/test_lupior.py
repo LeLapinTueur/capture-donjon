@@ -38,9 +38,9 @@ with sync_playwright() as p:
     # quitter puis reprendre : devant les deux sorties, sans recompter la victoire
     ev("newGame(4,sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot]))));G.intro=null;G.mode='play'");pg.wait_for_timeout(200)
     print('reprise',ev("[R().type,R().bye.ph,G.solo,bGet('win')-_w]"));assert ev("R().type==='final'&&R().bye.ph==='choice'&&bGet('win')-_w===1")
-    # descendre : passable, puis victoire normale (étage du labo à venir)
+    # descendre : passable, puis on arrive au Projet L
     ev("P.x=IX1-P.r-4;P.y=CY");assert until("G.mode==='descend'&&G.desc.lab");pg.wait_for_timeout(2400);pg.keyboard.press('Space');pg.wait_for_timeout(100)
-    assert ev("G.desc.t>=EL_STOP");assert until("G.mode==='win'");assert ev("Store.runs[Store.slot]")is None
+    assert ev("G.desc.t>=EL_STOP");assert until("G.mode==='play'&&labOn()");ev("act().hp=0;labOut('ko');G.desc.t=LO_END");assert until("G.mode==='win'");assert ev("Store.runs[Store.slot]")is None
     # sortir à l'air libre
     finale(False);assert until("G.mode==='talk'");ev("G.talk.t0=-1e9;advanceTalk()");assert until("R().bye.ph==='choice'",15000)
     ev("P.x=IX0+P.r+4;P.y=CY");assert until("G.mode==='win'")

@@ -332,6 +332,17 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **En équipe** : écran de victoire.
 - **En solo** : les torches s'éteignent une à une, l'alarme sonne, puis deux sorties : à gauche l'air libre (fin de la partie), à droite l'ascenseur (descente non jouable, Espace pour passer).
 - Quitter à ce moment-là : on reprend devant les deux sorties, la victoire n'est pas recomptée.
-- En attendant l'étape 2 (étage « Projet L »), l'ascenseur mène à l'écran de victoire.
 - Lupior n'est jamais le champion légendaire du combat final.
 - **Mode test**, colonne « Créature active » : « Fin en solo (Lupior) ».
+
+## Lupior, étape 2 (jeu/labo.js) : l'étage « Projet L »
+- **8 salles** : hall de l'ascenseur, 4 combats (dont 2 grandes salles), salle des cuves (en impasse), salle de soin, salle de Lupior. L'ascenseur se verrouille : on ne remonte pas.
+- **Lasers** (salles de combat, tant qu'il reste des ennemis) : ils balaient la salle ; éteints 1,5 s (pointillés pendant les 0,7 s d'annonce), allumés 2,3 s. Deux lasers croisés dans la plus grande salle.
+- **Téléporteurs** : dalles par paires de couleur (bleu, orange) ; il faut descendre de la dalle pour repartir.
+- **Ennemis** : 2 ou 3 créatures (80 % Psy, Spectre ou Ténèbres, jamais au premier stade) et 1 ou 2 **drones** qui suivent du regard, visent 0,75 s puis tirent deux balles droites.
+- **Cuve vivante** : 6 tirs brisent le verre. Tirée à la création de l'étage : 1/3 une rare ; sinon une créature au hasard avec 1/16 de chance d'être chromatique (1/8 avec le Prisme). Une seule capture, qui va **droit au bestiaire**. Aucune autre créature sauvage n'apparaît ici, et l'œuf n'y éclot pas.
+- **Écrans muraux** : 7 pages du carnet du laboratoire, à lire en s'approchant.
+- **Salle de soin** : soigne et offre une Super Cupule.
+- **K.O.** : pas une défaite, une lueur violette ramène à la surface puis écran de victoire.
+- En attendant l'étape 3, Lupior ouvre les yeux puis se rendort, et la partie se termine sur la victoire.
+- **Mode test** : « Étage Projet L » (Créature active) et « Salle des cuves (Projet L) » (Salle et carte).

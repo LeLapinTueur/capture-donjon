@@ -34,7 +34,7 @@ function hudAbilities(t){const m=act(),cx0=552,cy=39,R0=30;
   if(A&&!ready){const s=rc>0?`${rc} salle${rc>1?'s':''}`:Math.ceil(cd)+' s';ctx.font=F(11,700);const bw=ctx.measureText(s).width+14,pl=pxPill(x,y+R0-3,bw,rc>0?'#5fbf7a':tc);ctx.fillStyle=rc>0?'#bdf5c8':'#fff';ctx.textAlign='center';ctx.fillText(s,pl.x+pl.w/2,pl.y+11)}}}
 
 /* ---------- nom de la couche ---------- */
-function hudDepth(t){const x0=766,cx=x0+93,fin=G.floor>=9,b=BIO(),nm=coucheNom(G.floor);
+function hudDepth(t){const x0=766,cx=x0+93,fin=G.floor===9,b=BIO(),nm=coucheNom(G.floor);
  ctx.save();ctx.textAlign='center';let fs=17,lines=[nm];ctx.font=F(fs,700);
  if(ctx.measureText(nm).width>176){const w=nm.split(' ');let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),c=w.slice(i).join(' '),d=Math.max(ctx.measureText(a).width,ctx.measureText(c).width);if(!best||d<best[0])best=[d,a,c]}lines=[best[1],best[2]];fs=16;ctx.font=F(fs,700)}
  const y0=lines.length>1?33:44;lines.forEach((l,i)=>goldTxt(l,cx,y0+i*19,fs,'center'));
