@@ -22,7 +22,16 @@ with sync_playwright() as p:
     pg.evaluate("T.act().hp=999");pg.wait_for_timeout(4000);pg.query_selector('canvas').screenshot(path='/tmp/chief.png')
     pg.evaluate("(()=>{const tr=T.R().enemies.find(e=>e.kind==='trainer');tr.hp=tr.max*.5})()");pg.wait_for_timeout(4000)
     pg.evaluate("(()=>{const tr=T.R().enemies.find(e=>e.kind==='trainer');tr.hp=tr.max*.2})()");pg.wait_for_timeout(4000);pg.query_selector('canvas').screenshot(path='/tmp/chief3.png')
-    pg.evaluate("(()=>{const tr=T.R().enemies.find(e=>e.kind==='trainer');T.killEnemy(tr)})()");pg.wait_for_timeout(3200)
+    pg.evaluate("G.team.push({...G.team[0],id:1})");pg.wait_for_timeout(100)  # en équipe : pas d'ascenseur
+    pg.evaluate("(()=>{const tr=T.R().enemies.find(e=>e.kind==='trainer');T.killEnemy(tr)})()");pg.wait_for_timeout(1500)
+    print('derniers mots',pg.evaluate("G.mode==='talk'"))
+    for _ in range(3):
+        if pg.evaluate("G.mode==='talk'"):pg.keyboard.press('Space');pg.wait_for_timeout(200)
+    for _ in range(12):
+        if pg.evaluate("G.mode")=='win':break
+        if pg.evaluate("G.mode")=='achv':pg.keyboard.press('Space')
+        pg.wait_for_timeout(500)
+    assert pg.evaluate("G.mode")=='win',pg.evaluate("G.mode")
     print('end mode',pg.evaluate("T.G.mode"),pg.evaluate("T.Store.runs[T.Store.slot]"))
     pg.query_selector('canvas').screenshot(path='/tmp/win.png')
     print(errs[:3]);b.close()

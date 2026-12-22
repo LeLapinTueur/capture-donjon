@@ -325,3 +325,13 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Givre irisé — capturer Quazuix chromatique → breloque **Plume boréale** (premier coup de chaque salle annulé, +8 % de vitesse).
 - **Mode test**, colonne « Quazuix » : aller à la cascade (avec une capacité Glace), orbe de glace, gardien Salzuor, mur de glace, glissade, couche du glacier, combat.
 - Les attaques uniques des trois légendaires ont leur propre icône.
+
+## Lupior, étape 1 (jeu/lupior.js) : l'épreuve, les derniers mots, l'ascenseur
+- **Épreuve** : finir la partie avec sa seule créature de départ. Dès qu'une autre créature rejoint l'équipe (capture, œuf, prisonnier, échange), c'est rompu pour de bon, **sans message ni symbole**. Évolution, CT, vitamines, breloques et Super Bonbons sont permis.
+- **Grand Croquetteur vaincu** : il dit ses derniers mots (deux textes, en équipe ou en solo), puis s'effondre. La victoire et ses succès sont acquis dès qu'il tombe.
+- **En équipe** : écran de victoire.
+- **En solo** : les torches s'éteignent une à une, l'alarme sonne, puis deux sorties : à gauche l'air libre (fin de la partie), à droite l'ascenseur (descente non jouable, Espace pour passer).
+- Quitter à ce moment-là : on reprend devant les deux sorties, la victoire n'est pas recomptée.
+- En attendant l'étape 2 (étage « Projet L »), l'ascenseur mène à l'écran de victoire.
+- Lupior n'est jamais le champion légendaire du combat final.
+- **Mode test**, colonne « Créature active » : « Fin en solo (Lupior) ».

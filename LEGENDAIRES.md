@@ -96,7 +96,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. garder l'orbe jusqu'à la couche 5 : « Veille sur ce joyau jusqu'au cinquième seuil : / s'il se brise en chemin, le ciel prendra le deuil. »
 - Notes :
 
-### Lupior — Psy (n° 150) — 🛠 conception en cours
+### Lupior — Psy (n° 150) — ✅ conception terminée · étape 1 codée (épreuve, derniers mots, ascenseur)
 - **Épreuve** ✅ : jouer **toute la partie avec sa seule créature de départ** et battre le boss final avec elle. Interdit : capturer, échanger, faire éclore un œuf, libérer un prisonnier (toute créature qui rejoint l'équipe rompt l'épreuve). Autorisé : évolution, CT, vitamines, breloques, Super Bonbons.
 - **Aucun message ni symbole** en jeu (ni avertissement avant de rompre, ni rappel) et **aucune aide** : c'est l'épreuve ultime ✅.
 - **Autres quêtes** ✅ : elles ne bloquent pas Lupior. On peut affronter un autre légendaire en chemin, mais **le capturer rompt l'épreuve**.
@@ -118,7 +118,18 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   - Phase 3 (< 25 %), la corruption : attaques violentes et désordonnées, lasers, failles au sol. À 0 PV la corruption s'échappe.
   - Capture : règles communes, 3 essais ; il ne se débat plus.
 - **Musique** ✅ : piano lent et nappes, électronique et nerveuse en phase 2, chaotique en phase 3.
-- Comptines, signature, succès : ❓
+- **Derniers mots du Grand Croquetteur** ✅ (dans une bulle, avant de tomber) :
+  - gagné avec une équipe : « Ha… ha… Il t'a fallu toute une bande pour me battre. LUI, là-dessous, n'ouvrira jamais les yeux pour toi. Il attend quelqu'un qui n'a besoin que d'un seul ami. »
+  - gagné seul avec sa créature de départ : « Rien que vous deux… depuis le début ? Non… Alors il a raison… Ne descendez pas. NE LE RÉVEILLEZ PAS ! »
+- Lupior n'est jamais le 6e champion du combat final (surprise gardée).
+- **Comptines** ✅ :
+  1. « Trois veillent sur le ciel, la flamme et l'hiver ; / le quatrième attend, plus bas que la terre. »
+  2. « N'ouvre à nul autre la porte de ton équipe ; / de la première à la dernière nuit, un seul te suffise. »
+  3. « Quand le dernier tyran sous vos coups tombera, / écoute dans le noir ce qui s'éveillera. »
+  4. « Descends sans une plaie là où l'aube est de verre ; / son regard brillera d'une étrange lumière. »
+- **Pas d'aide** ✅ ; Dame Brume : « Pour celui-là, je ne peux rien ; / le chemin se fait seul, ou ne se fait pas. »
+- **Attaque unique** ✅ : **Double psychique** : un double violet répète chaque tir pendant 6 s.
+- **Succès** ✅ : Seuls contre tous (boss final avec sa seule créature de départ) → breloque Lien d'âme (+20 % de dégâts si la créature est seule) · Maître de l'esprit (capturer Lupior) → CT Double psychique · Plus fort que soi (phase de la copie sans être touché) → Tir hanté (traverse et tourne vers le suivant) · Esprit irisé (chromatique) → breloque Troisième œil (15 % d'esquive, capacités 10 % plus rapides).
 
 ### Quazuix — Glace / Vol (n° 144) — ✅ codé en entier (étapes 1 à 5 : cascade et orbe, gardien Salzuor, glissade et Cœur du Glacier, combat, comptines, aide, Miroir de givre et succès)
 - **Épreuve (couche 4)** ✅ : dans une salle de la couche 4, une **cascade** recouvre un pan de mur. Une **attaque Glace** (tir ou capacité, quel que soit le type de la créature) la fige et ouvre le passage. La cascade **ne réagit pas** si une autre quête légendaire est en cours (un légendaire par partie).
