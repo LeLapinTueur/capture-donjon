@@ -344,5 +344,16 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Écrans muraux** : 7 pages du carnet du laboratoire, à lire en s'approchant.
 - **Salle de soin** : soigne et offre une Super Cupule.
 - **K.O.** : pas une défaite, une lueur violette ramène à la surface puis écran de victoire.
-- En attendant l'étape 3, Lupior ouvre les yeux puis se rendort, et la partie se termine sur la victoire.
 - **Mode test** : « Étage Projet L » (Créature active) et « Salle des cuves (Projet L) » (Salle et carte).
+
+## Lupior, étape 3 (jeu/lupior-combat.js) : le combat
+- **Réveil (9 s)** : yeux ouverts, néons qui éclatent un par un, verre fissuré puis explosé, silence, ALERTE.
+- **PV** : ils suivent la force de ta créature (puissance .75, donc une créature forte reste avantagée). Réglés pour 2 à 3 minutes.
+- **Phase 1 (100–60 %)** : sphères en orbite lancées une à une · téléportation annoncée puis cercle de tirs · onde qui renvoie tes tirs puis souffle autour de lui.
+- **Phase 2 (60–25 %)** : forme violette de ta créature, tes tirs avec leurs améliorations, tes deux capacités (annoncées ; sans capacité : projectiles et onde). Il se place en miroir de toi.
+- **Phase 3 (< 25 %)** : spirales, failles dans le sol, téléportations en chaîne, sphères plus rapides, deux lasers croisés.
+- Aucune phase ne peut être sautée. Il est protégé pendant ses transformations.
+- **Capture** : la corruption s'échappe, 3 essais sans limite de temps, il ne se débat pas. Capturé, raté ou K.O. : toujours l'écran de victoire.
+- **Chromatique** : une fois Lupior déjà capturé, 1/16 à 1/4 selon les salles du labo nettoyées sans une plaie (×2 avec le Prisme).
+- **Quitter** : pendant le combat, on reprend depuis la salle de soin ; pendant la capture, il s'est rendormi.
+- **Mode test** : « Combat contre Lupior » (colonne Légendaires).

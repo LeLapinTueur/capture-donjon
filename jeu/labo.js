@@ -81,7 +81,7 @@ function drawDrone(e){const p=LBP,t=performance.now()/1000,y0=e.y-10+Math.sin(t*
 const LZ_CY=3.8,LZ_OFF=1.5;
 function laserAt(r,l){const lo=l.v?IX0+40:IY0+40,hi=l.v?IX1-40:IY1-40,len=hi-lo,u=((r.lt*88/len+l.ph*2)%2+2)%2,c=((r.lt-l.off)%LZ_CY+LZ_CY)%LZ_CY;return{p:lo+len*(u<1?u:2-u),on:c>=LZ_OFF&&r.lt>LZ_OFF,warn:c>=LZ_OFF-.7&&c<LZ_OFF}}
 function labUpd(dt){const r=R();if(!r)return;
- if(r.type==='combat'&&!r.cleared){r.lt=(r.lt||0)+dt;for(const l of r.lz||[]){const s=laserAt(r,l);if(s.on&&!l.was)atkSnd('buzz',l.v?s.p:P.x,l.v?P.y:s.p,.5);l.was=s.on;if(s.on&&Math.abs((l.v?P.x:P.y)-s.p)<P.r*.6+3)hurt(null,lvlRef())}}
+ if((r.type==='combat'||r.type==='legende')&&!r.cleared&&(r.lz||[]).length){r.lt=(r.lt||0)+dt;for(const l of r.lz||[]){const s=laserAt(r,l);if(s.on&&!l.was)atkSnd('buzz',l.v?s.p:P.x,l.v?P.y:s.p,.5);l.was=s.on;if(s.on&&Math.abs((l.v?P.x:P.y)-s.p)<P.r*.6+3)hurt(null,lvlRef())}}
  /* téléporteurs */
  let on=null;for(const T of r.tp||[])for(const[A,B]of[[T.a,T.b],[T.b,T.a]])if(dist(P.x,P.y+8,A[0],A[1])<21)on=[A,B,T.c];
  if(!on)G.tpLk=false;else if(!G.tpLk){G.tpLk=true;const[A,B,c]=on;burst(A[0],A[1],c,22,170);P.x=B[0];P.y=B[1]-8;P.trail=[];P.inv=Math.max(P.inv,.25);burst(B[0],B[1],c,22,170);atkSnd('warble');(G.tpFx=G.tpFx||[]).push({x:A[0],y:A[1],c,t0:performance.now()},{x:B[0],y:B[1],c,t0:performance.now()})}
@@ -108,14 +108,15 @@ let LABCAP=false;{const o=msg;msg=function(t){if(LABCAP&&/^Capturé !/.test(t))r
 {const o=jingle;jingle=function(k){if(k==='over'&&labOn())return;o(k)}}
 const LO_END=6;
 {const o=hurt;hurt=function(...q){const x=o(...q);if(G.mode==='over'&&labOn())labOut('ko');return x}}
-function labOut(why){const m=act();if(m&&m.ko){m.ko=false;m.hp=1}G.mode='descend';G.desc={labOut:why,t:0,id:m.id,sh:m.shiny,hideP:true};for(const k in keys)keys[k]=false;mouse.down=false;atkSnd('warble');clearRun()}
+function labOut(why){const m=act();if(m&&m.ko){m.ko=false;m.hp=1}G.mode='descend';G.desc={labOut:why,t:0,id:m.id,sh:m.shiny,lsh:!!(G.lupF&&G.lupF.sh),hideP:true};G.noFire=false;for(const k in keys)keys[k]=false;mouse.down=false;atkSnd('warble');clearRun()}
 {const o=updDescend;updDescend=function(dt){const d=G.desc;if(!d||!d.labOut){o(dt);return}d.t+=dt;if(d.t>=LO_END)winNow()}}
 {const o=skipDescend;skipDescend=function(){const d=G.desc;if(d&&d.labOut){if(d.t>1)d.t=LO_END;return}o()}}
 {const o=drawDescend;drawDescend=function(){const d=G.desc;if(!d||!d.labOut){o();return}const t=d.t,k=Math.min(1,t/1.1),p=LBP;ctx.fillStyle=`rgba(12,6,28,${k})`;ctx.fillRect(0,0,W,H);if(t<1)return;const a=Math.min(1,(t-1)/.7,(LO_END-t)/.5);ctx.save();ctx.globalAlpha=Math.max(0,a);
  const y=H*.5-(t-1)*9,g=ctx.createRadialGradient(SCX,y,10,SCX,y,190);g.addColorStop(0,'rgba(183,156,255,.5)');g.addColorStop(1,'rgba(183,156,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  for(let i=0;i<26;i++){const u=(t*.25+i*.137)%1,an=i*2.4;ctx.fillStyle=i%3?'#d8ccff':'#ffffff';ctx.fillRect(Math.round((SCX+Math.cos(an)*(30+(i*17)%90))/p)*p,Math.round((y+80-u*190)/p)*p,p,p)}
- drawMon(ctx,sp(d.id),SCX,y,2.2,{sh:d.sh,still:true,dir:'front',hurt:d.labOut==='ko'});ctx.textAlign='center';ctx.fillStyle='#d8ccff';ctx.font=F(18,700);
- const L=d.labOut==='ko'?['Une lueur violette vous enveloppe et vous ramène à la surface…','La grotte est libre. Mais tout en bas, quelqu\'un s\'est rendormi.']:['Il vous regarde un long moment, puis referme les yeux…','Une lueur violette vous ramène à la surface.'];
+ if(d.labOut==='cap'){drawMon(ctx,sp(150),SCX+62,y-10,2.6,{sh:d.lsh,dir:'front',noShadow:true})}
+ drawMon(ctx,sp(d.id),SCX-(d.labOut==='cap'?62:0),y,2.2,{sh:d.sh,still:true,dir:'front',hurt:d.labOut==='ko'});ctx.textAlign='center';ctx.fillStyle='#d8ccff';ctx.font=F(18,700);
+ const L=d.labOut==='cap'?['Lupior vous accompagne vers la lumière.','« Un seul ami suffit », semble dire son regard.']:d.labOut==='fuite'?['Il n\'a pas voulu te suivre… mais il ne t\'oubliera pas.','Une lueur violette vous ramène à la surface.']:d.labOut==='ko'?['Une lueur violette vous enveloppe et vous ramène à la surface…','La grotte est libre. Mais tout en bas, quelqu\'un s\'est rendormi.']:['Il vous regarde un long moment, puis referme les yeux…','Une lueur violette vous ramène à la surface.'];
  ctx.fillText(L[0],SCX,H*.5+110);ctx.globalAlpha=Math.max(0,Math.min(a,(t-2.2)/.7));ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(L[1],SCX,H*.5+140);ctx.restore()}}
 /* ================= décor ================= */
 const LBC={};
@@ -128,7 +129,7 @@ function labProp(g,x,y,h){const p=LBP,px=(a,b,w,q,c)=>{g.fillStyle=c;g.fillRect(
  for(let j=top+3;j<11;j++)for(let i=2;i<14;i++){const ed=i===2||i===13;if(br&&j<5+((i*7)%4))continue;if(br&&!ed&&j<8)continue;const n=volNoise(x+i,y+j,5);px(i,j,1,1,ed?'#cbb8ff':i===4&&j<6?'#a88cf0':n>.7?'#7a52d8':'#5e3cb4')}
  if(!br){const s=h%4;for(let j=0;j<8;j++)for(let i=-3;i<=3;i++)if(Math.hypot(i/3.2,(j-4)/(3+s*.4))<1)px(8+i,j+2,1,1,'#2a1658');if(s===1){px(5,1,1,2,'#2a1658');px(11,1,1,2,'#2a1658')}}
  else for(let k=0;k<5;k++)px(1+((h>>k)%14),14+k%2,1,1,'#cbb8ff')}
-function labCanvas(r){const key=r.gx+','+r.gy+':'+r.type+COLS+'x'+ROWS+':'+r.grid.join('');if(LBC[key])return LBC[key];const p=LBP,B=TS/p,cv=document.createElement('canvas'),up=8*p;cv.width=COLS*TS;cv.height=ROWS*TS+up;const g=cv.getContext('2d');g.translate(0,up);const sd=(r.gx*37+r.gy*11+77)&1023,RN=mulberry(sd+5),px=(x,y,c)=>{g.fillStyle=c;g.fillRect(x*p,y*p,p,p)},PAL=['#878e9f','#8d94a5','#939aab','#8a91a2'];
+function labCanvas(r){const key=r.gx+','+r.gy+':'+r.type+COLS+'x'+ROWS+':'+r.grid.join('');if(LBC[key])return LBC[key];const p=LBP,B=TS/p,cv=document.createElement('canvas'),up=8*p;cv.width=COLS*TS;cv.height=ROWS*TS+up;const g=cv.getContext('2d');g.translate(0,up);const sd=(r.gx*37+r.gy*11+77)&1023,RN=mulberry(sd+5),px=(x,y,c)=>{g.fillStyle=c;g.fillRect(x*p,y*p,p,p)},PAL=r.type==='legende'?['#c2c7d4','#c9cedb','#d0d5e1','#c5cad7']:['#878e9f','#8d94a5','#939aab','#8a91a2'];
  for(let w=0;w<ROWS;w++)for(let c=0;c<COLS;c++){const b=PAL[Math.floor(volNoise(c,w,sd)*3.99)],ox=c*B,oy=w*B,dk=volNoise(c*3+1,w*3+2,sd+9);g.fillStyle=dk<.12?'#747b8c':b;g.fillRect(ox*p,oy*p,TS,TS);
   for(let k=0;k<B;k++){px(ox+k,oy,'#a9b0c0');px(ox,oy+k,'#a3aabb');px(ox+k,oy+B-1,'#666d7d');px(ox+B-1,oy+k,'#6c7383')}
   for(let k=0;k<5;k++)px(ox+1+Math.floor(RN()*(B-2)),oy+1+Math.floor(RN()*(B-2)),RN()<.5?'#7a8192':'#9fa6b6');
@@ -200,7 +201,7 @@ function drawLabNote(r,t){if(r.note==null)return;const x=consX(),d=dist(P.x,P.y,
 function drawPad(x,y,c,t){const p=LBP,q=v=>Math.round(v/p)*p;ctx.fillStyle='#23262e';ctx.beginPath();for(let j=-4;j<=4;j++){const w=Math.round(8*Math.sqrt(1-(j/4.6)**2));ctx.fillRect(q(x)-w*p,q(y)+j*p,w*p*2,p)}for(let k=0;k<20;k++){const a=k/20*6.283+t*1.4;ctx.fillStyle=k%5<3?c:'#59606e';ctx.fillRect(q(x+Math.cos(a)*18),q(y+Math.sin(a)*9),p,p)}
  const pu=.5+.5*Math.sin(t*4);ctx.fillStyle=c;ctx.globalAlpha=.45+.4*pu;ctx.fillRect(q(x)-6,q(y)-3,12,6);ctx.globalAlpha=1;for(let k=0;k<4;k++){const u=(t*.7+k/4)%1;ctx.globalAlpha=(1-u)*.8;ctx.fillRect(q(x+Math.cos(k*1.9)*12),q(y-u*30),p,p*2)}ctx.globalAlpha=1}
 function drawLabRoom(r){const t=performance.now()/1000,cv=labCanvas(r);ctx.drawImage(cv,IX0,IY0-24);
- neonXs().forEach((x,k)=>{const l=neonLit(k+r.gx+20,t);ctx.fillStyle='#23262e';ctx.fillRect(x-3,IY0-15,78,12);ctx.fillStyle=l>.5?'#f8f6ff':'#6a6a80';ctx.fillRect(x,IY0-12,72,6);if(l>.5){const g=ctx.createRadialGradient(x+36,IY0+30,10,x+36,IY0+30,170);g.addColorStop(0,'rgba(235,230,255,.22)');g.addColorStop(1,'rgba(235,230,255,0)');ctx.fillStyle=g;ctx.fillRect(x-140,IY0,350,200)}});
+ neonXs().forEach((x,k)=>{const l=r.type==='legende'&&typeof lupNeon==='function'?lupNeon(k,t):neonLit(k+r.gx+20,t);ctx.fillStyle='#23262e';ctx.fillRect(x-3,IY0-15,78,12);ctx.fillStyle=l>.5?'#f8f6ff':'#6a6a80';ctx.fillRect(x,IY0-12,72,6);if(l>.5){const g=ctx.createRadialGradient(x+36,IY0+30,10,x+36,IY0+30,170);g.addColorStop(0,'rgba(235,230,255,.22)');g.addColorStop(1,'rgba(235,230,255,0)');ctx.fillStyle=g;ctx.fillRect(x-140,IY0,350,200)}});
  drawConsole(r,t);if(r.type==='start')drawLift(.001,t,false);
  for(const T of r.tp||[])for(const a of[T.a,T.b])drawPad(a[0],a[1],T.c,t);
  if(r.type==='soin')drawLabPod(t);

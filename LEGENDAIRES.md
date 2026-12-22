@@ -96,7 +96,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. garder l'orbe jusqu'à la couche 5 : « Veille sur ce joyau jusqu'au cinquième seuil : / s'il se brise en chemin, le ciel prendra le deuil. »
 - Notes :
 
-### Lupior — Psy (n° 150) — ✅ conception terminée · étapes 1 et 2 codées (épreuve, ascenseur, étage « Projet L »)
+### Lupior — Psy (n° 150) — ✅ conception terminée · étapes 1 à 3 codées (épreuve, ascenseur, étage « Projet L », combat)
 - **Épreuve** ✅ : jouer **toute la partie avec sa seule créature de départ** et battre le boss final avec elle. Interdit : capturer, échanger, faire éclore un œuf, libérer un prisonnier (toute créature qui rejoint l'équipe rompt l'épreuve). Autorisé : évolution, CT, vitamines, breloques, Super Bonbons.
 - **Aucun message ni symbole** en jeu (ni avertissement avant de rompre, ni rappel) et **aucune aide** : c'est l'épreuve ultime ✅.
 - **Autres quêtes** ✅ : elles ne bloquent pas Lupior. On peut affronter un autre légendaire en chemin, mais **le capturer rompt l'épreuve**.

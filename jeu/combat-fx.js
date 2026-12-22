@@ -114,7 +114,7 @@ function drawCapUI(r){const w=r.wild;if(!w)return;const d=sp(w.id),x=BAN.x,y=ban
  const by=y+31,bh2=11,p=Math.max(0,w.hp/w.max);ornBar(lx+6,by,tw-12,bh2,p,p<=.25?'#3fbf62':p<.5?'#d4a01a':'#c83a3a',p<=.25?'#8af0a0':p<.5?'#ffe080':'#ff8a8a');
  {const zx=lx+6+(tw-12)*.25,on=p<=.25;ctx.save();ctx.fillStyle=on?`rgba(90,220,120,${.18+.12*Math.sin(t*8)})`:'rgba(90,220,120,.12)';ctx.fillRect(lx+6,by,(tw-12)*.25,bh2);ctx.strokeStyle=on?`rgba(140,255,160,${.6+.4*Math.sin(t*8)})`:'#5adc78';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(zx,by-4);ctx.lineTo(zx,by+bh2+4);ctx.stroke();drawBall(zx,by-6,4,'basic',0);ctx.restore()}
  /* sablier : temps restant */
- {const tx=x+bw-30,ty=y+bh/2,lg=!!(r.wild&&r.wild.leg),tt=lg?capTime():Math.max(0,r.timer),fr=Math.min(1,tt/capTime()),low=tt<8;portraitMedal(tx,ty,17,low?'#ff5050':'#f2c14e',()=>{ctx.strokeStyle=low?'#ff5050':'#f2c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(tx,ty,13,-Math.PI/2,-Math.PI/2+Math.PI*2*fr);ctx.stroke()},{pulse:low});
+ {const tx=x+bw-30,ty=y+bh/2,lg=!!(r.wild&&(r.wild.leg||r.wild.lup)),tt=lg?capTime():Math.max(0,r.timer),fr=Math.min(1,tt/capTime()),low=tt<8;portraitMedal(tx,ty,17,low?'#ff5050':'#f2c14e',()=>{ctx.strokeStyle=low?'#ff5050':'#f2c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(tx,ty,13,-Math.PI/2,-Math.PI/2+Math.PI*2*fr);ctx.stroke()},{pulse:low});
   goldTxt(lg?'∞':`${Math.ceil(tt)}`,tx,ty+5.5,15,'center',low?'#ffb0b0':'#fff4e0')}}
 /* boss (remplace drawBossBar) : dessiné en coordonnées écran */
 function drawBossBar(r){}
