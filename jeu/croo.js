@@ -127,9 +127,10 @@ TRK.croo={bpm:152,style:'organ',drum:'none',lead:'triangle',echo:true,arp:'spark
  ['Am','E6 . C6 . A5 . C6 . E6 . D6 . C6 . B5 .'],['F','A5 . C6 . F6 . C6 . A5 . . . C6 . . .'],['G','D6 . B5 . G5 . B5 . D6 . E6 . D6 . B5 .'],['C','C6 . E6 . G6 . E6 . C6 . . . - - - -']]};
 TRK.croo.bars=TRK.croo.bars.map(([c,l])=>({c,t:l.split(' '),cm:null}));
 {const o=musicWant;musicWant=function(){const C=G.crooC;if(C&&G.team&&C.r===R()&&(C.ph==='in'||C.ph==='go')&&!['win','over','quit','title'].includes(G.mode))return'croo';return o()}}
-/* ---- mode test : colonne « Croo » ---- */
+/* ---- mode test : onglet « Croo » ---- */
 const CROO_TN={orage:'Orage',feu:'Feu',glace:'Glace',esprit:'Esprit'};
-TST_ACTS.push(['Croo',[...CROO_K.map(k=>['Cachette '+CROO_TN[k],()=>{G.tstCroo=[k,0];tstSay('Croo se cache dès que ce menu se ferme')}]),...CROO_K.map(k=>['Défi '+CROO_TN[k],()=>{G.tstCroo=[k,1];tstSay('Le défi commence en fermant ce menu')}])]]);
+TST_ACTS.push(['Cachettes',CROO_K.map(k=>[CROO_TN[k]+' : cachette',()=>{G.tstCroo=[k,0];tstSay('Croo se cache dès que ce menu se ferme')}])]);
+TST_ACTS.push(['Défis',CROO_K.map(k=>[CROO_TN[k]+' : défi',()=>{G.tstCroo=[k,1];tstSay('Le défi commence en fermant ce menu')}])]);
 function tstCroo(k,go){G.test=true;if(!Object.values(G.rooms).some(r=>r.type==='combat'&&!r.sz)||(typeof labOn==='function'&&labOn())){G.lab=null;G.leg=null;G.floor=1;G.mode='play';nextFloor()}
  if(!G.croo||G.croo.out||G.croo.plan.find(e=>e.k===k).st==='done')G.croo=crooPlan();for(const r of Object.values(G.rooms))delete r.croo;const r=Object.values(G.rooms).find(r=>r.type==='combat'&&!r.sz&&r!==R())||Object.values(G.rooms).find(r=>r.type==='combat'&&!r.sz);
  r.croo={k,st:'hid',q:Math.random()};G.crooC=null;const key=r.gx+','+r.gy;if(!r.init){enter(key,null);r.enemies=[];r.wild=null}r.cleared=true;r.wild=null;enter(key,null);[P.x,P.y]=snapWalk(r,CX,CY);if(go){crooPlace(r);const c=r.croo;crooStart(r,c.x==null?CX:c.x,c.y==null?CY-60:c.y)}}

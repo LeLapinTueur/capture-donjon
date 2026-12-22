@@ -375,4 +375,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Glace : l'attraper 4 fois en 22 s sur un sol gelé. Il bondit quand on approche et s'étourdit par moments.
   - Esprit : suivre le vrai parmi 5 copies, puis 6 ; 8 s pour le toucher.
 - **Réussi** : une étoile s'allume sur sa couronne. **Une seule erreur**, un défi quitté en route ou une couche quittée sans l'avoir trouvé : il disparaît pour la partie.
-- **Mode test**, onglet « Légendaires », colonne « Croo » : 4 cachettes et 4 défis.
+
+## Croo, étape 2 (jeu/croo-ciel.js) : le ciel s'ouvre
+- **Quatre étoiles et boss final vaincu** : la voûte s'ouvre sur un ciel rose, Croo passe la tête, une colonne d'étoiles tombe au centre de la salle.
+- **En équipe** : air libre (fin de la partie) ou étoiles. **En solo** : air libre, ascenseur de Lupior ou étoiles. Une seule sortie, au choix. Il faut entrer exprès dans la colonne (être déjà au centre ne suffit pas).
+- **La montée** (non jouable, Espace pour passer) : la roche, la surface à l'aube, les nuages, la nuit, les quatre légendaires en constellations, puis la planète de Croo.
+- **Quitter** : on reprend devant les sorties, la victoire n'est pas recomptée.
+- En attendant l'étape 3 (son monde), l'arrivée mène à l'écran de victoire.
+- **Mode test** : trois onglets, « Général », « Légendaires » et « Croo » (cachettes, défis, la suite).

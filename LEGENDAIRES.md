@@ -202,7 +202,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 
 ## 5. Le fabuleux
 
-### Croo — Psy (n° 151) — ✅ conception terminée · étape 1 codée (cache-cache et défis)
+### Croo — Psy (n° 151) — ✅ conception terminée · étapes 1 et 2 codées (cache-cache, défis, ciel et montée)
 - **Esprit** ✅ : un farceur qui veut jouer ; l'examen final du jeu. Aucun indice vendu, aucun message d'explication : seulement un petit rire en entrant dans la bonne salle.
 - **Cache-cache** ✅ : Croo se cache **4 fois** dans la partie, chaque cachette rappelle un légendaire et lance un défi d'environ 20 s, sur place :
   - Orage : une torche qui crépite rose → éviter les éclairs.
@@ -226,7 +226,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - ✅ Succès : Trouvé ! (une cachette) → breloque Grelot de Croo (+10 % de vitesse, tinte si la couche a une salle secrète) · Quatre étoiles (les quatre cachettes) → Tir stellaire · Le grand jeu (capture) → CT Caprice · Rose irisé (chromatique) → breloque Couronne étoilée (+8 % à toutes les stats).
 - ✅ Chromatique : jamais à la première rencontre, puis 1/16 à 1/4 selon les manches gagnées sans être touché.
 - ✅ Dame Brume : pas dans sa liste ; une fois les quatre légendaires capturés, elle dit seulement « Tiens… tu n'as pas entendu rire, toi ? »
-- Étapes : 1 cache-cache ✅ · 2 le ciel et le choix avec l'ascenseur · 3 son monde, les manches, la capture · 4 Caprice, succès, Dame Brume, mode test.
+- Étapes : 1 cache-cache ✅ · 2 le ciel et le choix avec l'ascenseur ✅ · 3 son monde, les manches, la capture · 4 Caprice, succès, Dame Brume, mode test.
 
 ---
 

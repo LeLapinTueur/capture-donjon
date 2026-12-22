@@ -29,18 +29,18 @@ const TST_ACTS=[
   ['Champion dans la salle',()=>{const r=R(),c=(r.enemies||[]).filter(e=>e.kind==='mon'&&!e.boss&&!e.champ);let e=c[0];if(!e){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>160);e=mkMonEnemy(enemySpecies(),x,y,act().lvl);r.enemies.push(e);r.cleared=false}makeChampion(e,pick(Object.keys(CHAMP)));tstSay(`Champion ${CHAMP[e.champ].n} !`)}],
   ['+1 Super Bonbon',()=>{G.candies=(G.candies||0)+1;tstSay('Super Bonbon rangé dans le sac')}],
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
-/* deux onglets : le jeu, et les quêtes légendaires (toutes les colonnes ajoutées après les trois premières) */
-const TST_TABS=['Général','Légendaires'];let tstTab=0;
-const tstCols=()=>tstTab?TST_ACTS.slice(3):TST_ACTS.slice(0,3);
-const tstTabR=i=>({x:TST_X+TST_W-24-(2-i)*150+6,y:TST_Y+18,w:144,h:34});
+/* trois onglets : le jeu (3 colonnes), les quêtes légendaires (4 colonnes) et Croo (le reste) */
+const TST_TABS=['Général','Légendaires','Croo'];let tstTab=0;
+const tstCols=()=>tstTab===2?TST_ACTS.slice(7):tstTab?TST_ACTS.slice(3,7):TST_ACTS.slice(0,3);
+const tstTabR=i=>({x:TST_X+TST_W-24-(TST_TABS.length-i)*116+6,y:TST_Y+18,w:110,h:34});
 /* onglet où se trouve un bouton (pour les tests automatiques) */
-function tstFind(lab){for(let k=0;k<2;k++){tstTab=k;const b=tstButtons().find(b=>b.lab.startsWith(lab));if(b)return b}return null}
+function tstFind(lab){for(let k=0;k<TST_TABS.length;k++){tstTab=k;const b=tstButtons().find(b=>b.lab.startsWith(lab));if(b)return b}return null}
 function tstButtons(){const out=[],A=tstCols(),nc=A.length,cw=(TST_W-48-12*(nc-1))/nc;A.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*37,w:cw,h:31,lab,fn,st})));
  for(let f=1;f<=9;f++)out.push({x:TST_X+24+(f-1)*((TST_W-48)/9),y:TST_Y+TST_H-86,w:(TST_W-48)/9-8,h:40,lab:f===9?'★':String(f),fl:f});return out}
 function openTest(){if(G.mode!=='play')return;G.mode='test';G.tstSpawn=null;G.tstMsg=null;for(const k in keys)keys[k]=false;mouse.down=false;uiSnd('open')}
 function closeTest(){if(G.mode!=='test')return;uiSnd('close');resumePlay();const s=G.tstSpawn;G.tstSpawn=null;if(s){const r=R();if(r.wild){msg('Une créature sauvage est déjà là');return}r.encSeen=false;G.forceShiny=s==='s';r.wsh=s==='s';spawnWild(r);G.forceShiny=false;if(r.type!=='combat'||!G.enc)openEncounter(r,'wild')}}
 function tstFloor(f){G.test=true;G.floor=f-1;G.mode='play';nextFloor();G.mode='test';tstSay(f===9?'Couche finale : la Grande Porte':`Couche ${f} : ${coucheNom(f)}`)}
-function tstClick(p){for(let k=0;k<2;k++)if(inR(p,tstTabR(k))){tstTab=k;uiSnd('tab');return}for(const b of tstButtons())if(inR(p,b)){G.test=true;if(b.fl)tstFloor(b.fl);else b.fn();uiSnd('ok');saveRun();return}if(!inR(p,{x:TST_X,y:TST_Y,w:TST_W,h:TST_H}))closeTest()}
+function tstClick(p){for(let k=0;k<TST_TABS.length;k++)if(inR(p,tstTabR(k))){tstTab=k;uiSnd('tab');return}for(const b of tstButtons())if(inR(p,b)){G.test=true;if(b.fl)tstFloor(b.fl);else b.fn();uiSnd('ok');saveRun();return}if(!inR(p,{x:TST_X,y:TST_Y,w:TST_W,h:TST_H}))closeTest()}
 function drawTest(){ctx.fillStyle='rgba(5,3,10,.72)';ctx.fillRect(0,0,W,H);frame(TST_X,TST_Y,TST_W,TST_H,'#ff9f68',{r:16,lw:4});
  ctx.textAlign='left';ctx.fillStyle='#ff9f68';ctx.font=F(22,700);ctx.fillText('Mode test',TST_X+24,TST_Y+40);ctx.fillStyle='#b3a6c6';ctx.font=F(12);ctx.fillText('Les captures d\'une partie de test ne comptent pas dans le bestiaire.   ² / F9 / Échap : fermer',TST_X+24,TST_Y+60);
  TST_TABS.forEach((n,k)=>{const b=tstTabR(k),on=k===tstTab,hv=inR(mouse,b);ctx.fillStyle=on?'#ff9f68':hv?'#3a2c52':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=on?'#ffd0a8':'#4a3d60';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();ctx.fillStyle=on?'#1b1422':'#e8dff5';ctx.font=F(14,700);ctx.textAlign='center';ctx.fillText(n,b.x+b.w/2,b.y+22)});ctx.textAlign='left';

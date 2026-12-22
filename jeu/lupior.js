@@ -17,34 +17,35 @@ const evoRoot=id=>EVO[id]?EVO[id].root:id;
 function soloHolds(){return!!(G.team&&G.team.length===1&&!G.pension&&!G.pending&&G.startId&&evoRoot(G.team[0].id)===evoRoot(G.startId))}
 let LABW=null;/* état du laboratoire pendant le chargement d'une partie : les salles en ont besoin dès leur création */
 {const o=newGame;newGame=function(id,snap){LABW=snap&&snap.lab&&snap.lab.st==='lab'?{...snap.lab}:null;try{o(id,snap)}finally{G.lab=LABW;LABW=null}if(G.lab)G.won=true;if(!snap)G.solo=true;else G.solo=typeof snap.solo==='boolean'?snap.solo:soloHolds()&&!G.captures&&!G.rescues;
- if(snap&&snap.lab&&snap.lab.st==='asc')try{labResume()}catch(e){logErr('labResume',e)}}}
+ if(snap&&snap.lab&&snap.lab.st==='asc')try{labResume(snap.lab)}catch(e){logErr('labResume',e)}}}
 {const o=saveRun;saveRun=function(){if(G.won&&!G.lab)return;/* partie déjà gagnée : rien à reprendre */o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.solo=!!G.solo;s.lab=G.lab?{...G.lab}:null;Store.saveProgress()}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){if(typeof x.solo==='boolean')r.solo=x.solo;const L=x.lab,n=(v,b)=>Number.isFinite(+v)?clamp(+v,0,b):0;r.lab=!L?null:L.st==='asc'?{st:'asc'}:L.st==='lab'?{st:'lab',cap:!!L.cap,roll:n(L.roll,1),clean:Math.round(n(L.clean,9)),nC:4,fight:['on','cap','done'].includes(L.fight)?L.fight:null,how:L.how==='capture'?'capture':L.how==='fuite'?'fuite':null}:null}return r}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){if(typeof x.solo==='boolean')r.solo=x.solo;const L=x.lab,n=(v,b)=>Number.isFinite(+v)?clamp(+v,0,b):0;r.lab=!L?null:L.st==='asc'?{st:'asc',sky:!!L.sky,team:!!L.team}:L.st==='lab'?{st:'lab',cap:!!L.cap,roll:n(L.roll,1),clean:Math.round(n(L.clean,9)),nC:4,fight:['on','cap','done'].includes(L.fight)?L.fight:null,how:L.how==='capture'?'capture':L.how==='fuite'?'fuite':null}:null}return r}}
 {const o=barnTrade;barnTrade=function(i,b){o(i,b);G.solo=false}}
 /* ---- la fin de partie ---- */
 function winNow(){G.lab=null;G.desc=null;G.mode='win';G.endT=performance.now();clearRun();jingle('floor')}
 function finalBye(r,tr){r.bye={ph:'fall',t:0,x:tr.x,y:tr.y,face:tr.face||1,solo:!!G.solo&&soloHolds()};jingle('capture');
  /* succès acquis tout de suite (même si on quitte), mais montrés après les derniers mots */
  const n=ACH_Q.length;ach('final');if(r.bye.solo)ach('lupsolo');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
- if(r.bye.solo){G.lab={st:'asc'};saveRun()}else clearRun()}
+ /* les quatre étoiles de Croo : le ciel s'ouvrira aussi (croo-ciel.js) */
+ r.bye.sky=typeof crooSkyReady==='function'&&crooSkyReady();if(r.bye.solo||r.bye.sky){G.lab={st:'asc',sky:r.bye.sky,team:!r.bye.solo};saveRun()}else clearRun()}
 function byeUpd(dt){const r=R(),B=r&&r.bye;if(!B||G.mode!=='play')return;B.t+=dt;const once=(k,f)=>{if(!B['s'+k]&&B.t>=k){B['s'+k]=1;f()}};
  if(B.ph==='fall'){if(B.t>=1){bossTalk(r,B.solo?LAB_LINE.solo:LAB_LINE.team,()=>{for(const k in B)if(/^s\d/.test(k))delete B[k];B.ph='down';B.t=0;G.shake=.5;burst(B.x,B.y,'#f2c14e',60,300);burst(B.x,B.y,'#ffffff',40,240);atkSnd('thud',B.x,B.y);msg('Le Grand Croquetteur est vaincu ! La grotte est libérée !');ACH_Q.push(...(B.q||[]))});if(G.talk)G.talk.hint='continuer'}return}
- if(B.ph==='down'){if(!B.solo){if(B.t>=2.4)winNow();return}if(B.t>=2.2){B.ph='dark';B.t=0}return}
+ if(B.ph==='down'){if(!B.solo){if(B.sky){if(B.t>=2.2){B.ph='choice';B.t=0}}else if(B.t>=2.4)winNow();return}if(B.t>=2.2){B.ph='dark';B.t=0}return}
  if(B.ph==='dark'){[.5,1.1,1.7,2.3].forEach(k=>once(k,()=>{atkSnd('souffle');atkSnd('tap')}));once(3.4,()=>labAlarm(B));
   once(4.2,()=>{atkSnd('rumble',null,null,1.4);G.shake=Math.max(G.shake||0,.25);burst(IX1,CY,'#8a8a96',18,140)});once(4.8,()=>burst(IX0,CY,'#ffe9b0',14,120));if(B.t>=LAB_OPEN){B.ph='choice';B.t=0}}
- if(B.ph==='choice'||(B.ph==='dark'&&B.t>3.4)){B.al=(B.al||0)-dt;if(B.al<=0)labAlarm(B)}
- if(B.ph==='choice'){if(Math.abs(P.y-CY)<36){if(P.x>IX1-P.r-10)startElevator();else if(P.x<IX0+P.r+10)winNow()}}}
+ if(B.solo&&(B.ph==='choice'||(B.ph==='dark'&&B.t>3.4))){B.al=(B.al||0)-dt;if(B.al<=0)labAlarm(B)}
+ if(B.ph==='choice'){if(Math.abs(P.y-CY)<36){if(B.solo&&P.x>IX1-P.r-10)startElevator();else if(P.x<IX0+P.r+10)winNow()}}}
 {const o=update;update=function(dt){o(dt);if(!G.team)return;if(G.solo&&!soloHolds())G.solo=false;try{byeUpd(dt)}catch(e){logErr('fin',e)}}}
 /* l'alarme, au loin : deux tons sourds */
 function labAlarm(B){B.al=1.9;B.at=performance.now();const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const t=a.currentTime+.01,d=SND.fx||SND.master;tone(t,415,.34,.25,.035,d);tone(t+.42,311,.42,.25,.035,d)}
-{const o=musicWant;musicWant=function(){const r=G.rooms&&G.team&&R();if((r&&r.bye&&r.bye.solo&&r.bye.ph!=='fall')||(G.desc&&G.desc.lab))return null;return o()}}
+{const o=musicWant;musicWant=function(){const r=G.rooms&&G.team&&R();if((r&&r.bye&&(r.bye.solo||r.bye.sky)&&r.bye.ph!=='fall')||(G.desc&&G.desc.lab))return null;return o()}}
 /* reprise devant les deux sorties */
-function labResume(){const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='final'),r=G.rooms[k];if(!r)return;if(!r.init)initRoom(r);r.enemies=[];r.cleared=true;r.fin={ph:'open',open:1,w:6,gone:performance.now()-1e5};r.boss={ph:'done',final:true,admin:true,bk:'chef',name:BOSSES.chef.n};
- r.bye={ph:'choice',t:0,x:CX,y:IY0+90,solo:true,old:true};G.won=true;G.lab={st:'asc'};enter(k,null);P.x=CX;P.y=CY;saveRun()}
+function labResume(L){L=L||{};const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='final'),r=G.rooms[k];if(!r)return;if(!r.init)initRoom(r);r.enemies=[];r.cleared=true;r.fin={ph:'open',open:1,w:6,gone:performance.now()-1e5};r.boss={ph:'done',final:true,admin:true,bk:'chef',name:BOSSES.chef.n};
+ r.bye={ph:'choice',t:9,x:CX,y:IY0+90,solo:!L.team,sky:!!L.sky,old:true};G.won=true;G.lab={st:'asc',sky:!!L.sky,team:!!L.team};enter(k,null);P.x=CX;P.y=CY;saveRun()}
 /* ---- dessin : le chef, l'obscurité, les deux sorties ---- */
 function drawByeFloor(r,t){const B=r.bye;if(!B||B.old)return;if(B.ph==='fall'||B.ph==='down'){const k=B.ph==='down'?Math.min(1,B.t/.5):0,a=B.ph==='down'?Math.max(0,1-Math.max(0,B.t-1.4)/.7):1;if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(B.x+(B.ph==='fall'?Math.sin(t*34)*1.5:0),B.y+k*6);ctx.rotate(k*1.45*B.face);drawTrainer({x:0,y:0,admin:true,bk:'chef',face:B.face,flash:B.ph==='fall'&&G.mode==='play'?.08+.08*Math.sin(t*20):0,wind:0},1.35);ctx.restore()}}
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);if(r.bye)try{drawByeFloor(r,t)}catch(e){logErr('finD',e)}}}
-function labOpen(B){return B.ph==='choice'?1:B.ph==='dark'?clamp((B.t-4.2)/(LAB_OPEN-4.2),0,1):0}
+function labOpen(B){return B.ph==='choice'?(B.solo?1:clamp((B.t-.3)/.9,0,1)):B.ph==='dark'?clamp((B.t-4.2)/(LAB_OPEN-4.2),0,1):0}
 /* à droite : l'ascenseur de métal ; ses portes coulissent dans le mur */
 function drawLift(k,t,on){const p=LUP,x0=IX1,w=WT+12,hh=48,M=['#7a8290','#8c94a2','#6a7280'];if(k<=0)return;
  for(let y=-hh-9;y<hh+9;y+=p)for(let x=0;x<w;x+=p){const fr=Math.abs(y+1)>=hh-3||x>=w-9;if(!fr)continue;const n=((x+y*3)/p%7+7)%7;ctx.fillStyle=(x%24===12&&Math.abs(y%24)===12)?'#c8d0dc':n===0?M[1]:n===3?M[2]:M[0];ctx.fillRect(x0+x,CY+y,p,p)}
@@ -60,11 +61,11 @@ function drawLift(k,t,on){const p=LUP,x0=IX1,w=WT+12,hh=48,M=['#7a8290','#8c94a2
 function drawDaylight(k,t){if(k<=0)return;const p=LUP,x0=IX0,hh=Math.round(42*k/p)*p;for(let y=-hh;y<hh;y+=p)for(let x=0;x<WT+9;x+=p){const e=Math.pow(Math.abs(y+1)/(hh+1),2.6)+Math.pow(x/(WT+9),2.6);if(e>1)continue;const u=x/(WT+9);const v=y/42,h1=.18+Math.sin(x*.16)*.09,sun=Math.hypot(x-30,y+18)<8,tr=v<h1&&v>h1-.34-.12*Math.sin(x*.5)&&(x/p)%7<3;ctx.fillStyle=e>.84?((x+y)/p%4?'#7a6c50':'#9a8a66'):sun?'#fffbe0':v>h1+.38?'#5fa84c':v>h1?'#86c860':tr?'#3f7a4a':v>-.1?'#d8f0f4':v>-.5?'#a8dcf4':'#7cc4ee';ctx.fillRect(x0-x-p,CY+y,p,p)}
  ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createLinearGradient(x0,0,x0+230,0);g.addColorStop(0,`rgba(255,225,150,${.42*k})`);g.addColorStop(1,'rgba(255,225,150,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x0,CY-hh);ctx.lineTo(x0+230,CY-hh-40);ctx.lineTo(x0+230,CY+hh+70);ctx.lineTo(x0,CY+hh);ctx.closePath();ctx.fill();ctx.restore();
  for(let i=0;i<9;i++){const u=(t*.09+i*.113)%1;ctx.fillStyle=`rgba(255,240,190,${.55*(1-u)*k})`;ctx.fillRect(Math.round((x0+u*200)/p)*p,Math.round((CY-30+((i*37)%70)+Math.sin(t+i)*8)/p)*p,p,p)}}
-function drawByeOver(t){const r=R(),B=r&&r.bye;if(!B||!B.solo||(B.ph!=='dark'&&B.ph!=='choice'))return;const ww=worldW(),wh=worldH(),n=B.ph==='choice'?4:[.5,1.1,1.7,2.3].filter(k=>B.t>=k).length,k=labOpen(B);
+function drawByeOver(t){const r=R(),B=r&&r.bye;if(!B||!(B.solo||B.sky)||(B.ph!=='dark'&&B.ph!=='choice'))return;const ww=worldW(),wh=worldH(),n=!B.solo?Math.min(2,B.t):B.ph==='choice'?4:[.5,1.1,1.7,2.3].filter(k=>B.t>=k).length,k=labOpen(B);
  const g=ctx.createRadialGradient(P.x,P.y,20,P.x,P.y,190);g.addColorStop(0,`rgba(5,3,12,${.1*n})`);g.addColorStop(1,`rgba(5,3,12,${.215*n})`);ctx.fillStyle=g;ctx.fillRect(-200,0,ww+400,wh+200);
- drawDaylight(k,t);drawLift(k,t,B.ph==='choice'||B.t>3.4);
+ drawDaylight(k,t);if(B.solo)drawLift(k,t,B.ph==='choice'||B.t>3.4);
  if(B.at){const u=(performance.now()-B.at)/1000;if(u<1.1){ctx.fillStyle=`rgba(255,40,30,${.16*Math.sin(Math.min(1,u/1.1)*Math.PI)})`;ctx.fillRect(-200,0,ww+400,wh+200)}}
- if(k>=1){ctx.textAlign='center';ctx.font=F(13,700);const lab=(x,y,s,c)=>{const d=dist(P.x,P.y,x,y);if(d>230)return;ctx.globalAlpha=Math.min(1,(230-d)/60)*(.75+.25*Math.sin(t*4));ctx.fillStyle=c;ctx.fillText(s,x,y);ctx.globalAlpha=1};lab(IX0+100,CY-74,'Sortir à l\'air libre','#ffe9b0');lab(IX0+100,CY-57,'(fin de la partie)','#d8c890');lab(IX1-90,CY-68,'Descendre…','#d8ccff')}}
+ if(k>=1){ctx.textAlign='center';ctx.font=F(13,700);const lab=(x,y,s,c)=>{const d=dist(P.x,P.y,x,y);if(d>230)return;ctx.globalAlpha=Math.min(1,(230-d)/60)*(.75+.25*Math.sin(t*4));ctx.fillStyle=c;ctx.fillText(s,x,y);ctx.globalAlpha=1};lab(IX0+100,CY-74,'Sortir à l\'air libre','#ffe9b0');lab(IX0+100,CY-57,'(fin de la partie)','#d8c890');if(B.solo)lab(IX1-90,CY-68,'Descendre…','#d8ccff')}}
 {const o=drawAbilityFx;drawAbilityFx=function(t){o(t);try{drawByeOver(t)}catch(e){logErr('finO',e)}}}
 /* ================= la descente en ascenseur (non jouable) =================
    La créature, seule dans la cabine, regarde défiler la roche, puis le béton, puis les cuves du laboratoire. Tout en
