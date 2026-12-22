@@ -202,11 +202,20 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 
 ## 5. Le fabuleux
 
-### Croo — Psy (n° 151)
-- Principe : 💡 condition **fixe et secrète, sans indice vendu** : la rumeur qu'on se raconte entre joueurs.
-- Condition : ❓
-- Rencontre : ❓
-- Notes :
+### Croo — Psy (n° 151) — en conception
+- **Esprit** ✅ : un farceur qui veut jouer ; l'examen final du jeu. Aucun indice vendu, aucun message d'explication : seulement un petit rire en entrant dans la bonne salle.
+- **Cache-cache** ✅ : Croo se cache **4 fois** dans la partie, chaque cachette rappelle un légendaire et lance un défi d'environ 20 s, sur place :
+  - Orage : une torche qui crépite rose → éviter les éclairs.
+  - Feu : une braise rose dans un feu de camp → porter sa flamme à l'autre bout de la salle avant qu'elle s'éteigne.
+  - Glace : un reflet rose dans une flaque → l'attraper en glissant sur le sol gelé.
+  - Esprit : l'ombre de la créature devient rose → trouver le vrai Croo parmi ses copies.
+- **Hasard** ✅ : l'ordre des cachettes, leur couche et leur salle changent à chaque partie (jamais la même cachette à la même couche). Tirage fait d'avance et sauvegardé (anti-rechargement), toujours dans une salle accessible.
+- **Aucune erreur** ✅ : un défi raté, et Croo disparaît pour toute la partie (sans perte de PV).
+- Réussi : une étoile s'allume sur sa couronne.
+- 💡 Condition préalable : avoir capturé les quatre légendaires.
+- 💡 Répartition : une cachette par paire de couches (1-2, 3-4, 5-6, 7-8). Quitter la couche sans l'avoir trouvé compte comme raté.
+- 💡 Quatre étoiles : après le boss final, le plafond s'ouvre sur un ciel rose, il emmène le joueur chez lui.
+- 💡 Rencontre : un jeu en trois manches plutôt qu'un combat ; perdre ne donne pas de défaite.
 
 ---
 
