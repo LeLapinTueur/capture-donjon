@@ -213,9 +213,15 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - **Aucune erreur** ✅ : un défi raté, et Croo disparaît pour toute la partie (sans perte de PV).
 - Réussi : une étoile s'allume sur sa couronne.
 - 💡 Condition préalable : avoir capturé les quatre légendaires.
-- 💡 Répartition : une cachette par paire de couches (1-2, 3-4, 5-6, 7-8). Quitter la couche sans l'avoir trouvé compte comme raté.
-- 💡 Quatre étoiles : après le boss final, le plafond s'ouvre sur un ciel rose, il emmène le joueur chez lui.
-- 💡 Rencontre : un jeu en trois manches plutôt qu'un combat ; perdre ne donne pas de défaite.
+- ✅ Répartition : une cachette par paire de couches (1-2, 3-4, 5-6, 7-8). Quitter la couche sans l'avoir trouvé compte comme raté.
+- ✅ Quatre étoiles allumées : après le boss final, le plafond s'ouvre sur un ciel rose, une pluie d'étoiles soulève la créature jusqu'à son monde (petites planètes rondes, boîte à musique).
+- ✅ Épreuve de Lupior réussie dans la même partie : on choisit entre l'ascenseur (descendre) et les étoiles (monter), pas les deux.
+- ✅ Rencontre : son dernier jeu, en trois manches, pas un combat :
+  1. Chat perché : le poursuivre de planète en planète, il sème des étoiles qui repoussent.
+  2. La ronde : des anneaux d'étoiles s'ouvrent en rythme, passer dans les trous.
+  3. À toi de te cacher : un rayon rose balaie le ciel, rester derrière les planètes jusqu'à la fin de la musique.
+- ✅ Là-haut, une erreur coûte des PV comme un coup normal. Créature K.O. : Croo ramène en bas, victoire gardée, pas de capture.
+- ✅ Gagné : il rit, pose sa couronne, 3 essais de Cupule (règle commune).
 
 ---
 
