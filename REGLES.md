@@ -394,3 +394,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Chromatique** : jamais la première fois, puis 1/16 à 1/4 selon les manches parfaites (×2 avec le Prisme).
 - **Tous les légendaires** : si on n'a plus aucune Cupule face à une créature assommée sans limite de temps, elle repart (avant, on restait bloqué).
 - **Mode test**, onglet « Croo », colonne « La suite » : son monde, chaque manche, la capture.
+
+## Croo, étape 4 (jeu/croo-fin.js) : Caprice, succès secrets, Dame Brume
+- **Caprice** (attaque unique, type Psy, recharge 13 s) : lance au hasard Cerf-volant d'orage, Miroir de givre, Double psychique ou une gerbe de feu ; 1 fois sur 10, les quatre ensemble.
+- **Succès secrets** : nom, défi, conseil et récompense restent « ??? » tant qu'on ne les a pas obtenus (aussi dans l'encyclopédie).
+  - Trouvé ! (une cachette réussie) → breloque **Grelot de Croo** : +10 % de vitesse, tinte dans les salles voisines d'une salle secrète.
+  - Quatre étoiles (les quatre cachettes dans une partie) → **Tir stellaire** : les tirs éclatent en 2 petites étoiles chercheuses (30 % des dégâts chacune).
+  - Le grand jeu (capturer Croo) → CT **Caprice**.
+  - Rose irisé (Croo chromatique) → breloque **Couronne étoilée** : +8 % de dégâts, cadence, vitesse et vitesse des tirs.
+- **Dame Brume** : Croo n'est pas dans sa liste. Une fois les quatre légendaires capturés, elle dit seulement « Tiens… tu n'as pas entendu rire, toi ? », jusqu'à ce qu'on l'ait capturé.
+- **Écran des succès** : quand il y en a beaucoup, une seule ligne sous le titre ; la récompense est dans le panneau du bas.
+- **Mode test**, onglet « Croo », colonne « Récompenses ».

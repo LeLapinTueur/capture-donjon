@@ -1,6 +1,6 @@
 # Légendaires et fabuleux — carnet de conception
 
-Ce carnet garde nos décisions sur les légendaires et le fabuleux. **Pétaix et Dame Brume sont codés** (voir REGLES.md) ; le reste est encore à concevoir.
+Ce carnet garde nos décisions sur les légendaires et le fabuleux. **Tout est codé** : Pétaix, Oumoark, Quazuix, Lupior, Croo et Dame Brume (voir REGLES.md).
 Légende : ✅ décidé · 💡 proposition à discuter · ❓ question ouverte.
 
 ---
@@ -202,7 +202,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 
 ## 5. Le fabuleux
 
-### Croo — Psy (n° 151) — ✅ conception terminée · étapes 1 à 3 codées (cache-cache, ciel, son monde et capture)
+### Croo — Psy (n° 151) — ✅ terminé (4 étapes)
 - **Esprit** ✅ : un farceur qui veut jouer ; l'examen final du jeu. Aucun indice vendu, aucun message d'explication : seulement un petit rire en entrant dans la bonne salle.
 - **Cache-cache** ✅ : Croo se cache **4 fois** dans la partie, chaque cachette rappelle un légendaire et lance un défi d'environ 20 s, sur place :
   - Orage : une torche qui crépite rose → éviter les éclairs.
@@ -223,10 +223,10 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - ✅ Là-haut, une erreur coûte des PV comme un coup normal. Créature K.O. : Croo ramène en bas, victoire gardée, pas de capture.
 - ✅ Gagné : il rit, pose sa couronne, 3 essais de Cupule (règle commune).
 - ✅ Attaque unique **Caprice** : lance au hasard Cerf-volant d'orage, Miroir de givre, Double psychique ou une gerbe de feu ; 1 fois sur 10, les quatre ensemble.
-- ✅ Succès : Trouvé ! (une cachette) → breloque Grelot de Croo (+10 % de vitesse, tinte si la couche a une salle secrète) · Quatre étoiles (les quatre cachettes) → Tir stellaire · Le grand jeu (capture) → CT Caprice · Rose irisé (chromatique) → breloque Couronne étoilée (+8 % à toutes les stats).
+- ✅ Succès : Trouvé ! (une cachette) → breloque Grelot de Croo (+10 % de vitesse, tinte à côté d'une salle secrète) · Quatre étoiles (les quatre cachettes) → Tir stellaire · Le grand jeu (capture) → CT Caprice · Rose irisé (chromatique) → breloque Couronne étoilée (+8 % à toutes les stats).
 - ✅ Chromatique : jamais à la première rencontre, puis 1/16 à 1/4 selon les manches gagnées sans être touché.
 - ✅ Dame Brume : pas dans sa liste ; une fois les quatre légendaires capturés, elle dit seulement « Tiens… tu n'as pas entendu rire, toi ? »
-- Étapes : 1 cache-cache ✅ · 2 le ciel et le choix avec l'ascenseur ✅ · 3 son monde, les manches, la capture ✅ · 4 Caprice, succès, Dame Brume, mode test.
+- Étapes : 1 cache-cache ✅ · 2 le ciel et le choix avec l'ascenseur ✅ · 3 son monde, les manches, la capture ✅ · 4 Caprice, succès, Dame Brume, mode test ✅.
 
 ---
 

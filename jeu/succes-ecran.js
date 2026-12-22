@@ -87,9 +87,9 @@ drawAchScreen=function(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle=
   ctx.font=F(12,700);ctx.fillStyle='#fff4e0';ctx.textAlign='center';ctx.fillText(`${got} / ${n}`,SCX,by+11.5);ctx.font=F(12);ctx.fillStyle='#b3a6c6';ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,SCX,by+34)}
  if(G.achSel==null||G.achSel>=n)G.achSel=0;ACH.forEach((a,i)=>{if(inR(mouse,ACR2(i))&&mouse.moved)G.achSel=i});
  ACH.forEach((a,i)=>{const c=ACR2(i),ok=!!Store.ach[a.id],sel=i===G.achSel;pxFramed(c.x,c.y,c.w,c.h,{fill:ok?'#241c2c':'#18131f',ring:sel?['#ffe9a0','#f2c14e','#8a6a20']:ok?['#c8a050','#8a6a30','#4a3418']:['#4a3d60','#33284a','#1d1628']});
-  const sm=c.h<72;achMedal(a,c.x+35,c.y+c.h/2,sm?Math.max(18,c.h/2-8):25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
+  const sm=c.h<72,tiny=c.h<56;/* beaucoup de succès : une ligne sous le titre, la récompense reste dans le panneau du bas */achMedal(a,c.x+35,c.y+c.h/2,sm?Math.max(18,c.h/2-8):25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
   if(ok)goldTxt(a.n,tx,c.y+(sm?19:22),fs,'left');else{ctx.font=F(fs-1,700);ctx.fillStyle='#b3a6c6';ctx.textAlign='left';ctx.fillText(a.n,tx,c.y+(sm?19:22))}
-  ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw),nl=sm?1:2;L.slice(0,nl).forEach((l,k)=>ctx.fillText(k===nl-1&&L.length>nl?l.replace(/.$/,'')+'…':l,tx,c.y+(sm?34:37)+k*12));
+  ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw),nl=sm?1:2;L.slice(0,nl).forEach((l,k)=>ctx.fillText(k===nl-1&&L.length>nl?l.replace(/.$/,'')+'…':l,tx,c.y+(tiny?c.h-8:sm?34:37)+k*12));if(tiny)return;
   ctx.font=F(10,700);ctx.fillStyle=ok?'#7dff8a':'#6d6380';let s=(ok?'✓ ':'')+unlockName(a.u);while(ctx.measureText(s).width>tw&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,tx,c.y+c.h-10)});
  /* détail */
  {const a=ACH[G.achSel],ok=!!Store.ach[a.id],x=40,y=H-90,w=W-80,h=56;pxFramed(x,y,w,h,{fill:'#1c1626',ring:['#c8a050','#8a6a30','#4a3418']});
