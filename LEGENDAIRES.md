@@ -202,7 +202,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 
 ## 5. Le fabuleux
 
-### Croo — Psy (n° 151) — en conception
+### Croo — Psy (n° 151) — ✅ conception terminée · étape 1 codée (cache-cache et défis)
 - **Esprit** ✅ : un farceur qui veut jouer ; l'examen final du jeu. Aucun indice vendu, aucun message d'explication : seulement un petit rire en entrant dans la bonne salle.
 - **Cache-cache** ✅ : Croo se cache **4 fois** dans la partie, chaque cachette rappelle un légendaire et lance un défi d'environ 20 s, sur place :
   - Orage : une torche qui crépite rose → éviter les éclairs.
@@ -212,7 +212,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - **Hasard** ✅ : l'ordre des cachettes, leur couche et leur salle changent à chaque partie (jamais la même cachette à la même couche). Tirage fait d'avance et sauvegardé (anti-rechargement), toujours dans une salle accessible.
 - **Aucune erreur** ✅ : un défi raté, et Croo disparaît pour toute la partie (sans perte de PV).
 - Réussi : une étoile s'allume sur sa couronne.
-- 💡 Condition préalable : avoir capturé les quatre légendaires.
+- ✅ Condition préalable : avoir capturé les quatre légendaires.
 - ✅ Répartition : une cachette par paire de couches (1-2, 3-4, 5-6, 7-8). Quitter la couche sans l'avoir trouvé compte comme raté.
 - ✅ Quatre étoiles allumées : après le boss final, le plafond s'ouvre sur un ciel rose, une pluie d'étoiles soulève la créature jusqu'à son monde (petites planètes rondes, boîte à musique).
 - ✅ Épreuve de Lupior réussie dans la même partie : on choisit entre l'ascenseur (descendre) et les étoiles (monter), pas les deux.
@@ -222,6 +222,11 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
   3. À toi de te cacher : un rayon rose balaie le ciel, rester derrière les planètes jusqu'à la fin de la musique.
 - ✅ Là-haut, une erreur coûte des PV comme un coup normal. Créature K.O. : Croo ramène en bas, victoire gardée, pas de capture.
 - ✅ Gagné : il rit, pose sa couronne, 3 essais de Cupule (règle commune).
+- ✅ Attaque unique **Caprice** : lance au hasard Cerf-volant d'orage, Miroir de givre, Double psychique ou une gerbe de feu ; 1 fois sur 10, les quatre ensemble.
+- ✅ Succès : Trouvé ! (une cachette) → breloque Grelot de Croo (+10 % de vitesse, tinte si la couche a une salle secrète) · Quatre étoiles (les quatre cachettes) → Tir stellaire · Le grand jeu (capture) → CT Caprice · Rose irisé (chromatique) → breloque Couronne étoilée (+8 % à toutes les stats).
+- ✅ Chromatique : jamais à la première rencontre, puis 1/16 à 1/4 selon les manches gagnées sans être touché.
+- ✅ Dame Brume : pas dans sa liste ; une fois les quatre légendaires capturés, elle dit seulement « Tiens… tu n'as pas entendu rire, toi ? »
+- Étapes : 1 cache-cache ✅ · 2 le ciel et le choix avec l'ascenseur · 3 son monde, les manches, la capture · 4 Caprice, succès, Dame Brume, mode test.
 
 ---
 

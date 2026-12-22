@@ -364,3 +364,15 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Plus fort que soi (vaincre la copie sans être touché) → **Tir hanté** : les tirs traversent et repartent vers l'ennemi suivant, jusqu'à 3 fois (−20 % de dégâts à chaque fois).
   - Esprit irisé (Lupior chromatique) → breloque **Troisième œil** : 15 % d'esquive, capacités 10 % plus rapides.
 - **Mode test** : deux onglets, « Général » et « Légendaires » (une colonne par légendaire). La colonne Lupior va de la fin en solo à la phase corrompue.
+
+## Croo, étape 1 (jeu/croo.js) : le cache-cache
+- **Condition** : les quatre légendaires capturés dans la sauvegarde au **début** de la partie. Rien ne l'annonce.
+- **Tirage** : quatre cachettes, une par paire de couches (1-2, 3-4, 5-6, 7-8), toujours dans une salle de combat atteignable. Ordre, couche et salle au hasard, tirés d'avance et sauvegardés.
+- **Indices** : un petit rire en entrant dans la bonne salle (et un discret « hi hi hi… » pour qui joue sans le son), puis un détail rose : une torche, une braise dans un feu de camp, un reflet dans une flaque, ou l'ombre de la créature (se retourner et la toucher). On ne le trouve qu'une fois la salle vidée.
+- **Défis** (ni tirs ni capacités, salle fermée, obstacles retirés le temps du jeu, aucun PV en jeu) :
+  - Orage : éviter les éclairs pendant 18 s.
+  - Feu : allumer tous les braseros avant que la flamme s'éteigne ; chaque brasero la ranime, les souffles de Croo l'affaiblissent. Le temps dépend de la vitesse de la créature.
+  - Glace : l'attraper 4 fois en 22 s sur un sol gelé. Il bondit quand on approche et s'étourdit par moments.
+  - Esprit : suivre le vrai parmi 5 copies, puis 6 ; 8 s pour le toucher.
+- **Réussi** : une étoile s'allume sur sa couronne. **Une seule erreur**, un défi quitté en route ou une couche quittée sans l'avoir trouvé : il disparaît pour la partie.
+- **Mode test**, onglet « Légendaires », colonne « Croo » : 4 cachettes et 4 défis.
