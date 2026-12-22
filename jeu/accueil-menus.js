@@ -101,7 +101,7 @@ function drawSlotsFx(t){menuTitle('Choisis ta sauvegarde',122);msTrack('slots');
    /* le reste de l'équipe, en petit */
    const others=team.filter(m=>m!==lead).slice(0,3);others.forEach((m,j)=>{const ox=mx+(j-(others.length-1)/2)*44,oy=c.y+134;drawMon(ctx,sp(m.id),ox,oy,.85,{still:!on,sh:m.shiny,dir:'front'})});
    goldTxt(`${d.name} · Nv ${lead.lvl}`,mx,c.y+(others.length?170:150),17,'center');
-   ctx.font=FF(13);ctx.fillStyle='#9be7ff';ctx.fillText(`${r.floor>9?'Sous-sol':'Couche '+r.floor} · ${coucheNom(r.floor)}`,mx,c.y+(others.length?190:172));
+   ctx.font=FF(13);ctx.fillStyle='#9be7ff';ctx.fillText(`${r.floor>10?'Tout là-haut':r.floor>9?'Sous-sol':'Couche '+r.floor} · ${coucheNom(r.floor)}`,mx,c.y+(others.length?190:172));
    ctx.font=F(12,600);ctx.fillStyle='#b3a6c6';ctx.fillText(`⏱ ${fmtTime(r.time)}   ·   ✦ ${shn}   ·   ${k}/151`,mx,c.y+c.h-16)}
   else{sealedEgg(mx,c.y+96,1.6,t,on);ctx.font=FF(17);ctx.fillStyle=on?'#efe9f7':'#8a7da0';ctx.fillText(k?'Pas de partie en cours':'Nouvelle aventure',mx,c.y+168);
    ctx.font=FF(12.5);ctx.fillStyle='#7a6e90';ctx.fillText(k?'l\'œuf attend une nouvelle descente':'un œuf scellé attend son dresseur',mx,c.y+188);

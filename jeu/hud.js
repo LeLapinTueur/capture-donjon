@@ -34,7 +34,7 @@ function hudTeam(t){for(let i=0;i<4;i++){const m=G.team[i],x=8+i*81,y=6,w=75,h=7
   if(m.pts>0){const pu=.85+.15*Math.sin(t*5);ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(x+w-11,y+30,8*pu,0,7);ctx.fill();ctx.strokeStyle='#0b0810';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#1b1422';ctx.font=F(10,700);ctx.textAlign='center';ctx.fillText('+'+m.pts,x+w-11,y+33.5)}}}
 /* noms des couches (le décor suit biomeOf) */
 const COUCHES=['La Gueule de la Grotte','Les Galeries Suintantes','Le Bois Englouti','Les Racines Mortes','L\'Avant-poste Croquette','La Veine de Cristal','Les Échos Gelés','La Forge Noire','La Grande Porte'];
-const coucheNom=f=>f>9?'Projet L':COUCHES[Math.max(1,Math.min(9,f||1))-1];
+const coucheNom=f=>f>10?'Chez Croo':f>9?'Projet L':COUCHES[Math.max(1,Math.min(9,f||1))-1];
 /* capacités A / E : deux médaillons ronds qui se remplissent pendant la recharge */
 function hudAbilities(t){const m=act(),cx0=551,cy=38,R0=29;
  /* dalle sculptée qui relie les deux médaillons */

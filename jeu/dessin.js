@@ -339,7 +339,7 @@ function drawPlay(){const r=R(),t=performance.now()/1000;setGeo(r);ctx.fillStyle
  drawMsgLine();ctx.globalAlpha=1}
 /* drawRoomMap : voir hud.js */
 function drawBigMap(){ctx.fillStyle='rgba(6,4,10,.86)';ctx.fillRect(0,0,W,H);const mx=60,my=70,mw=W-120,mh=H-160;ctx.fillStyle='rgba(28,21,40,.9)';rr(mx,my,mw,mh,16);ctx.fill();ctx.strokeStyle='#33284a';ctx.lineWidth=1.5;rr(mx,my,mw,mh,16);ctx.stroke();
- ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(28,700);ctx.fillText(G.floor>9?'Carte · Projet L':`Carte · Couche ${G.floor}`,SCX,50);
+ ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(28,700);ctx.fillText(G.floor>10?'Carte · Chez Croo':G.floor>9?'Carte · Projet L':`Carte · Couche ${G.floor}`,SCX,50);
  drawRoomMap(mx+10,my+10,mw-20,mh-20,88,54,20,true);
  const vis=Object.values(G.rooms).filter(r=>!r.hidden),left=vis.filter(r=>!r.visited).length;
  const items=[['cur','Actuelle'],['#463c58','Visitée'],['?','Inconnue'],['big','Grande salle'],['★','Trésor'],['$','Boutique'],['ball','Capture'],['skull','Boss'],['loot','Objet oublié']];

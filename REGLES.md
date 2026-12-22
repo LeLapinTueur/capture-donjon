@@ -381,5 +381,16 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **En équipe** : air libre (fin de la partie) ou étoiles. **En solo** : air libre, ascenseur de Lupior ou étoiles. Une seule sortie, au choix. Il faut entrer exprès dans la colonne (être déjà au centre ne suffit pas).
 - **La montée** (non jouable, Espace pour passer) : la roche, la surface à l'aube, les nuages, la nuit, les quatre légendaires en constellations, puis la planète de Croo.
 - **Quitter** : on reprend devant les sorties, la victoire n'est pas recomptée.
-- En attendant l'étape 3 (son monde), l'arrivée mène à l'écran de victoire.
 - **Mode test** : trois onglets, « Général », « Légendaires » et « Croo » (cachettes, défis, la suite).
+
+## Croo, étape 3 (jeu/croo-monde.js) : son monde
+- **Pas un combat** : ni tirs ni capacités. Une erreur coûte des PV comme un coup normal.
+- **1 · Chat perché** : 14 petites planètes ; marcher vers le bord fait sauter vers la suivante (jamais de chute, intouchable en l'air). Attraper Croo 3 fois. Il sème des étoiles, en lance, et s'étourdit après 5 sauts.
+- **2 · La ronde** : 13 anneaux d'étoiles partent du centre, se placer dans l'ouverture. L'écart entre deux ouvertures dépend de la vitesse de la créature.
+- **3 · À toi de te cacher** (21 s) : un rayon tourne et change de sens ; rester dans l'ombre des lunes, qui tournent et s'éteignent. Deux rayons à la fin.
+- **Capture** : il pose sa couronne, ALERTE, 3 essais sans limite de temps. Il offre une Hyper Cupule ; chaque manche réussie sans être touché augmente la chance de 35 % (Hyper Cupule : 28 % de base, environ 58 % avec trois manches parfaites).
+- **Capturé, raté ou équipe K.O.** : retour en bas en douceur et écran de victoire, jamais une défaite.
+- **Quitter** : pendant le jeu, on recommence chez lui ; pendant la capture, il est reparti.
+- **Chromatique** : jamais la première fois, puis 1/16 à 1/4 selon les manches parfaites (×2 avec le Prisme).
+- **Tous les légendaires** : si on n'a plus aucune Cupule face à une créature assommée sans limite de temps, elle repart (avant, on restait bloqué).
+- **Mode test**, onglet « Croo », colonne « La suite » : son monde, chaque manche, la capture.
