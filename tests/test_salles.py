@@ -44,6 +44,9 @@ with sync_playwright() as p:
     pg.query_selector('canvas').screenshot(path='/tmp/sr_arena.png')
     for w in range(3):
         pg.evaluate("(()=>{T.act().hp=99;T.R().enemies.forEach(e=>T.killEnemy(e))})()");pg.wait_for_timeout(1400)
+    for w in range(20):
+        if pg.evaluate("T.R().pick.some(p=>p.grp)"):break
+        pg.evaluate("(()=>{T.act().hp=99;T.R().enemies.forEach(e=>T.killEnemy(e))})()");pg.wait_for_timeout(500)
     print('arena',pg.evaluate("[T.R().ar.ph,T.R().cleared,T.R().pick.filter(p=>p.grp).map(p=>p.id).join(',')]"))
     pg.evaluate("(()=>{const q=T.R().pick.find(p=>p.grp);T.P.x=q.x;T.P.y=q.y})()");pg.wait_for_timeout(300)
     print('after pick',pg.evaluate("T.R().pick.filter(p=>p.grp).length"))

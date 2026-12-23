@@ -413,3 +413,9 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Dame Brume** : Croo n'est pas dans sa liste. Une fois les quatre légendaires capturés, elle dit seulement « Tiens… tu n'as pas entendu rire, toi ? », jusqu'à ce qu'on l'ait capturé.
 - **Écran des succès** : quand il y en a beaucoup, une seule ligne sous le titre ; la récompense est dans le panneau du bas.
 - **Mode test**, onglet « Croo », colonne « Récompenses ».
+
+## Lisibilité des défis de Croo
+- Pendant un défi : pas de mini-carte ni de messages par-dessus la salle (les messages attendent la fin). Croo annonce la règle en une phrase, affichée environ 2,5 s.
+- **Feu** : socles bordés de rose ; le prochain est doré, avec un halo, des cercles et une flèche au-dessus, plus une flèche autour de la créature. La flamme ne baisse qu'à partir du premier pas. Quand le premier socle s'éteint, Croo le dit. Les règles et les temps n'ont pas changé.
+- **Orage** : le temps restant est affiché.
+- **Esprit** : une copie déjà sous la créature à la fin du mélange ne compte pas comme un choix ; il faut s'en écarter puis y revenir.

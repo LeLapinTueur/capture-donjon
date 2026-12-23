@@ -19,7 +19,7 @@ with sync_playwright() as p:
     r=ev("""(()=>{let miss=0,types={},two=0;for(let i=0;i<30;i++){ng();for(let f=1;f<=8;f++){if(f>1){const e=G.croo.plan.find(e=>e.f===G.floor);if(e)e.st='done';G.mode='play';nextFloor()}const c=Object.values(G.rooms).filter(r=>r.croo),want=G.croo.plan.find(e=>e.f===G.floor&&e.st==='hid');if(!!want!==(c.length===1))miss++;if(c.length>1)two++;c.forEach(r=>{types[r.type]=1;if(r.croo.k!==want.k)miss++})}}return[miss,two,Object.keys(types),G.croo.out]})()""")
     check(r==[0,0,['combat'],False],f'une cachette dans les 4 couches prévues, toujours en salle de combat {r}')
     # cachettes accessibles
-    r=ev("""(()=>{let bad=0;for(const k of['orage','feu','glace'])for(let i=0;i<40;i++){ng();const r=goHide(k),[x,y]=inRoomPt(r.croo.x,r.croo.y),c=Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS);if(r.grid[c]!==0||(r.reach&&!r.reach[c]))bad++}return bad})()""");check(r==0,'cachettes toujours atteignables')
+    r=ev("""(()=>{let bad=0;for(const k of['orage','feu','glace'])for(let i=0;i<(k==='orage'?600:40);i++){ng();const r=goHide(k),[x,y]=inRoomPt(r.croo.x,r.croo.y),c=Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS);if(r.grid[c]!==0||(r.reach&&!r.reach[c]))bad++}return bad})()""");check(r==0,'cachettes toujours atteignables')
     for k in('orage','feu','glace'):
         ev(f"ng();window.r=goHide('{k}');r.cleared=false;r.enemies=[mkMonEnemy(4,CX,CY,1)];r.enemies[0].para=9e9;[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05)");c1=ev("!G.crooC")
         ev("r.enemies=[];r.cleared=true;[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05)");check(c1 and ev("!!G.crooC&&r.croo.st==='play'&&r.grid.every(v=>v===0)"),f'{k} : trouvé seulement une fois la salle vidée, le défi commence')
@@ -27,18 +27,22 @@ with sync_playwright() as p:
     # pendant le défi : ni tirs ni capacités, salle fermée ; obstacles rendus ensuite
     ev("ng();r=goHide('orage');window.g0=JSON.stringify(r.grid);[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05);act().ab=['psy:0'];act().cds=[0,0];useAbility(0)");check(ev("act().cds[0]===0&&G.noFire"),'ni tirs ni capacités')
     ev("P.x=IX1+60;P.y=CY;step(.02)");check(ev("P.x<IX1&&R()===r"),'on ne sort pas de la salle')
-    hp=ev("act().hp");ev("step(2.4);G.crooC.b=[{x:P.x,y:P.y,t:.99,d:1,r:36}];step(.05)");check(ev("G.crooC.ph==='lose'&&G.croo.out&&act().hp")==hp,'orage raté : Croo disparaît, aucun PV perdu')
+    hp=ev("act().hp");ev("step(3.8);G.crooC.b=[{x:P.x,y:P.y,t:.99,d:1,r:36}];step(.05)");check(ev("G.crooC.ph==='lose'&&G.croo.out&&act().hp")==hp,'orage raté : Croo disparaît, aucun PV perdu')
     check(ev("JSON.stringify(r.grid)===g0"),'les obstacles reviennent');ev("step(2.6)");check(ev("!G.crooC&&!G.noFire"),'puis on reprend la partie')
     ev("G.floor=5;G.mode='play';nextFloor()");check(ev("!Object.values(G.rooms).some(r=>r.croo)"),'plus aucune cachette ensuite')
     # chaque défi : réussite et échec
-    S="(k=>{ng();r=goHide(k);crooStart(r,CX,CY-60);step(2.35);return G.crooC})"
+    S="(k=>{ng();r=goHide(k);crooStart(r,CX,CY-60);step(3.75);return G.crooC})"
     ev(f"window.C={S}('orage');for(let i=0;i<1200&&C.ph==='go';i++){{C.b=[];update(1/60)}}");check(ev("C.ph==='win'&&G.croo.stars===1&&r.croo.st==='done'"),'orage réussi : une étoile')
     ev(f"C={S}('feu');for(let i=0;i<20&&C.ph==='go';i++){{P.x=C.br[C.i].x;P.y=C.br[C.i].y;C.puffs=[];update(1/60)}}");check(ev("C.ph==='win'"),'feu réussi : tous les braseros allumés')
-    ev(f"C={S}('feu');P.x=CX;P.y=CY+20;step(12)");check(ev("G.croo.out"),'feu raté : la flamme s’éteint')
+    ev(f"C={S}('feu');C.puffs=[];step(8)");check(ev("C.ph==='go'&&C.L===1&&!C.puffs.length"),'feu : tant qu’on ne bouge pas, la flamme ne baisse pas')
+    r=ev(f"(()=>{{C={S}('feu');const L=C.br.length,out=[];for(let i=0;i<L-1;i++){{P.x=C.br[C.i].x;P.y=C.br[C.i].y;C.puffs=[];update(1/60)}}return[L,C.i,C.br[0].lit,C.say,C.br[0].x===C.br[L-1].x&&C.br[0].y===C.br[L-1].y]}})()");check(r[0]==7 and r[1]==6 and r[2]==0 and 'éteint' in r[3] and r[4],f'feu : à la fin, le premier s’éteint et Croo le dit {r}')
+    check(ev("(()=>{let n=0;const o=ctx.fillText;ctx.fillText=function(s){if(String(s)==='Tab')n++;return o.apply(this,arguments)};drawMinimap();const a=n;G.crooC=null;drawMinimap();ctx.fillText=o;return a===0&&n===1})()"),'pas de mini-carte pendant un défi')
+    ev(f"C={S}('feu');P.x=CX;P.y=CY+20;step(12);step(1)");check(ev("G.croo.out"),'feu raté : la flamme s’éteint')
     ev(f"C={S}('glace');for(let i=0;i<900&&C.ph==='go';i++){{P.x=C.x;P.y=C.y;update(1/60)}}");check(ev("C.ph==='win'&&C.hit===4"),'glace réussie : attrapé 4 fois')
     ev(f"C={S}('glace');for(let i=0;i<1500&&C.ph==='go';i++){{P.x=C.x>CX?IX0+20:IX1-20;P.y=IY1-20;update(1/60)}}");check(ev("G.croo.out"),'glace ratée : temps écoulé')
-    ev(f"C={S}('esprit');for(let k=0;k<2;k++){{for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);const q=crooSlot(C,C.cs[C.real].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='win'"),'esprit réussi : le vrai, deux fois')
-    ev(f"C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);{{const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='lose'&&G.croo.out"),'esprit raté : une copie')
+    ev(f"C={S}('esprit');for(let k=0;k<2;k++){{for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);update(1/60);const q=crooSlot(C,C.cs[C.real].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='win'"),'esprit réussi : le vrai, deux fois')
+    ev(f"C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);update(1/60);{{const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='lose'&&G.croo.out"),'esprit raté : une copie')
+    r=ev(f"(()=>{{C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++){{const q=crooSlot(C,1);P.x=q[0];P.y=q[1];update(1/60)}}for(let i=0;i<60;i++)update(1/60);const a=C.ph;P.x=CX;P.y=CY+4;update(1/60);const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60);return[a,C.ph]}})()");check(r==['go','lose'],f'esprit : une copie déjà sous la créature ne compte pas, y revenir compte {r}')
     # sauvegarde
     ev("ng();window.pl=JSON.stringify(G.croo.plan);saveRun();load()");check(ev("JSON.stringify(G.croo.plan)===pl"),'recharger ne change pas le tirage')
     k=ev("(()=>{for(let i=0;i<40;i++){ng();if(G.croo.plan[0].f===1)break}const h=()=>{const r=Object.values(G.rooms).find(r=>r.croo);return r.gx+','+r.gy+r.croo.k};const a=h();saveRun();load();return a===h()})()");check(k,'même salle, même cachette après rechargement')

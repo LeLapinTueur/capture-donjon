@@ -31,7 +31,7 @@ function crooRasp(){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;c
 const inRoomPt=(x,y)=>[clamp(x,IX0+24,IX1-24),clamp(y,IY0+24,IY1-24)];
 function crooPlace(r){const c=r.croo,free=(x,y)=>{const i=Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS);return r.grid[i]===0&&(!r.reach||r.reach[i])};
  if(c.k==='esprit'||(c.x!=null&&free(...inRoomPt(c.x,c.y))))return;c.x=null;
- if(c.k==='orage'){const l=torchSpots().filter(([x,y,d])=>!(d===0&&x<CX)/* cachée par l'inventaire */&&free(...inRoomPt(x,y)));if(l.length){const s=l[Math.floor((c.q||0)*l.length)%l.length];c.x=s[0];c.y=s[1];c.side=s[2]}else{const s=torchSpots()[1];c.x=s[0];c.y=s[1];c.side=s[2];const[px,py]=inRoomPt(c.x,c.y);r.grid[Math.floor((py-IY0)/TS)*COLS+Math.floor((px-IX0)/TS)]=0;connected(r)}return}
+ if(c.k==='orage'){const l=torchSpots().filter(([x,y,d])=>!(d===0&&x<CX)/* cachée par l'inventaire */&&free(...inRoomPt(x,y)));if(l.length){const s=l[Math.floor((c.q||0)*l.length)%l.length];c.x=s[0];c.y=s[1];c.side=s[2]}else{const s=torchSpots()[1];c.x=s[0];c.y=s[1];c.side=s[2];const[px,py]=inRoomPt(c.x,c.y);/* on ouvre un passage de la torche vers le centre, jusqu'à rejoindre le reste de la salle */let cc=Math.floor((px-IX0)/TS),ww=Math.floor((py-IY0)/TS);const mc=(COLS-1)/2,mr=(ROWS-1)/2;for(let n=0;n<COLS+ROWS;n++){const i=ww*COLS+cc;r.grid[i]=0;connected(r);if(r.reach[i])break;if(ww!==mr)ww+=Math.sign(mr-ww);else if(cc!==mc)cc+=Math.sign(mc-cc);else break}}return}
  const ok=(x,y)=>[[IX0,CY],[IX1,CY],[CX,IY0],[CX,IY1]].every(([a,b])=>dist(x,y,a,b)>130)&&dist(x,y,CX,CY)>90&&!(r.fires||[]).some(f=>dist(f.x,f.y,x,y)<70)&&!(r.grass&&r.grass.includes&&r.grass.includes(Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS)));[c.x,c.y]=freeCell(r,ok)}
 function crooRoomUpd(r,dt){const c=r.croo;if(!c||c.st!=='hid'||!crooOn()||!r.init||!r.grid)return;crooPlace(r);
  G.crooT=(G.crooT||0)+dt;if(!G.crooL&&G.crooT>.8){G.crooL=1;crooLaugh(.045);txt(CX+rnd(-120,120),IY0+40,'hi hi hi…','#ff9ee2')}
@@ -39,7 +39,7 @@ function crooRoomUpd(r,dt){const c=r.croo;if(!c||c.st!=='hid'||!crooOn()||!r.ini
  if(!r.cleared||r.wild)return;const[x,y]=inRoomPt(c.x,c.y);if(dist(P.x,P.y,x,y)<(c.k==='orage'?32:28))crooStart(r,c.x,c.y)}
 {const o=enter;enter=function(k,d){o(k,d);G.crooL=0;G.crooT=0;G.crooS=null;if(G.crooC&&G.crooC.r!==R())G.crooC=null}}
 /* ---- le défi ---- */
-const CROO_SAY={orage:'Esquive, esquive !',feu:'Vite, ma flamme !',glace:'Attrape-moi !',esprit:'Lequel est moi ?'};
+const CROO_SAY={orage:'Esquive mes éclairs jusqu\'au bout !',feu:'Allume tous mes feux avant que ma flamme s\'éteigne !',glace:'Attrape-moi 4 fois ! Attention, ça glisse…',esprit:'Suis bien celui qui a l\'étoile, puis touche-le !'};
 function crooRestore(r){const c=r.croo;if(c.g){r.grid=c.g;delete c.g;connected(r)}if(c.fi){r.fires=c.fi;delete c.fi}if(c.gr){r.grass=c.gr;delete c.gr}}
 function crooStart(r,x,y){const c=r.croo;c.g=[...r.grid];c.fi=r.fires||null;r.fires=null;c.gr=r.grass||null;r.grass=null;for(let i=0;i<r.grid.length;i++)if(r.grid[i])burst(IX0+(i%COLS+.5)*TS,IY0+((i/COLS|0)+.5)*TS,'#ff9ee2',4,70);r.grid=new Array(COLS*ROWS).fill(0);c.st='play';
  const[ix,iy]=inRoomPt(x,y);G.crooC={r,k:c.k,ph:'in',t:0,x:ix,y:iy-10,x0:ix,y0:iy,say:'Trouvé !'};G.crooS=null;G.pb=[];G.eb=[];G.haz=[];G.strikes=[];G.noFire=true;P.dash=null;
@@ -51,8 +51,8 @@ function crooEnd(C,win){C.ph=win?'win':'lose';C.t=0;const e=G.croo&&G.croo.plan.
 const crooSpd=()=>mst(act()).spd;
 function crooUpd(dt){const C=G.crooC,r=R();if(!C||C.r!==r)return;C.t+=dt;
  if(C.ph==='win'||C.ph==='lose'){if(C.ph==='win'){C.x+=(clamp(P.x,IX0+60,IX1-60)-C.x)*Math.min(1,dt*4);C.y+=(Math.max(IY0+70,P.y-74)-C.y)*Math.min(1,dt*4)}if(C.t>(C.ph==='win'?3.6:2.4)){burst(C.x,C.y,'#ff7ad8',24,180);atkSnd('blip');G.crooC=null;G.noFire=false;saveRun()}return}
- P.x=clamp(P.x,IX0+P.r,IX1-P.r);P.y=clamp(P.y,IY0+P.r,IY1-P.r);G.noFire=true;P.dash=null;
- if(C.ph==='in'){if(C.t>1.1&&!C.s1){C.s1=1;C.say=CROO_SAY[C.k];CROO_INIT[C.k](C)}if(C.t>2.3){C.ph='go';C.t=0;C.say=null;atkSnd('ring')}else if(C.t>1.1&&C.hx!=null){C.x+=(C.hx-C.x)*Math.min(1,dt*5);C.y+=(C.hy-C.y)*Math.min(1,dt*5)}return}
+ P.x=clamp(P.x,IX0+P.r,IX1-P.r);P.y=clamp(P.y,IY0+P.r,IY1-P.r);G.noFire=true;P.dash=null;if(C.sayT>0&&(C.sayT-=dt)<=0)C.say=null;
+ if(C.ph==='in'){if(C.t>1.1&&!C.s1){C.s1=1;C.say=CROO_SAY[C.k];CROO_INIT[C.k](C)}if(C.t>3.7){C.ph='go';C.t=0;C.say=null;C.px=P.x;C.py=P.y;atkSnd('ring')}else if(C.t>1.1&&C.hx!=null){C.x+=(C.hx-C.x)*Math.min(1,dt*5);C.y+=(C.hy-C.y)*Math.min(1,dt*5)}return}
  CROO_GO[C.k](C,dt)}
 {const o=update;update=function(dt){o(dt);if(!G.team||G.mode!=='play'||!G.rooms)return;try{if(G.crooC)crooUpd(dt);else crooRoomUpd(R(),dt)}catch(e){logErr('croo',e)}}}
 {const o=useAbility;useAbility=function(i){const C=G.crooC;if(C&&C.ph!=='win'&&C.ph!=='lose')return;o(i)}}
@@ -70,9 +70,9 @@ const crooSlot=(C,s)=>{const a=-Math.PI/2+s/C.cs.length*Math.PI*2;return[CX+Math
 const CROO_GO={
  orage(C,dt){C.x=CX+Math.sin(C.t*1.3)*190;C.y=IY0+30+Math.sin(C.t*3)*5;const T=18,k=C.t/T;C.n-=dt;if(C.n<=0&&C.t<T-.6){C.n=.58-.3*k;const aim=Math.random()<.5;C.b.push({x:clamp(aim?P.x+rnd(-18,18):rnd(IX0,IX1),IX0+20,IX1-20),y:clamp(aim?P.y+rnd(-18,18):rnd(IY0,IY1),IY0+20,IY1-20),t:0,d:(.98-.2*k)*clamp(235/crooSpd(),.85,1.3),r:36})}
   for(const b of C.b){b.t+=dt;if(!b.hit&&b.t>=b.d){b.hit=1;atkSnd('zap',b.x,b.y);burst(b.x,b.y,'#ff9ee2',8,120);G.shake=Math.max(G.shake||0,.06);if(dist(P.x,P.y,b.x,b.y)<b.r+P.r*.35){crooEnd(C,false);return}}}C.b=C.b.filter(b=>b.t<b.d+.22);if(C.t>=T)crooEnd(C,true)},
- feu(C,dt){C.x=CX+Math.sin(C.t*.9)*120;C.y=CY+Math.cos(C.t*1.4)*50;C.L-=dt/C.T;C.n-=dt;if(C.n<=0){C.n=1.15;const a=Math.atan2(P.y-C.y,P.x-C.x)+rnd(-.35,.35);C.puffs.push({x:C.x,y:C.y,vx:Math.cos(a)*165,vy:Math.sin(a)*165,l:3});atkSnd('souffle',C.x,C.y,.3)}
+ feu(C,dt){C.x=CX+Math.sin(C.t*.9)*120;C.y=CY+Math.cos(C.t*1.4)*50;/* la flamme ne baisse qu'à partir du premier pas */if(!C.mv){if(dist(P.x,P.y,C.px,C.py)<5)return;C.mv=1;crooLeg(C)}C.L-=dt/C.T;C.n-=dt;if(C.n<=0){C.n=1.15;const a=Math.atan2(P.y-C.y,P.x-C.x)+rnd(-.35,.35);C.puffs.push({x:C.x,y:C.y,vx:Math.cos(a)*165,vy:Math.sin(a)*165,l:3});atkSnd('souffle',C.x,C.y,.3)}
   for(const q of C.puffs){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt;if(dist(q.x,q.y,P.x,P.y)<P.r+13){q.l=0;C.L-=.3;burst(P.x,P.y-20,'#e8e8f8',10,110);atkSnd('wind')}}C.puffs=C.puffs.filter(q=>q.l>0&&q.x>IX0&&q.x<IX1&&q.y>IY0&&q.y<IY1);
-  if(C.L<=0){burst(P.x,P.y-24,'#8a8a9a',14,80);crooEnd(C,false);return}const b=C.br[C.i];if(dist(P.x,P.y,b.x,b.y)<30){b.lit=1;burst(b.x,b.y-10,'#ff7ad8',20,170);atkSnd('chime',b.x,b.y);C.i++;if(C.i>=C.br.length)crooEnd(C,true);else crooLeg(C)}},
+  if(C.L<=0){burst(P.x,P.y-24,'#8a8a9a',14,80);crooEnd(C,false);return}const b=C.br[C.i];if(dist(P.x,P.y,b.x,b.y)<30){b.lit=1;burst(b.x,b.y-10,'#ff7ad8',20,170);atkSnd('chime',b.x,b.y);C.i++;if(C.i>=C.br.length)crooEnd(C,true);else{crooLeg(C);/* le tout premier s'est éteint : il faut y retourner */const q=C.br[C.i],f=C.br.find((z,j)=>j<C.i&&z.lit&&z.x===q.x&&z.y===q.y);if(f){f.lit=0;C.say='Oh, le premier s\'est éteint !';C.sayT=2.2;atkSnd('wind');burst(q.x,q.y-12,'#8a8a9a',16,90)}}}},
  glace(C,dt){const T=22,S=crooSpd();C.left=T-C.t;if(C.left<=0){crooEnd(C,false);return}
   if(C.diz>0){C.diz-=dt;C.vx*=.9;C.vy*=.9;if(C.diz<=0)C.run=rnd(1.9,2.7)}else{C.run-=dt;if(C.run<=0)C.diz=.65;C.tg=(C.tg||0)-dt;if(C.tg<=0){C.tg=.35;let best=-1;for(let k=0;k<12;k++){const a=k/12*6.283,x=C.x+Math.cos(a)*130,y=C.y+Math.sin(a)*130;if(x<IX0+36||x>IX1-36||y<IY0+44||y>IY1-30)continue;const q=dist(x,y,P.x,P.y)-dist(x,y,CX,CY)*.25+rnd(0,50);if(q>best){best=q;C.ta=a}}}
    const v=S*(1.12+.13*C.hit);/* plus rapide que toi : le coincer, ou profiter d'un étourdissement */C.vx+=(Math.cos(C.ta||0)*v-C.vx)*Math.min(1,dt*5);C.vy+=(Math.sin(C.ta||0)*v-C.vy)*Math.min(1,dt*5)}
@@ -83,7 +83,8 @@ const CROO_GO={
  esprit(C,dt){C.hide=1;if(C.w>0){C.w-=dt;return}
   if(C.left>0||C.sw){if(!C.sw){const n=C.cs.length,a=ri(0,n-1);let b=ri(0,n-2);if(b>=a)b++;/* le vrai bouge souvent */const A=Math.random()<.45?C.real:a,B=A===b?a:b;C.sw={a:A,b:B===A?(A+1)%n:B,t:0,d:.62-.24*(1-C.left/C.n0)-.05*C.round};C.left--;atkSnd('whoosh')}
    C.sw.t+=dt;if(C.sw.t>=C.sw.d){const q=C.cs[C.sw.a].s;C.cs[C.sw.a].s=C.cs[C.sw.b].s;C.cs[C.sw.b].s=q;C.sw=null}return}
-  C.pick+=dt;if(C.pick>8){crooEnd(C,false);return}for(let i=0;i<C.cs.length;i++){const[x,y]=crooSlot(C,C.cs[i].s);if(dist(P.x,P.y,x,y)>P.r+20)continue;C.x=x;C.y=y;C.hide=0;if(i!==C.real){const[a,b]=crooSlot(C,C.cs[C.real].s);burst(x,y,'#c49bff',20,150);C.x=a;C.y=b;crooEnd(C,false);return}if(C.round===0){C.round=1;crooLaugh(.08);atkSnd('chime');burst(x,y,'#ff7ad8',22,180);crooDeal(C);P.x=CX;P.y=CY+6;return}crooEnd(C,true);return}}};
+  if(!C.pick)C.on=C.cs.map(c=>dist(P.x,P.y,...crooSlot(C,c.s))<=P.r+20);/* une copie déjà sous la créature ne compte pas comme un choix : il faut s'en écarter d'abord */
+  C.pick+=dt;if(C.pick>8){crooEnd(C,false);return}for(let i=0;i<C.cs.length;i++){const[x,y]=crooSlot(C,C.cs[i].s);if(dist(P.x,P.y,x,y)>P.r+20){C.on[i]=false;continue}if(C.on[i])continue;C.x=x;C.y=y;C.hide=0;if(i!==C.real){const[a,b]=crooSlot(C,C.cs[C.real].s);burst(x,y,'#c49bff',20,150);C.x=a;C.y=b;crooEnd(C,false);return}if(C.round===0){C.round=1;crooLaugh(.08);atkSnd('chime');burst(x,y,'#ff7ad8',22,180);crooDeal(C);P.x=CX;P.y=CY+6;return}crooEnd(C,true);return}}};
 /* ================= dessin ================= */
 const crq=v=>Math.round(v/CROOP)*CROOP;
 function crooStar(x,y,s,c){const p=CROOP;x=crq(x);y=crq(y);ctx.fillStyle=c;ctx.fillRect(x-p*s,y,p*(2*s+1),p);ctx.fillRect(x,y-p*s,p,p*(2*s+1));if(s>1)ctx.fillRect(x-p,y-p,p*3,p*3)}
@@ -97,12 +98,25 @@ function drawCrooHide(r,t){const c=r.croo;if(!c||c.st!=='hid'||!crooOn())return;
  const p=CROOP;for(let j=-4;j<=4;j++)for(let i=-9;i<=9;i++){const d=Math.hypot(i/9.4,j/4.4)+.12*Math.sin(i*1.7+j*2.3);if(d>1)continue;ctx.fillStyle=d>.86?'#2c4a66':(j+Math.floor(t*1.5+i*.4))%4===0?'#7ab4d8':'#4a86ac';ctx.fillRect(crq(c.x)+i*p,crq(c.y)+j*p,p,p)}
  const v=Math.max(0,Math.sin(t*1.6));ctx.globalAlpha=v;ctx.fillStyle='#ff8ad8';ctx.beginPath();ctx.ellipse(c.x+Math.sin(t*.8)*8,c.y,9,5,0,0,7);ctx.fill();ctx.fillStyle='#ffe066';ctx.fillRect(crq(c.x+Math.sin(t*.8)*8)-3,crq(c.y)-9,9,3);ctx.globalAlpha=1}
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);try{drawCrooHide(r,t);if(G.crooC&&G.crooC.r===r)drawCrooFloor(G.crooC,r,t)}catch(e){logErr('crooD',e)}}}
+/* un socle : bordé de rose tant qu'il attend, doré et fléché quand c'est son tour, en flammes une fois allumé */
+function crooBrazier(b,cur,t,i){const p=CROOP,x=crq(b.x),y=crq(b.y),B=(c,a,d,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+d,w,h)},ed=cur?'#ffe066':b.lit?'#ff5ac8':'#ff9ee2';
+ if(cur){const g=ctx.createRadialGradient(b.x,b.y,6,b.x,b.y,74);g.addColorStop(0,`rgba(255,122,216,${.4+.15*Math.sin(t*5)})`);g.addColorStop(1,'rgba(255,122,216,0)');ctx.fillStyle=g;ctx.fillRect(b.x-76,b.y-76,152,152);for(let k=0;k<2;k++){const q=(t*1.1+k*.5)%1;ctx.strokeStyle=`rgba(255,224,102,${1-q})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(b.x,b.y,26+q*26,0,7);ctx.stroke()}}
+ B('rgba(0,0,0,.4)',-24,18,48,6);B(ed,-24,-12,48,18);B(ed,-15,6,30,9);B(ed,-21,12,42,9);B('#2e2438',-21,-9,42,12);B('#2e2438',-12,3,24,12);B('#2e2438',-18,15,36,3);B('#120d1a',-18,-9,36,6);
+ if(b.lit){crooPinkFlame(x-9,y-9,t+i,1);crooPinkFlame(x+9,y-9,t+i+.4,1);crooPinkFlame(x,y-12,t+i+.2,1)}
+ if(cur){const yy=y-39-Math.round(Math.abs(Math.sin(t*4))*3)*p;for(const[c,o]of[['#4a1a3e',1],['#ffe066',0]])for(let k=0;k<4;k++){const w=(3-k)*p+o*p;ctx.fillStyle=c;ctx.fillRect(x-w,yy+k*p-(o&&k===0?p:0),2*w+p,p+(o?(k===0||k===3?p:0):0))}}}
+/* flèche autour de la créature, vers le prochain socle */
+function crooArrow(C,t){const b=C.br[C.i];if(!b||dist(P.x,P.y,b.x,b.y)<110)return;const p=CROOP,a=Math.atan2(b.y-P.y,b.x-P.x),d=62+Math.sin(t*8)*4,cx=P.x+Math.cos(a)*d,cy=P.y+Math.sin(a)*d,c=Math.cos(a),n=Math.sin(a);
+ for(const[col,o]of[['#4a1a3e',3.4],['#ffe066',0]]){ctx.fillStyle=col;for(let y=-24;y<=24;y+=p)for(let x=-24;x<=24;x+=p){const X=crq(cx)+x,Y=crq(cy)+y,u=(X+1.5-cx)*c+(Y+1.5-cy)*n,v=Math.abs((Y+1.5-cy)*c-(X+1.5-cx)*n);if(u<=15+o&&(u>=0-o?v<=(15-u)*.95+o*1.2:u>=-15-o&&v<=3.2+o))ctx.fillRect(X,Y,p,p)}}}
+/* pendant un défi : ni mini-carte ni messages par-dessus le jeu (les messages attendent la fin) */
+const crooBusy=()=>!!(G.crooC&&G.rooms&&G.crooC.r===R()&&G.crooC.ph!=='win'&&G.crooC.ph!=='lose');
+{const o=drawMinimap;drawMinimap=function(){if(!crooBusy())o()}}
+{const o=msgTick;msgTick=function(dt){if(!crooBusy())o(dt)}}
+{const o=drawMsgLine;let last=0;drawMsgLine=function(){const n=performance.now(),dt=n-last;last=n;if(!crooBusy())return o();const m=G.msgs&&G.msgs[0];if(m&&m.on)m.t0+=Math.min(200,dt)}}
 function drawCrooFloor(C,r,t){const p=CROOP,run=C.ph==='in'||C.ph==='go';
  if(run){/* le sol rosit, les portes sont fermées par des étoiles */ctx.fillStyle=`rgba(255,110,210,${C.ph==='in'?Math.min(.1,C.t*.08):.1})`;ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);for(const[dx,dy]of DIRS)if(nb(r,dx,dy))for(let k=-2;k<=2;k++){const x=dx?(dx<0?IX0+8:IX1-8):CX+k*17,y=dy?(dy<0?IY0+8:IY1-8):CY+k*17;crooStar(x,y+Math.sin(t*4+k)*2,1+(k%2===0?1:0),k%2?'#ffe066':'#ff7ad8')}}
  if(C.k==='glace'&&run){const a=C.ph==='in'?clamp((C.t-1.1)/1,0,1):1;ctx.globalAlpha=a*.5;ctx.fillStyle='#a8e0ff';ctx.fillRect(IX0,IY0,IX1-IX0,IY1-IY0);ctx.globalAlpha=a*.6;ctx.fillStyle='#ffffff';for(let k=0;k<46;k++){const x=IX0+mHash(k*7+3)*(IX1-IX0-60),y=IY0+mHash(k*13+5)*(IY1-IY0-20);for(let i=0;i<6;i++)ctx.fillRect(crq(x+i*6),crq(y-i*3),p*2,p)}ctx.globalAlpha=1}
  if(C.k==='orage'&&C.b)for(const b of C.b){const u=Math.min(1,b.t/b.d);if(b.hit)continue;ctx.fillStyle=`rgba(255,120,215,${.12+.25*u})`;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.strokeStyle='#ff9ee2';ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,b.r*u,0,7);ctx.stroke()}
- if(C.k==='feu'&&C.br&&run)C.br.forEach((b,i)=>{if(i===C.br.length-1&&i>C.i&&C.br.some((q,j)=>j<i&&q.x===b.x&&q.y===b.y))return;const x=crq(b.x),y=crq(b.y),cur=i===C.i;if(cur){const q=(t*1.2)%1;ctx.strokeStyle=`rgba(255,122,216,${1-q})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(b.x,b.y,18+q*22,0,7);ctx.stroke()}
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x-15,y+12,30,6);ctx.fillStyle='#2a2430';ctx.fillRect(x-15,y-6,30,9);ctx.fillRect(x-9,y+3,18,6);ctx.fillRect(x-12,y+9,24,6);ctx.fillStyle=cur?'#ff9ee2':'#6a6076';ctx.fillRect(x-15,y-6,30,3);if(b.lit)crooPinkFlame(x,y-9,t+i,1);else{ctx.fillStyle='#120d1a';ctx.fillRect(x-9,y-3,18,3)}});
+ if(C.k==='feu'&&C.br&&run)C.br.forEach((b,i)=>{if(i===C.br.length-1&&i>C.i&&C.br.some((q,j)=>j<i&&q.x===b.x&&q.y===b.y))return;crooBrazier(b,i===C.i,t,i)});
  }
 function crooBubble(x,y,s){ctx.font=F(14,700);ctx.textAlign='center';const w=Math.ceil(ctx.measureText(s).width/3)*3+18,X=crq(clamp(x-w/2,CAM.x+8,CAM.x+W-w-8)),Y=crq(y);ctx.fillStyle='#4a1a3e';ctx.fillRect(X-3,Y,w+6,27);ctx.fillRect(X,Y-3,w,33);ctx.fillStyle='#fff4fb';ctx.fillRect(X,Y,w,27);ctx.fillStyle='#4a1a3e';ctx.fillRect(crq(x)-6,Y+30,12,3);ctx.fillRect(crq(x)-3,Y+33,6,3);ctx.fillStyle='#fff4fb';ctx.fillRect(crq(x)-3,Y+27,6,5);ctx.fillStyle='#8a2a72';ctx.fillText(s,X+w/2,Y+19)}
 function drawCrooOver(t){const C=G.crooC;if(!C||C.r!==R())return;const p=CROOP,bob=Math.sin(t*4)*4;
@@ -111,11 +125,13 @@ function drawCrooOver(t){const C=G.crooC;if(!C||C.r!==R())return;const p=CROOP,b
  if(C.k==='orage'&&C.ph==='go'){const x=crq(C.x),y=crq(C.y);ctx.fillStyle='#5a4a78';for(const[a,b,w]of[[-10,6,20],[-13,9,26],[-9,12,18]])ctx.fillRect(x+a*p,y+b*p-9,w*p,p*(b===9?2:1));ctx.fillStyle='#8a74b0';ctx.fillRect(x-24,y+9,48,p)}
  if(C.k==='orage'&&C.b)for(const b of C.b)if(b.hit){let x=b.x;for(let y=b.y;y>IY0-30;y-=9){ctx.fillStyle='#ff9ee2';ctx.fillRect(crq(x)-6,crq(y),15,9);ctx.fillStyle='#ffffff';ctx.fillRect(crq(x),crq(y),6,9);x+=(mHash(Math.floor(y*3+b.x))-.5)*20}}
  if(C.k==='feu'&&C.ph==='go'){for(const q of C.puffs){for(let k=0;k<4;k++){ctx.globalAlpha=.8-k*.17;ctx.fillStyle='#e8ecff';const x=crq(q.x-q.vx*k*.05),y=crq(q.y-q.vy*k*.05+Math.sin(t*9+k)*3);ctx.fillRect(x-9+k*3,y-3,18-k*5,p*2);ctx.fillRect(x-3,y-9+k*3,9-k*2,p*5-k*4)}ctx.globalAlpha=1}
-  const k=clamp(C.L,0,1),x=P.x,y=P.y-26-(k<.3?Math.sin(t*40)*1.5:0),g=ctx.createRadialGradient(x,y,2,x,y,30+50*k);g.addColorStop(0,'rgba(255,120,215,.55)');g.addColorStop(1,'rgba(255,120,215,0)');ctx.fillStyle=g;ctx.fillRect(x-80,y-80,160,160);const h=Math.max(1,Math.round(k*8));for(let j=0;j<h;j++){const w=Math.round((1-j/h)*(1+k*2));ctx.fillStyle=j<1?'#fff':j<h*.5?'#ffb8ea':'#ff5ac8';ctx.fillRect(crq(x)-w*p,crq(y)-j*p+(Math.floor(t*12+j)%2?0:0),(2*w+1)*p,p)}}
+  const k=clamp(C.L,0,1),x=P.x,y=P.y-26-(k<.3?Math.sin(t*40)*1.5:0),g=ctx.createRadialGradient(x,y,2,x,y,30+50*k);g.addColorStop(0,'rgba(255,120,215,.55)');g.addColorStop(1,'rgba(255,120,215,0)');ctx.fillStyle=g;ctx.fillRect(x-80,y-80,160,160);const h=Math.max(1,Math.round(k*8));for(let j=0;j<h;j++){const w=Math.round((1-j/h)*(1+k*2));ctx.fillStyle=j<1?'#fff':j<h*.5?'#ffb8ea':'#ff5ac8';ctx.fillRect(crq(x)-w*p,crq(y)-j*p+(Math.floor(t*12+j)%2?0:0),(2*w+1)*p,p)}crooArrow(C,t)}
  const s=C.ph==='in'?Math.min(1,C.t/.35):C.ph==='lose'?Math.max(.05,1-Math.max(0,C.t-1.9)/.5):1;const diz=C.k==='glace'&&C.ph==='go'&&C.diz>0;
  drawCroo(C.x,C.y+bob+(C.ph==='win'&&C.t>3?-(C.t-3)*260:0),1.1*s,{still:true,noShadow:C.ph==='win'});
  if(diz)for(let k=0;k<3;k++){const a=t*6+k*2.09;crooStar(C.x+Math.cos(a)*20,C.y-34+Math.sin(a)*6,1,'#ffe066')}
- if(C.k==='glace'&&C.ph==='go'){const n=Math.ceil(C.left);ctx.font=F(16,700);ctx.textAlign='center';ctx.fillStyle=n<=5?'#ff5040':'#ffd0f0';ctx.strokeStyle='#2a1030';ctx.lineWidth=4;ctx.strokeText(String(n),CX,IY0+44);ctx.fillText(String(n),CX,IY0+44);for(let k=0;k<4;k++)crooStar(CX-36+k*24,IY0+60,1,k<C.hit?'#ff7ad8':'rgba(40,20,50,.6)')}
+ if(C.k==='glace'&&C.ph==='go'){const n=Math.ceil(C.left==null?22:C.left);ctx.font=F(16,700);ctx.textAlign='center';ctx.fillStyle=n<=5?'#ff5040':'#ffd0f0';ctx.strokeStyle='#2a1030';ctx.lineWidth=4;ctx.strokeText(String(n),CX,IY0+44);ctx.fillText(String(n),CX,IY0+44);for(let k=0;k<4;k++)crooStar(CX-36+k*24,IY0+60,1,k<C.hit?'#ff7ad8':'rgba(40,20,50,.6)')}
+ /* orage : le temps qu'il reste à tenir */
+ if(C.k==='orage'&&C.ph==='go'){const n=Math.max(0,Math.ceil(18-C.t));ctx.font=F(16,700);ctx.textAlign='center';ctx.fillStyle='#ffd0f0';ctx.strokeStyle='#2a1030';ctx.lineWidth=4;ctx.strokeText(String(n),CX,IY1-22);ctx.fillText(String(n),CX,IY1-22)}
  if(C.ph==='lose'&&C.t<1.9){ctx.fillStyle='#d8305a';ctx.fillRect(crq(C.x)-3,crq(C.y+bob)+3,9,9+Math.round(Math.sin(t*20)+1)*3)}
  /* les étoiles de sa couronne */
  if(C.ph==='win'){const n=G.croo?G.croo.stars:1;for(let k=0;k<4;k++){const on=k<n,nw=k===n-1,u=nw?clamp((C.t-.5)/.4,0,1):1,x=C.x-36+k*24,y=C.y-84+bob-(k===1||k===2?6:0);crooStar(x,y,3,'#2a1030');crooStar(x,y,2,'#8a6aa8');if(on&&u>0){crooStar(x,y,nw&&u<1?3:2,'#ffe066');crooStar(x,y,1,'#ffffff')}}if(C.t>.5&&!C.s2){C.s2=1;atkSnd('chime')}}

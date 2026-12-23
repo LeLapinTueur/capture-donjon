@@ -10,8 +10,12 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
     pg.evaluate("window.ACHV_OFF=true;T.newGame(4);G.mode='play';G.floor=4;G.leg={k:'oumoark',st:'porte',tk:G.cur,dx:0,dy:-1,t0:0};startVolcano()")
     check(pg.evaluate("G.mode")=='descend' and pg.evaluate("!!G.desc.ash"),'le passage lance le chemin de cendre')
-    pg.wait_for_timeout(2000);check(pg.evaluate("[G.floor,G.leg.st]")==[5,'volcan'],'la couche 5 est générée pendant l’animation')
-    pg.keyboard.press('Space');pg.wait_for_timeout(900)
+    try:pg.wait_for_function("G.floor===5&&G.leg.st==='volcan'",timeout=15000)
+    except Exception:pass
+    pg.wait_for_timeout(500);check(pg.evaluate("[G.mode,G.floor,G.leg.st]")==['descend',5,'volcan'],'la couche 5 est générée pendant l’animation')
+    pg.keyboard.press('Space')
+    try:pg.wait_for_function("G.mode==='play'",timeout=2500)
+    except Exception:pass
     check(pg.evaluate("G.mode")=='play','Espace : on passe l’animation')
     check(pg.evaluate("coucheNom(5)")=='Le Cœur du Volcan' and pg.evaluate("BIO().n")=='Cœur du Volcan','nom et décor de la couche')
     ty=pg.evaluate("Object.values(G.rooms).map(r=>r.type)")
