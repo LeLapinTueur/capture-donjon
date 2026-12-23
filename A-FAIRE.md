@@ -20,9 +20,11 @@ Décidé par l'auteur :
 - **Fusion réussie** : les deux créatures disparaissent et laissent une nouvelle créature, d'un niveau compris entre les deux.
 - **Échec** : on perd l'une ou l'autre des deux créatures.
 - **Ce qui sort de la machine** : une créature exclusive à la fusion, ou l'un des deux parents. Jamais une autre créature du bestiaire.
-- **Chances d'obtenir l'exclusive** : 30 %, et 50 % si l'une des deux créatures tient une breloque de fusion (compris ainsi, à confirmer).
+- **Chances** : 30 % d'obtenir l'exclusive (50 % si l'une des deux créatures tient la breloque spéciale de fusion). Sinon, 40 % de chances que le parent qui ressort gagne le tir. Sinon, rien : un parent ressort tel quel. Dans tous les cas, l'autre parent est perdu.
+- **Paire sans recette** : possible, mais seulement pour le tir (40 %) ; pas d'exclusive.
+- **Légendaires et Croo** : interdits dans la machine.
 - **Parents acceptés pour une exclusive** : dernière évolution ou espèce sans évolution seulement.
 - Les chances sont affichées, jamais le résultat ; l'encyclopédie garde les recettes découvertes.
 - Résultat tiré d'avance (recharger ne change rien).
 
-À trancher : ce que donnent les paires sans recette, si le parent qui ressort gagne quelque chose, la liste des premières exclusives, le cas des légendaires.
+Premières exclusives proposées : Feu+Électrik Mastobus, éléphant-canon (lance-roquettes ; dessin fait, outils/lot15.py, à valider), Glace+Feu renard (choc thermique), Eau+Électrik hippocampe d’orage (court-circuit), Vol+Acier rapace (scie volante), Spectre+Psy pantin (main fantôme), Plante+Poison fleur carnivore (spores).
