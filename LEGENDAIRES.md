@@ -205,6 +205,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 ### Croo — Psy (n° 151) — ✅ terminé (4 étapes)
 - **Esprit** ✅ : un farceur qui veut jouer ; l'examen final du jeu. Aucun indice vendu, aucun message d'explication : seulement un petit rire en entrant dans la bonne salle.
 - **Cache-cache** ✅ : Croo se cache **4 fois** dans la partie, chaque cachette rappelle un légendaire et lance un défi d'environ 20 s, sur place :
+  - Pour le débusquer : une **Baie Boum** tout près du détail rose, hors combat. Sans bombe, tant pis.
   - Orage : une torche qui crépite rose → éviter les éclairs.
   - Feu : une braise rose dans un feu de camp → porter sa flamme à l'autre bout de la salle avant qu'elle s'éteigne.
   - Glace : un reflet rose dans une flaque → l'attraper en glissant sur le sol gelé.

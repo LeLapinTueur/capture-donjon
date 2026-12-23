@@ -21,11 +21,14 @@ with sync_playwright() as p:
     # cachettes accessibles
     r=ev("""(()=>{let bad=0;for(const k of['orage','feu','glace'])for(let i=0;i<(k==='orage'?600:40);i++){ng();const r=goHide(k),[x,y]=inRoomPt(r.croo.x,r.croo.y),c=Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS);if(r.grid[c]!==0||(r.reach&&!r.reach[c]))bad++}return bad})()""");check(r==0,'cachettes toujours atteignables')
     for k in('orage','feu','glace'):
-        ev(f"ng();window.r=goHide('{k}');r.cleared=false;r.enemies=[mkMonEnemy(4,CX,CY,1)];r.enemies[0].para=9e9;[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05)");c1=ev("!G.crooC")
-        ev("r.enemies=[];r.cleared=true;[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05)");check(c1 and ev("!!G.crooC&&r.croo.st==='play'&&r.grid.every(v=>v===0)"),f'{k} : trouvé seulement une fois la salle vidée, le défi commence')
-    ev("ng();r=goHide('esprit');step(.05);for(let i=0;i<120;i++){P.x=CX-150+i*2;P.y=CY;step(1/60)}");c1=ev("!G.crooC");ev("P.x=G.crooS.x;P.y=G.crooS.y-14;step(.03)");check(c1 and ev("!!G.crooC"),'esprit : l’ombre suit, on se retourne et on la touche')
+        ev(f"window.boom=(dx,dy)=>{{const c=r.croo,q=inRoomPt(c.x,c.y);G.bombs=2;P.x=q[0]+dx;P.y=q[1]+dy;placeBomb();P.x=CX;P.y=CY;P.inv=9;step(1.8)}};ng();window.r=goHide('{k}');[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(1)");c0=ev("!G.crooC&&r.croo.st==='hid'")
+        ev("r.cleared=false;r.enemies=[mkMonEnemy(4,CX,CY,1)];r.enemies[0].para=9e9;r.enemies[0].hp=r.enemies[0].max=9e9;boom(0,0)");c1=ev("!G.crooC&&r.croo.st==='hid'")
+        ev("r.enemies=[];r.cleared=true;explode(r,inRoomPt(r.croo.x,r.croo.y)[0]+(r.croo.x>CX?-140:140),inRoomPt(r.croo.x,r.croo.y)[1])");c2=ev("!G.crooC&&!G.croo.out")
+        ev("boom(0,0)");check(c0 and c1 and c2 and ev("!!G.crooC&&r.croo.st==='play'&&r.grid.every(v=>v===0)"),f'{k} : marcher dessus, une bombe en combat ou trop loin ne font rien ; une bombe tout près, salle vidée, lance le défi {[c0,c1,c2]}')
+        ev("G.bombs=1;placeBomb()");check(ev("G.bombs===1&&!G.pbombs.length"),f'{k} : pas de bombe pendant le défi')
+    ev("ng();r=goHide('esprit');step(.05);for(let i=0;i<120;i++){P.x=CX-150+i*2;P.y=CY;step(1/60)};P.x=G.crooS.x;P.y=G.crooS.y-14;step(.5)");c1=ev("!G.crooC");ev("explode(r,G.crooS.x+110,G.crooS.y)");c2=ev("!G.crooC");ev("P.inv=9;explode(r,G.crooS.x+30,G.crooS.y)");check(c1 and c2 and ev("!!G.crooC"),'esprit : toucher l’ombre ne fait rien, une bombe sur elle lance le défi')
     # pendant le défi : ni tirs ni capacités, salle fermée ; obstacles rendus ensuite
-    ev("ng();r=goHide('orage');window.g0=JSON.stringify(r.grid);[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05);act().ab=['psy:0'];act().cds=[0,0];useAbility(0)");check(ev("act().cds[0]===0&&G.noFire"),'ni tirs ni capacités')
+    ev("ng();r=goHide('orage');window.g0=JSON.stringify(r.grid);step(.05);crooStart(r,r.croo.x,r.croo.y);step(.05);act().ab=['psy:0'];act().cds=[0,0];useAbility(0)");check(ev("act().cds[0]===0&&G.noFire"),'ni tirs ni capacités')
     ev("P.x=IX1+60;P.y=CY;step(.02)");check(ev("P.x<IX1&&R()===r"),'on ne sort pas de la salle')
     hp=ev("act().hp");ev("step(3.8);G.crooC.b=[{x:P.x,y:P.y,t:.99,d:1,r:36}];step(.05)");check(ev("G.crooC.ph==='lose'&&G.croo.out&&act().hp")==hp,'orage raté : Croo disparaît, aucun PV perdu')
     check(ev("JSON.stringify(r.grid)===g0"),'les obstacles reviennent');ev("step(3.4)");check(ev("!G.crooC&&!G.noFire"),'puis on reprend la partie')

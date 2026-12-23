@@ -4,8 +4,8 @@
    · G.croo={on,plan:[{f,k,st}],stars,out} (sauvegardé) : quatre cachettes, une par paire de couches (1-2, 3-4, 5-6, 7-8) ;
      l'ordre, la couche et la salle sont tirés au hasard, d'avance (recharger ne change rien).
    · Dans la bonne salle : un petit rire en entrant, et un détail rose. 'orage' une torche · 'feu' une braise dans un feu de
-     camp · 'glace' un reflet dans une flaque · 'esprit' l'ombre de la créature (se retourner et la toucher).
-   · Le toucher, salle vidée, lance son défi (G.crooC, ~20 s) : obstacles retirés le temps du jeu, portes fermées par des
+     camp · 'glace' un reflet dans une flaque · 'esprit' l'ombre de la créature.
+   · Une Baie Boum qui explose tout près, salle vidée, lance son défi (marcher dessus ne fait rien, rien ne le dit) (G.crooC, ~20 s) : obstacles retirés le temps du jeu, portes fermées par des
      étoiles, ni tirs ni capacités. Aucun PV en jeu.
    · Une seule erreur, un défi quitté en route ou une couche quittée sans l'avoir trouvé : il disparaît pour la partie. */
 const CROO_ID=151,CROO_K=['orage','feu','glace','esprit'],CROO_LEG=[144,145,146,150],CROOP=3;
@@ -35,14 +35,18 @@ function crooPlace(r){const c=r.croo,free=(x,y)=>{const i=Math.floor((y-IY0)/TS)
  const ok=(x,y)=>[[IX0,CY],[IX1,CY],[CX,IY0],[CX,IY1]].every(([a,b])=>dist(x,y,a,b)>130)&&dist(x,y,CX,CY)>90&&!(r.fires||[]).some(f=>dist(f.x,f.y,x,y)<70)&&!(r.grass&&r.grass.includes&&r.grass.includes(Math.floor((y-IY0)/TS)*COLS+Math.floor((x-IX0)/TS)));[c.x,c.y]=freeCell(r,ok)}
 function crooRoomUpd(r,dt){const c=r.croo;if(!c||c.st!=='hid'||!crooOn()||!r.init||!r.grid)return;crooPlace(r);
  G.crooT=(G.crooT||0)+dt;if(!G.crooL&&G.crooT>.8){G.crooL=1;crooLaugh(.045);txt(CX+rnd(-120,120),IY0+40,'hi hi hi…','#ff9ee2')}
- if(c.k==='esprit'){const S=G.crooS;if(!S){G.crooS={x:P.x,y:P.y+14,arm:0};return}const d=dist(P.x,P.y+14,S.x,S.y),far=46;if(d>far){const k=(d-far)/d;S.x+=(P.x-S.x)*k;S.y+=(P.y+14-S.y)*k}if(d>40)S.arm+=dt;if(!r.cleared||r.wild)return;if(S.arm>1.2&&d<15)crooStart(r,S.x,S.y);return}
- if(!r.cleared||r.wild)return;const[x,y]=inRoomPt(c.x,c.y);if(dist(P.x,P.y,x,y)<(c.k==='orage'?32:28))crooStart(r,c.x,c.y)}
+ if(c.k==='esprit'){const S=G.crooS;if(!S){G.crooS={x:P.x,y:P.y+14};return}const d=dist(P.x,P.y+14,S.x,S.y),far=46;if(d>far){const k=(d-far)/d;S.x+=(P.x-S.x)*k;S.y+=(P.y+14-S.y)*k}}}
+/* seule une Baie Boum le débusque : explosion à moins de CROO_BOOM px, salle vidée */
+const CROO_BOOM=78;
+{const o=explode;explode=function(r,x,y){o(r,x,y);const c=r.croo;if(!c||c.st!=='hid'||!crooOn()||!r.cleared||r.wild||r!==R()||G.mode!=='play')return;const S=G.crooS;if(c.k==='esprit'?!S:c.x==null)return;const[hx,hy]=c.k==='esprit'?[S.x,S.y]:inRoomPt(c.x,c.y);if(dist(x,y,hx,hy)<CROO_BOOM)crooStart(r,c.k==='esprit'?S.x:c.x,c.k==='esprit'?S.y:c.y)}}
+/* pas de bombe pendant un défi */
+{const o=placeBomb;placeBomb=function(){if(!G.crooC)o()}}
 {const o=enter;enter=function(k,d){o(k,d);G.crooL=0;G.crooT=0;G.crooS=null;if(G.crooC&&G.crooC.r!==R())G.crooC=null}}
 /* ---- le défi ---- */
 const CROO_SAY={orage:'Esquive mes éclairs jusqu\'au bout !',feu:'Allume tous mes feux avant que ma flamme s\'éteigne !',glace:'Attrape-moi 4 fois ! Attention, ça glisse…',esprit:'Suis bien celui qui a l\'étoile, puis touche-le !'};
 function crooRestore(r){const c=r.croo;if(c.g){r.grid=c.g;delete c.g;connected(r)}if(c.fi){r.fires=c.fi;delete c.fi}if(c.gr){r.grass=c.gr;delete c.gr}}
 function crooStart(r,x,y){const c=r.croo;c.g=[...r.grid];c.fi=r.fires||null;r.fires=null;c.gr=r.grass||null;r.grass=null;for(let i=0;i<r.grid.length;i++)if(r.grid[i])burst(IX0+(i%COLS+.5)*TS,IY0+((i/COLS|0)+.5)*TS,'#ff9ee2',4,70);r.grid=new Array(COLS*ROWS).fill(0);c.st='play';
- const[ix,iy]=inRoomPt(x,y);G.crooC={r,k:c.k,ph:'in',t:0,x:ix,y:iy-10,x0:ix,y0:iy,say:'Trouvé !'};G.crooS=null;G.pb=[];G.eb=[];G.haz=[];G.strikes=[];G.noFire=true;P.dash=null;
+ const[ix,iy]=inRoomPt(x,y);G.crooC={r,k:c.k,ph:'in',t:0,x:ix,y:iy-10,x0:ix,y0:iy,say:'Trouvé !'};G.crooS=null;G.pbombs=[];G.pb=[];G.eb=[];G.haz=[];G.strikes=[];G.noFire=true;P.dash=null;
  burst(ix,iy,'#ff7ad8',34,230);burst(ix,iy,'#ffffff',18,160);crooLaugh(.09);atkSnd('chime');G.shake=.15;saveRun()}
 function crooEnd(C,win){C.ph=win?'win':'lose';C.t=0;const e=G.croo&&G.croo.plan.find(e=>e.k===C.k&&e.st==='hid');C.r.croo.st=win?'done':'fail';C.ex=C.x;C.ey=C.y;
  if(win){if(e)e.st='done';if(G.croo)G.croo.stars=G.croo.plan.filter(e=>e.st==='done').length;C.say=['Encore !','Pas mal !','Oh, tu es fort !','Tu m\'as eu !'][clamp((G.croo?G.croo.stars:1)-1,0,3)];crooLaugh(.09);try{jingle('capture')}catch(_){}burst(P.x,P.y,'#ff7ad8',30,220)}
@@ -153,7 +157,7 @@ TRK.croo.bars=TRK.croo.bars.map(([c,l])=>({c,t:l.split(' '),cm:null}));
 {const o=musicWant;musicWant=function(){const C=G.crooC;if(C&&G.team&&C.r===R()&&(C.ph==='in'||C.ph==='go')&&!['win','over','quit','title'].includes(G.mode))return'croo';return o()}}
 /* ---- mode test : onglet « Croo » ---- */
 const CROO_TN={orage:'Orage',feu:'Feu',glace:'Glace',esprit:'Esprit'};
-TST_ACTS.push(['Cachettes',CROO_K.map(k=>[CROO_TN[k]+' : cachette',()=>{G.tstCroo=[k,0];tstSay('Croo se cache dès que ce menu se ferme')}])]);
+TST_ACTS.push(['Cachettes',CROO_K.map(k=>[CROO_TN[k]+' : cachette',()=>{G.tstCroo=[k,0];G.bombs=Math.max(3,G.bombs||0);tstSay('Croo se cache dès que ce menu se ferme')}])]);
 TST_ACTS.push(['Défis',CROO_K.map(k=>[CROO_TN[k]+' : défi',()=>{G.tstCroo=[k,1];tstSay('Le défi commence en fermant ce menu')}])]);
 function tstCroo(k,go){G.test=true;if(!Object.values(G.rooms).some(r=>r.type==='combat'&&!r.sz)||(typeof labOn==='function'&&labOn())){G.lab=null;G.leg=null;G.floor=1;G.mode='play';nextFloor()}
  if(!G.croo||G.croo.out||G.croo.plan.find(e=>e.k===k).st==='done')G.croo=crooPlan();for(const r of Object.values(G.rooms))delete r.croo;const r=Object.values(G.rooms).find(r=>r.type==='combat'&&!r.sz&&r!==R())||Object.values(G.rooms).find(r=>r.type==='combat'&&!r.sz);
