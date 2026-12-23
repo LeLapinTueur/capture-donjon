@@ -422,3 +422,14 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - En cas d'échec, Croo dit pourquoi on a perdu (flamme éteinte, éclair, temps écoulé, mauvaise copie).
 - **Orage** : le temps restant est affiché.
 - **Esprit** : une copie déjà sous la créature à la fin du mélange ne compte pas comme un choix ; il faut s'en écarter puis y revenir.
+
+## Six tirs qui changent la façon de jouer (jeu/tirs-neufs.js)
+Ils s'obtiennent comme les autres tirs modifiés (choix de pouvoir et CT) et se cumulent avec tous les tirs, dans les deux sens.
+- **Tir chargé** (Dragon) : maintenir charge (5 tirs, entre 0,7 et 2 s), lâcher envoie un énorme tir ; à pleine charge il traverse tout. Un appui bref donne un tir normal. Ouvrir un menu ou viser avec une Cupule annule la charge.
+- **Tir satellite** (Acier) : les tirs tournent 1 s autour de la créature en blessant ce qu'ils touchent, puis partent vers la visée (ou l'ennemi le plus proche).
+- **Tir suspendu** (Psy) : les tirs attendent en l'air tant qu'on tire (12 au plus) ; relâcher les lance sur l'ennemi, +20 % de dégâts.
+- **Tir rayon** (Électrik) : vrais tirs très rapides, dessinés comme un trait ; ils rebondissent, percent et explosent comme les autres.
+- **Tir semeur** (Roche) : portée réduite de 45 % ; un tir qui n'a rien touché devient une mine (7 s, 14 au plus, dégâts ×1,3 autour).
+- **Tir en croix** (Normal) : quatre directions ; 95 % des dégâts devant, 50 % sur les côtés et derrière.
+- Mesuré sur une cible immobile : entre 0,95 et 1,2 fois les dégâts du tir normal ; le gain vient surtout de la façon de jouer.
+- **Mode test** : 4e onglet « Tirs » (chaque tir, et des mélanges).

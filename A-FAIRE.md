@@ -10,9 +10,15 @@ Idées demandées, pas encore commencées.
 
 Décidé par l'auteur :
 - Pas de tir offert après les boss : la CT suffit.
-- Nouveaux tirs modifiés qui changent la façon de jouer (idées : chargé, satellite, suspendu, rayon, semeur, croix).
+- ✅ Étape 1, six nouveaux tirs : chargé, satellite, suspendu, rayon, semeur, croix.
+- Étape 2 : tirs combinés. Étape 3 : salle de fusion. Étape 4 : créatures de fusion.
 - Combiner deux pouvoirs peut en créer un nouveau (exemple : tir Feu + tir Électrik = lance-roquettes).
 - La **fusion remplace la pension** : choisir deux créatures de l'équipe. Résultat possible : une nouvelle créature, une modification de tir, ou un échec.
 - Plus tard, certaines créatures ne s'obtiendront que par fusion.
 
-À trancher : sort des deux créatures, conséquence d'un échec, indices sur les recettes.
+- **Fusion réussie** : les deux créatures disparaissent et laissent une nouvelle créature, d'un niveau compris entre les deux.
+- **Échec** : on perd l'une ou l'autre des deux créatures.
+- Les chances sont affichées, jamais le résultat ; l'encyclopédie garde les recettes découvertes.
+- Résultat tiré d'avance (recharger ne change rien).
+
+À trancher : ce que donnent les paires sans recette spéciale.

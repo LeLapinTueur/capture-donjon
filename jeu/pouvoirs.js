@@ -201,7 +201,7 @@ function gainCharm(k,x,y){know('b:'+k);if(!k||!BRE[k])return;if(ownedCharms().in
  if(k==='aimant'){} }
 const price=it=>Math.max(1,Math.round(it.p*PS().disc));
 const isPas=id=>id.startsWith('P:')||id.startsWith('T:'),isTir=id=>id.startsWith('T:');
-function pasGet(id){const[k,t,i]=id.split(':');if(k==='T'&&+i===1){const x=typeof TIRX!=='undefined'&&TIRX[id];return x?{id,ty:t,tt:t,n:x[0],desc:x[1],e:{tm:x[2]},pas:true,tir:true}:null}if(k==='T'){const a=+i===0&&TIR[t];return a?{id,ty:t,tt:t,n:a[0],desc:a[1],e:{tm:a[2]},pas:true,tir:true}:null}const a=PAS[t]&&PAS[t][+i];return a?{id,ty:t,n:a[0],desc:a[1],e:a[2],pas:true}:null}
+function pasGet(id){const[k,t,i]=id.split(':');if(k==='T'&&+i>=1){const x=typeof TIRX!=='undefined'&&TIRX[id];return x?{id,ty:t,tt:t,n:x[0],desc:x[1],e:{tm:x[2]},pas:true,tir:true}:null}if(k==='T'){const a=+i===0&&TIR[t];return a?{id,ty:t,tt:t,n:a[0],desc:a[1],e:{tm:a[2]},pas:true,tir:true}:null}const a=PAS[t]&&PAS[t][+i];return a?{id,ty:t,n:a[0],desc:a[1],e:a[2],pas:true}:null}
 const cardGet=id=>isPas(id)?pasGet(id):abGet(id);
 function pasList(d){const l=[];for(const t of[d.type,d.type2])if(t&&PAS[t])PAS[t].forEach((a,i)=>l.push('P:'+t+':'+i));return l}
 function tirList(){return Object.keys(TIR).map(t=>'T:'+t+':0')}

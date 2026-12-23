@@ -220,7 +220,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  if(G.hold&&(ax||ay))sh=false;
  if(G.hold&&mouse.down){throwBall(mouse.x+CAM.x-P.x,mouse.y+CAM.y-P.y);G.noFire=true;sh=false}
  if(G.hold&&!R().wild)G.hold=false;
- if(sh&&P.cd<=0)fire();
+ G.shOn=sh;if(sh&&P.cd<=0)fire();
  let k=0;
  G.team.forEach((f,i)=>{if(i===G.act||f.ko)return;k++;const tp=P.trail[Math.min(P.trail.length-1,k*14)]||{x:P.x-24*k,y:P.y+16};
   f.fx+=(tp.x-f.fx)*Math.min(1,dt*7);f.fy+=(tp.y-f.fy)*Math.min(1,dt*7);const ft=sp(f.id).type;

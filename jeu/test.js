@@ -30,9 +30,9 @@ const TST_ACTS=[
   ['+1 Super Bonbon',()=>{G.candies=(G.candies||0)+1;tstSay('Super Bonbon rangé dans le sac')}],
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
 /* trois onglets : le jeu (3 colonnes), les quêtes légendaires (4 colonnes) et Croo (le reste) */
-const TST_TABS=['Général','Légendaires','Croo'];let tstTab=0;
-const tstCols=()=>tstTab===2?TST_ACTS.slice(7):tstTab?TST_ACTS.slice(3,7):TST_ACTS.slice(0,3);
-const tstTabR=i=>({x:TST_X+TST_W-24-(TST_TABS.length-i)*116+6,y:TST_Y+18,w:110,h:34});
+const TST_TABS=['Général','Légendaires','Croo','Tirs'];let tstTab=0;
+const tstCols=()=>tstTab===3?TST_ACTS.slice(11):tstTab===2?TST_ACTS.slice(7,11):tstTab?TST_ACTS.slice(3,7):TST_ACTS.slice(0,3);
+const tstTabR=i=>({x:TST_X+TST_W-24-(TST_TABS.length-i)*104+6,y:TST_Y+18,w:98,h:34});
 /* onglet où se trouve un bouton (pour les tests automatiques) */
 function tstFind(lab){for(let k=0;k<TST_TABS.length;k++){tstTab=k;const b=tstButtons().find(b=>b.lab.startsWith(lab));if(b)return b}return null}
 function tstButtons(){const out=[],A=tstCols(),nc=A.length,cw=(TST_W-48-12*(nc-1))/nc;A.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*37,w:cw,h:31,lab,fn,st})));
