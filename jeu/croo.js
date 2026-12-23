@@ -99,12 +99,13 @@ function drawCroo(x,y,s,o){drawMon(ctx,sp(CROO_ID),x,y,s*SPR_K,{dir:'front',noAu
 function crooPinkFlame(x,y,t,k){const p=CROOP,h=5+Math.floor(t*9)%3;for(let j=0;j<h;j++){const w=Math.max(0,Math.round((1-j/h)*2-.2));ctx.fillStyle=j<1?'#ffffff':j<h*.5?'#ffb8ea':'#ff5ac8';ctx.fillRect(crq(x)-w*p,crq(y)-j*p,(2*w+1)*p*(k||1),p)}}
 const crooTorch=(x,y)=>{const r=G.rooms&&R(),c=r&&r.croo;return!!(c&&c.k==='orage'&&c.st==='hid'&&crooOn()&&c.x!=null&&Math.abs(c.x-x)<4&&Math.abs(c.y-y)<4)};
 function drawCrooHide(r,t){const c=r.croo;if(!c||c.st!=='hid'||!crooOn())return;
- if(c.k==='esprit'){const S=G.crooS;if(!S)return;const g=.75+.2*Math.sin(t*4);ctx.fillStyle=`rgba(255,90,200,${.6*g})`;ctx.beginPath();ctx.ellipse(S.x,S.y,15,6,0,0,7);ctx.fill();ctx.fillStyle='#ffd0f0';for(const s of[-6,3])ctx.fillRect(crq(S.x)+s,crq(S.y)-3,3,3);return}
+ if(c.k==='esprit'){const S=G.crooS;if(!S)return;/* une ombre de trop, à peine rosée ; elle ouvre les yeux un court instant, de temps en temps */ctx.fillStyle='rgba(66,20,54,.48)';ctx.beginPath();ctx.ellipse(S.x,S.y+4,20,7,0,0,7);ctx.fill();if(t%4.5<.5){ctx.fillStyle='#ff9ee2';for(const s of[-6,3])ctx.fillRect(crq(S.x)+s,crq(S.y)+3,3,3)}return}
  if(c.x==null)return;
  if(c.k==='orage')return;/* c'est la torche elle-même qui brûle rose : voir crooTorch et drawTorches (decor-px.js) */
- if(c.k==='feu'){drawFires({fires:[{x:c.x,y:c.y,hp:4,lit:true}]},t);const g=.55+.45*Math.sin(t*3.4);ctx.globalAlpha=g;crooStar(c.x+9,c.y+9,1,'#ff5ac8');ctx.fillStyle='#ffe0f8';ctx.fillRect(crq(c.x+9),crq(c.y+9),3,3);ctx.globalAlpha=1;const u=(t*.45)%1;ctx.globalAlpha=1-u;ctx.fillStyle='#ff7ad8';ctx.fillRect(crq(c.x+6+Math.sin(t*3)*6),crq(c.y-u*44),3,3);ctx.globalAlpha=1;return}
+ if(c.k==='feu'){/* un feu de camp comme les autres, en rose */drawFires({fires:[{x:c.x,y:c.y,hp:4,lit:true,pk:true}]},t);return}
  const p=CROOP;for(let j=-4;j<=4;j++)for(let i=-9;i<=9;i++){const d=Math.hypot(i/9.4,j/4.4)+.12*Math.sin(i*1.7+j*2.3);if(d>1)continue;ctx.fillStyle=d>.86?'#2c4a66':(j+Math.floor(t*1.5+i*.4))%4===0?'#7ab4d8':'#4a86ac';ctx.fillRect(crq(c.x)+i*p,crq(c.y)+j*p,p,p)}
- const v=Math.max(0,Math.sin(t*1.6));ctx.globalAlpha=v;ctx.fillStyle='#ff8ad8';ctx.beginPath();ctx.ellipse(c.x+Math.sin(t*.8)*8,c.y,9,5,0,0,7);ctx.fill();ctx.fillStyle='#ffe066';ctx.fillRect(crq(c.x+Math.sin(t*.8)*8)-3,crq(c.y)-9,9,3);ctx.globalAlpha=1}
+ /* un simple rond rose dans l'eau */
+ const ox=Math.round(Math.sin(t*.6)*1.4)*p;ctx.globalAlpha=.55;for(let j=-1;j<=1;j++)for(let i=-2;i<=2;i++){if(Math.abs(i)+Math.abs(j)>2)continue;ctx.fillStyle='#ff8ad0';ctx.fillRect(crq(c.x)+ox+i*p,crq(c.y)+j*p,p,p)}ctx.globalAlpha=1}
 {const o=drawSpecial;drawSpecial=function(r,t){o(r,t);try{drawCrooHide(r,t);if(G.crooC&&G.crooC.r===r)drawCrooFloor(G.crooC,r,t)}catch(e){logErr('crooD',e)}}}
 /* un socle : bordé de rose tant qu'il attend, doré et fléché quand c'est son tour, en flammes une fois allumé */
 function crooBrazier(b,cur,t,i){const p=CROOP,x=crq(b.x),y=crq(b.y),B=(c,a,d,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x+a,y+d,w,h)},ed=cur?'#ffe066':b.lit?'#ff5ac8':'#ff9ee2';
