@@ -136,9 +136,14 @@ function fusDrawAnim(U,t,now){const z=U.res,dt=Math.min(.05,(now-U.last)/1000);U
 /* ---- mode test ---- */
 const FTM=[['Mastobus',152],['Givraise',153],['Voltocampe',154],['Faucisaille',155],['Marionombre',156],['Véneflore',157]];
 function tstFus(ids,F){G.test=true;G.leg=null;const lv=act().lvl;G.team=ids.map(i=>makeMon(i,lv));G.act=0;const r=R();r.type='fusion';r.enemies=[];r.wild=null;r.cleared=true;r.grid=null;r.fus=null;fusRoll(r);if(F)Object.assign(r.fus,F);r.onF=true;P.x=FPL.x;P.y=FPL.y+60;G.mode='play';openFusion(r)}
+/* aller dans une vraie salle de fusion de la couche (créée si besoin), avec son équipe ; complète l'équipe s'il manque des créatures acceptées */
+function tstFusRoom(){G.test=true;if(Object.values(G.rooms).some(r=>r.type==='legende'||r.type==='final')){G.leg=null;tstFloor(clamp(G.floor,1,8))}
+ const L=Object.values(G.rooms);let r=L.find(q=>q.type==='fusion');if(!r){const c=L.filter(q=>q.type==='combat'&&!q.sz&&q!==R());r=pick(c.filter(q=>!q.visited).length?c.filter(q=>!q.visited):c);if(!r){tstSay('Pas de place dans cette couche');return}for(const k in r)if(k!=='gx'&&k!=='gy')delete r[k];r.type='fusion';r.cleared=true}
+ r.locked=false;r.hidden=false;r.fus=null;const ok=()=>G.team.filter(m=>!fusNo(m)).length,rec=pick(FUSR);for(const t of rec.t)if(ok()<2&&G.team.length<4){const l=DEX.filter(d=>!isMythe(d)&&EVO[d.id].stage>=EVO[d.id].len&&hasT(d,t)&&!G.team.some(m=>m.id===d.id));G.team.push(makeMon(pick(l).id,act().lvl))}
+ G.mode='play';enter(r.gx+','+r.gy,null);fusRoll(r);P.x=FPL.x;P.y=FPL.y+70;r.onF=false;resumePlay();msg('Marche sur la plaque pour ouvrir la machine')}
 TST_TABS.push('Fusion');
 {const n0=TST_ACTS.length,fin=t=>pick(DEX.filter(d=>!isMythe(d)&&EVO[d.id].stage>=EVO[d.id].len&&hasT(d,t))).id;
  const pr=(x,y)=>{const a=fin(x);let b=fin(y);for(let k=0;k<20&&b===a;k++)b=fin(y);return[a,b]};
  TST_ACTS.push(['Avoir une exclusive',FTM.map(([n,id])=>[n,()=>{const m=makeMon(id,act().lvl),r=FUSR.find(q=>q.id===id);m.pas.push(r.s);if(G.team.length>=4)G.team[G.act]=m;else{G.team.push(m);G.act=G.team.length-1}tstSay(`${n} avec ${pasGet(r.s).n}`)}])],
-  ['La machine ici',[['Paire avec recette',()=>tstFus(pr(...pick(FUSR).t))],['Fusion réussie',()=>tstFus(pr(...pick(FUSR).t),{a:.1})],['Ratée, tir gagné',()=>tstFus(pr(...pick(FUSR).t),{a:.9,b:.1})],['Ratée, rien gagné',()=>tstFus(pr(...pick(FUSR).t),{a:.9,b:.9})],['Paire sans recette',()=>tstFus(pr('combat','insecte'),{b:.1})],['Noyau de fusion',()=>{gainCharm('noyau',P.x,P.y);tstSay('Noyau ajouté au sac')}]]]);
+  ['Machine de fusion',[['Aller dans une salle de fusion',tstFusRoom],['Paire avec recette',()=>tstFus(pr(...pick(FUSR).t))],['Fusion réussie',()=>tstFus(pr(...pick(FUSR).t),{a:.1})],['Ratée, tir gagné',()=>tstFus(pr(...pick(FUSR).t),{a:.9,b:.1})],['Ratée, rien gagné',()=>tstFus(pr(...pick(FUSR).t),{a:.9,b:.9})],['Paire sans recette',()=>tstFus(pr('combat','insecte'),{b:.1})],['Noyau de fusion',()=>{gainCharm('noyau',P.x,P.y);tstSay('Noyau ajouté au sac')}]]]);
  const o=tstCols;tstCols=function(){return tstTab===TST_TABS.indexOf('Fusion')?TST_ACTS.slice(n0,n0+2):tstTab===3?TST_ACTS.slice(11,n0):o()}}

@@ -456,4 +456,4 @@ Une salle sur les couches où la pension apparaissait (35 %), verrouillée au pa
 - Un tir de fusion ne s'obtient **que** dans la machine (ni CT, ni niveau) et se cumule avec les tirs modifiés.
 - Mesuré : environ 1,1 à 1,6 fois le tir normal sur une cible seule, 1,5 à 3 fois sur un groupe.
 - Anciennes parties : une salle de pension devient une machine ; une créature restée en pension revient à l'escalier dès qu'il y a une place.
-- **Mode test** : 5e onglet « Fusion ».
+- **Mode test** : 5e onglet « Fusion » (exclusives, résultats au choix, et « Aller dans une salle de fusion »).
