@@ -12,8 +12,8 @@ function deR(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
 
 /* ---------- torches ---------- */
 const TFLAME=[['..R..','.ROR.','.ROR.','ROYOR','ROYOR','OYWYO','.OYO.'],['.R...','..R..','.ROR.','ROOR.','ROYOR','OYWYO','.OYO.'],['...R.','..R..','.ROR.','.ROOR','ROYOR','OYWYO','.OYO.'],['.....','..R..','.ROR.','ROYOR','ROYOR','OYWYO','.OYO.']];
-const TFLC={R:'#ff5a2d',O:'#ff9a3d',Y:'#ffe066',W:'#fff6c0'};
-function dFlame(x,y,f,a){ctx.save();ctx.globalAlpha*=a;const F=TFLAME[f];for(let r=0;r<F.length;r++)for(let c=0;c<5;c++){const k=F[r][c];if(k!=='.')deR(x+(c-2)*DEP,y+(r-F.length)*DEP,DEP,DEP,TFLC[k])}ctx.restore()}
+const TFLC={R:'#ff5a2d',O:'#ff9a3d',Y:'#ffe066',W:'#fff6c0'},TFLP={R:'#e0409c',O:'#ff6cc4',Y:'#ffa8e0',W:'#ffe6f6'};
+function dFlame(x,y,f,a,C=TFLC){ctx.save();ctx.globalAlpha*=a;const F=TFLAME[f];for(let r=0;r<F.length;r++)for(let c=0;c<5;c++){const k=F[r][c];if(k!=='.')deR(x+(c-2)*DEP,y+(r-F.length)*DEP,DEP,DEP,C[k])}ctx.restore()}
 /* pixels : o contour, I fer, W bois ; dessin relatif à l'ancre (support sur le mur) */
 const TORCHP={top:{px:['oIIIo','.oWo.','.oWo.','oIIIo','.oWo.','..o..'],ax:2,ay:3,fx:0,fy:0},
  left:{px:['....oIIo','...oWo..','..oWo...','.oWo....','oIIo....','oIo.....'],ax:1,ay:4,fx:5.5,fy:0},
@@ -22,15 +22,15 @@ function torchCv(kind,lamp){const key='t:'+kind+(lamp?'L':'');if(DECC[key])retur
  const P={o:'#141018',I:lamp?'#5a3a3a':'#4a4a58',W:'#6a4426'};T.px.forEach((r,y)=>{for(let x=0;x<r.length;x++)if(P[r[x]]){g.fillStyle=P[r[x]];g.fillRect(x,y,1,1)}});return DECC[key]=c}
 function drawTorches(t){const f=G.floor||1,b=biomeOf(f),lamp=b==='base',broken=f>=8&&!lamp;
  for(const[i,[x,y,side]]of torchSpots().entries()){const fl=broken&&i===1?(Math.sin(t*23)>.3?1:.15):1;
-  const kind=side===0?'top':side===2?'bottom':'left',flip=side===1&&x>CX,T=TORCHP[kind],cv=torchCv(kind,lamp),ax=desn(x),ay=desn(y);
+  const kind=side===0?'top':side===2?'bottom':'left',flip=side===1&&x>CX,T=TORCHP[kind],/* la torche où Croo se cache : même flamme, en rose */pk=typeof crooTorch==='function'&&crooTorch(x,y),cv=torchCv(kind,lamp),ax=desn(x),ay=desn(y);
   ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(ax,ay);if(flip)ctx.scale(-1,1);
   ctx.drawImage(cv,-T.ax*DEP,-T.ay*DEP,cv.width*DEP,cv.height*DEP);
   const hx=(kind==='left'?T.fx-T.ax:0)*DEP,hy=-T.ay*DEP;
-  if(lamp){const v=.5+.4*Math.sin(t*3+i);ctx.globalAlpha=.6+.4*v;deR(hx-DEP,hy-DEP*3,DEP*3,DEP*3,'#c83a2a');deR(hx,hy-DEP*2,DEP,DEP,'#ffd0c8');ctx.globalAlpha=1}
-  else dFlame(hx,hy,Math.floor(t*9+i*1.7)%4,fl);
+  if(lamp){const v=.5+.4*Math.sin(t*3+i);ctx.globalAlpha=.6+.4*v;deR(hx-DEP,hy-DEP*3,DEP*3,DEP*3,pk?'#d8449c':'#c83a2a');deR(hx,hy-DEP*2,DEP,DEP,'#ffd0c8');ctx.globalAlpha=1}
+  else dFlame(hx,hy,Math.floor(t*9+i*1.7)%4,fl,pk?TFLP:TFLC);
   ctx.restore();
   /* halo doux */
-  const gx=ax+(flip?-hx:hx),gy=ay+hy-DEP*4;ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(gx,gy,2,gx,gy,34);gl.addColorStop(0,lamp?`rgba(255,80,60,${.3*fl})`:`rgba(255,160,70,${.3*fl})`);gl.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=gl;ctx.fillRect(gx-34,gy-34,68,68);ctx.restore()}}
+  const gx=ax+(flip?-hx:hx),gy=ay+hy-DEP*4;ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(gx,gy,2,gx,gy,34);gl.addColorStop(0,pk?`rgba(255,120,205,${.3*fl})`:lamp?`rgba(255,80,60,${.3*fl})`:`rgba(255,160,70,${.3*fl})`);gl.addColorStop(1,pk?'rgba(255,120,205,0)':'rgba(255,140,60,0)');ctx.fillStyle=gl;ctx.fillRect(gx-34,gy-34,68,68);ctx.restore()}}
 
 /* ---------- eau ---------- */
 function waterLayer(r,cells){const key='w:'+G.floor+':'+r.gx+','+r.gy+':'+cells.join(',');if(DECC[key])return DECC[key];

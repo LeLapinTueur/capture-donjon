@@ -376,7 +376,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Croo, étape 1 (jeu/croo.js) : le cache-cache
 - **Condition** : les quatre légendaires capturés dans la sauvegarde au **début** de la partie. Rien ne l'annonce.
 - **Tirage** : quatre cachettes, une par paire de couches (1-2, 3-4, 5-6, 7-8), toujours dans une salle de combat atteignable. Ordre, couche et salle au hasard, tirés d'avance et sauvegardés.
-- **Indices** : un petit rire en entrant dans la bonne salle (et un discret « hi hi hi… » pour qui joue sans le son), puis un détail rose : une torche, une braise dans un feu de camp, un reflet dans une flaque, ou l'ombre de la créature.
+- **Indices** : un petit rire en entrant dans la bonne salle (et un discret « hi hi hi… » pour qui joue sans le son), puis un détail rose : une torche dont la flamme est rose (même taille et même lueur que les autres), une braise dans un feu de camp, un reflet dans une flaque, ou l'ombre de la créature.
 - **Le débusquer** : faire exploser une **Baie Boum** à moins de 78 px du détail rose, **salle vidée**. Marcher dessus ne fait rien. Aucun indice de plus et aucune bombe garantie (choix assumé, comme dans Isaac) : à chacun d'en trouver ou d'en acheter. Une bombe mal placée est perdue, mais pas la quête. Pas de bombe pendant un défi.
 - **Défis** (ni tirs ni capacités, salle fermée, obstacles retirés le temps du jeu, aucun PV en jeu) :
   - Orage : éviter les éclairs pendant 18 s.
