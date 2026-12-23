@@ -113,7 +113,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - **Salle des cuves** ✅ : une cuve contient toujours une créature encore vivante (tirée à la création de l'étage) : 1 fois sur 3 une **rare**, sinon une créature **au hasard avec plus de chances d'être chromatique** (💡 1/16, 1/8 avec le Prisme). Une seule capture par partie dans le labo. Elle va **directement au bestiaire**, sans rejoindre l'équipe.
 - **Combat** ✅ (un contre un, **beaucoup de PV** : il doit durer ; 💡 environ 2 à 3 minutes, à régler en mesurant) :
   - Apparition : grande salle blanche, une cuve au centre ; il ouvre les yeux, les néons éclatent un par un, le verre se fissure et explose ; silence ; il flotte et te regarde ; ALERTE.
-  - Phase 1 (100–60 %), il observe : sphères psychiques en orbite puis lancées, téléportations, onde annoncée qui repousse les tirs.
+  - Phase 1 (100–60 %), il observe : sphères psychiques en orbite puis lancées, téléportations.
   - Phase 2 (60–25 %), il copie : forme de ta créature (sprite violet), tes tirs modifiés, tes deux capacités.
   - Phase 3 (< 25 %), la corruption : attaques violentes et désordonnées, lasers, failles au sol. À 0 PV la corruption s'échappe.
   - Capture : règles communes, 3 essais ; il ne se débat plus.

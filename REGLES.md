@@ -16,7 +16,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - N'importe quelle créature peut apprendre n'importe quelle CT, mais hors type : −25 % de puissance, +40 % de recharge (la breloque Joker annule ce malus).
 - **Aucun soin qui remonte avec le temps** : il faut se battre pour se soigner (Bouclier féerique, Baie de secours, petits cœurs du familier Plante).
 - Les capacités de soin (Synthèse, Vœu) se rechargent **en nettoyant des salles**, jamais avec le temps : 3 salles pour une créature de leur type, 5 sinon.
-- Points de stats : **Force +10 %, Cadence +10 %** (en test), **Vitesse +10 %**, **Vitesse des tirs +10 %** par point.
+- Points de stats : **Force, Cadence, Vitesse des tirs et Portée +15 %** par point ; **Vitesse** (déplacement) **+10 %**. La Portée s'arrête à 760 px (la largeur d'une salle) : au-delà, la carte affiche « Au maximum » et ne prend plus de point.
+- Pour compenser, les PV des ennemis, boss et créatures sauvages montent un peu plus avec leur niveau (+17 % au niveau 11, +27 % au niveau 24) : environ la moitié de la puissance gagnée reste au joueur.
 - Type Électrik : cadence de base ramenée dans la moyenne des autres types.
 
 ## Couches et salles
@@ -32,7 +33,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
 
 ## Vitamines
-- 11 vitamines (5 bonnes, 5 mauvaises, 1 mystère à effet aléatoire), effet de **±1 sur une seule stat** (Force, Cadence, Vitesse, Vitesse des tirs ou PV max).
+- 13 vitamines (6 bonnes, 6 mauvaises, 1 mystère à effet aléatoire), effet de **±1 sur une seule stat** (Force, Cadence, Vitesse, Vitesse des tirs, Portée ou PV max).
 - Leur **apparence est mélangée à chaque partie** : on découvre l'effet en l'avalant, puis elle est identifiée pour le reste de la partie.
 - Dans l'encyclopédie, elles sont dessinées en gélule neutre (blanche et grise) avec une flèche verte (bonus), violette (malus) ou un « ? » (mystère), et la mention « Couleur différente à chaque partie » : l'encyclopédie ne montre jamais leur vraie couleur, pour ne rien dévoiler de la partie en cours.
 - On les **stocke dans le sac** ; dans F → Sac, on en choisit une puis la créature qui l'avale, sans savoir ce qu'elle fera.
@@ -354,7 +355,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Lupior, étape 3 (jeu/lupior-combat.js) : le combat
 - **Réveil (9 s)** : yeux ouverts, néons qui éclatent un par un, verre fissuré puis explosé, silence, ALERTE.
 - **PV** : ils suivent la force de ta créature (puissance .75, donc une créature forte reste avantagée). Réglés pour 2 à 3 minutes.
-- **Phase 1 (100–60 %)** : sphères en orbite lancées une à une · téléportation annoncée puis cercle de tirs · onde qui renvoie tes tirs puis souffle autour de lui.
+- **Phase 1 (100–60 %)** : sphères en orbite lancées une à une · téléportation annoncée puis cercle de tirs.
 - **Phase 2 (60–25 %)** : forme violette de ta créature, tes tirs avec leurs améliorations, tes deux capacités (annoncées ; sans capacité : projectiles et onde). Il se place en miroir de toi.
 - **Phase 3 (< 25 %)** : spirales, failles dans le sol, téléportations en chaîne, sphères plus rapides, deux lasers croisés.
 - Aucune phase ne peut être sautée. Il est protégé pendant ses transformations.

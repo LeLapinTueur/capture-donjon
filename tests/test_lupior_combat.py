@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ev("step(2.6)");assert ev("!LR.wild.shield&&G.lupF.al===1")
     ev("LR.wild.hp=1;wildFaint();step(.05)");assert ev("G.lupF.p3===1&&!LR.wild.dazed&&G.lupF.pure2!=null");ev("step(2.6)");assert ev("LR.lz.length===2")
     # chaque attaque peut toucher, et reste sans erreur dans les 3 phases
-    for ph,ks in((1,['orbs','tp','wave']),(2,['dash','beam','nova','stream','proj','orbit','strike','buff','blast','zone','blink','inconnue']),(3,['spiral','rift','tp3','orbs','wave'])):
+    for ph,ks in((1,['orbs','tp']),(2,['dash','beam','nova','stream','proj','orbit','strike','buff','blast','zone','blink','inconnue']),(3,['spiral','rift','tp3','orbs'])):
         for k in ks:
             for _ in range(6):
                 r=ev("""([ph,k])=>{G.god=false;lup();step(9.3);const F=G.lupF;if(ph>1){LR.wild.hp=1;step(2.5)}if(ph>2){LR.wild.hp=1;step(2.7)}LR.lz=[];window.ATK_FORCE=k;lupClear(F);F.cd=ph===2&&k!=='buff'?99:0;F.ac=0;G.bossHits=0;let mx=0;step(6,()=>{if(ph===2&&k!=='buff')F.cd=99;act().hp=500;PS().dodge=0;mx=Math.max(mx,G.eb.length+F.fx.length+F.orbs.length+F.rifts.length+(F.wave?1:0)+(F.tp?1:0));if(k==='orbit'||k==='wave'||k==='nova'||k==='blast'){P.x=LR.wild.x+90;P.y=LR.wild.y+20}});window.ATK_FORCE=null;return[G.bossHits,mx,LR.wild.x>IX0&&LR.wild.x<IX1&&LR.wild.y>IY0&&LR.wild.y<IY1]}""",[ph,k])
@@ -24,8 +24,8 @@ with sync_playwright() as p:
             print(ph,k,r);assert r[1]>0 and r[2] and (r[0]>0 or k in('buff',)),(ph,k,r)
     # aucune créature n'est insensible à ses tirs
     assert ev("(()=>{lup();const k=act().id,ok=DEX.every(d=>{act().id=d.id;return !!lupTy()&&effOn(lupTy(),d)>0});act().id=k;return ok})()")
-    # tes tirs sont renvoyés pendant l'onde
-    assert ev("(()=>{lup();step(9.3);const F=G.lupF;lupClear(F);F.wave={t:0,d:1};const b={x:LR.wild.x-80,y:LR.wild.y,vx:400,vy:0,l:1,r:5,dmg:9,type:'normal',own:true,hit:new Set(),pierce:false,bounce:0};G.pb=[b];lupEffects(F,LR,LR.wild,1/60,1);return b.vx<0&&b.dmg===0})()")
+    # le souffle copié (Nova, Explosion) ne renvoie ni n'efface tes tirs
+    assert ev("(()=>{lup();step(9.3);const F=G.lupF;lupClear(F);F.wave={t:0,d:1};const b={x:LR.wild.x-80,y:LR.wild.y,vx:400,vy:0,l:1,r:5,dmg:9,type:'normal',own:true,hit:new Set(),pierce:false,bounce:0};G.pb=[b];lupEffects(F,LR,LR.wild,1/60,1);return b.vx===400&&b.dmg===9&&b.l>0})()")
     # capture : la corruption s'échappe, il ne se débat plus, il entre au bestiaire, puis victoire
     down="lup();delete Store.caught[150];G.test=false;step(9.3);G.god=true;LR.wild.hp=1;step(2.6);LR.wild.hp=1;step(2.8);LR.wild.hp=0;wildFaint();step(.5)"
     ev(down);r=ev("[LR.wild.dazed,LR.wild.daze.t===Infinity,G.lab.fight,G.eb.length,legNoBall()]");print('assommé',r);assert r==[True,True,'cap',0,False]

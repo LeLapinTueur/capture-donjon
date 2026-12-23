@@ -54,8 +54,10 @@ const VIT=[
  {n:'Protéine',d:'+1 en Force',e:{up:'dmg',v:1},good:1},{n:'Fer',d:'+1 en Cadence de tir',e:{up:'rate',v:1},good:1},{n:'Zinc',d:'+1 en Vitesse',e:{up:'spd',v:1},good:1},
  {n:'Calcium',d:'+1 en Vitesse des tirs',e:{up:'ss',v:1},good:1},{n:'PV Plus',d:'+1 PV max',e:{pv:1},good:1},
  {n:'Vitamine molle',d:'−1 en Force',e:{up:'dmg',v:-1},good:0},{n:'Vitamine lourde',d:'−1 en Cadence de tir',e:{up:'rate',v:-1},good:0},{n:'Vitamine pâteuse',d:'−1 en Vitesse',e:{up:'spd',v:-1},good:0},
- {n:'Vitamine tiède',d:'−1 en Vitesse des tirs',e:{up:'ss',v:-1},good:0},{n:'Vitamine amère',d:'−1 PV max',e:{pv:-1},good:0},{n:'Vitamine mystère',d:'Un effet au hasard à chaque fois',e:{rand:1},good:2}];
-const VLOOK=[['#e84a4a','#ffffff',0],['#4a8ae8','#ffffff',0],['#f2c14e','#e84a4a',1],['#7ad15a','#2e7a3a',0],['#b05ad8','#f2c14e',2],['#ff8fc8','#8a4ad8',1],['#f4f0e8','#2a2a3a',2],['#4ad8d0','#f27a3a',0],['#e8d8a8','#7a5a3a',1],['#3a3a4a','#e84a4a',0],['#9be7ff','#ff6060',1]];
+ {n:'Vitamine tiède',d:'−1 en Vitesse des tirs',e:{up:'ss',v:-1},good:0},{n:'Vitamine amère',d:'−1 PV max',e:{pv:-1},good:0},{n:'Vitamine mystère',d:'Un effet au hasard à chaque fois',e:{rand:1},good:2},
+ /* ajoutées à la fin : les parties enregistrées désignent les vitamines par leur rang */
+ {n:'Magnésium',d:'+1 en Portée',e:{up:'range',v:1},good:1},{n:'Vitamine trouble',d:'−1 en Portée',e:{up:'range',v:-1},good:0}];
+const VLOOK=[['#e84a4a','#ffffff',0],['#4a8ae8','#ffffff',0],['#f2c14e','#e84a4a',1],['#7ad15a','#2e7a3a',0],['#b05ad8','#f2c14e',2],['#ff8fc8','#8a4ad8',1],['#f4f0e8','#2a2a3a',2],['#4ad8d0','#f27a3a',0],['#e8d8a8','#7a5a3a',1],['#3a3a4a','#e84a4a',0],['#9be7ff','#ff6060',1],['#ff9a5a','#5a2a7a',2],['#c8f07a','#f4f0e8',1]];
 const rollVit=()=>Math.floor(Math.random()*VIT.length);
 const vitLook=v=>VLOOK[(G.vitLook&&G.vitLook[v]!=null?G.vitLook[v]:v)%VLOOK.length];
 const vitName=v=>(G.vitKnown||[]).includes(v)?VIT[v].n:'Vitamine ???';

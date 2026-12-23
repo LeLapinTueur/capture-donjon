@@ -4,7 +4,7 @@
    · Réveil (9 s) : ses yeux s'ouvrent, les néons éclatent un par un, le verre se fissure puis explose, silence, il flotte et
      te regarde, écran ALERTE.
    · Phase 1 (100–60 %), il observe : sphères psychiques en orbite puis lancées une à une · téléportation (annoncée) suivie
-     d'un cercle de tirs · onde annoncée qui renvoie tes tirs, puis souffle autour de lui (s'éloigner).
+     d'un cercle de tirs. (L'onde qui renvoyait les tirs a été retirée : elle punissait de tirer.)
    · Phase 2 (60–25 %), il copie : la forme de ta créature en violet, tes tirs avec leurs améliorations, tes deux capacités
      (annoncées) ; il se place en miroir de toi dans la salle.
    · Phase 3 (< 25 %), la corruption : attaques rapides et désordonnées, lasers, failles dans le sol.
@@ -66,11 +66,10 @@ function lupUpd(F,r,dt){F.T+=dt;F.t+=dt;const w=r.wild,once=(k,f)=>{if(!F['s'+k]
  F.cd-=dt;
  if(ph===2)lupCopy(F,r,w,dt);
  if(F.cd>0||F.tp||F.wave||F.orbs.length||F.ab||ph===2)return;
- const pool=(ph===1?['orbs','orbs','tp','wave']:['spiral','rift','rift','tp3','orbs','wave']).filter(k=>k!==F.last),k=window.ATK_FORCE||pick(pool);F.last=k;F.cd=ph===3?1.15:1.9;
+ const pool=(ph===1?['orbs','tp']:['spiral','rift','rift','tp3','orbs']).filter(k=>k!==F.last),k=window.ATK_FORCE||pick(pool);F.last=k;F.cd=ph===3?1.15:1.9;
  if(k==='orbs'){const n=ph===3?8:6;for(let i=0;i<n;i++)F.orbs.push({a:i*Math.PI*2/n,t:0,go:1.1+i*(ph===3?.11:.2)});atkSnd('rise',w.x,w.y,1)}
  if(k==='tp'){const a=rnd(0,6.28);lupTele(F,CX+Math.cos(a)*220,CY+Math.sin(a)*120)}
  if(k==='tp3'){F.chain=2;const a=rnd(0,6.28);lupTele(F,P.x+Math.cos(a)*170,P.y+Math.sin(a)*130)}
- if(k==='wave'){F.wave={t:0,d:ph===3?.8:1.1};atkSnd('rise',w.x,w.y,1)}
  if(k==='spiral')F.fx.push({k:'spiral',t:0,d:1.5,acc:0,a:rnd(0,6)});
  if(k==='rift'){const a=lupAim(w);for(const o of[-.35,0,.35])F.rifts.push({x:w.x,y:w.y,a:a+o,t:0,sd:Math.floor(rnd(1,999))});atkSnd('rumble',null,null,.9)}}
 /* déplacements : il flotte (1), se place en miroir de toi (2), tremble et fonce de travers (3) */
@@ -78,12 +77,11 @@ function lupMove(F,w,dt,ph){let tx,ty,v=2;
  if(ph===2){tx=2*CX-P.x;ty=2*CY-P.y;const d=dist(tx,ty,P.x,P.y);if(d<150){const a=d>4?Math.atan2(ty-P.y,tx-P.x):F.T;tx=P.x+Math.cos(a)*150;ty=P.y+Math.sin(a)*150}v=3.2}
  else{const s=ph===3?1.9:.7;tx=CX+Math.sin(F.T*s)*230;ty=CY-10+Math.sin(F.T*s*1.7+1)*110;v=ph===3?3:1.7;const d=dist(tx,ty,P.x,P.y);if(d<120){const a=Math.atan2(ty-P.y,tx-P.x);tx=P.x+Math.cos(a)*120;ty=P.y+Math.sin(a)*120}}
  {let dx=(tx-F.hx)*Math.min(1,dt*v),dy=(ty-F.hy)*Math.min(1,dt*v);const l=Math.hypot(dx,dy),mx=[0,120,115,230][ph]*dt;/* vitesse plafonnée : il doit rester touchable */if(l>mx){dx*=mx/l;dy*=mx/l}F.hx+=dx;F.hy+=dy}if(ph===3){F.hx+=rnd(-2,2);F.hy+=rnd(-2,2)}}
-/* effets en cours : sphères, onde, failles, spirale, rayon… */
+/* effets en cours : sphères, souffle (copie d'une capacité de zone), failles, spirale, rayon… */
 function lupEffects(F,r,w,dt,ph){
  for(const o of F.orbs){o.t+=dt;o.a+=dt*3.4;const R0=26+Math.min(1,o.t/.6)*28;o.x=w.x+Math.cos(o.a)*R0;o.y=w.y+Math.sin(o.a)*R0*.8;if(o.t>=o.go){o.done=1;lupShot(o.x,o.y,Math.atan2(P.y-o.y,P.x-o.x),ph===3?300:255,8,{kind:'orb'});atkSnd('blip',o.x,o.y)}}
  F.orbs=F.orbs.filter(o=>!o.done);
- if(F.wave){const W0=F.wave;W0.t+=dt;for(const b of G.pb)if(!b.lupB&&dist(b.x,b.y,w.x,w.y)<92){b.lupB=1;b.home=0;b.boomer=false;b.dmg=0;const a=Math.atan2(b.y-w.y,b.x-w.x),s=Math.hypot(b.vx,b.vy);b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.hit.add(w);atkSnd('tink',b.x,b.y)}
-  if(W0.t>=W0.d){F.wave=null;G.rings.push({x:w.x,y:w.y,R:30,max:200,lv:w.lvl,ty:lupTy()||'normal',c:'#c49bff'});atkSnd('ring',w.x,w.y);G.shake=Math.max(G.shake||0,.18);for(const b of G.pb)if(dist(b.x,b.y,w.x,w.y)<200)b.l=0}}
+ if(F.wave){const W0=F.wave;W0.t+=dt;  if(W0.t>=W0.d){F.wave=null;G.rings.push({x:w.x,y:w.y,R:30,max:200,lv:w.lvl,ty:lupTy()||'normal',c:'#c49bff'});atkSnd('ring',w.x,w.y);G.shake=Math.max(G.shake||0,.18)}}
  for(const q of F.rifts){q.t+=dt;if(q.t>=.85&&!q.on){q.on=1;atkSnd('thud');G.shake=Math.max(G.shake||0,.15)}if(q.on&&q.t<1.35&&segD(P.x,P.y+6,q.x,q.y,q.a,900)<15)lupHurt()}
  F.rifts=F.rifts.filter(q=>q.t<1.8);
  for(const f of F.fx){f.t+=dt;
@@ -132,7 +130,7 @@ function lupFloor(r,t){const F=G.lupF,p=LBP,q=v=>Math.round(v/p)*p;
  drawBigVat(CX,CY,{open:true,w:120});const w=r.wild;if(!w)return;
  const ell=(x,y,R0,c,a,f)=>{ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,R0,0,7);ctx.stroke();if(f){ctx.globalAlpha=a*f;ctx.fillStyle=c;ctx.fill()}ctx.globalAlpha=1};
  if(F.tp){const u=F.tp.t/F.tp.d;ell(F.tp.x,F.tp.y,40-22*u,'#d8b8ff',.4+.5*u,.2);ell(F.tp.x,F.tp.y,16+10*Math.sin(t*20),'#ffffff',.5)}
- if(F.wave){const u=F.wave.t/F.wave.d;ell(w.x,w.y,200,'#ff5a8a',.25+.35*u,.12);ell(w.x,w.y,92,'#e0d0ff',.8,.18);for(let k=0;k<14;k++){const a=k/14*6.283+t*3,R0=92-((t*90+k*17)%60);ctx.fillStyle='#e8dcff';ctx.fillRect(q(w.x+Math.cos(a)*R0),q(w.y+Math.sin(a)*R0),p,p)}}
+ if(F.wave){const u=F.wave.t/F.wave.d;ell(w.x,w.y,200,'#ff5a8a',.25+.35*u,.12);for(let k=0;k<14;k++){const a=k/14*6.283+t*3,R0=92-((t*90+k*17)%60);ctx.fillStyle='#e8dcff';ctx.fillRect(q(w.x+Math.cos(a)*R0),q(w.y+Math.sin(a)*R0),p,p)}}
  for(const f of F.fx){if(f.t<0)continue;if(f.k==='spot'){const u=Math.min(1,f.t/f.tl);ell(f.x,f.y,f.R,f.c,f.hit?.3:.4+.5*u,.12+.3*u);if(!f.hit)ell(f.x,f.y,f.R*u,'#ffffff',.6)}if(f.k==='zone'){const on=f.t>=f.tl;ell(f.x,f.y,f.R,f.c,on?.8:.35+.3*Math.sin(t*16),on?.45:.12)}
   if((f.k==='beam'||f.k==='dash'||f.k==='stream')&&f.t<f.tl){ctx.globalAlpha=.25+.35*(f.t/f.tl);ctx.strokeStyle=f.c;ctx.lineWidth=f.k==='stream'?54:f.k==='dash'?40:26;ctx.beginPath();ctx.moveTo(w.x,w.y);const L=f.k==='beam'?900:f.k==='dash'?f.L:480;ctx.save();ctx.beginPath();ctx.rect(IX0,IY0,IX1-IX0,IY1-IY0);ctx.clip();ctx.beginPath();ctx.moveTo(w.x,w.y);ctx.lineTo(w.x+Math.cos(f.a)*L,w.y+Math.sin(f.a)*L);ctx.stroke();ctx.restore();ctx.globalAlpha=1}}
  /* failles : la fissure court dans le carrelage, puis la lumière jaillit */

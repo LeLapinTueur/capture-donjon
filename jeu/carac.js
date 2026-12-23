@@ -12,16 +12,16 @@ function caracRows(m){const d=sp(m.id),b=d.st,u=m.up||{},k=n=>Math.max(.5,1+UPP[
   {n:'Cadence',c:'#f2c14e',base:1/b.rate,now:k('rate')*ps.rate/b.rate,fmt:v=>`${v.toFixed(1)} /s`,src:srcs([[ptsLab(u.rate),k('rate')-1],['Passifs, breloque',ps.rate-1]])},
   {n:'Vitesse',c:'#7dff8a',base:b.spd,now:b.spd*k('spd')*ps.spd,fmt:v=>`${Math.round(v)}`,src:srcs([[ptsLab(u.spd),k('spd')-1],['Passifs, breloque, ✦',ps.spd-1]])},
   {n:'Vitesse des tirs',c:'#9be7ff',base:b.ss,now:b.ss*k('ss')*ps.ss,fmt:v=>`${Math.round(v)}`,src:srcs([[ptsLab(u.ss),k('ss')-1],['Passifs, breloque, ✦',ps.ss-1]])},
-  {n:'Portée',c:'#b98cff',base:b.ss*b.range,now:b.ss*b.range*ps.ss,fmt:v=>`${Math.round(v)}`,src:srcs([['Passifs, breloque, ✦',ps.ss-1]]),note:'Les points de vitesse des tirs gardent la même portée'}]}
+  {n:'Portée',c:'#b98cff',base:b.ss*b.range,now:b.ss*b.range*reachK(m)*ps.ss,fmt:v=>`${Math.round(v)}`,src:srcs([[ptsLab(u.range),reachK(m)-1],['Passifs, breloque, ✦',ps.ss-1]]),note:reachFull(m)?'Elle tire déjà aussi loin que possible':undefined}]}
 function caracTips(m){const d=sp(m.id),L=[],nx=evoNext(m.id,m),el=evoLevel(m.id);
- if(m.pts>0)L.push(['#f2c14e',`${m.pts} point${m.pts>1?'s':''} à répartir`,'Onglet Progression : +10 % par point dans la stat de ton choix.']);
- else L.push(['#f2c14e','Points de stats',`1 point à chaque niveau${isSolo(m.id)?', 1 de plus tous les 3 niveaux':''} (et en refusant un pouvoir) : +10 % par point.`]);
+ if(m.pts>0)L.push(['#f2c14e',`${m.pts} point${m.pts>1?'s':''} à répartir`,'Onglet Progression : +15 % par point dans la stat de ton choix (+10 % en Vitesse).']);
+ else L.push(['#f2c14e','Points de stats',`1 point à chaque niveau${isSolo(m.id)?', 1 de plus tous les 3 niveaux':''} (et en refusant un pouvoir) : +15 % par point, +10 % en Vitesse.`]);
  L.push(['#9be7ff','Monter de niveau',`+1,5 % de Force par niveau et +1 PV tous les 2 niveaux. Prochain niveau : ${Math.max(0,xpNeed(m.lvl)-m.xp)} XP.`]);
  if(nx&&el){const a=d.st,bb=sp(m.id===133?134:nx).st;const dl=[['PV',bb.hp-a.hp+1,0],['Force',bb.dmg/a.dmg-1,1],['Cadence',a.rate/bb.rate-1,1],['Vitesse',bb.spd/a.spd-1,1]].filter(x=>Math.abs(x[1])>.01).map(([n,v,p])=>p?`${n} ${pctT(v)}`:`${n} ${v>0?'+':''}${v}`).join(', ');
   L.push(['#d08aff',`Évolution au niveau ${el}`,`${m.id===133?'Selon la breloque tenue. ':''}Gains : ${dl||'à découvrir'}.`])}
  else if(isSolo(m.id))L.push(['#d08aff','Sans évolution',`En échange, 1 point de stats bonus tous les 3 niveaux. Prochain : niveau ${(Math.floor(m.lvl/SOLO_LV)+1)*SOLO_LV}.`]);
  else L.push(['#d08aff','Évolution','Forme finale : ses stats de base ne changeront plus.']);
- L.push(['#ffd6f5','Vitamines et Super Bonbons','Vitamine : ±1 point au hasard (±10 %). Super Bonbon : +1 niveau.']);
+ L.push(['#ffd6f5','Vitamines et Super Bonbons','Vitamine : ±1 point au hasard. Super Bonbon : +1 niveau.']);
  L.push(['#e8dff5','Breloques et CT','Une breloque tenue et les passifs ou tirs appris via les CT s\'ajoutent à la colonne « Passifs ».']);
  if(hasT(d,'plante'))L.push(['#7dff8a','Hautes herbes','En type Plante dans les hautes herbes : +30 % de Force et +12 % de vitesse.']);
  if(m.shiny&&CHROMA[m.chroma])L.push(['#fff6c8',`✦ ${CHROMA[m.chroma].n}`,CHROMA[m.chroma].d+' (déjà compté).']);

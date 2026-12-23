@@ -46,7 +46,7 @@ with sync_playwright() as p:
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);const g=Object.values(G.rooms).find(r=>r.type==='grotte');return[G.leg.k,G.leg.st,G.team[G.act].orb,g.ice.length,g.grid.filter(v=>v===3).length,g.hidden,g.orbTaken]})()")
     check(s[:3]==['quazuix','orbe','glace'] and s[3]==ice and s[5]==False and s[6]==True,f'tout est gardé dans la sauvegarde (glace, passage, orbe) {s}')
     # effets du porteur
-    d1,d2=pg.evaluate("(()=>{const m=act();G.god=false;m.lvl=5;const run=o=>{let best=0;for(let k=0;k<6;k++){G.mode='play';P.inv=0;G.roomShieldUsed=true;G.shieldCd=99;G.pshT=99;m.orb=o;m.hp=m.max=20;hurt('feu',5);best=Math.max(best,20-m.hp)}return best};const a=run('glace'),b=run(null);m.orb='glace';m.hp=20;G.mode='play';return[a,b]})()")
+    d1,d2=pg.evaluate("(()=>{const m=act();G.god=false;m.lvl=5;const run=o=>{let best=0;for(let k=0;k<40;k++){G.mode='play';P.inv=0;G.roomShieldUsed=true;G.shieldCd=99;G.pshT=99;m.orb=o;m.hp=m.max=20;hurt('feu',5);best=Math.max(best,20-m.hp)}return best};const a=run('glace'),b=run(null);m.orb='glace';m.hp=20;G.mode='play';return[a,b]})()")
     check(d1>d2 or (d1>=d2 and d1>0),f'le porteur subit plus de dégâts Feu ({d1} contre {d2})')
     dm=pg.evaluate("(()=>{const e={hp:100,max:100,x:0,y:0,r:10,kind:'mon',id:1};let got=0;const o=hit;const b={dmg:10,type:'glace',own:true,vx:0,vy:0};const t0=e.hp;hit(e,b,false);return [t0-e.hp,b.dmg]})()")
     pg.evaluate("act().orb=null")

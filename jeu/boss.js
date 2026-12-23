@@ -101,7 +101,7 @@ function drawEnd(win){const t=performance.now()/1000;ctx.fillStyle=win?'rgba(14,
  for(let i=0;i<8;i++){const id=G.keys&&G.keys[i],x=SCX-4*30+15+i*30,y=y0+h+30;if(id)drawKey(x,y,1,BOSSES[id].c);else{ctx.globalAlpha=.12;drawKey(x,y,1,'#000');ctx.globalAlpha=1}}
  const n=G.team.length;G.team.forEach((m,i)=>{const x=SCX-(n-1)*70+i*140,y=y0+h+130;ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x,y+18,30,7,0,0,7);ctx.fill();ctx.globalAlpha=m.ko?.45:1;drawMon(ctx,sp(m.id),x,y,1.7,{dir:'front',walk:win,sh:m.shiny});ctx.globalAlpha=1;ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(14,700);ctx.fillText(sp(m.id).name,x,y+42);ctx.fillStyle='#b3a6c6';ctx.font=F(12,600);ctx.fillText(`Nv ${m.lvl}`,x,y+58)});
  if(Math.floor(t*2)%2||true){ctx.fillStyle='#9be7ff';ctx.font=F(16,700);ctx.textAlign='center';ctx.fillText('Clic ou Entrée : menu principal',SCX,H-20)}}
-function initBoss(r){const admin=G.floor>=5,bk=r.bk||bossOfFloor(G.floor),D=BOSSES[bk],lv=lvlRef()+(admin?4:3),base=4*1.15*(1+.18*(lv-1)),hp=base*7*(admin?1.5:1)*(1+.08*(G.floor-1));
+function initBoss(r){const admin=G.floor>=5,bk=r.bk||bossOfFloor(G.floor),D=BOSSES[bk],lv=lvlRef()+(admin?4:3),base=4*1.15*(1+.18*(lv-1))*powK(lv),hp=base*7*(admin?1.5:1)*(1+.08*(G.floor-1));
  r.boss={ph:'wait',admin,bk,name:D.n,intro:D.intro};
  r.enemies.push({kind:'trainer',bk,x:CX,y:IY0+64,r:18,hp,max:hp,lvl:lv,shield:true,admin,cd:2.2,n:0,sum:8,tm:admin?32:26,tx:CX,ty:IY0+64,tt:0,t:0,burn:0,slow:0,para:0,flash:0,frz:0,wind:0,face:1})}
 function bossTalk(r,line,done){G.mode='talk';G.talk={who:r.boss.name,admin:r.boss.admin,bk:r.boss.bk,line,t0:performance.now(),done};for(const k in keys)keys[k]=false;mouse.down=false}
