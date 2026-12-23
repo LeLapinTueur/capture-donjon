@@ -11,8 +11,9 @@ Idées demandées, pas encore commencées.
 Décidé par l'auteur :
 - Pas de tir offert après les boss : la CT suffit.
 - ✅ Étape 1, six nouveaux tirs : chargé, satellite, suspendu, rayon, semeur, croix.
-- Étape 2 : tirs combinés. Étape 3 : salle de fusion. Étape 4 : créatures de fusion.
-- Combiner deux pouvoirs peut en créer un nouveau (exemple : tir Feu + tir Électrik = lance-roquettes).
+- Étape 2 : salle de fusion (à la place de la pension) et tirs de fusion. Étape 3 : créatures de fusion.
+- **Les tirs modifiés et les fusions sont deux choses différentes.** Deux tirs modifiés sur une même créature s'additionnent seulement ; ils ne créent jamais un nouveau tir.
+- Un **tir de fusion** (exemple : Feu + Électrik = lance-roquettes) ne s'obtient QUE par la fusion de deux créatures.
 - La **fusion remplace la pension** : choisir deux créatures de l'équipe. Résultat possible : une nouvelle créature, une modification de tir, ou un échec.
 - Plus tard, certaines créatures ne s'obtiendront que par fusion.
 
