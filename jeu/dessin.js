@@ -211,7 +211,7 @@ function drawRoom(r){const time=performance.now()/1000;
  for(const[dx,dy]of DIRS){const hn=hiddenNb(r,dx,dy);if(hn){const cx=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,cy=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY,rot=dy===-1?0:dy===1?Math.PI:dx===-1?-Math.PI/2:Math.PI/2;drawCrack(cx,cy,rot,hn.crack||0,PS().seek,time)}}
  for(const[dx,dy]of DIRS){const n=nb(r,dx,dy);if(!n)continue;const mark=n.type==='capture'?'#f2c14e':n.type==='shop'?'#6fdca0':n.type==='boss'?'#e0524a':n.type==='tresor'?'#ffd84a':null;
   const cx=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,cy=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY,rot=dy===-1?0:dy===1?Math.PI:dx===-1?-Math.PI/2:Math.PI/2;
-  const SPEC=['shop','tresor','boss','capture','prison','autel','pension','arene','secret'],kind=(n.type==='final'||r.type==='final'?'boss':SPEC.includes(n.type)?n.type:SPEC.includes(r.type)?r.type:null)||(n.sz?'grande':null);G.doorN=n;drawCaveDoor(r,cx,cy,rot,mark,time,dx*7+dy*13,kind);if(n.locked)drawPadlock(cx+(dx?-dx*6:0),cy+(dy?-dy*6:0),time)}
+  const SPEC=['shop','tresor','boss','capture','prison','autel','fusion','arene','secret'],kind=(n.type==='final'||r.type==='final'?'boss':SPEC.includes(n.type)?n.type:SPEC.includes(r.type)?r.type:null)||(n.sz?'grande':null);G.doorN=n;drawCaveDoor(r,cx,cy,rot,mark,time,dx*7+dy*13,kind);if(n.locked)drawPadlock(cx+(dx?-dx*6:0),cy+(dy?-dy*6:0),time)}
  if(r.type==='start'&&G.floor===1){ctx.fillStyle='rgba(255,255,255,.13)';ctx.font=F(18,600);ctx.textAlign='center';
   ['ZQSD : bouger    Flèches / clic : tirer','Espace + flèche : cupule   A/E : capacités   B : Baie Boum   F : menu'].forEach((l,i)=>ctx.fillText(l,CX,CY-60+i*28))}
  if(r.type==='final')drawFinalDoor(r,performance.now()/1000);

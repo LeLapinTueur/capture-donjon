@@ -27,7 +27,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Une salle cachée par couche ; les murs fissurés ne cèdent qu'à une **Baie Boum** ou à **5 tirs avec le Tir éboulis** (amélioration Roche) ; rochers cadeaux **extrêmement rares**.
 - Les salles spéciales sont **toujours en impasse** : le chemin vers le boss et toutes les salles de combat ne passe que par des salles normales.
 - La salle du boss n'est collée **qu'à des salles normales**. Aucune salle spéciale n'est collée au boss **ni à une autre salle spéciale**.
-- Verrouillés au passe-partout : trésor (dès la couche 2), pension, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
+- Verrouillés au passe-partout : trésor (dès la couche 2), machine de fusion, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
 - Arène façon Isaac : entrée seulement à PV pleins, 3 vagues, une breloque au choix parmi 3.
 - Autel : un œuf est enfermé derrière une grille, au bord du vide. Chaque offrande de 1 PV tente d'ouvrir la grille (10 %, 15 %, 20 %, 25 %, 30 %). Au 5ᵉ échec, l'œuf tombe dans le vide. Si on porte déjà un œuf, la niche est vide. Les offrandes ratées donnent des récompenses modestes. L'autel n'a jamais de porte au-dessus de lui.
 - Hautes herbes : bonus **uniquement** pour le type Plante. Feux de camp : un type Feu y regagne 1 PV mais le feu s'éteint.
@@ -163,7 +163,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Décor des salles en pixel art (jeu/decor-px.js) : torches orientées selon leur mur (droites en haut et en bas, penchées vers la salle sur les murs de côté), flamme en 4 images ; eau en bassin aux coins arrondis, berge tramée, écume, vaguelettes et éclats ; herbe en tapis tramé et brins de 1 pixel qui ondulent et s'écartent ; rochers générés pixel par pixel (lumière, contour, fissure, cailloux, ombre), avec mousse ou cristal selon le biome.
 - Prisons (jeu/prison.js) : porte en arche de fer rivetée, herse relevée (dents visibles en haut) et lueur froide, pour qu'on voie qu'on peut entrer ; cadenas ouvert et chaînes brisées. Gardes de la Team Croquette (pas des boss : petite barre de vie, pas de barre de boss, ne fuient pas) : 1 garde jusqu'à la couche 3, 2 jusqu'à la 6, 3 ensuite ; chacun a 1 ou 2 créatures corrompues reliées par une chaîne violette. Tant qu'une de ses créatures est debout, le garde est protégé (bulle, « Protégé »), reste en retrait et tire une croquette ; ensuite « Sans défense ! », il s'approche et tire 3 croquettes en éventail. Garde vaincu : 5 pièces. La cage s'ouvre quand tout est vaincu.
 - Portes (normales et spéciales) sur la grille de 3 px ; herse redessinée en pixels de 3 px ; Cupule de la porte de capture = petit sprite pixel.
-- Cadres au pixel (jeu/ui-px.js) : mPanel, menuPanel, frame, ficheTag, mBar, ornBar, foePlate et drawPlate deviennent des cadres à anneau de bronze et coins rivetés sur la grille de 3 px ; confirmation, relâche et pension ont un cadre.
+- Cadres au pixel (jeu/ui-px.js) : mPanel, menuPanel, frame, ficheTag, mBar, ornBar, foePlate et drawPlate deviennent des cadres à anneau de bronze et coins rivetés sur la grille de 3 px ; confirmation, relâche et machine de fusion ont un cadre.
 - Moments forts (jeu/moments.js) : escalier pixel qui se creuse avec une flèche dorée ; descente : puits de briques qui défilent, créature qui tombe, nom de couche doré, jauge en gemmes ; écran de fin animé (titre, panneau, équipe sur socles une à une, cendres ou confettis).
 - Particules par couche (jeu/ambiance-px.js) : poussière et chauve-souris (1), gouttes qui éclaboussent (2), spores et lucioles (3), feuilles mortes (4), fumée et étincelles (5), éclats de cristal (6), neige et brume (7), braises et cendres (8), cendres et lueurs violettes (9).
 - Détails (jeu/details-px.js) : compteur de clés sur une plaque de fer rivetée ; caisses, tonneaux et bannières de la Team Croquette dans les couches 5 et 9.
@@ -244,7 +244,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Oumoark, étape 2 (jeu/oumoark.js) : l'orbe de feu et la porte de lave
 - **Épreuve** : passer toute la couche 2 avec une équipe composée uniquement de créatures de type Feu (G.fireOK, vérifié à chaque image), puis vaincre le boss. Le dernier coup peut être de n'importe quel type : l'**Orbe de feu** se fixe sur la créature qui l'a porté.
-- **Perte** : l'orbe s'éteint si sa créature est K.O., ou dès qu'une créature non Feu est dans l'équipe, par n'importe quel moyen (capture, œuf, échange chez Barnabé, retour de pension…). La pension ne compte pas.
+- **Perte** : l'orbe s'éteint si sa créature est K.O., ou dès qu'une créature non Feu est dans l'équipe, par n'importe quel moyen (capture, œuf ou échange chez Barnabé).
 - **Effet** : tant que l'orbe brille, une rencontre sur deux est Feu (salles de capture, prisons, créatures surprises ; même rareté), sans inconvénient.
 - **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche à la clé de voûte ; la roche rougit et fond à partir de lui en une arche de lave (montants et cintre sur le mur), qui s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.
 - Réussir cette épreuve fixe le légendaire de la partie : celle de Pétaix est fermée.
@@ -433,3 +433,27 @@ Ils s'obtiennent comme les autres tirs modifiés (choix de pouvoir et CT) et se 
 - **Tir en croix** (Normal) : quatre directions ; 95 % des dégâts devant, 50 % sur les côtés et derrière.
 - Mesuré sur une cible immobile : entre 0,95 et 1,2 fois les dégâts du tir normal ; le gain vient surtout de la façon de jouer.
 - **Mode test** : 4e onglet « Tirs » (chaque tir, et des mélanges).
+
+## Machine de fusion (jeu/fusion.js, jeu/fusion-tirs.js) : remplace la pension
+Une salle sur les couches où la pension apparaissait (35 %), verrouillée au passe-partout, **une seule fusion par machine**.
+- Deux créatures de l'équipe entrent, une seule ressort : une **exclusive**, ou l'un des deux parents. Jamais autre chose.
+- **Refusées** : légendaires, Croo, créatures déjà issues d'une fusion, K.O., porteuses d'un orbe, et celles qui peuvent encore évoluer.
+- **Deux tirages, montrés l'un après l'autre** : 1) 30 % (50 % si l'une tient le **Noyau de fusion**, breloque qui se brise) → l'exclusive, au niveau moyen des deux, avec leur première capacité, leurs passifs et leurs tirs ; les parents disparaissent. 2) Sinon un parent est perdu (une chance sur deux chacun) et l'autre ressort ; 40 % → il gagne un tir.
+- Tir gagné : le **tir de fusion** si la paire a une recette, sinon un tir modifié d'un type du parent perdu. Sans recette, pas de premier tirage (et le Noyau n'est pas consommé).
+- Les breloques des créatures perdues reviennent dans le sac. Un parent chromatique donne 50 % de chances que l'exclusive le soit aussi (100 % avec deux) ; sinon la chance normale.
+- Chances affichées, jamais le résultat. Nombres tirés à la création de la salle (`r.fus`), résultat enregistré **avant** l'animation.
+- Exclusives (outils/lot15.py), n° 152 à 157 : jamais en rencontre, œuf, échange ni combat ; comptées à part des 151. Recettes gardées dans l'encyclopédie (onglet Fusions).
+
+| Recette | Créature | Tir de fusion |
+|---|---|---|
+| Feu + Électrik | 152 Mastobus | **Lance-roquettes** : la salve devient une roquette qui accélère, explose (86 px) et brise les rochers |
+| Glace + Feu | 153 Givraise | **Choc thermique** : un tir de givre, un de braise ; la braise fait éclater une cible givrée |
+| Eau + Électrik | 154 Voltocampe | **Court-circuit** : l'arc saute jusqu'à 7 ennemis |
+| Vol + Acier | 155 Faucisaille | **Scie volante** : part, tourne 0,9 s au bout, revient |
+| Spectre + Psy | 156 Marionombre | **Main fantôme** : perçante, dirigée en vol avec la visée |
+| Plante + Poison | 157 Véneflore | **Spores** : dégâts dans la durée, gagnent les voisins |
+
+- Un tir de fusion ne s'obtient **que** dans la machine (ni CT, ni niveau) et se cumule avec les tirs modifiés.
+- Mesuré : environ 1,1 à 1,6 fois le tir normal sur une cible seule, 1,5 à 3 fois sur un groupe.
+- Anciennes parties : une salle de pension devient une machine ; une créature restée en pension revient à l'escalier dès qu'il y a une place.
+- **Mode test** : 5e onglet « Fusion ».

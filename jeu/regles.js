@@ -48,7 +48,7 @@ const CHART={normal:['','roche acier','spectre'],feu:['plante glace insecte acie
 const EFF={};for(const a of TK){EFF[a]={};for(const d of TK)EFF[a][d]=1;const[se,nv,im]=CHART[a].map(x=>x.split(' ').filter(Boolean));se.forEach(d=>EFF[a][d]=2);nv.forEach(d=>EFF[a][d]=.5);im.forEach(d=>EFF[a][d]=0)}
 const effOn=(a,d)=>EFF[a][d.type]*(d.type2?EFF[a][d.type2]:1);
 const tname=d=>TD[d.type].n+(d.type2?' / '+TD[d.type2].n:'');
-const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#e08a2e'},fabuleux:{n:'Fabuleux',cr:.06,hp:9,m:1.4,c:'#ff7ad8'}},TIK=Object.keys(TIERS);
+const TIERS={commun:{n:'Commun',cr:.45,hp:5,m:1,c:'#b3a6c6'},peu:{n:'Peu commun',cr:.32,hp:6,m:1.1,c:'#6fdca0'},rare:{n:'Rare',cr:.2,hp:7,m:1.2,c:'#5aa9ff'},legend:{n:'Légendaire',cr:.08,hp:9,m:1.35,c:'#e08a2e'},fabuleux:{n:'Fabuleux',cr:.06,hp:9,m:1.4,c:'#ff7ad8'}},TIK=Object.keys(TIERS);TIERS.fusion={n:'Fusion',cr:.05,hp:9,m:1.35,c:'#7af0e0'};
 
 const PLAY=Object.fromEntries(TK.map(k=>[k,TD[k].play]));
 const FAM=Object.fromEntries(TK.map(k=>[k,TD[k].fam]));
@@ -103,7 +103,7 @@ function evoKey(cancelKey){const E2=G.evo;if(!E2)return;if(E2.ph==='anim'){if(ca
 function evoInfo(m){if(!m)return'';const L=evoLevel(m.id);if(L==null)return'';const nx=m.id===133?null:evoNext(m.id,m);return` · Évolue au Nv ${L}${nx&&Store.caught[nx]?' en '+sp(nx).name:''}${m.evoHold?' (arrêtée : au prochain niveau)':''}`}
 const SPR_K=1.5;
 /* légendaires et fabuleux : jamais dans les rencontres classiques (capture, prison, combat, œufs) */
-const FAB=[151],isMythe=d=>!!d&&(d.tier==='legend'||d.tier==='fabuleux');
+const FAB=[151],isFus=d=>!!d&&d.tier==='fusion',/* « hors des rencontres » : légendaires, fabuleux et créatures de fusion */isMythe=d=>!!d&&(d.tier==='legend'||d.tier==='fabuleux'||d.tier==='fusion');
 const LEG=[144,145,146,150,151],RARE=[113,115,123,127,128,130,131,132,134,135,136,137,142,143,148,149],PEU=[133,147];
 const animCache=new Map(),unrle=v=>v.replace(/(.)~([0-9a-z]{2})/g,(m,c,n)=>c.repeat(parseInt(n,36)));
 function animSprite(d,dir,i,cor){const A=PIXANIM[d.id];const k=d.id+'|'+dir+'|'+i+'|'+(cor?1:0);let c=animCache.get(k);if(!c){const src=unrle(A[dir][i]),pal=(A.pals&&A.pals[dir])||d.pix.pal;c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');for(let p=0;p<1024;p++){const ch=src[p];if(ch==='.')continue;g.fillStyle=pal[parseInt(ch,16)];g.fillRect(p%32,p/32|0,1,1)}if(cor){g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32)}animCache.set(k,c)}return c}
@@ -136,9 +136,13 @@ function genBase(){const out=[],used=new Set(),r=mulberry(1996),p=a=>a[Math.floo
   out.push({id,name,type,type2,tier,stage:ev.stage,root:ev.root,look,pix:PIXART[id]?{pal:[...PIXART[id].pal],d:PIXART[id].d}:null,skin:PIXART[id]?'pixel':'formes',img:null})}
  return out}
 const BASE=genBase();let DEX=[];
+/* créatures exclusives à la fusion (n° 152 et plus) : jamais dans les rencontres, les œufs, les échanges ou les combats */
+const DEXN=157,FUSD=[[152,'Mastobus','feu','elec'],[153,'Givraise','glace','feu'],[154,'Voltocampe','eau','elec'],[155,'Faucisaille','vol','acier'],[156,'Marionombre','spectre','psy'],[157,'Véneflore','plante','poison']];
+for(const[id,name,type,type2]of FUSD){EVO[id]={stage:1,root:id,len:1};BASE.push({id,name,type,type2,tier:'fusion',stage:3,root:id,look:{body:'rond',c1:TD[type].c,c2:TD[type2].c,ears:'aucune',top:'aucun',tail:'aucune',eyes:'normaux',mouth:'aucune',motif:'aucun',wings:type==='vol'?'ailes':'aucune',size:1.24},pix:{pal:[...PIXART[id].pal],d:PIXART[id].d},skin:'pixel',img:null})}
+const dexNb=o=>Object.keys(o||{}).filter(i=>+i<=151).length,fusNb=o=>Object.keys(o||{}).filter(i=>+i>151).length;
 const HEX=/^#[0-9a-f]{6}$/i;
 function sanitize(o){if(!o||typeof o!=='object')return null;const b={};
- if(typeof o.name==='string'&&o.name.trim())b.name=o.name.trim().slice(0,16);if(TYPES[o.type])b.type=o.type;if('type2'in o)b.type2=TYPES[o.type2]&&o.type2!==(b.type||o.type)?o.type2:null;if(TIERS[o.tier])b.tier=o.tier;
+ if(typeof o.name==='string'&&o.name.trim())b.name=o.name.trim().slice(0,16);if(TYPES[o.type])b.type=o.type;if('type2'in o)b.type2=TYPES[o.type2]&&o.type2!==(b.type||o.type)?o.type2:null;if(TIERS[o.tier]&&o.tier!=='fusion')b.tier=o.tier;
  if(o.look&&typeof o.look==='object'){const l={};for(const k in SHAPES)if(SHAPES[k].includes(o.look[k]))l[k]=o.look[k];for(const k of['c1','c2'])if(HEX.test(o.look[k]||''))l[k]=o.look[k];const s=+o.look.size;if(s>=.7&&s<=1.4)l.size=s;b.look=l}
  const npal=Array.isArray(o.pix&&o.pix.pal)?o.pix.pal.slice(0,16).map(c=>typeof c==='string'&&/^#[0-9a-f]{3}$/i.test(c)?'#'+[...c.slice(1)].map(h=>h+h).join(''):c):null;if(npal)while(npal.length<16)npal.push(DEFPAL[npal.length]);
  if(o.pix&&npal&&npal.every(c=>HEX.test(c))&&typeof o.pix.d==='string'&&/^[0-9a-f.]{1024}$/.test(o.pix.d))b.pix={pal:npal,d:o.pix.d};
@@ -156,7 +160,7 @@ const EVO_DMG=1.2,EVO_HP=2,evoPrev=id=>{const e=EVO[id];return e&&e.stage>1?(e.r
 function evoBoost(id,st){const p=evoPrev(id),a=p&&DEX[p-1]&&DEX[p-1].st;if(!a)return st;return{...st,hp:Math.max(st.hp,a.hp+EVO_HP),dmg:Math.max(st.dmg,a.dmg*EVO_DMG,a.dmg/a.rate*EVO_DMG*st.rate)}}
 /* une créature sans évolution gagne à la place 1 point de stats en plus tous les 3 niveaux */
 const SOLO_LV=3,isSolo=id=>!!EVO[id]&&EVO[id].len===1,soloPts=(id,lvl)=>isSolo(id)?Math.floor(lvl/SOLO_LV):0;
-function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d});for(const d of DEX)d.st=evoBoost(d.id,d.st)}
+function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(b.tier==='fusion')d.tier='fusion';if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d});for(const d of DEX)d.st=evoBoost(d.id,d.st)}
 const sp=id=>DEX[id-1];
 const spriteCache=new Map();
 const spriteCC=new Map();function spriteC(d){const b=sprite(d);let e=spriteCC.get(d.id);if(!e||e.b!==b||e.k!==b.dataset?.k){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32);e={b,c};spriteCC.set(d.id,e)}return e.c}

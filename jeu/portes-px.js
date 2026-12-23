@@ -144,10 +144,22 @@ function autelPix(hw,sd){const key='aut|'+hw+'|'+sd;if(PXD[key])return PXD[key];
 function drawCandles(hw,time){for(const sx of[-1,1]){const x=Math.round((sx*(hw+8))/3)*3,y=-9;ctx.fillStyle='#120c16';ctx.fillRect(x-4,y-1,8,12);ctx.fillStyle='#f4ead6';ctx.fillRect(x-2,y,4,10);ctx.fillStyle='#fffaf0';ctx.fillRect(x-2,y,2,10);ctx.fillStyle='#e0d2b4';ctx.fillRect(x+2,y+2,2,4);
   const fl=Math.sin(time*13+sx*2)>0?0:2;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y-5,0,x,y-5,18);g.addColorStop(0,'rgba(255,190,90,.45)');g.addColorStop(1,'rgba(255,190,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y-5,18,0,7);ctx.fill();ctx.restore();
   ctx.fillStyle='#ff8a2a';ctx.fillRect(x-2,y-6+fl/2,4,6-fl/2);ctx.fillStyle='#ffe27a';ctx.fillRect(x-1+(fl?1:0),y-8+fl,2,6-fl);ctx.fillStyle='#ffffff';ctx.fillRect(x,y-4,1,2)}}
+/* ---------- machine de fusion : arche d'acier rivetée, deux ampoules (orange, bleue) et un cœur qui bat ---------- */
+function fusionPix(hw,sd){const key='fus|'+hw+'|'+sd;if(PXD[key])return PXD[key];const D=pxGrid(hw,28,6),R=mulberry(sd|0),N=7,bnd=[],th=[];
+ for(let k=0;k<=N;k++)bnd.push(Math.PI+k*Math.PI/N);for(let k=0;k<N;k++)th.push(k===3?17:14);
+ for(let j=0;j<D.GH;j++)for(let i=0;i<D.GW;i++){const[x,y]=D.xy(i,j),a=ringAt(x,y,hw,bnd,th);if(a){D.set(i,j,a[0]);continue}
+  for(let s2=0;s2<2;s2++){const sx=s2?1:-1,xa=sx>0?hw+1:-hw-1-14;if(y>=-2&&y<WT/2+3&&x>=xa&&x<xa+14)D.set(i,j,10+s2*10+Math.floor((y+2)/12))}}
+ const base={};for(let k=0;k<N;k++)base[k]=k===3?'#a87a34':['#5a6a82','#4e5e76'][k%2];for(let q=0;q<10;q++){base[10+q]=q%2?'#46566c':'#54647c';base[20+q]=base[10+q]}
+ pxShade(D,base,R);
+ const blob=(ci,cj,rr,c,l)=>{for(let dj=-rr;dj<=rr;dj++)for(let di=-rr;di<=rr;di++){const e=Math.hypot(di,dj);if(e>rr+.3)continue;D.P(ci+di,cj+dj,e>rr-.8?'#10121e':di+dj<-1?l:c);if(e<rr-1.8)D.P(ci+di,cj+dj,di+dj<-1?l:c,true)}};
+ for(const k of[0,1,2,4,5,6]){const am=(bnd[k]+bnd[k+1])/2,mr=1+(th[k]*.55)/(hw+1),[ci,cj]=D.ij(Math.cos(am)*(hw+1)*mr,Math.sin(am)*(WT/2+1)*.92*mr-1);if(k===1)blob(ci,cj,3,'#ff9f5a','#ffd8b0');else if(k===5)blob(ci,cj,3,'#7ad3ff','#d8f4ff');else{D.P(ci,cj,'#e8b85a');D.P(ci+1,cj+1,'#5a3e18')}}
+ {const mr=1+(th[3]*.55)/(hw+1),[ci,cj]=D.ij(0,-(WT/2+1)*.92*mr-1);blob(ci,cj,4,'#7af0e0','#e8fffb')}
+ D.hasEm=true;return PXD[key]=D}
 /* branchement : remplace les dessins de porte de la boutique, de l'arène et de la capture */
-{const ds=doorStyle;doorStyle=function(kind,hw,time,R0,rot){if(!['shop','arene','capture','tresor','autel'].includes(kind))return ds(kind,hw,time,R0,rot);const sd=Math.floor(R0()*1e6);
+{const ds=doorStyle;doorStyle=function(kind,hw,time,R0,rot){if(!['shop','arene','capture','tresor','autel','fusion'].includes(kind))return ds(kind,hw,time,R0,rot);const sd=Math.floor(R0()*1e6);
  if(kind==='tresor'){ctx.save();ctx.globalCompositeOperation='lighter';const lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.2);lg.addColorStop(0,'rgba(255,210,90,.28)');lg.addColorStop(1,'rgba(255,210,90,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.2,WT*.75,0,Math.PI,0);ctx.fill();ctx.restore();pxDraw(tresorPix(hw,sd),.55+.45*Math.sin(time*3));return true}
  if(kind==='autel'){ctx.save();ctx.globalCompositeOperation='lighter';const lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.1);lg.addColorStop(0,'rgba(255,170,120,.2)');lg.addColorStop(1,'rgba(255,170,120,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.1,WT*.7,0,Math.PI,0);ctx.fill();ctx.restore();pxDraw(autelPix(hw,sd),.5+.35*Math.sin(time*1.6));drawCandles(hw,time);return true}
+ if(kind==='fusion'){ctx.save();ctx.globalCompositeOperation='lighter';const pu=.6+.4*Math.sin(time*3),lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.1);lg.addColorStop(0,`rgba(90,230,215,${.22*pu})`);lg.addColorStop(1,'rgba(90,230,215,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.1,WT*.7,0,Math.PI,0);ctx.fill();ctx.restore();pxDraw(fusionPix(hw,sd),pu);return true}
  if(kind==='shop'){ctx.save();ctx.globalCompositeOperation='lighter';const fl=.8+.2*Math.sin(time*7)*Math.sin(time*3.1),lg=ctx.createRadialGradient(0,WT/2,0,0,WT/2,hw*1.1);lg.addColorStop(0,`rgba(255,180,90,${.22*fl})`);lg.addColorStop(1,'rgba(255,180,90,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.ellipse(0,WT/2,hw*1.1,WT*.7,0,Math.PI,0);ctx.fill();
   const l2=ctx.createRadialGradient(hw+7,-4,0,hw+7,-4,24);l2.addColorStop(0,`rgba(255,200,110,${.45*fl})`);l2.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=l2;ctx.beginPath();ctx.arc(hw+7,-4,24,0,7);ctx.fill();ctx.restore();
   pxDraw(shopPix(hw,sd),.7+.3*fl);return true}

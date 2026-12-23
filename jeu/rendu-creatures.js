@@ -41,7 +41,7 @@ function drawMon(g,d,x,y,s,o={}){
  const L=o.sh&&d.look?shinyLook(d):d.look,t=o.still?0:performance.now()/1000,z=L.size||1;
  g.save();g.translate(x,y);g.scale(s,s);
  if(!o.noShadow){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(0,16,14*z,5,0,0,7);g.fill()}
- if(isMythe(d)&&!o.ko&&!o.noAura&&typeof legendAura==='function')legendAura(g,z,o.corrupt,d.tier==='fabuleux');
+ if(isMythe(d)&&!isFus(d)&&!o.ko&&!o.noAura&&typeof legendAura==='function')legendAura(g,z,o.corrupt,d.tier==='fabuleux');
  const pxA=d.skin==='pixel'&&d.pix&&hasAnim(d);if(!pxA)g.translate(0,o.still?0:Math.sin(t*6+x*.01)*1.5);
  if(d.skin==='image'&&d.img){const e=loadImg(imgSrc(d));if(e.st==='ok'){const fr0=imgFrame(e,o.still?0:performance.now()/1000),fr=o.sh?shinyCv(fr0,d):fr0,k=Math.min(46/e.w,46/e.h)*z,w=e.w*k,h=e.h*k;g.imageSmoothingEnabled=Math.max(e.w,e.h)>64;g.drawImage(fr,-w/2,15-h,w,h);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(fr,-w/2,15-h,w,h)}g.restore();return}}
  if(d.skin==='pixel'&&d.pix){g.imageSmoothingEnabled=false;if(o.ko&&pxA){koDraw(g,d,o,z);g.restore();return}let SPR;let big=false;if(pxA){const tt=performance.now()/1000,an=animPick(o,x,y,tt),st=pxState(o,an,tt,x);SPR=pxFrame(d,an.dir,st.kind,st.k,o.corrupt);big=true;if(an.flip)g.scale(-1,1);if(st.shake)g.translate(st.shake*1.25*z,0)}else if(hasAnim(d)){const an=animPick(o,x,y,performance.now()/1000);SPR=animSprite(d,an.dir,an.i,o.corrupt);if(an.flip)g.scale(-1,1)}else{SPR=o.corrupt?spriteC(d):sprite(d);if(o.lx<-.2)g.scale(-1,1)}if(o.sh)SPR=shinyCv(SPR,d);const ox=big?-25:-20,oy=big?-29:-24,sz=big?50:40;g.drawImage(SPR,ox*z,oy*z,sz*z,sz*z);if(o.flash){g.globalCompositeOperation='lighter';g.globalAlpha*=.6;g.drawImage(SPR,ox*z,oy*z,sz*z,sz*z)}g.restore();return}

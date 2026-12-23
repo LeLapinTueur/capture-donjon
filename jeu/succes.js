@@ -41,7 +41,7 @@ function achSlotData(){return{ach:{1:Object.keys(Store.achSlots[1]),2:Object.key
 const ACH_Q=[];
 function ach(id){if(typeof G==='undefined'||G.test)return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
 function statAdd(k,n=1){if(G.test)return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
-function achDex(){const n=Object.keys(Store.caught||{}).length;if(n>=50)ach('dex10');if(n>=40)ach('dex40')}
+function achDex(){const n=dexNb(Store.caught);if(n>=50)ach('dex10');if(n>=40)ach('dex40')}
 function achCapture(id,sh){achDex();if(isMythe(sp(id)))ach('legend');if(sh)ach('shiny')}
 function achFloor(f){if(f>=2)ach('couche2');if(f>=5)ach('couche5');if(f>=8)ach('couche8')}
 /* bannière */

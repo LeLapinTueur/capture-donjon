@@ -59,7 +59,7 @@ Ce carnet fixe les règles visuelles du jeu. Il sert à une chose : que chaque n
 | Turquoise `#4fd8d0` | **Capture** (salle de capture, sanctuaire, Cupule) |
 | Violet `#a050e0` | **Corruption**, Team Croquette, runes du donjon |
 | Rouge `#ff5040` | **Danger** : dégâts, ennemi enragé, alerte |
-| Vert `#7ad15a` | **Soin**, réussite, pension |
+| Vert `#7ad15a` | **Soin**, réussite |
 | Couleurs des types | Réservées aux **types** (badges, tirs, halos de créature) |
 
 ## 4. Les matières : qui sert à quoi
@@ -115,7 +115,7 @@ Fait (jeu/messages.js) : file d’attente, pastille « +N » pour les messages e
 | 4 ter | Décor des salles : torches, eau, herbe, rochers | ✅ fait |
 | 5 | Portes : de la grille de 2 px à la grille de 3 px | ✅ fait |
 | 6 | Fiches, sac, marchands : cadres et barres au pixel | ✅ fait |
-| 7 | Fenêtres de dialogue (confirmation, fin de partie, pension) | ✅ fait |
+| 7 | Fenêtres de dialogue (confirmation, fin de partie, machine de fusion) | ✅ fait |
 | 8 | Moments forts (escalier, descente, fin), particules par couche, compteur de clés, décor Team Croquette | ✅ fait |
 
 - Écran de succès : cadre doré pixel, étiquette de titre en bronze, médaille or (anneau pixel 4 px) avec rayons et confettis festifs ; illustrations en pixel art (cartes de pixels, palette or/bronze/pierre) ; récompense dans un médaillon cerclé de doré.

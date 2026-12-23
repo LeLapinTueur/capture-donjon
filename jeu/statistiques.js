@@ -24,7 +24,7 @@ function statFlush(){if(!G||!G.team||G.test||!G.stB)return;const S=Store.stat,a=
 /* temps par lignée : une créature et ses évolutions comptent ensemble, sous leur forme la plus jouée */
 function statFavs(S=Store.stat){const L={};for(const k in S)if(k.startsWith('pt:')){const id=+k.slice(3),v=S[k];if(!EVO[id]||!v)continue;const q=L[EVO[id].root]||(L[EVO[id].root]={id,t:0,m:0});q.t+=v;if(v>q.m){q.m=v;q.id=id}}return Object.values(L).sort((a,b)=>b.t-a.t)}
 function statData(){const S=Store.stat,win=S.win||0,runs=Math.max(S.runs||0,win);return{runs,win,lose:S.lose||0,time:S.time||0,fmax:S.fmax||0,best:S.best||0,kill:S.kill||0,cap:S.cap||0,boss:S.boss||0,champ:S.champ||0,secret:S.secret||0,
- fav:statFavs(S),caught:Object.keys(Store.caught||{}).length,shiny:Object.keys(Store.shiny||{}).length,ach:ACH.filter(a=>Store.ach[a.id]).length,
+ fav:statFavs(S),caught:dexNb(Store.caught),shiny:Object.keys(Store.shiny||{}).length,ach:ACH.filter(a=>Store.ach[a.id]).length,
  wins:Object.keys(S).filter(k=>/^win:\d+$/.test(k)&&S[k]>0).map(k=>({id:+k.slice(4),n:S[k]})).filter(o=>EVO[o.id]).sort((a,b)=>b.n-a.n)}}
 const statTime=s=>s<60?`${Math.round(s)} s`:fmtTime(s);
 const statNum=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
@@ -89,7 +89,7 @@ function savClick(p){for(let i=0;i<8;i++)if(inR(p,SVB(i))){if(!savDis(i))G.msel=
 function drawSaves(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle='rgba(8,5,12,.76)';ctx.fillRect(0,0,W,H);msTrack('saves');menuTitle('Sauvegardes',72,32);
  if(mouse.moved)for(let i=0;i<8;i++)if(inR(mouse,SVB(i))&&!savDis(i)&&G.hov!==i){G.hov=G.msel=i;if(i<6)G.scol=i%3}if(G.hov!=null&&!inR(mouse,SVB(G.hov)))G.hov=null;
  const btn=(i,s,red)=>{const b=SVB(i),on=G.msel===i,dis=savDis(i);woodBtn(b.x,b.y+(on?-2:0),b.w,b.h,on,dis,t,10,300+i*37);fitGold(s,b.x+b.w/2,b.y+b.h/2+6+(on?-2:0),17,b.w-56,'center',dis?'#6a5c50':red?(on?'#ff8070':'#ffb0a0'):on?undefined:'#ecd9b8')};
- for(let i=0;i<3;i++){const n=i+1,c=SVC(i),cur=Store.slot===n,r=Store.runs[n],k=Object.keys(Store.slots[n]).length,on=G.msel===i||G.msel===i+3,mx=c.x+c.w/2;mPanel(c.x,c.y,c.w,c.h,null,on?'#f2c14e':'#7a6a9a');
+ for(let i=0;i<3;i++){const n=i+1,c=SVC(i),cur=Store.slot===n,r=Store.runs[n],k=dexNb(Store.slots[n]),on=G.msel===i||G.msel===i+3,mx=c.x+c.w/2;mPanel(c.x,c.y,c.w,c.h,null,on?'#f2c14e':'#7a6a9a');
   {const s=`Sauvegarde ${n}`;ctx.font=FF(13.5);const tw=ctx.measureText(s).width+42;ficheTag(mx-tw/2,c.y-10,s,cur?'#f2c14e':'#9be7ff')}
   ctx.textAlign='center';
   if(r){const m=(r.team||[])[r.act]||r.team[0],d=sp(m.id);ctx.save();ctx.translate(mx,c.y+86);ctx.scale(.55,.55);fichePedestal(0,0,TD[d.type].c,on?t:0);ctx.restore();drawMon(ctx,d,mx,c.y+60,1.8,{still:!on,sh:m.shiny,dir:'front'});fitGold(`${d.name} · Nv ${m.lvl}`,mx,c.y+124,16,c.w-34,'center');ctx.font=FF(14);ctx.fillStyle='#9be7ff';ctx.fillText(`${r.floor>10?'Tout là-haut':r.floor>9?'Sous-sol':'Couche '+r.floor} · ${fmtTime(r.time)}`,mx,c.y+143)}

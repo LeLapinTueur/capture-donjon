@@ -28,7 +28,7 @@ function barnRoll(){return BARN_TIERS.map(t=>{const pool=DEX.filter(d=>Store.cau
 {const o=genFloor;genFloor=function(){const res=o.apply(this,arguments);for(const r of Object.values(G.rooms||{}))if(r.type==='shop'&&!r.barnO)r.barnO=barnRoll();return res}}
 const barnBaskets=r=>{if(!Array.isArray(r.barnO))r.barnO=barnRoll();return r.barnO};
 {const o=sanitizeFloor;sanitizeFloor=function(f){const res=o(f);if(res&&res.rooms)for(const r of Object.values(res.rooms)){if(r.barnO==null)continue;if(!Array.isArray(r.barnO)||r.barnO.length!==3){delete r.barnO;continue}
- r.barnO=r.barnO.map((b,i)=>b&&Number.isInteger(b.id)&&b.id>=1&&b.id<=151&&!isMythe(sp(b.id))?{id:b.id,tier:BARN_TIERS[i],sh:!!b.sh,got:!!b.got,lvl:Number.isInteger(b.lvl)?clamp(b.lvl,1,100):0}:null)}return res}}
+ r.barnO=r.barnO.map((b,i)=>b&&Number.isInteger(b.id)&&b.id>=1&&b.id<=DEXN&&!isMythe(sp(b.id))?{id:b.id,tier:BARN_TIERS[i],sh:!!b.sh,got:!!b.got,lvl:Number.isInteger(b.lvl)?clamp(b.lvl,1,100):0}:null)}return res}}
 /* ---- le stand : en bas, au milieu (à gauche si une porte est en bas) ---- */
 function barnSpot(r){if(r.barn&&r.barnG===COLS+'x'+ROWS)return r.barn;const x=nb(r,0,1)?Math.max(IX0+190,CX-240):CX,y=IY1-98;r.barn={x,y,bx:x-138,by:y+16};r.barnG=COLS+'x'+ROWS;return r.barn}
 const basketX=(B,i)=>B.x+(i-1)*BARN_GAP;

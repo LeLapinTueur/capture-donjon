@@ -90,7 +90,7 @@ function sealedEgg(x,y,s,t,on){ctx.save();ctx.translate(x,y);const wob=Math.sin(
  ctx.strokeStyle=on?'#ffd0a0':'#c08a90';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2.5,1.5);ctx.lineTo(0,6.5);ctx.lineTo(2.5,1.5);ctx.moveTo(0,1);ctx.lineTo(0,3.5);ctx.stroke();
  ctx.restore()}
 function drawSlotsFx(t){menuTitle('Choisis ta sauvegarde',122);msTrack('slots');const now=performance.now();
- for(let i=0;i<3;i++){const n=i+1,c=SC(i),on=G.msel===i,r=runOf(n),k=Object.keys(Store.slots[n]).length,shn=Object.keys(Store.shinySlots[n]||{}).length;if(inR(mouse,c)&&mouse.moved)G.msel=i;
+ for(let i=0;i<3;i++){const n=i+1,c=SC(i),on=G.msel===i,r=runOf(n),k=dexNb(Store.slots[n]),shn=Object.keys(Store.shinySlots[n]||{}).length;if(inR(mouse,c)&&mouse.moved)G.msel=i;
   const ap=msEase((now-MS.t0-i*80)/320);if(ap<=0)continue;ctx.save();ctx.globalAlpha=ap;ctx.translate(0,(1-ap)*26+(on?-4:0));
   const acc=on?'#f2c14e':r?'#7a6a9a':'#4a3e5c';mPanel(c.x,c.y,c.w,c.h,null,acc);if(on){ctx.strokeStyle='#e8b85a';ctx.lineWidth=2;roughPath(c.x,c.y,c.w,c.h,12,((c.x*13+c.y*7+c.w)|0)%997,1.4);ctx.stroke();plateSparkles(c.x,c.y,c.w,c.h,t)}
   {const s=`Sauvegarde ${n}`;ctx.font=FF(13.5);const tw=ctx.measureText(s).width+42;ficheTag(c.x+c.w/2-tw/2,c.y-10,s,on?'#f2c14e':'#9be7ff')}

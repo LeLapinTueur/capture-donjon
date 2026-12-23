@@ -11,7 +11,7 @@ function msgKind(t){const s=t.toLowerCase();
  if(s.includes('fabuleu'))return'fabuleux';if(s.includes('légendaire'))return'legend';
  if(/captur|cupule|ball en main/.test(s))return'capture';
  if(/k\.o\.|enfui|enragé|raté|perdue|ne peut pas|il faut|plus de |souci/.test(s))return'danger';
- if(/pension|soign|ranim|pleine forme|rend /.test(s))return'heal';
+ if(/soign|ranim|pleine forme|rend /.test(s))return'heal';
  if(/niveau|clé|obtient|breloque|pouvoir|acheté|point|trésor|ct /.test(s))return'gain';
  if(/croquette|garde|prison|corromp|vaincu|boss|champion/.test(s))return'team';
  return'info'}

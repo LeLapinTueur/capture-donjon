@@ -6,12 +6,12 @@ Idées demandées, pas encore commencées.
 - **Équilibrage** : robot sur une partie entière, couches 1 à 9 (proposé).
 - **Partie de légende** : commencer avec un légendaire capturé (proposé).
 
-## Tirs et fusions (en conception)
+## Tirs et fusions (✅ fait : tout est dans REGLES.md, « Machine de fusion »)
 
 Décidé par l'auteur :
 - Pas de tir offert après les boss : la CT suffit.
 - ✅ Étape 1, six nouveaux tirs : chargé, satellite, suspendu, rayon, semeur, croix.
-- Étape 2 : salle de fusion (à la place de la pension) et tirs de fusion. Étape 3 : créatures de fusion.
+- ✅ Étape 2 : salle de fusion (à la place de la pension) et tirs de fusion. ✅ Étape 3 : créatures de fusion.
 - **Les tirs modifiés et les fusions sont deux choses différentes.** Deux tirs modifiés sur une même créature s'additionnent seulement ; ils ne créent jamais un nouveau tir.
 - Un **tir de fusion** (exemple : Feu + Électrik = lance-roquettes) ne s'obtient QUE par la fusion de deux créatures.
 - La **fusion remplace la pension** : choisir deux créatures de l'équipe. Résultat possible : une nouvelle créature, une modification de tir, ou un échec.
@@ -28,5 +28,5 @@ Décidé par l'auteur :
 - Les chances sont affichées, jamais le résultat ; l'encyclopédie garde les recettes découvertes.
 - Résultat tiré d'avance (recharger ne change rien).
 
-Exclusives dessinées (outils/lot15.py), pas encore dans le jeu : 152 Mastobus Feu/Électrik (lance-roquettes, validé) · 153 Givraise Glace/Feu (choc thermique) · 154 Voltocampe Eau/Électrik (court-circuit) · 155 Faucisaille Vol/Acier (scie volante) · 156 Marionombre Spectre/Psy (main fantôme) · 157 Véneflore Plante/Poison (spores).
+Exclusives dessinées (outils/lot15.py), dans le jeu : 152 Mastobus Feu/Électrik (lance-roquettes, validé) · 153 Givraise Glace/Feu (choc thermique) · 154 Voltocampe Eau/Électrik (court-circuit) · 155 Faucisaille Vol/Acier (scie volante) · 156 Marionombre Spectre/Psy (main fantôme) · 157 Véneflore Plante/Poison (spores).
 Parents possibles en dernière évolution, hors légendaires : Feu 6, Électrik 5, Glace 4, Eau 16, Vol 11, Acier 1, Spectre 1, Psy 7, Plante 6, Poison 13.

@@ -1,7 +1,7 @@
 /* Capture Donjon — jeu/couches.js */
 function genFloor(){
  if(G.floor>=9){G.rooms={'0,0':{gx:0,gy:0,type:'start',cleared:true},'1,0':{gx:1,gy:0,type:'shop',cleared:true},'0,-1':{gx:0,gy:-1,type:'final',cleared:false,finIds:finalPool()}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false;return}
- const K=(x,y)=>x+','+y,extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('pension');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
+ const K=(x,y)=>x+','+y,extras=[];if(Math.random()<.45)extras.push('autel');if(Math.random()<.35)extras.push('fusion');if(G.floor>=2&&Math.random()<.4)extras.push('arene');
  const hasCap=CAP_SURE.includes(G.floor)||Math.random()<.3||pity>=2,prison=hasCap&&G.floor>1&&Math.random()<.4;if(hasCap)pity=0;else pity++;
  const want=['shop',...(hasCap?[prison?'prison':'capture']:[]),'tresor',...extras];let rooms,best=null;
  for(let att=0;att<120;att++){rooms={'0,0':{gx:0,gy:0,type:'start'}};const list=[[0,0]],target=6+Math.min(G.floor,4)+extras.length+(att>30?2:0)+(att>70?2:0);let tries=0;
@@ -22,7 +22,7 @@ function genFloor(){
  /* grandes salles à la Isaac : de temps en temps une salle de combat plus large, plus haute, ou les deux (au plus 2 par couche) */
  {const cs=Object.values(rooms).filter(r=>r.type==='combat'&&Math.abs(r.gx)+Math.abs(r.gy)>1).sort(()=>Math.random()-.5);let nbig=0;for(const r of cs){if(nbig>=2)break;if(Math.random()<.24){r.sz=pick(['wide','wide','tall','tall','big']);nbig++}}}
  for(const r of Object.values(rooms)){r.cleared=!['combat','capture','boss','prison'].includes(r.type);if(r.type==='arene'){const l=breList().sort(()=>Math.random()-.5);r.arIds=l.slice(0,3)}if(r.type==='prison'){r.wid=pickSpecies();r.wsh=rollShiny()}if(r.type==='autel')r.eggId=eggSpecies();if(r.type==='capture'){r.wid=G.floor===1?firstCatch():pickSpecies();r.wsh=rollShiny()}if(r.type==='boss'){r.bk=bossOfFloor(G.floor);r.capRand=Math.random();r.guardIds=Array.from({length:5},()=>themedSpecies(BOSSES[r.bk].gt))}}
- for(const r of Object.values(rooms)){if((r.type==='tresor'&&G.floor>=2)||r.type==='pension'||r.type==='autel')r.locked=true}{const cs=Object.values(rooms).filter(r=>r.type==='combat');if(cs.length)pick(cs).keyDrop=true}
+ for(const r of Object.values(rooms)){if((r.type==='tresor'&&G.floor>=2)||r.type==='fusion'||r.type==='autel')r.locked=true}{const cs=Object.values(rooms).filter(r=>r.type==='combat');if(cs.length)pick(cs).keyDrop=true}
  placeSecret(rooms,K);
  G.rooms=rooms;G.roomsFloor=G.floor;G.trap=null;const capT=Object.values(rooms).find(r=>r.type==='prison'||r.type==='capture');G.rumor=capT?(capT.type==='prison'?'prison':'cap'):false;
 }
@@ -84,7 +84,7 @@ function initRoom(r){
  if(r.type==='combat'&&Math.random()<.03){const rocks=r.grid.map((v,i)=>v===1?i:-1).filter(i=>i>=0);if(rocks.length){r.gift=pick(rocks);r.giftHp=5}}
  if(r.type==='prison'){spawnPrison(r);r.pz={id:r.wid||pickSpecies(),lvl:lvlRef(),st:'cage',t:0};msg('Prison de la Team Croquette : bats les gardes et leurs créatures pour ouvrir la cage !')}
  if(r.type==='autel')msg(G.egg?'Un autel d\'offrande… mais sa niche est vide':'Un œuf est enfermé derrière une grille… L\'autel réclame des PV pour l\'ouvrir');
- if(r.type==='pension')msg('Pension : marche sur la zone verte pour confier une créature');
+ if(r.type==='fusion')msg('Une machine étrange bourdonne… Marche sur la plaque pour l\'approcher');
  if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : frappe le gong pour lancer le défi')}
  if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<4;i++)addPick(r,CX-60+i*40,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}
  if(r.type==='tresor'){r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}

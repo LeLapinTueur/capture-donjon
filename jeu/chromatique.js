@@ -14,7 +14,7 @@ function shiftPx(r,g,b,H){const[h,s,l]=rgb2hsl(r,g,b);if(l<.07||l>.97)return nul
 const shinyCache=new WeakMap();
 function shinyCv(cv,d){if(!cv||!cv.width)return cv;let c=shinyCache.get(cv);if(c)return c;const H=shinyHue(d.id||1);
  c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const g=c.getContext('2d');g.drawImage(cv,0,0);
- try{const im=g.getImageData(0,0,c.width,c.height),p=im.data;const leg=isMythe(d);for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;if(leg){const[h,s2,l]=rgb2hsl(p[i],p[i+1],p[i+2]);if(h>=36&&h<=58&&s2>.55&&l>.4)continue}const q=shiftPx(p[i],p[i+1],p[i+2],H);if(q){p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2]}}g.putImageData(im,0,0)}catch(e){}
+ try{const im=g.getImageData(0,0,c.width,c.height),p=im.data;const leg=isMythe(d)&&!isFus(d);for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;if(leg){const[h,s2,l]=rgb2hsl(p[i],p[i+1],p[i+2]);if(h>=36&&h<=58&&s2>.55&&l>.4)continue}const q=shiftPx(p[i],p[i+1],p[i+2],H);if(q){p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2]}}g.putImageData(im,0,0)}catch(e){}
  shinyCache.set(cv,c);return c}
 function hueHex(hex,H){if(typeof hex!=='string'||hex[0]!=='#'||hex.length<7)return hex;const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),q=shiftPx(r,g,b,H);return q?'#'+q.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''):hex}
 const shinyLooks=new Map();

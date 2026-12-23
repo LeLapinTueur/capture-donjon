@@ -31,8 +31,8 @@ const TST_ACTS=[
   ['Révéler la carte',()=>{Object.values(G.rooms).forEach(r=>{r.visited=true;r.hidden=false});tstSay('Carte révélée')}]]]];
 /* trois onglets : le jeu (3 colonnes), les quêtes légendaires (4 colonnes) et Croo (le reste) */
 const TST_TABS=['Général','Légendaires','Croo','Tirs'];let tstTab=0;
-const tstCols=()=>tstTab===3?TST_ACTS.slice(11):tstTab===2?TST_ACTS.slice(7,11):tstTab?TST_ACTS.slice(3,7):TST_ACTS.slice(0,3);
-const tstTabR=i=>({x:TST_X+TST_W-24-(TST_TABS.length-i)*104+6,y:TST_Y+18,w:98,h:34});
+function tstCols(){return tstTab===3?TST_ACTS.slice(11):tstTab===2?TST_ACTS.slice(7,11):tstTab?TST_ACTS.slice(3,7):TST_ACTS.slice(0,3)}
+const tstTabR=i=>({x:TST_X+TST_W-24-(TST_TABS.length-i)*94+6,y:TST_Y+18,w:88,h:34});
 /* onglet où se trouve un bouton (pour les tests automatiques) */
 function tstFind(lab){for(let k=0;k<TST_TABS.length;k++){tstTab=k;const b=tstButtons().find(b=>b.lab.startsWith(lab));if(b)return b}return null}
 function tstButtons(){const out=[],A=tstCols(),nc=A.length,cw=(TST_W-48-12*(nc-1))/nc;A.forEach(([sec,list],c)=>list.forEach(([lab,fn,st],i)=>out.push({x:TST_X+24+c*(cw+12),y:TST_Y+96+i*37,w:cw,h:31,lab,fn,st})));
@@ -43,7 +43,7 @@ function tstFloor(f){G.test=true;G.floor=f-1;G.mode='play';nextFloor();G.mode='t
 function tstClick(p){for(let k=0;k<TST_TABS.length;k++)if(inR(p,tstTabR(k))){tstTab=k;uiSnd('tab');return}for(const b of tstButtons())if(inR(p,b)){G.test=true;if(b.fl)tstFloor(b.fl);else b.fn();uiSnd('ok');saveRun();return}if(!inR(p,{x:TST_X,y:TST_Y,w:TST_W,h:TST_H}))closeTest()}
 function drawTest(){ctx.fillStyle='rgba(5,3,10,.72)';ctx.fillRect(0,0,W,H);frame(TST_X,TST_Y,TST_W,TST_H,'#ff9f68',{r:16,lw:4});
  ctx.textAlign='left';ctx.fillStyle='#ff9f68';ctx.font=F(22,700);ctx.fillText('Mode test',TST_X+24,TST_Y+40);ctx.fillStyle='#b3a6c6';ctx.font=F(12);ctx.fillText('Les captures d\'une partie de test ne comptent pas dans le bestiaire.   ² / F9 / Échap : fermer',TST_X+24,TST_Y+60);
- TST_TABS.forEach((n,k)=>{const b=tstTabR(k),on=k===tstTab,hv=inR(mouse,b);ctx.fillStyle=on?'#ff9f68':hv?'#3a2c52':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=on?'#ffd0a8':'#4a3d60';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();ctx.fillStyle=on?'#1b1422':'#e8dff5';ctx.font=F(14,700);ctx.textAlign='center';ctx.fillText(n,b.x+b.w/2,b.y+22)});ctx.textAlign='left';
+ TST_TABS.forEach((n,k)=>{const b=tstTabR(k),on=k===tstTab,hv=inR(mouse,b);ctx.fillStyle=on?'#ff9f68':hv?'#3a2c52':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=on?'#ffd0a8':'#4a3d60';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();ctx.fillStyle=on?'#1b1422':'#e8dff5';ctx.font=F(13,700);ctx.textAlign='center';ctx.fillText(n,b.x+b.w/2,b.y+22)});ctx.textAlign='left';
  const A=tstCols();A.forEach(([sec],c)=>{const nc=A.length,cw=(TST_W-48-12*(nc-1))/nc;ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(sec.toUpperCase(),TST_X+24+c*(cw+12),TST_Y+86)});
  ctx.fillStyle='#9be7ff';ctx.font=F(12,700);ctx.fillText(`ALLER À LA COUCHE (actuelle : ${G.floor>=9?'finale':G.floor})`,TST_X+24,TST_Y+TST_H-96);
  for(const b of tstButtons()){const hv=inR(mouse,b),cur=b.fl&&b.fl===G.floor;ctx.fillStyle=hv?'#3a2c52':cur?'#2c2140':'#1d1628';rr(b.x,b.y,b.w,b.h,8);ctx.fill();ctx.strokeStyle=hv?'#ff9f68':cur?'#f2c14e':'#33284a';ctx.lineWidth=1.5;rr(b.x,b.y,b.w,b.h,8);ctx.stroke();

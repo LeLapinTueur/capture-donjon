@@ -93,7 +93,7 @@ function hudInv(t){if(!G.team||keys.Tab)return;const y=TOP+24,x0=12,E=[];
  ctx.restore()}
 function drawHUD(){const t=performance.now()/1000;hudBar();hudTeam(t);hudAbilities(t);hudDepth(t);hudInv(t)}
 /* ================= mini-carte ================= */
-const MAPC={start:'#3d3a52',combat:'#463c58',capture:'#24557a',shop:'#7a5a1a',boss:'#7a2a2e',tresor:'#6e5a16',secret:'#4a2a7a',prison:'#4a4a5e',autel:'#6e2a3a',pension:'#2a5a3e',arene:'#7a4a1a',final:'#7a1a1a'};
+const MAPC={start:'#3d3a52',combat:'#463c58',capture:'#24557a',shop:'#7a5a1a',boss:'#7a2a2e',tresor:'#6e5a16',secret:'#4a2a7a',prison:'#4a4a5e',autel:'#6e2a3a',fusion:'#1f5a66',arene:'#7a4a1a',final:'#7a1a1a'};
 function leftovers(r){const L=[];for(const p of r.pick||[]){if(p.dead||(p.k==='chest'&&p.open))continue;L.push(p.k)}return L}
 const LCAT=k=>k==='coin'||k==='coin5'?'coin':k==='ball'||k==='superball'?'ball':k==='heart'||k==='miniheart'?'heart':k==='chest'?'chest':k==='bomb'?'bomb':k==='pkey'?'pkey':k==='key'?'key':'item';
 function lootIcon(cat,x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);

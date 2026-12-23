@@ -40,4 +40,3 @@ function menuTitleBar(){}
 /* ---------- fenêtres de dialogue : un cadre derrière le contenu ---------- */
 {const o=drawConfirm;drawConfirm=function(){ctx.fillStyle='rgba(8,5,12,.88)';ctx.fillRect(0,0,W,H);menuPanel(SCX-360,192,720,248);const f=ctx.fillRect;ctx.fillRect=function(x,y,w,h){if(x===0&&y===0&&w===W&&h===H)return;return f.call(this,x,y,w,h)};try{o()}finally{ctx.fillRect=f}}}
 {const o=drawRelease;drawRelease=function(){ctx.fillStyle='rgba(8,5,12,.88)';ctx.fillRect(0,0,W,H);menuPanel(40,120,W-80,H-190);const f=ctx.fillRect;ctx.fillRect=function(x,y,w,h){if(x===0&&y===0&&w===W&&h===H)return;return f.call(this,x,y,w,h)};try{o()}finally{ctx.fillRect=f}}}
-{const o=drawPension;drawPension=function(){ctx.fillStyle='rgba(8,5,12,.9)';ctx.fillRect(0,0,W,H);menuPanel(40,66,W-80,H-110);const f=ctx.fillRect;ctx.fillRect=function(x,y,w,h){if(x===0&&y===0&&w===W&&h===H)return;return f.call(this,x,y,w,h)};try{o()}finally{ctx.fillRect=f}}}

@@ -38,7 +38,7 @@ function encyIcon(e){let c=encyIcons.get(e.key);if(c)return c;c=document.createE
  try{ctx.save();ctx.setTransform(1,0,0,1,0,0);const keep=ctx.getImageData(0,0,64,64);ctx.clearRect(0,0,64,64);ctx.textAlign='left';e.ic();c.getContext('2d').drawImage(cv,0,0,64,64,0,0,64,64);ctx.putImageData(keep,0,0);ctx.restore()}catch(_){try{ctx.restore()}catch(__){}}
  encyIcons.set(e.key,c);return c}
 let encyTab='obj';
-function encyLock(key){if(typeof ACH==='undefined')return'';let a=null;if(key.startsWith('c:')){const id=key.slice(2);a=achOf(id.startsWith('T:')?'tir':'ct',id)}else if(key.startsWith('b:'))a=achOf('bre',key.slice(2));return a&&!Store.ach[a.id]?`🔒 À débloquer : succès « ${a.n} » (${a.d.toLowerCase()})`:''}
+function encyLock(key){if(key.startsWith('c:')&&typeof isFTir==='function'&&isFTir(key.slice(2)))return'🔒 S\'obtient seulement dans la machine de fusion';if(typeof ACH==='undefined')return'';let a=null;if(key.startsWith('c:')){const id=key.slice(2);a=achOf(id.startsWith('T:')?'tir':'ct',id)}else if(key.startsWith('b:'))a=achOf('bre',key.slice(2));return a&&!Store.ach[a.id]?`🔒 À débloquer : succès « ${a.n} » (${a.d.toLowerCase()})`:''}
 function encyRender(){const box=document.getElementById('encyList');if(!box)return;const cats=encyCats(),kn=Store.know||{},tabs=document.getElementById('encyTabs');
  tabs.textContent='';let tot=0,got=0;for(const c of cats){const n=c.list.filter(e=>kn[e.key]).length;tot+=c.list.length;got+=n;const b=document.createElement('button');b.type='button';b.textContent=`${c.n} · ${n}/${c.list.length}`;b.setAttribute('aria-pressed',c.k===encyTab);b.addEventListener('click',()=>{encyTab=c.k;encyRender()});tabs.append(b)}
  document.getElementById('encyCount').textContent=`${got} / ${tot} découverts`;

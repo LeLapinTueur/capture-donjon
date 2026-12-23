@@ -30,7 +30,7 @@ const brumePrice=k=>10+2*bGet('bh:'+k);
 /* ---- victoires par starter ---- */
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.startId=snap?(snap.startId||0):id;G.aid=snap&&snap.aid||null;G.aidC=!!(snap&&snap.aidC);G.brume=null}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.startId=G.startId||0;s.aid=G.aid||null;s.aidC=!!G.aidC;Store.saveProgress()}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){r.startId=Number.isInteger(x.startId)&&x.startId>=1&&x.startId<=151?x.startId:0;r.aid=['petaix','oumoark','quazuix'].includes(x.aid)?x.aid:null;r.aidC=!!x.aidC}return r}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){r.startId=Number.isInteger(x.startId)&&x.startId>=1&&x.startId<=DEXN?x.startId:0;r.aid=['petaix','oumoark','quazuix'].includes(x.aid)?x.aid:null;r.aidC=!!x.aidC}return r}}
 {const o=finalWin;finalWin=function(r,tr){o(r,tr);statAdd('win');if(G.startId)statAdd('win:'+G.startId)}}
 /* ---- coups du dresseur lui-même (pas ceux de ses créatures) ---- */
 {const o=updTrainer;updTrainer=function(r,e,dt){const A=[G.eb,G.strikes,G.rings,G.lobs,G.haz],n=A.map(a=>a?a.length:0);o(r,e,dt);[G.eb,G.strikes,G.rings,G.lobs,G.haz].forEach((a,i)=>{if(a)for(let k=a===A[i]?n[i]:0;k<a.length;k++)a[k].tr=1})}}
