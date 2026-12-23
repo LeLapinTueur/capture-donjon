@@ -45,7 +45,7 @@ with sync_playwright() as p:
     r=ev(f"(()=>{{C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++){{const q=crooSlot(C,1);P.x=q[0];P.y=q[1];update(1/60)}}for(let i=0;i<60;i++)update(1/60);const a=C.ph;P.x=CX;P.y=CY+4;update(1/60);const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60);return[a,C.ph]}})()");check(r==['go','lose'],f'esprit : une copie déjà sous la créature ne compte pas, y revenir compte {r}')
     # feu : marcher simplement d'un socle à l'autre doit suffire, traîner fait perdre
     WALK='''(wait=>{let w=0,n=0;for(let id=1;id<=151;id+=3)for(let q=0;q<3;q++){T.newGame(id);G.intro=null;G.mode='play';const r=goHide('feu');crooStart(r,CX,CY-60);P.x=CX-100;P.y=CY+50;const C=G.crooC;let m=0,li=-1,rt=0;while(m++<6000&&(C.ph==='in'||C.ph==='go')){for(const k of['KeyW','KeyA','KeyS','KeyD'])keys[k]=false;if(C.ph==='go'){if(li!==C.i){li=C.i;rt=wait}if(rt>0)rt--;else{const b=C.br[C.i],dx=b.x-P.x,dy=b.y-P.y;if(Math.abs(dx)>14)keys[dx>0?'KeyD':'KeyA']=true;if(Math.abs(dy)>14)keys[dy>0?'KeyS':'KeyW']=true}}update(1/60)}n++;if(C.ph==='win')w++}for(const k in keys)keys[k]=false;return[w,n]})'''
-    for wait,mn,mx,nm in((18,.97,1.01,'en réfléchissant 0,3 s à chaque socle'),(150,-1,.35,'en traînant 2,5 s à chaque socle')):
+    for wait,mn,mx,nm in((18,.97,1.01,'en réfléchissant 0,3 s à chaque socle'),(60,.97,1.01,'en hésitant 1 s à chaque socle'),(300,-1,.35,'en traînant 5 s à chaque socle')):
         w,n=ev(f"{WALK}({wait})");check(mn<=w/n<=mx,f'feu, {nm} : {w} réussites sur {n}')
     # sauvegarde
     ev("ng();window.pl=JSON.stringify(G.croo.plan);saveRun();load()");check(ev("JSON.stringify(G.croo.plan)===pl"),'recharger ne change pas le tirage')

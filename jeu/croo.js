@@ -63,7 +63,7 @@ const CROO_INIT={
  glace(C){C.hx=clamp(2*CX-P.x,IX0+80,IX1-80);C.hy=clamp(2*CY-P.y,IY0+70,IY1-60);C.hit=0;C.run=0;C.diz=.6;C.vx=C.vy=0},
  esprit(C){C.hx=CX;C.hy=CY-70;C.round=0;crooDeal(C)}};
 /* feu : le temps de la flamme dépend de la distance et de la vitesse de la créature */
-function crooLeg(C){const b=C.br[C.i];C.T=dist(P.x,P.y,b.x,b.y)/crooSpd()*1.75+.9;C.L=1}
+function crooLeg(C){const b=C.br[C.i];C.T=dist(P.x,P.y,b.x,b.y)/crooSpd()*2.4+1.7;C.L=1}
 /* esprit : les copies se placent en rond, le vrai fait un clin d'œil, puis tout se mélange */
 function crooDeal(C){const n=5+C.round;C.cs=Array.from({length:n},(_,i)=>({s:i}));C.real=ri(0,n-1);C.sw=null;C.left=7+C.round*3;C.w=1.5;C.pick=0;C.n0=C.left}
 const crooSlot=(C,s)=>{const a=-Math.PI/2+s/C.cs.length*Math.PI*2;return[CX+Math.cos(a)*200,CY+4+Math.sin(a)*118]};
