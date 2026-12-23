@@ -416,6 +416,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Lisibilité des défis de Croo
 - Pendant un défi : pas de mini-carte ni de messages par-dessus la salle (les messages attendent la fin). Croo annonce la règle en une phrase, affichée environ 2,5 s.
-- **Feu** : socles bordés de rose ; le prochain est doré, avec un halo, des cercles et une flèche au-dessus, plus une flèche autour de la créature. La flamme ne baisse qu'à partir du premier pas. Quand le premier socle s'éteint, Croo le dit. Les règles et les temps n'ont pas changé.
+- **Feu** : socles bordés de rose ; le prochain est doré, avec un halo, des cercles et une flèche au-dessus, plus une flèche autour de la créature. La flamme ne baisse qu'à partir du premier pas. Quand le premier socle s'éteint, Croo le dit. Une jauge sous la créature montre ce qu'il reste de flamme.
+- **Feu, équité** : marcher simplement d'un socle à l'autre doit toujours suffire (vérifié par un robot sur un tiers des espèces). Croo annonce chaque souffle par des pointillés (0,55 s), ne souffle jamais à moins de 170 px, un souffle enlève 20 % de la flamme (au lieu de 30 %), et un second ne peut pas toucher dans la seconde et demie qui suit.
+- En cas d'échec, Croo dit pourquoi on a perdu (flamme éteinte, éclair, temps écoulé, mauvaise copie).
 - **Orage** : le temps restant est affiché.
 - **Esprit** : une copie déjà sous la créature à la fin du mélange ne compte pas comme un choix ; il faut s'en écarter puis y revenir.

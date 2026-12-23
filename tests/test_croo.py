@@ -28,7 +28,7 @@ with sync_playwright() as p:
     ev("ng();r=goHide('orage');window.g0=JSON.stringify(r.grid);[P.x,P.y]=inRoomPt(r.croo.x,r.croo.y);step(.05);act().ab=['psy:0'];act().cds=[0,0];useAbility(0)");check(ev("act().cds[0]===0&&G.noFire"),'ni tirs ni capacités')
     ev("P.x=IX1+60;P.y=CY;step(.02)");check(ev("P.x<IX1&&R()===r"),'on ne sort pas de la salle')
     hp=ev("act().hp");ev("step(3.8);G.crooC.b=[{x:P.x,y:P.y,t:.99,d:1,r:36}];step(.05)");check(ev("G.crooC.ph==='lose'&&G.croo.out&&act().hp")==hp,'orage raté : Croo disparaît, aucun PV perdu')
-    check(ev("JSON.stringify(r.grid)===g0"),'les obstacles reviennent');ev("step(2.6)");check(ev("!G.crooC&&!G.noFire"),'puis on reprend la partie')
+    check(ev("JSON.stringify(r.grid)===g0"),'les obstacles reviennent');ev("step(3.4)");check(ev("!G.crooC&&!G.noFire"),'puis on reprend la partie')
     ev("G.floor=5;G.mode='play';nextFloor()");check(ev("!Object.values(G.rooms).some(r=>r.croo)"),'plus aucune cachette ensuite')
     # chaque défi : réussite et échec
     S="(k=>{ng();r=goHide(k);crooStart(r,CX,CY-60);step(3.75);return G.crooC})"
@@ -43,6 +43,10 @@ with sync_playwright() as p:
     ev(f"C={S}('esprit');for(let k=0;k<2;k++){{for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);update(1/60);const q=crooSlot(C,C.cs[C.real].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='win'"),'esprit réussi : le vrai, deux fois')
     ev(f"C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++)update(1/60);update(1/60);{{const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60)}}");check(ev("C.ph==='lose'&&G.croo.out"),'esprit raté : une copie')
     r=ev(f"(()=>{{C={S}('esprit');for(let i=0;i<1500&&(C.w>0||C.left>0||C.sw);i++){{const q=crooSlot(C,1);P.x=q[0];P.y=q[1];update(1/60)}}for(let i=0;i<60;i++)update(1/60);const a=C.ph;P.x=CX;P.y=CY+4;update(1/60);const q=crooSlot(C,C.cs[(C.real+1)%5].s);P.x=q[0];P.y=q[1];update(1/60);return[a,C.ph]}})()");check(r==['go','lose'],f'esprit : une copie déjà sous la créature ne compte pas, y revenir compte {r}')
+    # feu : marcher simplement d'un socle à l'autre doit suffire, traîner fait perdre
+    WALK='''(wait=>{let w=0,n=0;for(let id=1;id<=151;id+=3)for(let q=0;q<3;q++){T.newGame(id);G.intro=null;G.mode='play';const r=goHide('feu');crooStart(r,CX,CY-60);P.x=CX-100;P.y=CY+50;const C=G.crooC;let m=0,li=-1,rt=0;while(m++<6000&&(C.ph==='in'||C.ph==='go')){for(const k of['KeyW','KeyA','KeyS','KeyD'])keys[k]=false;if(C.ph==='go'){if(li!==C.i){li=C.i;rt=wait}if(rt>0)rt--;else{const b=C.br[C.i],dx=b.x-P.x,dy=b.y-P.y;if(Math.abs(dx)>14)keys[dx>0?'KeyD':'KeyA']=true;if(Math.abs(dy)>14)keys[dy>0?'KeyS':'KeyW']=true}}update(1/60)}n++;if(C.ph==='win')w++}for(const k in keys)keys[k]=false;return[w,n]})'''
+    for wait,mn,mx,nm in((18,.97,1.01,'en réfléchissant 0,3 s à chaque socle'),(150,-1,.35,'en traînant 2,5 s à chaque socle')):
+        w,n=ev(f"{WALK}({wait})");check(mn<=w/n<=mx,f'feu, {nm} : {w} réussites sur {n}')
     # sauvegarde
     ev("ng();window.pl=JSON.stringify(G.croo.plan);saveRun();load()");check(ev("JSON.stringify(G.croo.plan)===pl"),'recharger ne change pas le tirage')
     k=ev("(()=>{for(let i=0;i<40;i++){ng();if(G.croo.plan[0].f===1)break}const h=()=>{const r=Object.values(G.rooms).find(r=>r.croo);return r.gx+','+r.gy+r.croo.k};const a=h();saveRun();load();return a===h()})()");check(k,'même salle, même cachette après rechargement')
