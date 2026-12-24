@@ -2,7 +2,10 @@
 
 ## Retours de jeu (à modifier plus tard)
 
-Rien pour l'instant. Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
+- [ ] **Type des créatures au remplacement** : sur l'écran « Équipe pleine : qui relâcher ? » (`drawRelease`, jeu/dessin.js), afficher le ou les types de chaque créature, la nouvelle comprise. Aujourd'hui : nom, niveau et PV seulement. Reprendre les étiquettes colorées de la machine de fusion.
+- [ ] **Moins d'or** : mesurer d'abord ce qu'on gagne par couche, puis baisser. Plus grosses sources repérées : boss (3 grosses pièces = 15), élites, champions et gardes de prison (5 chacun), créature sauvage vaincue (3), coffres, rochers cadeaux (10). Prix moyen d'un article : 10 à 13 pièces. Quantité à décider avec l'auteur.
+
+Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
 ## Idées pas encore commencées
 
