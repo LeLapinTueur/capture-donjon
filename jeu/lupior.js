@@ -9,7 +9,8 @@
          à droite un ascenseur vers le laboratoire.
    · La victoire est acquise dès que le boss tombe. La partie reste sauvegardée (G.lab) tant qu'on n'a pas choisi : on
      la reprend devant les deux sorties. */
-const LAB_LINE={team:'Ha… ha… Il t\'a fallu toute une bande pour me battre. LUI, là-dessous, n\'ouvrira jamais les yeux pour toi. Il attend quelqu\'un qui n\'a besoin que d\'un seul ami.',
+const LAB_LINE={lock:'Ha… ha… Battu… par de simples créatures de la grotte ? Reprends-la, ta grotte. La Team Croquette n\'a pas dit son dernier mot…',
+ team:'Ha… ha… Il t\'a fallu toute une bande pour me battre. LUI, là-dessous, n\'ouvrira jamais les yeux pour toi. Il attend quelqu\'un qui n\'a besoin que d\'un seul ami.',
  solo:'Rien que vous deux… depuis le début ? Non… Alors il a raison… Ne descendez pas. NE LE RÉVEILLEZ PAS !'};
 const LUP=3,LAB_OPEN=5.2;
 /* ---- l'épreuve : une seule créature, celle du départ ---- */
@@ -23,13 +24,13 @@ let LABW=null;/* état du laboratoire pendant le chargement d'une partie : les s
 {const o=barnTrade;barnTrade=function(i,b){o(i,b);G.solo=false}}
 /* ---- la fin de partie ---- */
 function winNow(){G.lab=null;G.desc=null;G.mode='win';G.endT=performance.now();clearRun();jingle('floor')}
-function finalBye(r,tr){r.bye={ph:'fall',t:0,x:tr.x,y:tr.y,face:tr.face||1,solo:!!G.solo&&soloHolds()};jingle('capture');
+function finalBye(r,tr){r.bye={ph:'fall',t:0,x:tr.x,y:tr.y,face:tr.face||1,solo:!!G.solo&&soloHolds()&&legOpen(),lock:!legOpen()};jingle('capture');
  /* succès acquis tout de suite (même si on quitte), mais montrés après les derniers mots */
- const n=ACH_Q.length;ach('final');if(r.bye.solo)ach('lupsolo');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
+ const n=ACH_Q.length;ach('final');if(G.solo&&soloHolds())ach('lupsolo');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
  /* les quatre étoiles de Croo : le ciel s'ouvrira aussi (croo-ciel.js) */
  r.bye.sky=typeof crooSkyReady==='function'&&crooSkyReady();if(r.bye.solo||r.bye.sky){G.lab={st:'asc',sky:r.bye.sky,team:!r.bye.solo};saveRun()}else clearRun()}
 function byeUpd(dt){const r=R(),B=r&&r.bye;if(!B||G.mode!=='play')return;B.t+=dt;const once=(k,f)=>{if(!B['s'+k]&&B.t>=k){B['s'+k]=1;f()}};
- if(B.ph==='fall'){if(B.t>=1){bossTalk(r,B.solo?LAB_LINE.solo:LAB_LINE.team,()=>{for(const k in B)if(/^s\d/.test(k))delete B[k];B.ph='down';B.t=0;G.shake=.5;burst(B.x,B.y,'#f2c14e',60,300);burst(B.x,B.y,'#ffffff',40,240);atkSnd('thud',B.x,B.y);msg('Le Grand Croquetteur est vaincu ! La grotte est libérée !');ACH_Q.push(...(B.q||[]))});if(G.talk)G.talk.hint='continuer'}return}
+ if(B.ph==='fall'){if(B.t>=1){bossTalk(r,B.solo?LAB_LINE.solo:B.lock?LAB_LINE.lock:LAB_LINE.team,()=>{for(const k in B)if(/^s\d/.test(k))delete B[k];B.ph='down';B.t=0;G.shake=.5;burst(B.x,B.y,'#f2c14e',60,300);burst(B.x,B.y,'#ffffff',40,240);atkSnd('thud',B.x,B.y);msg('Le Grand Croquetteur est vaincu ! La grotte est libérée !');ACH_Q.push(...(B.q||[]))});if(G.talk)G.talk.hint='continuer'}return}
  if(B.ph==='down'){if(!B.solo){if(B.sky){if(B.t>=2.2){B.ph='choice';B.t=0}}else if(B.t>=2.4)winNow();return}if(B.t>=2.2){B.ph='dark';B.t=0}return}
  if(B.ph==='dark'){[.5,1.1,1.7,2.3].forEach(k=>once(k,()=>{atkSnd('souffle');atkSnd('tap')}));once(3.4,()=>labAlarm(B));
   once(4.2,()=>{atkSnd('rumble',null,null,1.4);G.shake=Math.max(G.shake||0,.25);burst(IX1,CY,'#8a8a96',18,140)});once(4.8,()=>burst(IX0,CY,'#ffe9b0',14,120));if(B.t>=LAB_OPEN){B.ph='choice';B.t=0}}

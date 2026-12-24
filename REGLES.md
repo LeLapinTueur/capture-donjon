@@ -213,6 +213,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - **Quitter et revenir** : pendant le prélude, l'apparition ou le combat, tout reprend comme avant le combat, dans la salle de soin (le combat recommence en entrant). Pendant la capture (Pétaix assommé), la capture compte comme ratée : il s'est échappé (Clé d'orage + 3 Super Bonbons). Après le combat, la récompense est donnée si elle ne l'était pas encore, et le trou dans les nuages est toujours là.
 - **Attaque signature** : Pétaix capturé connaît **Cerf-volant d'orage** (touche A) : un cerf-volant d'orage le suit 5 s et foudroie l'ennemi le plus proche toutes les 0,55 s (peut paralyser), recharge 14 s. Personne d'autre ne peut l'apprendre tant que le succès « Maître de l'orage » n'est pas obtenu ; ensuite elle devient une CT (offres de niveau et boutiques pour les types Électrik).
 - **Succès de Pétaix** : Porteur d'orage (obtenir l'Orbe d'orage) → breloque **Paratonnerre** (+10 % de cadence, 8 % de critiques) · Maître de l'orage (capturer Pétaix) → CT **Cerf-volant d'orage** · Calme dans la tempête (vaincre Pétaix sans être touché pendant le combat) → **Tir tempête** (tirs dédoublés + arc électrique) · Foudre irisée (capturer Pétaix chromatique) → breloque **Plume irisée** (+10 % de dégâts et de vitesse). Rien ne compte en mode test.
+- **Verrou des légendaires** (`legOpen`, jeu/brume.js) : aucune quête n'existe tant qu'on n'a pas gagné avec chacun des trois starters, la même condition que Dame Brume. Avant, **rien ne se voit** : ni cascade ni grotte (couche 4), ni Orbe de feu (couche 2), ni Orbe d'orage (couche 3), ni ascenseur vers Lupior, et le boss final n'y fait pas allusion. La victoire qui complète le trio ouvre les quêtes pour la partie suivante. Une quête commencée se termine, un légendaire capturé reste acquis, le succès « Seuls contre tous » reste possible. Le mode test ignore le verrou.
 - **Dame Brume, la diseuse de comptines** (jeu/brume.js) :
   - Débloquée après une victoire avec chacun des trois starters : Feuillon, Braisou, Goutto (victoires comptées par emplacement de sauvegarde, jamais en mode test).
   - Elle apparaît après le boss de la **couche 1** si l'on n'a **pas été touché par le dresseur lui-même** (les coups de ses créatures ne comptent pas) : message « Votre valeur a été prouvée » et carillon, puis elle apparaît comme par magie à droite de l'escalier (scintillement, contour lumineux, puis elle se remplit de bas en haut).
@@ -455,5 +456,9 @@ Une salle sur les couches où la pension apparaissait (35 %), verrouillée au pa
 
 - Un tir de fusion ne s'obtient **que** dans la machine (ni CT, ni niveau) et se cumule avec les tirs modifiés.
 - Mesuré : environ 1,1 à 1,6 fois le tir normal sur une cible seule, 1,5 à 3 fois sur un groupe.
+- La machine est entièrement solide (on en fait le tour, un passage reste libre derrière) ; elle arrête les tirs, sauf ceux qui traversent les murs.
 - Anciennes parties : une salle de pension devient une machine ; une créature restée en pension revient à l'escalier dès qu'il y a une place.
 - **Mode test** : 5e onglet « Fusion » (exclusives, résultats au choix, et « Aller dans une salle de fusion »).
+
+## Texte des boss
+Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, même s'il n'est pas fini d'écrire. La première demi-seconde et les touches gardées enfoncées sont ignorées, pour ne pas le rater en entrant dans la salle.

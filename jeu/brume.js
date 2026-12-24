@@ -25,6 +25,9 @@ const bGet=k=>((typeof G!=='undefined'&&G.test)?BRUME_TEST:Store.stat)[k]||0;
 function bSet(k,v){if(G.test){BRUME_TEST[k]=v;return}Store.stat[k]=v;statAdd(k,0)}
 {const o=achSlotLoad;achSlotLoad=function(v,slot){o(v,slot);for(const n of[1,2,3]){const s=v&&v.stat&&v.stat[n];if(s&&typeof s==='object')for(const k in s)if(/^(win(:\d{1,3})?|bh:[a-z]{2,12}|bHintW|bBuyW)$/.test(k)&&Number.isInteger(s[k])&&s[k]>=0)Store.statSlots[n][k]=Math.min(s[k],99999)}Store.stat=Store.statSlots[slot]}}
 const brumeUnlocked=()=>BRUME_START.every(id=>bGet('win:'+id)>0);
+/* les quêtes des légendaires n'existent qu'après une victoire avec chacun des trois starters (le mode test ignore ce verrou).
+   Avant, rien ne se voit : ni cascade, ni orbe, ni ascenseur. Une quête commencée se termine normalement. */
+const legOpen=()=>!!(window.LEG_LIBRE||(typeof G!=='undefined'&&G.test)||brumeUnlocked());
 const brumeMax=k=>BRUME_C[k]?(BRUME_C[k].length-1+(Store.caught[BRUME_LEG.find(l=>l.k===k).id]?1:0)):0;
 const brumePrice=k=>10+2*bGet('bh:'+k);
 /* ---- victoires par starter ---- */

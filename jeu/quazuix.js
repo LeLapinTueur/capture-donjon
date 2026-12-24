@@ -16,11 +16,13 @@ const quaOn=()=>!!(G.leg&&G.leg.k==='quazuix');
 function placeGrotto(rooms){const K=(x,y)=>x+','+y,cand=[];for(const r of Object.values(rooms)){if(r.type!=='combat')continue;for(const[dx,dy]of DIRS){const x=r.gx+dx,y=r.gy+dy;if(rooms[K(x,y)])continue;
   if(DIRS.some(([a,b])=>{const k=K(x+a,y+b);return rooms[k]&&rooms[k]!==r}))continue;cand.push([r,dx,dy,x,y])}}
  if(!cand.length)return false;const[r,dx,dy,x,y]=pick(cand);rooms[K(x,y)]={gx:x,gy:y,type:'grotte',hidden:true,cleared:true,from:[-dx,-dy]};r.casc=[dx,dy];return true}
-{const o=genFloor;genFloor=function(){let res=o.apply(this,arguments);if(G.floor!==CASC_F||!G.rooms||Object.values(G.rooms).some(r=>r.type==='grotte'))return res;
+{const o=genFloor;genFloor=function(){let res=o.apply(this,arguments);if(!legOpen()||G.floor!==CASC_F||!G.rooms||Object.values(G.rooms).some(r=>r.type==='grotte'))return res;
  for(let k=0;k<12;k++){if(placeGrotto(G.rooms))break;res=o.apply(this,arguments)}return res}}/* sans mur libre isolé, on refait le plan de la couche */
 /* le type 'grotte' passe la vérification de la sauvegarde sous le nom 'secret' */
 {const o=sanitizeFloor;sanitizeFloor=function(f){const sw=[];try{for(const r of Object.values((f&&f.rooms)||{}))if(r&&r.type==='grotte'){r.type='secret';r._g=1;sw.push(r)}}catch(_){}
  const res=o(f);for(const r of sw){r.type='grotte';delete r._g}if(res&&res.rooms)for(const r of Object.values(res.rooms))if(r._g){r.type='grotte';delete r._g;if(!Array.isArray(r.ice))r.ice=[]}return res}}
+/* partie commencée avant le verrou : une cascade encore fermée disparaît (sauf si la quête est déjà lancée) */
+{const o=newGame;newGame=function(id,snap){o(id,snap);if(!snap||legOpen()||(G.leg&&G.leg.k==='quazuix')||!G.rooms)return;for(const k in G.rooms){const g=G.rooms[k];if(g.type==='grotte'&&g.hidden&&k!==G.cur)delete G.rooms[k]}for(const r of Object.values(G.rooms))if(r.casc&&!G.rooms[(r.gx+r.casc[0])+','+(r.gy+r.casc[1])])delete r.casc}}
 const grottoOf=r=>{if(!r||!r.casc)return null;const n=G.rooms[(r.gx+r.casc[0])+','+(r.gy+r.casc[1])];return n&&n.type==='grotte'?n:null};
 /* ---- la grotte ---- */
 {const o=initRoom;initRoom=function(r){if(r.type!=='grotte')return o(r);initGrotto(r)}}

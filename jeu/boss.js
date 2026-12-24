@@ -105,7 +105,9 @@ function initBoss(r){const admin=G.floor>=5,bk=r.bk||bossOfFloor(G.floor),D=BOSS
  r.boss={ph:'wait',admin,bk,name:D.n,intro:D.intro};
  r.enemies.push({kind:'trainer',bk,x:CX,y:IY0+64,r:18,hp,max:hp,lvl:lv,shield:true,admin,cd:2.2,n:0,sum:8,tm:admin?32:26,tx:CX,ty:IY0+64,tt:0,t:0,burn:0,slow:0,para:0,flash:0,frz:0,wind:0,face:1})}
 function bossTalk(r,line,done){G.mode='talk';G.talk={who:r.boss.name,admin:r.boss.admin,bk:r.boss.bk,line,t0:performance.now(),done};for(const k in keys)keys[k]=false;mouse.down=false}
-function advanceTalk(){const T=G.talk;if(!T)return;const n=(performance.now()-T.t0)*.045;if(n<T.line.length){T.t0=-1e9;return}resumePlay();G.talk=null;if(T.done)T.done()}
+/* une seule touche (ou un clic) passe le texte ; le tout premier instant est ignoré, pour ne pas le rater en entrant dans la salle */
+const TALK_V=.075,TALK_WAIT=450;
+function advanceTalk(){const T=G.talk;if(!T||performance.now()-T.t0<TALK_WAIT)return;resumePlay();G.talk=null;if(T.done)T.done()}
 function startBoss(r){const b=r.boss;b.ph='mons';G.bossHits=0;const n=Math.min(5,2+(G.floor>=3)+(G.floor>=6)+(b.admin?1:0)),lv=lvlRef()+2;
  for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>220&&y<CY+60),e=mkMonEnemy(r.guardIds&&r.guardIds[i]?r.guardIds[i]:enemySpecies(),x,y,lv,false);e.hp=e.max=e.hp*2.2;e.r*=1.15;e.boss=true;e.bcd=rnd(3,5);e.bring=0;r.enemies.push(e);(b.guards=b.guards||[]).push(e.id);burst(x,y,'#7a2a9a',16,140)}
  msg(`${b.name} envoie ${n} créatures corrompues !`);atkSnd('rumble')}
@@ -171,13 +173,13 @@ function drawBossBar(r){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')retur
  ctx.fillStyle='#000';ctx.fillRect(x,y+4,w,7);ctx.fillStyle=b.ph==='mons'?'#5a6a8a':'#e0524a';ctx.fillRect(x,y+4,w*Math.max(0,tr.hp/tr.max),7);
  if(b.ph==='trainer'&&!b.final){const T=tr.admin?32:26;ctx.fillStyle='#2a2238';ctx.fillRect(x,y+15,w,4);ctx.fillStyle=tr.tm<6?'#ff5050':'#b3a6c6';ctx.fillRect(x,y+15,w*Math.max(0,tr.tm/T),4)}}
 function drawTip(){const tip=G.mode==='play'&&G.tip;if(tip){const B=BRE[tip[0]];ctx.font=F(13,600);const w=Math.max(ctx.measureText(B[0]).width,(ctx.font=F(12),ctx.measureText(B[1]).width))+20,x=clamp(tip[1]-w/2,8,W-w-8),y=tip[2]-58;ctx.fillStyle='rgba(16,11,24,.95)';rr(x,y,w,42,8);ctx.fill();ctx.strokeStyle=B[3];ctx.lineWidth=1.5;ctx.stroke();ctx.textAlign='left';ctx.font=F(13,600);ctx.fillStyle='#f2c14e';ctx.fillText(B[0],x+10,y+17);ctx.font=F(12);ctx.fillStyle='#d8d0e6';ctx.fillText(B[1],x+10,y+34)}}
-function drawTalk(){const T=G.talk;if(!T)return;const n=Math.floor((performance.now()-T.t0)*.045),txtv=T.line.slice(0,n);
+function drawTalk(){const T=G.talk;if(!T)return;const n=Math.floor((performance.now()-T.t0)*TALK_V),txtv=T.line.slice(0,n);
  ctx.fillStyle='rgba(8,5,12,.55)';ctx.fillRect(0,TOP,W,H-TOP);const bx=60,by=H-170,bw=W-120,bh=140;
  frame(bx,by,bw,bh,BOSSES[T.bk]?BOSSES[T.bk].c:T.admin?'#f2c14e':'#8e5bd6',{r:14,lw:4});
  ctx.fillStyle='#231a33';rr(bx+14,by+14,112,112,10);ctx.fill();ctx.save();ctx.beginPath();ctx.rect(bx+14,by+14,112,112);ctx.clip();drawTrainer({x:bx+70,y:by+96,admin:T.admin,bk:T.bk,face:1,flash:0,wind:0},2.4);ctx.restore();
  ctx.textAlign='left';ctx.fillStyle=BOSSES[T.bk]?BOSSES[T.bk].c:T.admin?'#f2c14e':'#ff9f68';ctx.font=F(18,700);ctx.fillText(T.who+' · Team Croquette',bx+146,by+36);
  ctx.fillStyle='#efe9f7';ctx.font=F(17);wrap(txtv,bx+146,by+68,bw-170,24);
- if(n>=T.line.length&&Math.floor(performance.now()/450)%2){ctx.fillStyle='#9be7ff';ctx.font=F(13,600);ctx.textAlign='right';ctx.fillText(`Espace ou clic pour ${T.hint||'combattre'} ▶`,bx+bw-16,by+bh-14)}}
+ if(performance.now()-T.t0>=TALK_WAIT&&(n<T.line.length||Math.floor(performance.now()/450)%2)){ctx.fillStyle='#9be7ff';ctx.font=F(13,600);ctx.textAlign='right';ctx.fillText(`Une touche ou un clic pour ${T.hint||'combattre'} ▶`,bx+bw-16,by+bh-14)}}
 function updEnemy(r,e,dt){shotLv=e.lvl;if(e.kind==='trainer'){updTrainer(r,e,dt);return}
  if(e.boss){if(e.bring>0){e.bring-=dt;if(e.bring<=0){const o=rnd(0,1),c=TD[e.mt].c;for(let i=0;i<8;i++)eshot(e.x,e.y,o+i*Math.PI/4,175,c,false,e.mt,7);atkSnd('thud',e.x,e.y)}}else if(!e.under){e.bcd-=dt;if(e.bcd<=0){e.bcd=rnd(5,6.5);e.bring=.7}}}
  const ox=e.x,oy=e.y,f=(e.frz>0?.3:e.slow>0?.5:1)*(e.para>0?.25:1)*1,cd=dt*(e.para>0?.4:1)*(e.frz>0?.5:1)*(e.kind==='mon'&&hasT(sp(e.id),'plante')&&inGrassAt(r,e.x,e.y)?1.5:1),a=Math.atan2(P.y-e.y,P.x-e.x),mv=(ang,s)=>{e.x+=Math.cos(ang)*s*f*dt;e.y+=Math.sin(ang)*s*f*dt};e.t+=dt;

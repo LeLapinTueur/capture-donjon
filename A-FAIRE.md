@@ -2,15 +2,9 @@
 
 ## Retours de jeu (à modifier plus tard)
 
-- [ ] **Texte des boss** : une seule touche doit suffire pour passer. Aujourd'hui la première affiche toute la phrase et la seconde la ferme (`advanceTalk`, jeu/boss.js) ; et seules Espace, Entrée, Échap et les flèches marchent, pas ZQSD.
-- [ ] **Machine de fusion** : on peut marcher sur les cuves. Seul le socle bloque (`pushOut`, jeu/fusion.js) ; il faut bloquer toute la machine, tirs et familiers à vérifier aussi.
-- [ ] **Légendaires verrouillés jusqu'aux trois victoires** (décidé, option B) : tant qu'on n'a pas gagné avec Feuillon, Braisou et Goutto (`brumeUnlocked`, jeu/brume.js, la même condition que Dame Brume), les quêtes n'existent pas et **rien ne se voit** :
-  - Quazuix : pas de cascade ni de grotte en couche 4 (`placeGrotto`, jeu/quazuix.js, aujourd'hui créées à chaque partie). Cacher aussi la cascade d'une partie déjà commencée.
-  - Pétaix : pas d'Orbe d'orage au boss de la couche 3. Oumoark : pas d'Orbe de feu au boss de la couche 2.
-  - Lupior : même verrou (« pareil », à confirmer) : gagner seul donne la victoire normale, sans ascenseur ni la phrase du boss qui y fait allusion.
-  - Un légendaire déjà capturé reste acquis ; une quête déjà en cours se termine normalement. Le mode test ignore le verrou.
+Rien pour l'instant. Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
-Idées demandées, pas encore commencées.
+## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
 - **Équilibrage** : robot sur une partie entière, couches 1 à 9 (proposé).

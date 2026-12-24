@@ -64,3 +64,5 @@ Object.assign(ACH_TIP,{
   g.beginPath();g.moveTo(-r*.7,r*.85);g.quadraticCurveTo(-r*.6,-r*.4,r*.75,-r*.9);g.quadraticCurveTo(r*.6,r*.3,-r*.7,r*.85);g.fill();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=r*.1;g.beginPath();g.moveTo(-r*.7,r*.85);g.quadraticCurveTo(0,0,r*.6,-r*.75);g.stroke();
   for(let i=0;i<6;i++){const a=i*1.047+.3;g.fillStyle='#ffd060';g.fillRect(r*.45+Math.cos(a)*r*.42-1,-r*.45+Math.sin(a)*r*.42-1,2.4,2.4)}g.restore();return}
  return o(k,r)}}
+/* verrou des trois victoires (legOpen, brume.js) : aucun orbe tant qu'il est fermé ; une quête en cours continue */
+{const o=legBossWon;legBossWon=function(r,lh,tx,ty){if(!G.leg&&!legOpen())return;o(r,lh,tx,ty)}}

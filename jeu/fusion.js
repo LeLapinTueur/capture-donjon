@@ -46,9 +46,12 @@ function fuse(r,i,j){const F=fusRoll(r),a=G.team[i],b=G.team[j];if(F.used||!a||!
   G.act=active===lost?G.team.indexOf(keep):G.team.indexOf(active)}
  res.out=S(out);res.out.chroma=out.chroma||null;r.fus.res={ok:res.ok,won:!!res.won};P.inv=Math.max(P.inv||0,1);saveRun();return res}
 /* ---- la salle ---- */
-const FUSY=CY-86,FPL={x:CX,y:CY+44};
+/* la machine entière est solide : on en fait le tour (un passage reste libre derrière, devant la porte du haut) */
+const FUSY=CY-48,FPL={x:CX,y:CY+88},FBOX={x0:CX-138,x1:CX+138,y0:FUSY+24-128,y1:FUSY+24+36};
+function fusOut(o,kx,ky,rad){const x=o[kx],y=o[ky],l=x-(FBOX.x0-rad),r=FBOX.x1+rad-x,u=y-(FBOX.y0-rad),d=FBOX.y1+rad-y;if(!(l>0&&r>0&&u>0&&d>0))return;const m=Math.min(l,r,u,d);if(m===l)o[kx]-=l;else if(m===r)o[kx]+=r;else if(m===d)o[ky]+=d;else o[ky]-=u}
 {const o=initRoom;initRoom=function(r){o(r);if(r.type==='fusion')fusRoll(r)}}
-{const o=specialUpd;specialUpd=function(r,dt){o(r,dt);if(r.type!=='fusion')return;fusRoll(r);for(const dx of[-99,-50,0,50,99])pushOut(CX+dx,FUSY+36,33);
+{const o=specialUpd;specialUpd=function(r,dt){o(r,dt);if(r.type!=='fusion')return;fusRoll(r);fusOut(P,'x','y',P.r);for(const m of G.team)if(m!==act())fusOut(m,'fx','fy',8);
+ for(const b of G.pb||[])if(b.l>0&&!b.held&&!b.ghost&&b.x>FBOX.x0&&b.x<FBOX.x1&&b.y>FBOX.y0&&b.y<FBOX.y1){b.l=0;burst(b.x,b.y,'#c2d4e6',4,70);atkSnd('tink',b.x,b.y,.3)}
  const on=Math.abs(P.x-FPL.x)<30&&Math.abs(P.y-FPL.y)<22;if(on&&!r.onF&&G.mode==='play'&&!r.fus.used)openFusion(r);r.onF=on}}
 function openFusion(r){if(G.team.length<2){msg('La machine a besoin de deux créatures');return}G.mode='fusion';G.fus={r,s:[],ph:'pick',t0:performance.now(),sure:false};for(const k in keys)keys[k]=false;mouse.down=false;uiSnd('open')}
 function closeFusion(){G.fus=null;uiSnd('close');resumePlay()}

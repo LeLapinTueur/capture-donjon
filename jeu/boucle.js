@@ -61,7 +61,7 @@ window.addEventListener('keydown',e=>{
  if(G.mode==='slots'){if(e.code==='ArrowLeft'||e.code==='KeyA')G.msel=(G.msel+2)%3;else if(e.code==='ArrowRight'||e.code==='KeyD')G.msel=(G.msel+1)%3;else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space')pickSlot(G.msel+1);else if(e.code==='Escape')G={mode:'home',msel:0};return}
  if(G.mode==='rules'){e.preventDefault();guideKey(e);return}if(G.mode==='erase'){e.preventDefault();eraseKey(e);return}if(G.mode==='stats'){e.preventDefault();statKey(e);return}if(G.mode==='saves'){e.preventDefault();savKey(e);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
 if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
- if(G.mode==='talk'){if(e.code==='Space'||e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Escape'||ARROW[e.code])advanceTalk();return}
+ if(G.mode==='talk'){if(!/^(Tab|Shift|Control|Alt|Meta|CapsLock|F\d)/.test(e.code))advanceTalk();return}
  const m=e.code.match(/^(Digit|Numpad)(\d)$/),n=m?+m[2]:0;
  if(G.mode==='title'){titleKey(e,n);return}
  if(G.mode==='confirm'){if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyO'||e.code==='KeyY')confirmNew(true);else if(e.code==='Escape'||e.code==='KeyN')confirmNew(false);return}
