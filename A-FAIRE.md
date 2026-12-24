@@ -3,7 +3,11 @@
 ## Retours de jeu (à modifier plus tard)
 
 - [ ] **Type des créatures au remplacement** : sur l'écran « Équipe pleine : qui relâcher ? » (`drawRelease`, jeu/dessin.js), afficher le ou les types de chaque créature, la nouvelle comprise. Aujourd'hui : nom, niveau et PV seulement. Reprendre les étiquettes colorées de la machine de fusion.
-- [ ] **Moins d'or** : mesurer d'abord ce qu'on gagne par couche, puis baisser. Plus grosses sources repérées : boss (3 grosses pièces = 15), élites, champions et gardes de prison (5 chacun), créature sauvage vaincue (3), coffres, rochers cadeaux (10). Prix moyen d'un article : 10 à 13 pièces. Quantité à décider avec l'auteur.
+- [ ] **Beaucoup moins d'or** (décidé) : de quoi acheter **à peine un article cher par couche**. Article cher = breloque : 18 + 2 × couche (20 en couche 1, 34 en couche 8).
+  - Mesuré (créature Nv 1, 40 couches de chaque, salles de combat + boss, sans coffres ni salles spéciales) : couche 1 : 35 pièces · 2 : 53 · 3 : 73 · 4 : 98 · 5 : 121 · 6 : 132 · 7 : 142 · 8 : 140.
+  - Cible proposée, tout compris : environ 18 en couche 1, 25 en couche 5, 30 en couche 8. Donc à peu près ÷2 au début, ÷4 à 5 à la fin.
+  - Pistes (`killEnemy`, jeu/couches.js) : 54 % des ennemis lâchent une pièce, et chaque élite en donne 5 ; le nombre d'ennemis et d'élites monte avec les couches. Boss : 15 à 25.
+- [ ] **Beaucoup moins de Cupules** (décidé, même logique) : mesuré 4 en couche 1, 8 en couche 3, 15 en couche 5, 19 en couche 8 (dont un tiers de Super). Chaque élite en donne une, chaque boss 2 ou plus. Cible proposée : 2 ou 3 par couche.
 
 Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
