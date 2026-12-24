@@ -1,5 +1,10 @@
 # À faire
 
+## Retours de jeu (à modifier plus tard)
+
+- [ ] **Texte des boss** : une seule touche doit suffire pour passer. Aujourd'hui la première affiche toute la phrase et la seconde la ferme (`advanceTalk`, jeu/boss.js) ; et seules Espace, Entrée, Échap et les flèches marchent, pas ZQSD.
+- [ ] **Machine de fusion** : on peut marcher sur les cuves. Seul le socle bloque (`pushOut`, jeu/fusion.js) ; il faut bloquer toute la machine, tirs et familiers à vérifier aussi.
+
 Idées demandées, pas encore commencées.
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
