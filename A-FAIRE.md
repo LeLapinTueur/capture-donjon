@@ -9,6 +9,10 @@
   - Pistes (`killEnemy`, jeu/couches.js) : 54 % des ennemis lâchent une pièce, et chaque élite en donne 5 ; le nombre d'ennemis et d'élites monte avec les couches. Boss : 15 à 25.
 - [ ] **Beaucoup moins de Cupules** (décidé, même logique) : mesuré 4 en couche 1, 8 en couche 3, 15 en couche 5, 19 en couche 8 (dont un tiers de Super). Chaque élite en donne une, chaque boss 2 ou plus. Cible validée (à essayer) : 2 ou 3 par couche.
 - Prix de la boutique inchangés pour l'essai ; revoir celui des potions seulement si c'est trop dur.
+- [ ] **Onglet « Pouvoirs » dans la fiche (F)** : avec beaucoup de pouvoirs, les tirs n'apparaissent plus. Vérifié avec 6 passifs + 5 tirs : dans « Pouvoirs en cours », une seule ligne de pastilles, la breloque et les passifs la remplissent et **aucun tir n'est affiché** ; dans Progression, les noms tiennent sur une ligne qui rétrécit, sans explication.
+  - Proposé : un onglet « Pouvoirs » entre Fiche et Statistiques. Les 2 capacités (A, E) en haut, puis **Tirs** (tirs de fusion en premier, bien visibles), **Passifs**, **Breloque**. Chaque ligne : icône, nom, type, effet écrit en entier, sans avoir à survoler. Défilement si besoin.
+  - Dans Fiche, ne garder que les 2 capacités et un résumé cliquable (« 5 tirs · 6 passifs ») ; retirer la liste de noms de Progression.
+  - Attention à la largeur des onglets : 6 avec « Indices ».
 
 Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
