@@ -14,6 +14,7 @@
   - Dans Fiche, ne garder que les 2 capacités et un résumé cliquable (« 5 tirs · 6 passifs ») ; retirer la liste de noms de Progression.
   - Attention à la largeur des onglets : 6 avec « Indices ».
 - [ ] **Boss final sans légendaire** (décidé) : aujourd'hui son 6e et dernier champion (« Mon ultime champion ! ») est **toujours** Quazuix, Pétaix ou Oumoark (`finalPool`, jeu/boss.js). Le remplacer par une créature ordinaire à sa dernière évolution, d'un type pas encore utilisé par les 5 autres. Il garde ses PV et son niveau de dernier champion. Remplacer aussi le légendaire déjà tiré (`f.ids`) dans les parties commencées. Vérifier que les 5 autres sont bien, eux aussi, à leur dernière évolution (aujourd'hui : stade 2 ou plus).
+- [ ] **Bestiaire et Encyclopédie dans le menu pause** (en cours de partie) : deux entrées entre Reprendre et Options. Le panneau existe déjà (`savePanel`, jeu/bestiaire.js), mais ne s'ouvre que depuis le menu de la sauvegarde. Fermer (Échap) ramène à la pause, la partie reste figée derrière. En cours de partie, consultation seulement : pas de modification du dessin des créatures. Vérifier que le menu pause tient avec 6 lignes.
 
 Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
