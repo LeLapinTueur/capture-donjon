@@ -13,6 +13,7 @@
   - Proposé : un onglet « Pouvoirs » entre Fiche et Statistiques. Les 2 capacités (A, E) en haut, puis **Tirs** (tirs de fusion en premier, bien visibles), **Passifs**, **Breloque**. Chaque ligne : icône, nom, type, effet écrit en entier, sans avoir à survoler. Défilement si besoin.
   - Dans Fiche, ne garder que les 2 capacités et un résumé cliquable (« 5 tirs · 6 passifs ») ; retirer la liste de noms de Progression.
   - Attention à la largeur des onglets : 6 avec « Indices ».
+- [ ] **Boss final sans légendaire** (décidé) : aujourd'hui son 6e et dernier champion (« Mon ultime champion ! ») est **toujours** Quazuix, Pétaix ou Oumoark (`finalPool`, jeu/boss.js). Le remplacer par une créature ordinaire à sa dernière évolution, d'un type pas encore utilisé par les 5 autres. Il garde ses PV et son niveau de dernier champion. Remplacer aussi le légendaire déjà tiré (`f.ids`) dans les parties commencées. Vérifier que les 5 autres sont bien, eux aussi, à leur dernière évolution (aujourd'hui : stade 2 ou plus).
 
 Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
