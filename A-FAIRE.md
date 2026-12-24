@@ -5,9 +5,10 @@
 - [ ] **Type des créatures au remplacement** : sur l'écran « Équipe pleine : qui relâcher ? » (`drawRelease`, jeu/dessin.js), afficher le ou les types de chaque créature, la nouvelle comprise. Aujourd'hui : nom, niveau et PV seulement. Reprendre les étiquettes colorées de la machine de fusion.
 - [ ] **Beaucoup moins d'or** (décidé) : de quoi acheter **à peine un article cher par couche**. Article cher = breloque : 18 + 2 × couche (20 en couche 1, 34 en couche 8).
   - Mesuré (créature Nv 1, 40 couches de chaque, salles de combat + boss, sans coffres ni salles spéciales) : couche 1 : 35 pièces · 2 : 53 · 3 : 73 · 4 : 98 · 5 : 121 · 6 : 132 · 7 : 142 · 8 : 140.
-  - Cible proposée, tout compris : environ 18 en couche 1, 25 en couche 5, 30 en couche 8. Donc à peu près ÷2 au début, ÷4 à 5 à la fin.
+  - Cible validée par l'auteur (à essayer), tout compris : environ 18 en couche 1, 25 en couche 5, 30 en couche 8. Donc à peu près ÷2 au début, ÷4 à 5 à la fin.
   - Pistes (`killEnemy`, jeu/couches.js) : 54 % des ennemis lâchent une pièce, et chaque élite en donne 5 ; le nombre d'ennemis et d'élites monte avec les couches. Boss : 15 à 25.
-- [ ] **Beaucoup moins de Cupules** (décidé, même logique) : mesuré 4 en couche 1, 8 en couche 3, 15 en couche 5, 19 en couche 8 (dont un tiers de Super). Chaque élite en donne une, chaque boss 2 ou plus. Cible proposée : 2 ou 3 par couche.
+- [ ] **Beaucoup moins de Cupules** (décidé, même logique) : mesuré 4 en couche 1, 8 en couche 3, 15 en couche 5, 19 en couche 8 (dont un tiers de Super). Chaque élite en donne une, chaque boss 2 ou plus. Cible validée (à essayer) : 2 ou 3 par couche.
+- Prix de la boutique inchangés pour l'essai ; revoir celui des potions seulement si c'est trop dur.
 
 Faits : texte des boss en une touche, machine de fusion solide, légendaires verrouillés jusqu'aux trois victoires (Lupior compris).
 
