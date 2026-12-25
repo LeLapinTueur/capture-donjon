@@ -26,6 +26,10 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - L'équipe est vérifiée à l'entrée de la grande porte **et** à la victoire.
 - Suivi par partie dans `G.defi` ; une partie commencée avant la mise à jour ne valide pas les défis « sans ».
 - Progression affichée comme pour les autres succès (ex. « Types : 3 / 14 »).
+- « Petits mais costauds » : l'évolution s'arrête déjà avec Échap pendant l'animation.
+- Montrer le dessin du caméléon à l'auteur avant de l'intégrer.
+- Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
+- Total visé : 53 succès, 11 personnages jouables.
 
 ## Idées pas encore commencées
 
