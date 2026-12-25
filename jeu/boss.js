@@ -119,7 +119,7 @@ function bossUpd(r,dt){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')return
 function bossEnd(r,won){const b=r.boss,tr=r.enemies.find(e=>e.kind==='trainer');if(!tr||b.ph==='done')return;b.ph='done';if(won&&!G.bossHits)ach('nohit');if(b.final){finalWin(r,tr);return}const x=CX,y=CY-120;G.eb=[];G.lobs=[];G.haz=[];G.rings=[];G.strikes=[];if(won)G.bWon=(G.bWon||0)+1;else G.bFled=(G.bFled||0)+1;if(b.bk&&BOSSES[b.bk]&&!(G.keys||[]).includes(b.bk))r.pick.push({x:CX,y:CY+30,k:'key',id:b.bk,t0:performance.now()});
  for(const e of r.enemies){e.hp=0;e.dead=true;if(e!==tr)burst(e.x,e.y,'#cfc6ff',10,90)}
  if(won){burst(tr.x,tr.y,BCOL,30,220);burst(tr.x,tr.y,'#7a2a9a',20,160);G.shake=.3;jingle('capture');txt(tr.x,tr.y-44,'Impossible… La Team Croquette se souviendra de toi…','#ff9f68');msg(`${b.name} est vaincu ! Ses créatures sont libérées de la corruption`);gainXp(b.admin?40:25,tr.lvl,x,y);
-  addPick(r,x,y,'tir');{const c=rollCharm();if(c)r.pick.push({x:x+100,y:y-20,k:'charm',id:c})}addPick(r,x-50,y,'superball');addPick(r,x,y+42,'coin5');addPick(r,x+100,y+20,'heart')}
+  relDrop(r);{const c=rollCharm();if(c)r.pick.push({x:CX+120,y:CY+96,k:'charm',id:c})}addPick(r,CX-120,CY+96,'superball');addPick(r,CX-60,CY+112,'coin5');addPick(r,CX+60,CY+112,'heart')}
  else{burst(tr.x,tr.y,'#9a90a8',30,160);txt(tr.x,tr.y-44,BOSSES[b.bk]?BOSSES[b.bk].flee:'Ha ! Tu ne m\'auras pas !','#b3a6c6');msg(`${b.name} s'enfuit… Ses créatures sont libérées, mais il a emporté son butin`);gainXp(b.admin?15:10,tr.lvl,x,y);
   addPick(r,x-20,y+20,'coin');addPick(r,x+20,y+20,'coin')}
  const lure=PS().lure,chance=lure?.5:.25,cr=r.capRand!=null?r.capRand:Math.random();if(cr>=chance){setTimeout(()=>{if(R()!==r||G.mode==='over')return;msg('Ses créatures libérées s\'enfuient dans la grotte…');clearRoom(r)},1400);return}
@@ -270,7 +270,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  if(r.cap){const c=r.cap;c.t+=dt;c.wob=Math.max(0,c.wob-dt);
   if(c.ok){if(c.t>=c.end)finishCap(r)}
   else if(c.t>=c.next){if(Math.random()<c.p){c.sh++;c.wob=.4;if(c.sh===3){c.ok=true;c.end=c.t+.7;burst(c.x,c.y,'#ffe27a',24,160)}else c.next+=.8}
-   else{const v=r.wild;v.x=c.x;v.y=c.y;r.cap=null;if(v.daze){dazeBreak(r,v,c)}else{v.enr=true;v.cd=1;v.flash=.2;burst(c.x,c.y,'#fff',18);G.shake=.2;msg(`Il s'est libéré après ${c.sh} secousse${c.sh>1?'s':''} ! Il est enragé`)}}}}
+   else{const v=r.wild;v.x=c.x;v.y=c.y;r.cap=null;recupBall(c.k,c.x,c.y);if(v.daze){dazeBreak(r,v,c)}else{v.enr=true;v.cd=1;v.flash=.2;burst(c.x,c.y,'#fff',18);G.shake=.2;msg(`Il s'est libéré après ${c.sh} secousse${c.sh>1?'s':''} ! Il est enragé`)}}}}
  for(const b of G.eb){if(b.home){const spd=Math.hypot(b.vx,b.vy),cur=Math.atan2(b.vy,b.vx);let d=Math.atan2(P.y-b.y,P.x-b.x)-cur;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const n=cur+clamp(d,-1.3*dt,1.3*dt);b.vx=Math.cos(n)*spd;b.vy=Math.sin(n)*spd}
   if(b.kind==='bubble')b.r=Math.min(15,b.r+dt*7);if(b.kind==='wave'){b.t2+=dt;const l=Math.hypot(b.vx,b.vy),w=Math.cos(b.t2*9)*140;b.x+=-b.vy/l*w*dt;b.y+=b.vx/l*w*dt}b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
   if(b.kind==='disc'&&b.bnc>0){if(b.x<IX0||b.x>IX1){b.vx*=-1;b.x=clamp(b.x,IX0,IX1);b.bnc--}if(b.y<IY0||b.y>IY1){b.vy*=-1;b.y=clamp(b.y,IY0,IY1);b.bnc--}}
@@ -284,9 +284,9 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  for(const b of G.eb)if(b.l<=0&&!b.imp){b.imp=1;shotImpact(b,false)}G.eb=G.eb.filter(b=>b.l>0);
  for(const b of G.proj){b.x+=b.vx*dt;b.y+=b.vy*dt;b.t+=dt;b.rot+=dt*14;const v=r.wild;
   if(v&&!r.cap&&dist(b.x,b.y,v.x,v.y)<v.r+9){b.dead=true;startCap(r,v,b.k)}
-  else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);msg('Raté ! La cupule est perdue')}}
+  else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);if(!recupBall(b.k,b.x,b.y))msg('Raté ! La cupule est perdue')}}
  G.proj=G.proj.filter(b=>!b.dead);
- {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='chest'&&p.k!=='vit'&&p.k!=='candy'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
+ {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='rel'&&!p.ped&&p.k!=='chest'&&p.k!=='vit'&&p.k!=='candy'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
  for(const p of r.pick){if(dist(p.x,p.y,P.x,P.y)>=P.r+12)continue;if(PICK_KNOW[p.k])know('i:'+PICK_KNOW[p.k]);
   if(p.k==='coin'){G.coins++;txt(p.x,p.y,'+1','#ffd84a');pickSnd('coin')}else if(p.k==='coin5'){G.coins+=5;txt(p.x,p.y,'+5','#ffd84a');pickSnd('coin5')}
   else if(p.k==='charm'){gainCharm(p.id,p.x,p.y);if(p.grp)for(const q of r.pick)if(q!==p&&q.grp===p.grp){q.dead=true;burst(q.x,q.y,'#9a90a8',10,90)}}
@@ -297,7 +297,8 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   else if(p.k==='vit'){pickVit(r,p);continue}
   else if(p.k==='candy'){pickCandy(p);continue}
   else if(p.k==='ct'){gainCT(p.id,p.x,p.y)}
-  else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=pick(pool),T=pasGet(id);a.pas.push(id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
+  else if(p.k==='rel'){relTake(r,p);continue}
+  else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=p.id&&!a.pas.includes(p.id)&&pasGet(p.id)?p.id:pick(pool),T=pasGet(id);a.pas.push(id);know('c:'+id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
   else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Cupule','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Cupule','#7aa6ff');pickSnd('superball')}
   else{const a=act();if(a.hp>=a.max)continue;const v=p.k==='miniheart'?1:2;a.hp=Math.min(a.max,a.hp+v);txt(p.x,p.y,`+${v} PV`,p.k==='miniheart'?'#7dff8a':'#ff7a8a');pickSnd('heart')}p.dead=true}
  r.pick=r.pick.filter(p=>!p.dead);

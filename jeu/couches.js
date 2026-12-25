@@ -87,7 +87,7 @@ function initRoom(r){
  if(r.type==='fusion')msg('Une machine étrange bourdonne… Marche sur la plaque pour l\'approcher');
  if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : frappe le gong pour lancer le défi')}
  if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<2;i++)addPick(r,CX-30+i*60,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}
- if(r.type==='tresor'){r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}
+ if(r.type==='tresor')treasureDrop(r)
 }
 /* grille d'obstacles : 0 sol, 1 rocher, 2 trou, 3 eau */
 const cellAt=(r,x,y)=>{if(!r.grid)return 0;const c=Math.floor((x-IX0)/TS),w=Math.floor((y-IY0)/TS);return c<0||w<0||c>=COLS||w>=ROWS?0:r.grid[w*COLS+c]};

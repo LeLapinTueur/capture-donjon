@@ -478,3 +478,26 @@ Capacités, tirs (ceux de fusion d'abord, en turquoise), passifs, breloque et bo
 
 ## Pause
 Bestiaire et Encyclopédie s'ouvrent depuis la pause, en consultation seulement (pas de modification du dessin, pas d'import ni d'export) ; Échap revient à la pause.
+
+## D'où vient la puissance : chaque source a son rôle
+Un tir était proposé à chaque niveau, offert par chaque boss et présent dans une CT sur cinq : ils s'empilaient et le jeu devenait facile. **Pas de limite du nombre de tirs** (décision de l'auteur) : ils sont devenus rares.
+
+| Source | Donne |
+|---|---|
+| Niveaux | une capacité ou un passif de son type, un **talent**, puis l'un ou l'autre ; un tir à la place une fois sur 8 (`NIV_TIR`) |
+| CT | capacité ou passif de tout type ; un tir environ 9 % du temps (`CT_TIR`) |
+| Salle au trésor | un tir annoncé (40 %, à la créature qui le ramasse), une breloque (30 %) ou une CT (30 %) |
+| Boss vaincu | trois **objets de boss**, un seul à prendre ou aucun ; plus de tir offert |
+| Arène, fusion | inchangées |
+
+## Talents (jeu/talents.js)
+Choisis en montant de niveau, trois rangs (I à III), gardés dans `m.tal`. La carte dit toujours **Individuel** (doré) ou **Équipe** (turquoise).
+- **Individuels**, par rang : Affinité (un type précis : +15 % de dégâts), Entraînement (2 points d'un coup dans une stat, sans rang), Peau épaisse (+2 PV max), Œil vif (+5 % de critiques), Second souffle (capacités 8 % plus rapides).
+- **Équipe**, par rang : Dompteur (+8 % de capture), Sang-froid (+3 s pour capturer), Récupérateur (20 % de chances de récupérer une Cupule ratée), Bannière (toute l'équipe, un type précis : +8 % de dégâts) ; et pour **les autres seulement** : Meneur (Force +6 %), Entraîneur (Cadence +5 %), Protecteur (+1 PV max définitif), Mentor (XP +15 %).
+- Un talent d'équipe s'arrête quand la créature est K.O. (sauf les PV de Protecteur). Seule dans l'équipe, une créature ne se voit pas proposer les talents « pour les autres ».
+- Affinité propose les types de la créature et de ses tirs ; Bannière, les types présents dans l'équipe.
+- Une fusion garde le meilleur rang de chaque talent des deux parents.
+
+## Objets de boss (jeu/talents.js, dessins outils/reliques.py → data/reliques.js)
+Douze objets : une stat monte, une autre baisse. Permanents, pour **toute l'équipe** (`G.rel`), nouveaux venus compris. Un objet pris ne revient pas dans la partie. Tirés à la création de la couche (`r.rel3`). On ne peut le prendre qu'après s'en être écarté, pour ne pas choisir par accident à la fin du combat.
+

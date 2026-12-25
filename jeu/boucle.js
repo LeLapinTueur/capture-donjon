@@ -33,7 +33,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
   if(G.menuTab==='inv'){invDown(p);return}
-  if(G.menuTab==='stats'&&(G.team[G.menuSel]||{pas:[]}).pas.length&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
+  if(G.menuTab==='stats'&&G.team[G.menuSel]&&pouvN(G.team[G.menuSel])&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
   G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null}});
   if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPK.length;i++)if(inR(p,UR(i)))spend(i)}return}
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}

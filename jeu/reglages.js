@@ -20,7 +20,7 @@ const DIFF={easy:{n:'Exploratrice',c:'#7dff8a',dmg:.6,ehp:.8,timer:40,cap:1.15,c
 const DKEYS=['easy','normal','hard'];
 let diffPick=(()=>{try{const v=localStorage.getItem('cd.diff');return DIFF[v]?v:'normal'}catch(e){return'normal'}})();
 const DF=()=>DIFF[(G&&G.diff)||'normal']||DIFF.normal;
-const capTime=()=>DF().timer;
+const capTime=()=>DF().timer+(typeof talOn==='function'?3*talOn(null,'calm'):0);
 function setDiffPick(k){if(!DIFF[k])return;diffPick=k;try{localStorage.setItem('cd.diff',k)}catch(e){}}
 const DBTN=i=>({x:SCX-330+i*226,y:550,w:208,h:46});
 function drawDiffPick(){ctx.textAlign='center';ctx.fillStyle='#d8cde8';ctx.font=F(13,700);ctx.fillText('DIFFICULTÉ',SCX,541);

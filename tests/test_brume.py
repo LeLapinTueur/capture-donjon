@@ -52,6 +52,10 @@ with sync_playwright() as p:
     check(any(k=='ct' and i.startswith('elec:') for k,i in ct),f'boutique de la couche 3 : une attaque Électrik {ct}')
     w=pg.evaluate("(()=>{const k=Object.keys(G.rooms).find(k=>G.rooms[k].type==='combat');const r=G.rooms[k];enter(k,[1,0]);G.mode='play';r.enemies=[];return k})()")
     pg.wait_for_timeout(400)
+    # 6 % du temps, la salle fait surgir une créature ordinaire : l'aide attend alors la salle suivante
+    for _ in range(12):
+        if pg.evaluate("G.aidC"):break
+        pg.evaluate("(()=>{const r=R();r.wild=null;r.cap=null;r.cleared=false;r.enemies=[];G.enc=null;G.mode='play'})()");pg.wait_for_timeout(300)
     wi=pg.evaluate("R().wild?[sp(R().wild.id).type,sp(R().wild.id).type2||'']:null")
     check(wi is not None and 'elec' in wi,f'couche 3 : une créature Électrik surgit {wi}')
     # onglet Indices

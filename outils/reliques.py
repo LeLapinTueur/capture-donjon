@@ -71,4 +71,11 @@ def planche(out):
             while d.textlength(t,font=f(z))>cw-142:z-=.5
             d.text((x+126,y+yy),t,font=f(z),fill=c,anchor='lm')
     im.save(out)
-if __name__=='__main__':planche(sys.argv[1] if len(sys.argv)>1 else 'planche.png')
+KEYS=['griffe','sablierR','plume','coeurP','longue','ressort','enclume','masque','bougie','montre','trefle','aimantR']
+def export(path):
+    out=[]
+    for k,(fn,*_) in zip(KEYS,L):
+        g=fn().g;pal=sorted(set(g.values()));d=''.join('.' if (x,y) not in g else 'abcdefghijklmnop'[pal.index(g[(x,y)])] for y in range(16) for x in range(16));out.append(f" {k}:{{p:{pal!r},d:'{d}'}}")
+    open(path,'w').write("/* Capture Donjon — data/reliques.js : objets de boss, 16 x 16 pixels (généré par outils/reliques.py export) */\nconst RELPX={\n"+',\n'.join(out)+'};\n')
+if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='export':export('data/reliques.js')
+elif __name__=='__main__':planche(sys.argv[1] if len(sys.argv)>1 else 'planche.png')
