@@ -10,7 +10,9 @@ Constat : un tir est proposé à chaque niveau (100 % des offres), chaque boss e
 - Décidé : **pas de limite du nombre de tirs** (frustrant).
 - Décidé : **boss = objet de stats** qui monte une stat et en baisse une autre, à prendre ou à laisser (« j'adore »), à la place du tir offert.
 - Accord de principe sur la répartition : niveaux = capacités/passifs du type + **talents**, tir **rare** (pas supprimé) ; CT = capacités/passifs de tout type, tir très rare ; salle au trésor = tir 40 %, breloque 30 %, CT 30 % ; boss = 3 objets de stats au choix (ou aucun) pour toute l'équipe ; arène et fusion inchangées.
-- Idée de l'auteur : talents de **capture** et talents qui **boostent les autres** de l'équipe. Proposés, en rangs I à III : Dompteur (+8 % de chances de capture), Sang-froid (+3 s pour capturer), Récupérateur (Cupule ratée rendue 20 %) ; Meneur (les autres : Force +6 %), Entraîneur (les autres : Cadence +5 %), Protecteur (les autres : +1 PV max), Mentor (les autres : XP +15 %) ; Entraînement (2 points dans une stat). À valider.
+- Idée de l'auteur : talents de **capture** et talents qui **boostent les autres** de l'équipe. Proposés, en rangs I à III : Dompteur (+8 % de chances de capture), Sang-froid (+3 s pour capturer), Récupérateur (Cupule ratée rendue 20 %) ; Meneur (les autres : Force +6 %), Entraîneur (les autres : Cadence +5 %), Protecteur (les autres : +1 PV max), Mentor (les autres : XP +15 %) ; Entraînement (2 points dans une stat). **Talents validés** (« ça me plaît beaucoup »).
+- Idée de l'auteur : talent **Affinité** : +15 % de dégâts d'un type précis, par rang, pour toute l'équipe (tirs, capacités et tirs modifiés de ce type). Types proposés : ceux présents dans l'équipe.
+- Objets de boss dessinés (outils/reliques.py, 12 objets), à valider avant de les mettre dans le jeu.
 
 ## Idées pas encore commencées
 
