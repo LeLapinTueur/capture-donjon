@@ -81,6 +81,10 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 ## Options
 - Accueil → Options, ou Pause → Options en pleine partie : volume général, musique, effets sonores, sons d'interface (← → par pas de 10 %), tremblements d'écran on/off. Gardées sur l'appareil. La touche M coupe ou remet la musique seule.
 
+## Résistances
+- Un coup d'un type auquel la créature résiste enlève toujours des PV, mais **la moitié** (0,5 / 1 / 1,5 selon la couche en difficulté normale). Une double résistance donne aussi la moitié ; une immunité, zéro.
+- Les PV peuvent donc finir en « ,5 ». Un coup résisté compte comme un coup reçu (Intouchable, Zapik, Tépius…).
+
 ## Difficulté
 - Choisie sur l'écran du starter (← → ou clic), gardée pour la partie (rappel dans la pause).
 - **Exploratrice** : dégâts reçus ×0,6, PV ennemis ×0,8, 40 s pour capturer, chances ×1,15, 15 pièces et 5 cupules au départ.
