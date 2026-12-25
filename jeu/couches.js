@@ -86,7 +86,7 @@ function initRoom(r){
  if(r.type==='autel')msg(G.egg?'Un autel d\'offrande… mais sa niche est vide':'Un œuf est enfermé derrière une grille… L\'autel réclame des PV pour l\'ouvrir');
  if(r.type==='fusion')msg('Une machine étrange bourdonne… Marche sur la plaque pour l\'approcher');
  if(r.type==='arene'){r.ar={ph:'idle',ids:r.arIds};r.cleared=true;msg('Arène : frappe le gong pour lancer le défi')}
- if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<4;i++)addPick(r,CX-60+i*40,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}
+ if(r.type==='secret'){const x=Math.random();if(x<.45){const c=rollCharm();r.pick.push(c?{x:CX,y:CY,k:'charm',id:c,ped:true}:{x:CX,y:CY,k:'ct',id:rollCT(),ped:true})}else if(x<.7)r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});else{for(let i=0;i<2;i++)addPick(r,CX-30+i*60,CY,'coin5');addPick(r,CX,CY+50,'superball')}if(Math.random()<.35)r.pick.push({x:CX+130,y:CY+60,k:'chest',t:'iron'});msg('Une salle secrète !')}
  if(r.type==='tresor'){r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}
 }
 /* grille d'obstacles : 0 sol, 1 rocher, 2 trou, 3 eau */
@@ -111,7 +111,7 @@ function genGrid(r,style){const N=COLS*ROWS,g=new Array(N).fill(0);r.grid=g;r.re
  for(let tries=0;tries<40;tries++){g.fill(0);
   const dens=style==='light'?ri(2,3):ri(3,4)+Math.min(G.floor,3),kinds=style==='light'?[3,3,2,1]:pick([[1,1,1,2],[1,2,2,3],[3,3,1,2],[1,1,3,3],[2,2,1],[1,1,1,1,3]]);
   for(let n=0;n<dens;n++){const t=pick(kinds);let c=ri(0,mc),w=ri(0,mr);const len=t===1?ri(1,3):ri(2,4);for(let j=0;j<len;j++){set(c,w,t);if(Math.random()<.5)c=clamp(c+pick([-1,1]),0,mc);else w=clamp(w+pick([-1,1]),0,mr)}}
-  if(connected(r)){if(r.islands.length&&r.pick&&Math.random()<.8){const i=pick(r.islands);r.pick.push({x:IX0+(i%COLS+.5)*TS,y:IY0+((i/COLS|0)+.5)*TS,k:pick(['coin5','ball','ball','heart'])})}return}}
+  if(connected(r)){if(r.islands.length&&r.pick&&Math.random()<.8){const i=pick(r.islands);r.pick.push({x:IX0+(i%COLS+.5)*TS,y:IY0+((i/COLS|0)+.5)*TS,k:pick(['coin','coin','heart','bomb','ball'])})}return}}
  g.fill(0);connected(r)}
 function doorOK(n){if(!n)return false;if(n.locked&&!tryUnlock(n))return false;if(n.type!=='arene'||(n.ar&&n.ar.ph==='done'))return true;const a=act();if(a.hp>=a.max)return true;if(G.hintCd<=0){msg('L\'arène n\'accepte que les créatures en pleine forme (PV au maximum)');G.hintCd=3}return false}
 function moveP(dx,dy){
@@ -166,11 +166,15 @@ function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);
  if(e.elite&&Math.random()<.08){const k=rollCharm();if(k){r.pick.push({x:e.x,y:e.y,k:'charm',id:k});msg('Un élite a lâché une breloque !')}}
  if(e.kind==='slime')for(const o of[-1,1]){const s=mkEnemy('slimelet',e.x+o*14,e.y,e.lvl);s.cd=0;r.enemies.push(s)}
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
- const df=clamp(e.lvl-act().lvl,0,6),bn=df*.04;
- if(e.elite){addPick(r,e.x-10,e.y,Math.random()<.5?'superball':'ball');addPick(r,e.x+10,e.y,'coin5');return}
- if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.064)addPick(r,e.x,e.y,'candy');else if(p<.07+bn)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(p<.14+bn)addPick(r,e.x,e.y,'heart');else if(p<.68+bn)addPick(r,e.x,e.y,Math.random()<.1+bn*2?'coin5':'coin')}
+ /* or et Cupules rares : de quoi s'offrir à peine une breloque par couche, 2 ou 3 Cupules (voir lootP) */
+ const df=clamp(e.lvl-act().lvl,0,6),L=lootP(G.floor);
+ if(e.elite){for(const o of[-10,10])addPick(r,e.x+o,e.y,'coin');if(Math.random()<L.elite)addPick(r,e.x,e.y+14,Math.random()<.5?'superball':'ball');return}
+ if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.064)addPick(r,e.x,e.y,'candy');else if(p<.134)addPick(r,e.x,e.y,'heart');
+ else{const q=Math.random(),cb=L.ball*(1+df*.12);if(q<cb)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(q<cb+L.coin)addPick(r,e.x,e.y,'coin')}}
+/* chances par ennemi : elles baissent avec les couches, car il y a de plus en plus d'ennemis */
+const lootP=f=>({coin:.48/(1+.2*(f-1)),ball:.07/(1+.6*(f-1)),elite:.14});
 function wildFaint(){const r=R(),w=r.wild;koAdd({id:w.id,x:w.x,y:w.y,s:1.45*SPR_K,sh:w.sh});gainXp(10,w.lvl,w.x,w.y);burst(w.x,w.y,TYPES[sp(w.id).type].c,26,180);msg(`Le ${sp(w.id).name} sauvage est K.O. : capture ratée`);
- for(let i=0;i<3;i++)addPick(r,w.x+rnd(-30,30),w.y+rnd(-30,30),'coin');r.wild=null;clearRoom(r)}
+ addPick(r,w.x,w.y+20,'coin');r.wild=null;clearRoom(r)}
 function clearRoom(r){if(!r.cleared&&G.team&&['combat','boss','prison','arene'].includes(r.type)){if(G.egg)eggTick();if(G.pension){const pm=G.pension;addXp(pm,Math.round(xpNeed(pm.lvl)*.4))}}r.cleared=true;r.openT=performance.now();if(G.team&&R()===r)for(const[dx,dy]of DIRS)if(nb(r,dx,dy)){const x=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,y=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY;burst(x+dx*-20,y+dy*-20,'#b8a88a',14,120)}if(G.team&&PS().hydra){const a=act();if(Math.random()<(offType(a,'eau')?.25:1/3)&&a.hp<a.max){a.hp=Math.min(a.max,a.hp+2);txt(P.x,P.y-30,'+2 PV (Hydratation)','#5ce1e6');burst(P.x,P.y,'#5ce1e6',10)}}setTimeout(()=>{if(G.mode==='play'&&R()===r)evoQueue()},900);if(G.team)G.team.forEach(m=>{if(m.rcd)m.rcd=m.rcd.map(v=>Math.max(0,v-1))});if(G.team&&PS().roomHeal)healAct(1);if(G.team&&famHas('fee')){const a=act();if(a.hp<a.max){a.hp+=1;txt(P.x,P.y-26,'+1 PV','#ffa8e0')}}if(!G.trap&&r.type==='boss')openStairs(r,G.cur);if(G.team&&R()===r)setTimeout(()=>{if(G.team&&R()===r&&G.mode!=='over')saveRun()},1200)}
 function tick(t,wild,dt){if(t.sht>0)t.sht-=dt;if(t.shield){t.burn=0;t.psn=0}t.flash=Math.max(0,t.flash-dt);t.slow=Math.max(0,t.slow-dt);t.para=Math.max(0,t.para-dt);t.frz=Math.max(0,(t.frz||0)-dt);
  const dot=(t.burn>0?.6:0)+(t.psn>0?.9:0);if(t.burn>0)t.burn-=dt;if(t.psn>0)t.psn-=dt;if(dot){const nh=t.hp-dot*dt;t.hp=wild?Math.max(Math.min(t.hp,1),nh):nh;if(!wild&&t.hp<=0)killEnemy(t)}}

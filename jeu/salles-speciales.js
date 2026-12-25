@@ -22,7 +22,7 @@ function drawCrack(cx,cy,rot,hits,seek,t){ctx.save();ctx.translate(cx,cy);ctx.ro
 /* ---- rochers cadeaux ---- */
 function giftHit(r,i,pow){r.giftHp=(r.giftHp==null?5:r.giftHp)-(pow||1);const cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS;burst(cx,cy,'#b8a88a',6,90);atkSnd('thud',cx,cy);
  if(r.giftHp<=0){r.grid[i]=0;r.gift=null;connected(r);G.shake=.2;burst(cx,cy,'#ffe066',30,200);burst(cx,cy,'#b8a88a',18,160);jingle('level');msg('Un rocher cadeau ! Il cachait un trésor');
-  if(Math.random()<.6){const c=rollCharm();if(c)r.pick.push({x:cx,y:cy,k:'charm',id:c});else r.pick.push({x:cx,y:cy,k:'ct',id:rollCT()})}else r.pick.push({x:cx,y:cy,k:'ct',id:rollCT()});addPick(r,cx-30,cy+20,'coin5');addPick(r,cx+30,cy+20,'coin5')}}
+  if(Math.random()<.6){const c=rollCharm();if(c)r.pick.push({x:cx,y:cy,k:'charm',id:c});else r.pick.push({x:cx,y:cy,k:'ct',id:rollCT()})}else r.pick.push({x:cx,y:cy,k:'ct',id:rollCT()});addPick(r,cx-30,cy+20,'coin5')}}
 function drawGift(r,t){if(r.gift==null||!r.grid||r.grid[r.gift]!==1)return;const i=r.gift,cx=IX0+(i%COLS+.5)*TS,cy=IY0+((i/COLS|0)+.5)*TS,seek=PS().seek,dmg=5-(r.giftHp==null?5:r.giftHp);
  ctx.save();ctx.fillStyle='rgba(255,210,120,.05)';ctx.beginPath();ctx.ellipse(cx,cy+2,19,16,0,0,7);ctx.fill();
  const ph=(t*.23+i*.137)%1;if(ph<.04){const k=1-Math.abs(ph-.02)/.02;ctx.fillStyle=`rgba(255,240,200,${.7*k})`;ctx.fillRect(cx+6,cy-9,1.5,1.5)}

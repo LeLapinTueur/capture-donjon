@@ -21,6 +21,7 @@ La Team Croquette a corrompu la grotte : 8 couches, 8 lieutenants, 8 clés, et l
 | `jeu/pouvoirs.js` | capacités actives, passifs, tirs modifiés, breloques, CT |
 | `jeu/audio.js` | musique 8 bits, jingles, cris des créatures |
 | `jeu/menus.js` | menu d'accueil, emplacements, options |
+| `jeu/fiche-pouvoirs.js` | onglet Pouvoirs de la fiche |
 | `jeu/fusion-tirs.js` | les six tirs de fusion |
 | `jeu/fusion.js` | machine de fusion : règles, salle, fenêtre, recettes |
 | `jeu/tirs-neufs.js` | six tirs : chargé, satellite, suspendu, rayon, semeur, en croix |

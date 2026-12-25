@@ -22,7 +22,7 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);return'#'+[r,g,b].map(v=>Math.round(v+(t-v)*p).toString(16).padStart(2,'0')).join('')}
 const TD={
  normal:{n:'Normal',c:'#c8c0a8',dmg:1.4,rate:.4,shot:'single',ss:440,range:.75,hp:1,spd:0,pat:'boulder',play:'Équilibré, tirs simples',fam:'tirs solides, sans effet'},
- feu:{n:'Feu',c:'#ff7a3d',dmg:1.3,rate:.42,shot:'duo',ss:420,range:.42,hp:0,spd:0,pat:'fan',play:'Tir duo : deux flammes collées, courte portée',fam:'tirs qui brûlent'},
+ feu:{n:'Feu',c:'#ff7a3d',dmg:.88,/* par flamme : le tir en envoie deux */rate:.42,shot:'duo',ss:420,range:.42,hp:0,spd:0,pat:'fan',play:'Tir duo : deux flammes collées, courte portée',fam:'tirs qui brûlent'},
  eau:{n:'Eau',c:'#3fa7ff',dmg:1.6,rate:.5,shot:'bounce',ss:460,range:1.1,hp:1,spd:-10,pat:'ring',play:'Longue portée, tirs qui rebondissent',fam:'tirs qui ralentissent'},
  plante:{n:'Plante',c:'#5ccf63',dmg:2.2,rate:.62,shot:'big',ss:380,range:.8,hp:3,spd:-35,pat:'seeds',play:'Lent mais robuste, gros tirs',fam:'les ennemis vaincus lâchent parfois un petit cœur (+1 PV)'},
  elec:{n:'Électrik',c:'#ffd23f',dmg:.8,rate:.23,shot:'rapid',ss:560,range:.6,hp:-4,spd:45,pat:'dash',play:'Très rapide, tirs en rafale',fam:'tirs qui paralysent'},

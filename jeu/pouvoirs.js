@@ -196,7 +196,7 @@ function drawCharm(k,x,y,s=1){if(!BRE[k])return;const t=performance.now()/1000;c
 function drawCT(id,x,y,s=1){const A=cardGet(id),c=A?TD[A.ty].c:'#ccc';ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=c;ctx.beginPath();ctx.arc(0,0,12,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,12,-2.5,-1.2);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,12,0,7);ctx.stroke();
  ctx.fillStyle='#f4f0fa';ctx.beginPath();ctx.arc(0,0,7,0,7);ctx.fill();if(A)typeSym(ctx,A.ty,4.6,c);if(A&&A.pas){ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(8.5,-8.5,3,0,7);ctx.fill()}ctx.restore()}
 function rollCharm(){const l=breList();if(!l.length)return null;const k=pick(l);(G.charmSeen=G.charmSeen||[]).push(k);return k}
-function gainCharm(k,x,y){know('b:'+k);if(!k||!BRE[k])return;if(ownedCharms().includes(k)){G.coins+=10;txt(x,y,'+10','#ffd84a');return}const B=BRE[k],a=act();burst(x,y,B[3],24,180);burst(x,y,'#f2c14e',14,120);jingle('level');txt(x,y-26,B[0]+' !','#f2c14e');
+function gainCharm(k,x,y){know('b:'+k);if(!k||!BRE[k])return;if(ownedCharms().includes(k)){G.coins+=5;txt(x,y,'+5','#ffd84a');return}const B=BRE[k],a=act();burst(x,y,B[3],24,180);burst(x,y,'#f2c14e',14,120);jingle('level');txt(x,y-26,B[0]+' !','#f2c14e');
  if(!a.held){a.held=k;msg(`${sp(a.id).name} s'équipe : ${B[0]} — ${B[1]}`)}else{(G.charms=G.charms||[]).push(k);msg(`${B[0]} rangée dans le sac (F → Sac pour l'équiper)`)}
  if(k==='aimant'){} }
 const price=it=>Math.max(1,Math.round(it.p*PS().disc));
@@ -218,7 +218,7 @@ function badge(x,y,k,full,font){ctx.font=F(font||13,700);const t=full?TD[k].n:TD
 function openMenu(){if(G.mode!=='play')return;uiSnd('open');G.mode='menu';G.menuSel=G.act;G.pendCT=null;G.pendCard=null;G.invSel=null;G.drag=null;G.pendCTm=null;G.menuTab=act().offers.length||act().pts>0?'up':(MTABS.some(t=>t[0]===G.menuTab)?G.menuTab:'stats');for(const k in keys)keys[k]=false;mouse.down=false}
 function resumePlay(){G.mode='play';for(const k in keys)keys[k]=false;mouse.down=false;G.noFire=true;G.hold=false}
 function closeMenu(){if(G.mode==='menu'){uiSnd('close');resumePlay();G.pendCard=null}}
-const MTABS=[['stats','Fiche'],['carac','Statistiques'],['up','Progression'],['inv','Sac']],TBR=i=>{const n=MTABS.length,g=n>4?140:170,w=n>4?132:160;return{x:SCX-(n*g-(g-w))/2+i*g,y:12,w,h:38}},BC=i=>({x:52+(i%4)*216,y:356+Math.floor(i/4)*50,w:208,h:44}),UNEQ={x:SCX+250,y:290,w:150,h:32},SL=i=>({x:SCX-315+i*320,y:310,w:310,h:72}),OC=i=>({x:52+i*290,y:434,w:276,h:136}),SKIP={x:SCX-130,y:578,w:260,h:28};
+const MTABS=[['stats','Fiche'],['pouv','Pouvoirs'],['carac','Statistiques'],['up','Progression'],['inv','Sac']],TBR=i=>{const n=MTABS.length,g=n>4?140:170,w=n>4?132:160;return{x:SCX-(n*g-(g-w))/2+i*g,y:12,w,h:38}},BC=i=>({x:52+(i%4)*216,y:356+Math.floor(i/4)*50,w:208,h:44}),UNEQ={x:SCX+250,y:290,w:150,h:32},SL=i=>({x:SCX-315+i*320,y:310,w:310,h:72}),OC=i=>({x:52+i*290,y:434,w:276,h:136}),SKIP={x:SCX-130,y:578,w:260,h:28};
 function refreshOffer(m){while(m.offers.length){const o=m.offers[0].filter(id=>!m.ab.includes(id)&&!m.pas.includes(id));if(o.length===m.offers[0].length)return;const n=makeOffer(m);if(n.length){m.offers[0]=n;return}m.offers.shift();m.pts++}}
 function chooseCard(i){const m=G.team[G.menuSel];if(!m||!m.offers.length||!m.offers[0][i])return;if(isPas(m.offers[0][i])){learnCard(m,m.offers[0][i]);m.offers.shift();refreshOffer(m);G.pendCard=null;burst(P.x,P.y,'#f2c14e',14);return}if(m.ab.length<2){m.ab.push(m.offers[0][i]);m.offers.shift();refreshOffer(m);G.pendCard=null;burst(P.x,P.y,'#9be7ff',14)}else G.pendCard=i}
 function placeSlot(k){const m=G.team[G.menuSel];if(!m||G.pendCard==null||!m.offers.length)return;m.ab[k]=m.offers[0][G.pendCard];m.cds[k]=0;if(m.rcd)m.rcd[k]=0;m.offers.shift();refreshOffer(m);G.pendCard=null;burst(P.x,P.y,'#9be7ff',14)}
@@ -231,7 +231,7 @@ function abBox(x,y,w,h,id,key,cd,hl,m){const A=id&&abGet(id),t=performance.now()
  {ctx.fillStyle='#8a7da0';let d=A.desc;if(ctx.measureText(d).width>tw){while(d.length&&ctx.measureText(d+'…').width>tw)d=d.slice(0,-1);d+='…'}ctx.fillText(d,tx,y+h/2+22)}}
 function drawPowers(m){const d=sp(m.id);
  for(let k=0;k<2;k++){const c=SL(k);abBox(c.x,c.y,c.w,c.h,m.ab[k],k?'E':'A',0,G.pendCard!=null&&Math.floor(performance.now()/300)%2===0,m)}
- ctx.textAlign='center';ctx.font=F(13,600);ctx.fillStyle=m.pas.length?'#f2c14e':'#6d6380';{const pp=m.pas.filter(id=>!isTir(id)),tt=m.pas.filter(isTir);let t=m.pas.length?[pp.length?'Passifs : '+pp.map(id=>pasGet(id).n).join(', '):'',tt.length?'Tirs : '+tt.map(id=>pasGet(id).n).join(', '):''].filter(Boolean).join('   ·   '):'Aucun passif ni tir modifié pour l\'instant';while(ctx.measureText(t).width>W-80)t=t.slice(0,-4)+'…';ctx.fillText(t,SCX,404)}
+ ctx.textAlign='center';ctx.font=F(13,600);ctx.fillStyle=m.pas.length?'#f2c14e':'#6d6380';ctx.fillText(m.pas.length?`${pouvSum(m)}   ·   détail dans l'onglet Pouvoirs`:'Aucun passif ni tir modifié pour l\'instant',SCX,404);
  if(m.offers.length){const o=m.offers[0];ctx.fillStyle='#9be7ff';ctx.font=F(16,700);ctx.fillText(G.pendCard!=null?'Emplacements pleins : appuie sur A ou E (ou clique) pour remplacer, Échap pour revenir':`Nouveau pouvoir ! Choisis-en un (1 à ${o.length})${m.offers.length>1?` · encore ${m.offers.length-1} en attente`:''}`,SCX,424);
   o.forEach((id,i)=>{const A=cardGet(id),c=OC(i),sel=G.pendCard===i,hov=inR(mouse,c),tt=performance.now()/1000,acc=A.tir?'#ff9f68':TD[A.ty].c;
    drawPlate(c.x,c.y,c.w,c.h,sel,false,tt,12,700+i*29);ctx.save();roughPath(c.x,c.y,c.w,c.h,8,700+i*29);ctx.clip();const gl=ctx.createRadialGradient(c.x+34,c.y+34,4,c.x+34,c.y+34,90);gl.addColorStop(0,acc+(hov?'55':'33'));gl.addColorStop(1,acc+'00');ctx.fillStyle=gl;ctx.fillRect(c.x,c.y,c.w,c.h);ctx.restore();
@@ -288,9 +288,10 @@ function drawFiche(m){const d=sp(m.id),t=performance.now()/1000,tc=TD[d.type].c;
   let cx=rx+16;const cy=471;let tip=null;ctx.font=F(12,700);
   const chips=[];if(m.shiny&&CHROMA[m.chroma])chips.push({lab:'✦ '+CHROMA[m.chroma].n,c:'#fff6c8',fc:'#fff6c8',tip:{n:CHROMA[m.chroma].n,desc:CHROMA[m.chroma].d+' (bonus de créature chromatique)'}});
   if(m.held&&BRE[m.held])chips.push({lab:'◆ '+BRE[m.held][0],c:BRE[m.held][3],fc:'#e8dff5',tip:{n:BRE[m.held][0],desc:BRE[m.held][1]+' (breloque tenue)'}});
-  for(const id of m.pas){const P2=pasGet(id);if(P2)chips.push({lab:(P2.tir?'⟶ ':'')+P2.n,c:TD[P2.ty]?TD[P2.ty].c:'#f2c14e',fc:P2.tir?'#ff9f68':'#f2c14e',tip:P2})}
-  if(!chips.length){ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.textAlign='left';ctx.fillText('Aucun passif, tir modifié ni breloque pour l\'instant',cx,cy+4)}
-  for(const ch of chips){const w=ctx.measureText(ch.lab).width+20;if(cx+w>rx+rw-16)break;const c=ch.c,hv=inR(mouse,{x:cx,y:cy-13,w,h:22});ctx.fillStyle=hv?'#3a2c52':'#1d1628';rr(cx,cy-13,w,22,7);ctx.fill();ctx.fillStyle=c;rr(cx,cy-13,4,22,2);ctx.fill();ctx.strokeStyle=hv?c:'#33284a';ctx.lineWidth=1.2;rr(cx,cy-13,w,22,7);ctx.stroke();ctx.fillStyle=ch.fc;ctx.textAlign='left';ctx.fillText(ch.lab,cx+11,cy+2);if(hv)tip=ch.tip;cx+=w+6}
+  for(const id of m.pas)if(isTir(id)&&isFTir(id))chips.push({lab:'⟶ '+pasGet(id).n,c:'#7af0e0',fc:'#7af0e0',tip:pasGet(id)});/* le reste : onglet Pouvoirs */
+  if(!chips.length&&!m.pas.length){ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.textAlign='left';ctx.fillText('Aucun passif, tir modifié ni breloque pour l\'instant',cx,cy+4)}
+  for(const ch of chips){const w=ctx.measureText(ch.lab).width+20;if(cx+w>(m.pas.length?PVB.x-8:rx+rw-16))break;const c=ch.c,hv=inR(mouse,{x:cx,y:cy-13,w,h:22});ctx.fillStyle=hv?'#3a2c52':'#1d1628';rr(cx,cy-13,w,22,7);ctx.fill();ctx.fillStyle=c;rr(cx,cy-13,4,22,2);ctx.fill();ctx.strokeStyle=hv?c:'#33284a';ctx.lineWidth=1.2;rr(cx,cy-13,w,22,7);ctx.stroke();ctx.fillStyle=ch.fc;ctx.textAlign='left';ctx.fillText(ch.lab,cx+11,cy+2);if(hv)tip=ch.tip;cx+=w+6}
+  if(m.pas.length)pouvBtn(m);
   ctx.textAlign='left';ctx.font=F(12);ctx.fillStyle='#b3a6c6';if(tip){let s2=`${tip.n} : ${tip.desc}`;while(ctx.measureText(s2).width>rw-32&&s2.length>4)s2=s2.slice(0,-2);ctx.fillText(s2,rx+16,495)}else if(chips.length){ctx.fillStyle='#6d6380';ctx.fillText('Survole un élément pour voir son effet',rx+16,495)}}
  // statistiques (lecture seule : on les répartit dans Progression)
  mPanel(rx,510,rw,100,m.pts>0?`Statistiques · ${m.pts} point${m.pts>1?'s':''} à répartir → onglet Progression`:'Statistiques',m.pts>0?'#f2c14e':'#8a7da0');
@@ -333,9 +334,9 @@ function drawMenu(){const t=performance.now()/1000;ficheBg(t);
  ficheTabs(mm);
  if(G.menuTab!=='inv')ficheTeam();
  const m=mm;if(!m)return;
- if(G.menuTab==='inv')drawInv();else if(G.menuTab==='up')drawProg(m);else if(G.menuTab==='carac')drawCarac(m);else drawFiche(m);
+ if(G.menuTab==='inv')drawInv();else if(G.menuTab==='up')drawProg(m);else if(G.menuTab==='carac')drawCarac(m);else if(G.menuTab==='pouv')drawPouv(m);else drawFiche(m);
  drawVitFx();
- ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.textAlign='center';ctx.fillText(G.menuTab==='inv'?'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature choisie   ·   Entrée : donner l\'objet sélectionné':'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature   ·   jeu en pause',SCX,H-10)}
+ ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.textAlign='center';ctx.fillText(G.menuTab==='inv'?'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature choisie   ·   Entrée : donner l\'objet sélectionné':'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature   ·   '+(G.menuTab==='pouv'&&G.pvMax>0?'↑ ↓ ou molette : défiler':'jeu en pause'),SCX,H-10)}
 const CB=[{x:SCX-190,y:350,w:170,h:52,t:'Oui, recommencer',k:'Entrée'},{x:SCX+20,y:350,w:170,h:52,t:'Non, continuer',k:'Échap'}];
 function askNew(){if(!G.team||G.mode==='confirm')return;if(G.mode==='over'||G.mode==='win'){nextIntro='restart';G={mode:'title'};return}if(G.mode!=='play')return;G.prevMode=G.mode;G.mode='confirm';for(const k in keys)keys[k]=false;mouse.down=false}
 function confirmNew(yes){if(G.mode!=='confirm')return;if(yes){clearRun();nextIntro='restart';G={mode:'title'}}else G.mode=G.prevMode}

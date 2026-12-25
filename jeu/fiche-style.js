@@ -60,11 +60,11 @@ function pasMedal(P2,x,y,r,key){const ty=P2.tir?P2.tt:P2.ty,tc=TD[ty]?TD[ty].c:'
  if(key){const kx=x-r*.78,ky=y-r*.78;ctx.fillStyle='#2a2138';rr(kx-8,ky-8,16,15,4);ctx.fill();ctx.strokeStyle='#c98a2b';ctx.lineWidth=1;rr(kx-8,ky-8,16,15,4);ctx.stroke();ctx.fillStyle='#e8def5';ctx.font=F(10.5,700);ctx.textAlign='center';ctx.fillText(key,kx,ky+3.5)}
  ctx.restore()}
 /* onglets du haut : plaques avec icône */
-const FTI={stats:'paw',carac:'book',up:'burst',inv:'chest'};
+const FTI={stats:'paw',pouv:'bolt',carac:'book',up:'burst',inv:'chest'};
 function ficheTabs(mm){const t=performance.now()/1000;MTABS.forEach(([tk,n],i)=>{const c=TBR(i),on=G.menuTab===tk,hv=inR(mouse,c);woodBtn(c.x,c.y,c.w,c.h,on,false,t,10,300+i*17);
   if(hv&&!on){ctx.save();ctx.strokeStyle='rgba(155,231,255,.5)';ctx.lineWidth=1.2;rr(c.x+3,c.y+3,c.w-6,c.h-6,7);ctx.stroke();ctx.restore()}
-  ctx.font=FF(18);const tw=ctx.measureText(n).width,ix=c.x+c.w/2-tw/2-12;drawIcon(FTI[tk],ix,c.y+c.h/2,on?'#ffd36b':'#d8c0a0',t);
-  if(on)goldTxt(n,ix+14,c.y+26,18,'left');else{ctx.textAlign='left';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#0b0810';ctx.strokeText(n,ix+14,c.y+26);ctx.fillStyle=hv?'#f6e2b8':'#ecd9b8';ctx.fillText(n,ix+14,c.y+26)}
+  const fz=MTABS.length>4?15:18;ctx.font=FF(fz);const tw=ctx.measureText(n).width,ix=c.x+c.w/2-tw/2-(fz<18?9:12);drawIcon(FTI[tk],ix,c.y+c.h/2,on?'#ffd36b':'#d8c0a0',t);
+  if(on)goldTxt(n,ix+14,c.y+25,fz,'left');else{ctx.textAlign='left';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#0b0810';ctx.strokeText(n,ix+14,c.y+25);ctx.fillStyle=hv?'#f6e2b8':'#ecd9b8';ctx.fillText(n,ix+14,c.y+25)}
   const nInv=(G.cts||[]).length+(G.vits||[]).length+(G.charms||[]).length+(G.candies||0),bad=tk==='inv'?(nInv?`${nInv}`:''):tk==='up'?(mm&&mm.offers.length?'★':mm&&mm.pts>0?`+${mm.pts}`:''):'';
   if(bad){ctx.font=F(11,700);const bw=Math.max(18,ctx.measureText(bad).width+10),bx=c.x+c.w-bw/2-4,by=c.y+2,pu=tk==='up'?.85+.15*Math.sin(t*5):1;ctx.save();ctx.translate(bx,by);ctx.scale(pu,pu);ctx.fillStyle='#f2c14e';rr(-bw/2,-9,bw,18,9);ctx.fill();ctx.strokeStyle='#0b0810';ctx.lineWidth=1.5;rr(-bw/2,-9,bw,18,9);ctx.stroke();ctx.fillStyle='#1b1422';ctx.textAlign='center';ctx.fillText(bad,0,4);ctx.restore()}})}
 /* cartes d'équipe : plaques avec portrait et PV */

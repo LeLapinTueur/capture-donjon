@@ -58,4 +58,4 @@ function drawGarde(e){const t=performance.now()/1000,r=R();
  ctx.font=F(10,700);ctx.textAlign='center';ctx.fillStyle=e.shield?'#c8a8ff':'#ff9f68';ctx.fillText(e.shield?'Garde · protégé':'Garde',e.x,y-5)}
 {const oU=updEnemy;updEnemy=function(r,e,dt){if(e.kind==='garde'){updGarde(r,e,dt);return}return oU(r,e,dt)};}
 {const oD=drawEnemy;drawEnemy=function(e){if(e.kind==='garde'){drawGarde(e);return}return oD(e)};}
-{const oK=killEnemy;killEnemy=function(e){if(e.kind==='garde'&&!e.dead){const r=R();oK(e);addPick(r,e.x,e.y,'coin5');txt(e.x,e.y-40,'Garde vaincu !','#ffd36b');const left=r.enemies.filter(m=>m.kind==='garde'&&m.hp>0&&!m.dead).length;if(left)msg(`Un garde de la Team Croquette est vaincu (${left} restant${left>1?'s':''})`);return}return oK(e)};}
+{const oK=killEnemy;killEnemy=function(e){if(e.kind==='garde'&&!e.dead){const r=R();oK(e);addPick(r,e.x,e.y,'coin');txt(e.x,e.y-40,'Garde vaincu !','#ffd36b');const left=r.enemies.filter(m=>m.kind==='garde'&&m.hp>0&&!m.dead).length;if(left)msg(`Un garde de la Team Croquette est vaincu (${left} restant${left>1?'s':''})`);return}return oK(e)};}

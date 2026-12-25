@@ -13,6 +13,7 @@ const iconFor=t=>{for(const[p,k]of MICON)if(t.startsWith(p))return k;return'ball
 function drawIcon(k,x,y,col,t){ctx.save();ctx.translate(x,y);ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap='round';ctx.lineJoin='round';const P=()=>ctx.beginPath();
  switch(k){
   case'ball':ctx.restore();drawBall(x,y,10,'basic',Math.sin(t*3)*.25);return;
+  case'bolt':P();ctx.moveTo(3,-10);ctx.lineTo(-6,2);ctx.lineTo(-1,2);ctx.lineTo(-3,10);ctx.lineTo(6,-2);ctx.lineTo(1,-2);ctx.closePath();ctx.fill();break;
   case'play':P();ctx.moveTo(-6,-9);ctx.lineTo(9,0);ctx.lineTo(-6,9);ctx.closePath();ctx.fill();break;
   case'egg':P();ctx.ellipse(0,1,8,10.5,0,0,7);ctx.fill();ctx.fillStyle='#14101c';P();ctx.arc(-3,-2,1.8,0,7);ctx.arc(3,4,1.4,0,7);ctx.fill();ctx.fillStyle=col;msStar(10,-9,3.2+Math.sin(t*5),0);break;
   case'book':ctx.fillRect(-9,-8,8,16);ctx.fillRect(1,-8,8,16);ctx.fillStyle='#14101c';ctx.fillRect(-1,-8,2,16);ctx.fillRect(-7,-4,4,1.5);ctx.fillRect(-7,0,4,1.5);ctx.fillRect(3,-4,4,1.5);ctx.fillRect(3,0,4,1.5);break;

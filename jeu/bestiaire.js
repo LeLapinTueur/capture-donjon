@@ -119,7 +119,7 @@ function renderView(){const v=$('edView'),id=E.id,d=sp(id),st=d.st,M=stMax(),cap
   const P3=el('p','wk');P3.append(el('b',null,'Nouveau pouvoir aux niveaux :'),document.createTextNode(learnLevels(d).slice(0,8).join(', ')+'…'));
   const P4=el('p','wk');P4.append(el('b',null,'Jouée :'),document.createTextNode(PLAY[d.type]));const P5=el('p','wk');P5.append(el('b',null,'Familier :'),document.createTextNode(FAM[d.type]));s.append(P1,P2,P3,P4,P5);v.append(s)}
  // bouton modifier
- {const r=el('div','row');r.style.justifyContent='flex-end';const b=el('button',null,'✎ Modifier l\'apparence');b.type='button';b.id='edModB';b.addEventListener('click',()=>setMode('edit'));r.append(b);v.append(r)}}
+ if(!inRun()){const r=el('div','row');r.style.justifyContent='flex-end';const b=el('button',null,'✎ Modifier l\'apparence');b.type='button';b.id='edModB';b.addEventListener('click',()=>setMode('edit'));r.append(b);v.append(r)}}
 function setTab(t){for(const k of'FPI'){$('tab'+k).setAttribute('aria-selected',t===k);$('p'+k).hidden=t!==k}}
 for(const k of'FPI')$('tab'+k).addEventListener('click',()=>setTab(k));
 let stKey='';
@@ -194,8 +194,10 @@ $('boxOk').addEventListener('click',async()=>{let o;try{o=JSON.parse($('boxTa').
  rebuild();refreshAll();boxEl.hidden=true;setState(`${n} créature${n>1?'s':''} importée${n>1?'s':''}`)});
 $('newRun').addEventListener('click',()=>{askNew();cv.focus()});
 /* panneau de la sauvegarde : bestiaire et encyclopédie, ouverts depuis le menu de la sauvegarde */
+/* ouvert depuis la pause : consultation seulement, la partie reste figée derrière */
+const inRun=()=>!!(G&&G.team&&G.mode==='pause');
 function spTab(t){$('dex').hidden=t!=='dex';$('encyclo').hidden=t!=='ency';$('spDex').setAttribute('aria-pressed',t==='dex');$('spEncy').setAttribute('aria-pressed',t==='ency')}
-function openPanel(t){$('spT').textContent=`Sauvegarde ${Store.slot}`;spTab(t);try{if(t==='ency')encyRender()}catch(_){}const P=$('savePanel');P.hidden=false;P.scrollTop=0;P.focus()}
+function openPanel(t){const run=inRun();$('spT').textContent=run?'Partie en pause':`Sauvegarde ${Store.slot}`;$('savePanel').classList.toggle('inrun',run);spTab(t);try{if(t==='ency')encyRender()}catch(_){}const P=$('savePanel');P.hidden=false;P.scrollTop=0;P.focus()}
 function closePanel(){$('savePanel').hidden=true;try{$('game').focus()}catch(_){}}
 $('spDex').addEventListener('click',()=>spTab('dex'));$('spEncy').addEventListener('click',()=>{spTab('ency');try{encyRender()}catch(_){}});$('spClose').addEventListener('click',closePanel);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!boxEl.hidden)boxEl.hidden=true;else if(!edEl.hidden)closeEd();else if(!$('savePanel').hidden){closePanel();e.stopPropagation()}}});

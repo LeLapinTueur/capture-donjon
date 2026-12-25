@@ -33,6 +33,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
   if(G.menuTab==='inv'){invDown(p);return}
+  if(G.menuTab==='stats'&&(G.team[G.menuSel]||{pas:[]}).pas.length&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
   G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null}});
   if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPK.length;i++)if(inR(p,UR(i)))spend(i)}return}
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}
@@ -76,6 +77,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
   if(e.code==='Escape'&&G.pendCT!=null){G.pendCT=null;G.pendCTm=null}else if(e.code==='Escape'&&G.pendCard!=null)G.pendCard=null;else if(e.code==='Escape'&&G.invSel)G.invSel=null;else if(e.code==='KeyF'||e.code==='Escape')closeMenu();
   else if(e.code==='Tab'){const i=MTABS.findIndex(t=>t[0]===G.menuTab);G.menuTab=MTABS[(i+1)%MTABS.length][0];clr()}
   else if(e.code==='ArrowLeft'){G.menuSel=(G.menuSel+G.team.length-1)%G.team.length;G.pendCard=null}else if(e.code==='ArrowRight'){G.menuSel=(G.menuSel+1)%G.team.length;G.pendCard=null}
+  else if(G.menuTab==='pouv'&&(e.code==='ArrowUp'||e.code==='ArrowDown'))pouvScroll(e.code==='ArrowUp'?-70:70);
   else if(G.menuTab==='inv')invKey(e.code);
   else if(G.menuTab==='up'){if(G.pendCard!=null&&(e.code==='KeyQ'||e.code==='KeyE'))placeSlot(e.code==='KeyQ'?0:1);else if((G.team[G.menuSel]||{offers:[]}).offers.length&&n>=1&&n<=3)chooseCard(n-1);else if(e.code==='Digit0'||e.code==='Numpad0')skipOffer();else if(n>=1&&n<=UPK.length)spend(n-1)}return}
  if(G.mode==='over'||G.mode==='win'){if((e.code==='Enter'||e.code==='Space')&&!(G.mode==='win'&&performance.now()-(G.endT||0)<1500))G={mode:'home',msel:0};return}

@@ -48,7 +48,7 @@ drawList=function(mode){if(!WOOD_MODES.includes(mode))return _drawListStone(mode
  if(sel!==MS.lastSel){if(MS.lastSel>=0&&mode==='home'){MS.hop={i:MS.hopN++%3,at:now}}MS.lastSel=sel}
  if(sel!==S.sel){if(S.sel>=0&&S.sw[sel])S.sw[sel].v+=(S.sel<sel?.5:-.5);S.sel=sel}
  for(let i=0;i<S.sw.length;i++){const s=S.sw[i];s.v+=(-38*s.a-3.2*s.v)*dt;s.a+=s.v*dt;s.L+=((i===sel&&!(it[i]&&it[i].dis)?1:0)-s.L)*Math.min(1,dt*7)}
- const c0=LI(0,mode),rodY=c0.y-(mode==='options'?11:mode==='slotmenu'?16:24),cs=LI(sel,mode),ty=cs.y+cs.h/2;MS.curY=MS.curY==null?ty:MS.curY+(ty-MS.curY)*.2;
+ const c0=LI(0,mode),rodY=c0.y-(mode==='options'?11:mode==='slotmenu'?16:mode==='pause'?14:24),cs=LI(sel,mode),ty=cs.y+cs.h/2;MS.curY=MS.curY==null?ty:MS.curY+(ty-MS.curY)*.2;
  const a0=msEase((now-MS.t0)/260);
  /* tringle de fer */
  ctx.save();ctx.globalAlpha=a0;const rx0=c0.x-26,rx1=c0.x+c0.w+26;ctx.fillStyle='#14121a';ctx.fillRect(rx0,rodY-4,rx1-rx0,8);ctx.fillStyle='#5a5464';ctx.fillRect(rx0,rodY-3,rx1-rx0,3);ctx.fillStyle='#8a8494';ctx.fillRect(rx0,rodY-3,rx1-rx0,1);

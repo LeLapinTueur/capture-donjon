@@ -36,7 +36,7 @@ function champUpd(e,dt){if(e.champ==='regen'&&e.hp>0){e.rgT=(e.rgT||0)+dt;if(e.f
 function champDeath(r,e){if(!e.champ)return;const c=CHAMP[e.champ].c;burst(e.x,e.y,c,24,200);
  if(e.champ==='diviseur')for(const o of[-1,1]){const[sx,sy]=snapWalk(r,e.x+o*18,e.y);const s=mkMonEnemy(e.id,sx,sy,Math.max(1,e.lvl-2));s.hp=s.max=s.max*.4;s.r*=.75;s.cd=rnd(.6,1.2);r.enemies.push(s)}
  if(e.champ==='explosif'){G.shake=Math.max(G.shake,.25);for(let k=0;k<10;k++){const a=k/10*Math.PI*2;G.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,r:6,l:3,c:'#ff9f43',ty:'feu',lv:e.lvl})}}
- addPick(r,e.x,e.y,'coin5');const q=Math.random();if(q<.35)addPick(r,e.x+12,e.y,Math.random()<.4?'superball':'ball');else if(q<.5)addPick(r,e.x+12,e.y,'heart');
+ for(const o of[-8,8])addPick(r,e.x+o,e.y,'coin');const q=Math.random();if(q<.12)addPick(r,e.x+12,e.y+12,Math.random()<.4?'superball':'ball');else if(q<.5)addPick(r,e.x+12,e.y,'heart');
  gainXp(4+2*(e.st-1),e.lvl,e.x,e.y);msg(`Champion ${CHAMP[e.champ].n} vaincu !`)}
 function drawChampAura(e){if(!e.champ)return;const c=CHAMP[e.champ].c,t=performance.now()/1000,p=.5+.5*Math.sin(t*5+e.x);
  ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(e.x,e.y,e.r*.4,e.x,e.y,e.r+18);g.addColorStop(0,c+'00');g.addColorStop(.7,c+Math.round(40+40*p).toString(16));g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(e.x,e.y,e.r+18,0,7);ctx.fill();ctx.restore();

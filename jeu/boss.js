@@ -18,7 +18,9 @@ const BOSSES={
 const BOSS_IDS=['brute','pyra','toxi','volt','givra','spectra','bombix','croc'];
 const bossOfFloor=f=>{const o=G.bossOrder&&G.bossOrder.length===8?G.bossOrder:BOSS_IDS;return o[(f-1)%8]};
 function themedSpecies(types){const f=G.floor,ms=f<=1?1:f<=3?2:3,pool=DEX.filter(d=>!isMythe(d)&&(d.stage||1)<=ms&&types.some(t=>d.type===t||d.type2===t));return pool.length?pick(pool).id:enemySpecies()}
-function finalPool(){const out=[],used=new Set();const strong=DEX.filter(d=>!isMythe(d)&&(d.stage||1)>=2);for(let k=0;k<40&&out.length<5;k++){const d=pick(strong);if(!used.has(d.type)&&!out.includes(d.id)){used.add(d.type);out.push(d.id)}}while(out.length<5)out.push(pick(strong).id);const lg=DEX.filter(d=>d.tier==='legend'&&d.id!==150);/* jamais Lupior : c'est un secret */out.push(lg.length?pick(lg).id:pick(strong).id);return out}
+/* les six champions : des créatures ordinaires à leur dernière évolution, de types différents ; jamais de légendaire */
+const finalStrong=()=>DEX.filter(d=>!isMythe(d)&&EVO[d.id].stage>=EVO[d.id].len&&(EVO[d.id].len>1||d.tier==='rare'));
+function finalPool(){const out=[],used=new Set(),L=finalStrong();for(let k=0;k<200&&out.length<6;k++){const d=pick(L);if(!used.has(d.type)){used.add(d.type);out.push(d.id)}}while(out.length<6)out.push(pick(L).id);return out}
 function bshot(e,a,v,r,kind,life,ty,c){const b={x:e.x,y:e.y-6,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r,l:life||4,c:c||TD[ty].c,home:false,ty,lv:e.lvl,kind,t2:0};G.eb.push(b);return b}
 function strike(x,y,rad,d,ty,lv,kind){(G.strikes=G.strikes||[]).push({x:clamp(x,IX0+14,IX1-14),y:clamp(y,IY0+14,IY1-14),r:rad,t:d,d,ty,lv,kind})}
 function updStrikes(dt){if(!G.strikes)return;for(const s of G.strikes){s.t-=dt;if(s.t<=0){s.done=true;const big=s.kind==='bomb';burst(s.x,s.y,s.kind==='bolt'?'#fff6a0':big?'#ff9f43':'#cdeffa',big?26:16,big?220:150);G.shake=Math.max(G.shake,big?.25:.12);(G.fxr=G.fxr||[]).push({x:s.x,y:s.y,R:6,max:s.r,l:.3,c:s.kind==='bolt'?'#ffe066':big?'#ff7a3d':'#9be7ff'});if(s.kind==='bolt')(G.bolts=G.bolts||[]).push({x1:s.x+rnd(-10,10),y1:TOP,x2:s.x,y2:s.y,l:.22,c:'#fff6a0'});atkSnd(big?'rumble':'blip',s.x,s.y);if(dist(s.x,s.y,P.x,P.y)<s.r+P.r-6){G._hb=s;hurt(s.ty,s.lv);G._hb=null}}}G.strikes=G.strikes.filter(s=>!s.done)}
@@ -86,7 +88,7 @@ function updCine(dt){const c=G.cine;if(!c){G.mode='play';return}const r=c.r,f=r.
   r.boss={ph:'wait',admin:true,bk:'chef',final:true,name:D.n,intro:D.intro};r.enemies.push({kind:'trainer',bk:'chef',x:CX,y:IY0+90,r:22,hp,max:hp,lvl:lv,shield:true,admin:true,cd:2,n:0,sum:1e9,tm:1e9,tx:CX,ty:IY0+90,tt:0,t:0,burn:0,slow:0,para:0,flash:0,frz:0,wind:0,face:1});burst(CX,IY0+90,'#f2c14e',40,240);
   bossTalk(r,D.intro,()=>{r.boss.ph='mons';f.ph='waves';f.w=0;f.next=.8;atkSnd('rumble')})}
 }
-function finUpd(r,dt){const b=r.boss,f=r.fin;if(!b||!f||b.ph==='done'||b.ph==='wait')return;const tr=r.enemies.find(e=>e.kind==='trainer');if(!tr)return;
+function finUpd(r,dt){const b=r.boss,f=r.fin;if(!b||!f||b.ph==='done'||b.ph==='wait')return;if(f.ids&&f.ids.some(i=>isMythe(sp(i)))){const L=finalStrong();f.ids=f.ids.map((i,k)=>isMythe(sp(i))?L[(i*7+k)%L.length].id:i)}/* parties d'avant : plus de légendaire */const tr=r.enemies.find(e=>e.kind==='trainer');if(!tr)return;
  if(f.ph==='waves'&&!r.enemies.some(e=>e.boss&&e.kind==='mon'&&e.hp>0)){f.next-=dt;if(f.next<=0){if(f.w<6){const id=(f.ids&&f.ids[f.w])||enemySpecies(),lv=lvlRef()+3+f.w,e=mkMonEnemy(id,CX,IY0+150,lv,true);e.hp=e.max=e.hp*(2.6+f.w*.35);e.r*=1.2;e.boss=true;e.bcd=rnd(2.5,3.5);e.bring=0;r.enemies.push(e);f.w++;burst(CX,IY0+150,'#7a2a9a',30,200);G.shake=.2;msg(`Champion ${f.w}/6 : ${sp(id).name} !`);txt(tr.x,tr.y-48,f.w===6?'Mon ultime champion !':pick(['Suivant !','À toi !','Écrase-le !']),'#f2c14e');f.next=1.2}
   else{f.ph='chief';b.ph='trainer';tr.shield=false;tr.cd=1.4;burst(tr.x,tr.y,'#f2c14e',36,240);G.shake=.3;txt(tr.x,tr.y-48,BOSSES.chef.rage,'#f2c14e');msg('Le Grand Croquetteur entre dans le combat !')}}}}
 function finalWin(r,tr){G.eb=[];G.lobs=[];G.haz=[];G.rings=[];G.strikes=[];for(const e of r.enemies){e.hp=0;e.dead=true}G.bWon=(G.bWon||0)+1;burst(tr.x,tr.y,'#f2c14e',60,300);burst(tr.x,tr.y,'#ffffff',40,240);G.shake=.6;G.won=true;finalBye(r,tr)}/* derniers mots, puis la sortie ou l'ascenseur : voir lupior.js */
@@ -117,9 +119,9 @@ function bossUpd(r,dt){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')return
 function bossEnd(r,won){const b=r.boss,tr=r.enemies.find(e=>e.kind==='trainer');if(!tr||b.ph==='done')return;b.ph='done';if(won&&!G.bossHits)ach('nohit');if(b.final){finalWin(r,tr);return}const x=CX,y=CY-120;G.eb=[];G.lobs=[];G.haz=[];G.rings=[];G.strikes=[];if(won)G.bWon=(G.bWon||0)+1;else G.bFled=(G.bFled||0)+1;if(b.bk&&BOSSES[b.bk]&&!(G.keys||[]).includes(b.bk))r.pick.push({x:CX,y:CY+30,k:'key',id:b.bk,t0:performance.now()});
  for(const e of r.enemies){e.hp=0;e.dead=true;if(e!==tr)burst(e.x,e.y,'#cfc6ff',10,90)}
  if(won){burst(tr.x,tr.y,BCOL,30,220);burst(tr.x,tr.y,'#7a2a9a',20,160);G.shake=.3;jingle('capture');txt(tr.x,tr.y-44,'Impossible… La Team Croquette se souviendra de toi…','#ff9f68');msg(`${b.name} est vaincu ! Ses créatures sont libérées de la corruption`);gainXp(b.admin?40:25,tr.lvl,x,y);
-  addPick(r,x,y,'tir');{const c=rollCharm();if(c)r.pick.push({x:x+100,y:y-20,k:'charm',id:c})}addPick(r,x-50,y,'superball');addPick(r,x+50,y,'superball');for(let i=0;i<3;i++)addPick(r,x-45+i*45,y+42,'coin5');addPick(r,x+100,y+20,'heart')}
+  addPick(r,x,y,'tir');{const c=rollCharm();if(c)r.pick.push({x:x+100,y:y-20,k:'charm',id:c})}addPick(r,x-50,y,'superball');addPick(r,x,y+42,'coin5');addPick(r,x+100,y+20,'heart')}
  else{burst(tr.x,tr.y,'#9a90a8',30,160);txt(tr.x,tr.y-44,BOSSES[b.bk]?BOSSES[b.bk].flee:'Ha ! Tu ne m\'auras pas !','#b3a6c6');msg(`${b.name} s'enfuit… Ses créatures sont libérées, mais il a emporté son butin`);gainXp(b.admin?15:10,tr.lvl,x,y);
-  addPick(r,x,y,'coin5');addPick(r,x-35,y+30,'coin');addPick(r,x+35,y+30,'coin');addPick(r,x,y+40,'ball')}
+  addPick(r,x-20,y+20,'coin');addPick(r,x+20,y+20,'coin')}
  const lure=PS().lure,chance=lure?.5:.25,cr=r.capRand!=null?r.capRand:Math.random();if(cr>=chance){setTimeout(()=>{if(R()!==r||G.mode==='over')return;msg('Ses créatures libérées s\'enfuient dans la grotte…');clearRoom(r)},1400);return}
  const gid=b.guards&&b.guards.length?b.guards[Math.floor(cr*1e4)%b.guards.length]:pickSpecies();setTimeout(()=>{if(R()!==r||G.mode==='over')return;spawnWild(r,gid);saveRun();r.wild.x=CX;r.wild.y=CY+40;burst(CX,CY+40,'#ffffff',22,160);msg(`Libéré de la corruption, ${sp(gid).name} reste là et veut tester ta force !`)},1400)}
 function updTrainer(r,e,dt){const b=r.boss,f=(e.frz>0?.3:e.slow>0?.6:1)*(e.para>0?.3:1);e.t+=dt;e.flash=Math.max(0,e.flash-dt);
@@ -254,7 +256,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
  if(r.type==='prison'&&!r.cleared&&!r.enemies.length&&r.pz&&r.pz.st==='cage'){clearRoom(r);r.pz.st='open';r.pz.t=0;burst(CX,CY,'#ffffff',24,180);msg('Les gardes sont vaincus : la cage s\'ouvre !')}
  if(r.type==='combat'&&!r.cleared&&!r.wild&&!r.enemies.length){
   if(Math.random()<.06)spawnWild(r);
-  else{clearRoom(r);const q=Math.random();if(q<.1)r.pick.push({x:CX,y:CY+40,k:'chest',t:Math.random()<.3?'iron':'wood'});else if(q<.5)addPick(r,CX,CY+48,Math.random()<.04?'candy':pick(['coin5','ball','heart','bomb','vit']));if(r.keyDrop){r.keyDrop=false;addPick(r,CX+50,CY+48,'pkey')}}}
+  else{clearRoom(r);const q=Math.random();if(q<.1)r.pick.push({x:CX,y:CY+40,k:'chest',t:Math.random()<.3?'iron':'wood'});else if(q<.5)addPick(r,CX,CY+48,Math.random()<.04?'candy':pick(['coin','coin','heart','heart','bomb','vit']));if(r.keyDrop){r.keyDrop=false;addPick(r,CX+50,CY+48,'pkey')}}}
  const w=r.wild;
  if(w&&!r.cap&&w.daze){wildDazeUpd(r,w,dt)}
  else if(w&&!r.cap){tick(w,true,dt);r.el+=dt;r.timer-=dt;

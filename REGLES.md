@@ -341,7 +341,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **En équipe** : écran de victoire.
 - **En solo** : les torches s'éteignent une à une, l'alarme sonne, puis deux sorties : à gauche l'air libre (fin de la partie), à droite l'ascenseur (descente non jouable, Espace pour passer).
 - Quitter à ce moment-là : on reprend devant les deux sorties, la victoire n'est pas recomptée.
-- Lupior n'est jamais le champion légendaire du combat final.
+- Les six champions du boss final sont des créatures ordinaires à leur dernière évolution, de six types différents : jamais de légendaire, de fabuleux ni de fusion (`finalPool`, jeu/boss.js).
 
 ## Lupior, étape 2 (jeu/labo.js) : l'étage « Projet L »
 - **8 salles** : hall de l'ascenseur, 4 combats (dont 2 grandes salles), salle des cuves (en impasse), salle de soin, salle de Lupior. L'ascenseur se verrouille : on ne remonte pas.
@@ -462,3 +462,19 @@ Une salle sur les couches où la pension apparaissait (35 %), verrouillée au pa
 
 ## Texte des boss
 Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, même s'il n'est pas fini d'écrire. La première demi-seconde et les touches gardées enfoncées sont ignorées, pour ne pas le rater en entrant dans la salle.
+
+## Économie : or et Cupules
+Règle : de quoi s'offrir **à peine une breloque par couche** (18 + 2 × couche pièces), et 2 ou 3 Cupules. Les prix de la boutique n'ont pas bougé.
+- Ennemi (`lootP`, jeu/couches.js) : une pièce 48 % du temps en couche 1, 20 % en couche 8 ; Cupule 7 % puis 1 %. Les chances baissent car il y a de plus en plus d'ennemis. Élite ou champion : 2 pièces, Cupule 14 % ou 12 %. Garde de prison ou créature sauvage vaincue : 1.
+- Boss vaincu : 1 grosse pièce (5) et 1 Super Cupule ; boss en fuite : 2 pièces. Rocher cadeau : 5. Salle secrète : 10. Breloque en double : 5.
+- Mesuré (salles de combat + boss, hors coffres et salles spéciales) : environ 14 pièces en couche 1, 27 en couche 5, 25 en couche 8 (avant : 35, 121, 140) ; 2 à 3,5 Cupules (avant : 4 à 19).
+- tests/test_equilibre.py surveille ces chiffres.
+
+## Type Feu
+Deux flammes par tir : la force de chaque flamme est de 0,88 (avant 1,3). Le starter Feu et ses évolutions font environ 1,4 fois les dégâts des deux autres (avant : 2 fois), avec une portée courte. S'applique à toutes les créatures de type Feu.
+
+## Fiche : onglet Pouvoirs (jeu/fiche-pouvoirs.js)
+Capacités, tirs (ceux de fusion d'abord, en turquoise), passifs, breloque et bonus chromatique, avec l'effet écrit en entier ; ↑ ↓ ou molette pour défiler. Dans Fiche, un bouton « 5 tirs · 6 passifs » y mène.
+
+## Pause
+Bestiaire et Encyclopédie s'ouvrent depuis la pause, en consultation seulement (pas de modification du dessin, pas d'import ni d'export) ; Échap revient à la pause.
