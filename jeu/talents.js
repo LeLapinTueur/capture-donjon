@@ -51,38 +51,40 @@ const talOn=(m,k,oth)=>{let s=0;for(const x of G.team||[])if(!x.ko&&x.tal&&!(oth
  if(m.tal){for(const k in m.tal)if(k.startsWith('aff:'))ty(k.slice(4),1+.15*m.tal[k]);p.crit+=.05*talRank(m,'oeil');p.cdr*=1+.08*talRank(m,'souf')}
  if(G.team&&G.team.includes(m)){p.cap*=1+.08*talOn(m,'domp');p.dmg*=1+.06*talOn(m,'mene',1);p.rate*=1+.05*talOn(m,'entr',1);
   for(const x of G.team)if(!x.ko&&x.tal)for(const k in x.tal)if(k.startsWith('bann:'))ty(k.slice(5),1+.08*x.tal[k]);
-  for(const k of G.rel||[]){const e=RELS[k]&&RELS[k].e;if(!e)continue;for(const q of['dmg','spd','rate','ss','cdr','abdmg','cap'])if(e[q])p[q]*=e[q];for(const q of['crit','dodge'])if(e[q])p[q]+=e[q];if(e.rg)p.rg=(p.rg||1)*e.rg}}
+  for(const k of G.rel||[]){const e=RELS[k]&&RELS[k].e;if(!e)continue;for(const q of['crit','dodge'])if(e[q])p[q]+=e[q]}if(G.rel&&G.rel.length){for(const q of['dmg','spd','rate','ss','cdr','abdmg','cap'])p[q]*=relSum(q);p.rg=(p.rg||1)*relSum('rg')}}
  return p}}
 /* portée des objets : « rg » change la distance ; la vitesse des tirs seule ne la change pas */
-{const o=mst;mst=function(m){const s=o(m);if(!(G.rel&&G.rel.length&&G.team&&G.team.includes(m)))return s;let ss=1,rg=1;for(const k of G.rel){const e=RELS[k]&&RELS[k].e;if(e){ss*=e.ss||1;rg*=e.rg||1}}const r0=s.ss*s.range;s.range*=rg/ss;if(rg>1&&s.ss*s.range>REACH_MAX)s.range=Math.max(REACH_MAX,r0/ss)/s.ss;return s}}
+{const o=mst;mst=function(m){const s=o(m);if(!(G.rel&&G.rel.length&&G.team&&G.team.includes(m)))return s;const ss=relSum('ss'),rg=relSum('rg');const r0=s.ss*s.range;s.range*=rg/ss;if(rg>1&&s.ss*s.range>REACH_MAX)s.range=Math.max(REACH_MAX,r0/ss)/s.ss;return s}}
 {const o=addXp;addXp=function(m,x){const n=G.team&&G.team.includes(m)?talOn(m,'ment',1):0;return o(m,n?Math.round(x*(1+.15*n)):x)}}
 /* Cupule ratée : perdue contre un mur, ou créature qui se libère */
 function recupBall(k,x,y){const n=Math.min(3,talOn(null,'recu'));if(!n||Math.random()>=.2*n)return false;G.balls[k]=(G.balls[k]||0)+1;txt(x,y-18,'Cupule récupérée','#7af0c0');pickSnd('ball');return true}
 /* ---- objets de boss ---- */
 const RELS={
- griffe:{n:'Griffe d\'obsidienne',u:'Force +30 %',v:'Vitesse −10 %',e:{dmg:1.3,spd:.9}},
- sablierR:{n:'Sablier renversé',u:'Cadence +25 %',v:'Force −10 %',e:{rate:1.25,dmg:.9}},
- plume:{n:'Plume de martinet',u:'Vitesse +15 %',v:'PV max −1',e:{spd:1.15,hp:-1}},
+ griffe:{n:'Griffe d\'obsidienne',u:'Force +20 %',v:'Vitesse −12 %',e:{dmg:1.2,spd:.88}},
+ sablierR:{n:'Sablier renversé',u:'Cadence +20 %',v:'Force −12 %',e:{rate:1.2,dmg:.88}},
+ plume:{n:'Plume de martinet',u:'Vitesse +15 %',v:'PV max −2',e:{spd:1.15,hp:-2}},
  coeurP:{n:'Cœur de pierre',u:'PV max +4',v:'Vitesse −10 %',e:{hp:4,spd:.9}},
- longue:{n:'Longue-vue fêlée',u:'Portée +30 %',v:'Cadence −10 %',e:{rg:1.3,rate:.9}},
+ longue:{n:'Longue-vue fêlée',u:'Portée +30 %',v:'Cadence −12 %',e:{rg:1.3,rate:.88}},
  ressort:{n:'Ressort rouillé',u:'Vitesse des tirs +35 %',v:'Portée −10 %',e:{ss:1.35,rg:.9}},
- enclume:{n:'Enclume de poche',u:'Force +20 %',v:'Vitesse des tirs −20 %',e:{dmg:1.2,ss:.8}},
- masque:{n:'Masque de Croquette',u:'Coups critiques +15 %',v:'PV max −2',e:{crit:.15,hp:-2}},
- bougie:{n:'Bougie noire',u:'Capacités : dégâts +30 %',v:'Cadence −8 %',e:{abdmg:1.3,rate:.92}},
- montre:{n:'Montre trop pressée',u:'Capacités : recharge +25 %',v:'PV max −2',e:{cdr:1.25,hp:-2}},
- trefle:{n:'Trèfle fané',u:'Esquive +12 %',v:'Force −8 %',e:{dodge:.12,dmg:.92}},
- aimantR:{n:'Aimant tordu',u:'Chances de capture +20 %',v:'Vitesse −6 %',e:{cap:1.2,spd:.94}},
+ enclume:{n:'Enclume de poche',u:'Force +15 %',v:'Vitesse des tirs −20 %',e:{dmg:1.15,ss:.8}},
+ masque:{n:'Masque de Croquette',u:'Coups critiques +12 %',v:'PV max −3',e:{crit:.12,hp:-3}},
+ bougie:{n:'Bougie noire',u:'Capacités : dégâts +30 %',v:'Cadence −12 %',e:{abdmg:1.3,rate:.88}},
+ montre:{n:'Montre trop pressée',u:'Capacités : recharge +25 %',v:'PV max −3',e:{cdr:1.25,hp:-3}},
+ trefle:{n:'Trèfle fané',u:'Esquive +12 %',v:'Force −12 %',e:{dodge:.12,dmg:.88}},
+ aimantR:{n:'Aimant tordu',u:'Chances de capture +20 %',v:'Vitesse −10 %',e:{cap:1.2,spd:.9}},
  /* extrêmes : à débloquer par des succès */
- gourde:{n:'Gourde percée',u:'PV max +8',v:'Force −20 %',e:{hp:8,dmg:.8}},
- metronome:{n:'Métronome fou',u:'Cadence +45 %',v:'Portée −25 %',e:{rate:1.45,rg:.75}},
- lentille:{n:'Lentille noire',u:'Portée +50 %',v:'Vitesse −15 %',e:{rg:1.5,spd:.85}},
- de:{n:'Dé pipé',u:'Coups critiques +30 %',v:'Force −15 %',e:{crit:.3,dmg:.85}},
- ailes:{n:'Ailes de papier',u:'Vitesse +30 %',v:'PV max −3',e:{spd:1.3,hp:-3}},
- couronne:{n:'Couronne fêlée',u:'Force +60 %',v:'PV max divisés par 2',e:{dmg:1.6,hpK:.5}}};
+ gourde:{n:'Gourde percée',u:'PV max +8',v:'Force −25 %',e:{hp:8,dmg:.75}},
+ metronome:{n:'Métronome fou',u:'Cadence +35 %',v:'Portée −30 %',e:{rate:1.35,rg:.7}},
+ lentille:{n:'Lentille noire',u:'Portée +50 %',v:'Vitesse −20 %',e:{rg:1.5,spd:.8}},
+ de:{n:'Dé pipé',u:'Coups critiques +25 %',v:'Force −20 %',e:{crit:.25,dmg:.8}},
+ ailes:{n:'Ailes de papier',u:'Vitesse +30 %',v:'PV max −4',e:{spd:1.3,hp:-4}},
+ couronne:{n:'Couronne fêlée',u:'Force +45 %',v:'PV max divisés par 2',e:{dmg:1.45,hpK:.5}}};
+/* les objets s'additionnent entre eux (+20 % et +15 % = +35 %) ; une stat ne descend jamais sous 40 % */
+const relSum=q=>Math.max(.4,(G.rel||[]).reduce((t,k)=>t+(RELS[k]&&RELS[k].e[q]?RELS[k].e[q]-1:0),1));
 const relOk=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(RELS,k);
 function relRoll(){const l=Object.keys(RELS).filter(k=>!(G.rel||[]).includes(k)&&!isLockedU('rel',k)).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]);return l.slice(0,3).map(x=>x[1])}
-/* PV max des objets : appliqués une fois à chacun, y compris aux nouveaux venus */
-function relSync(){if(!G.team)return;let w=0,K=1;for(const k of G.rel||[]){w+=RELS[k].e.hp||0;K*=RELS[k].e.hpK||1}for(const m of G.team){const b=m.max-(m.relHp||0),n=K===1?w:Math.max(1,Math.round((b+w)*K))-b,d=n-(m.relHp||0);if(!d)continue;m.relHp=n;m.max=Math.max(1,m.max+d);m.hp=m.ko?m.hp:clamp(m.hp+Math.max(0,d),1,m.max)}}
+/* PV max des objets (jamais sous 3) : appliqués une fois à chacun, y compris aux nouveaux venus */
+function relSync(){if(!G.team)return;let w=0,K=1;for(const k of G.rel||[]){w+=RELS[k].e.hp||0;K*=RELS[k].e.hpK||1}for(const m of G.team){const b=m.max-(m.relHp||0),n=Math.max(Math.round((b+w)*K)-b,Math.min(0,3-b)),d=n-(m.relHp||0);if(!d)continue;m.relHp=n;m.max=Math.max(1,m.max+d);m.hp=m.ko?m.hp:clamp(m.hp+Math.max(0,d),1,m.max)}}
 function relDrop(r){let L=(r.rel3||[]).filter(k=>relOk(k)&&!(G.rel||[]).includes(k));for(const k of relRoll())if(L.length<3&&!L.includes(k))L.push(k);L.slice(0,3).forEach((k,i)=>r.pick.push({x:CX-190+i*190,y:CY-104,k:'rel',id:k,ped:true,grp:'rel',t0:performance.now()}));if(L.length)msg('Trois objets apparaissent : prends-en un seul, ou aucun')}
 function relTake(r,p){if(!p.arm)return;const E=RELS[p.id];p.dead=true;(G.rel=G.rel||[]).push(p.id);know('r:'+p.id);relSync();burst(p.x,p.y-10,'#f2c14e',30,200);burst(p.x,p.y-10,'#ffffff',14,140);jingle('level');txt(p.x,p.y-54,E.n+' !','#f2c14e');msg(`${E.n} pour toute l'équipe : ${E.u}, ${E.v}`);for(const q of r.pick)if(q!==p&&q.grp===p.grp){q.dead=true;burst(q.x,q.y-10,'#9a90a8',14,100)}saveRun()}
 {const o=genFloor;genFloor=function(...a){const x=o.apply(this,a);for(const r of Object.values(G.rooms||{}))if(r.type==='boss'&&!r.rel3)r.rel3=relRoll();return x}}

@@ -499,7 +499,28 @@ Choisis en montant de niveau, trois rangs (I à III), gardés dans `m.tal`. La c
 - Une fusion garde le meilleur rang de chaque talent des deux parents.
 
 ## Objets de boss (jeu/talents.js, dessins outils/reliques.py → data/reliques.js)
-Douze objets : une stat monte, une autre baisse. Permanents, pour **toute l'équipe** (`G.rel`), nouveaux venus compris. Un objet pris ne revient pas dans la partie. Tirés à la création de la couche (`r.rel3`). On ne peut le prendre qu'après s'en être écarté, pour ne pas choisir par accident à la fin du combat.
+Dix-huit objets (douze dès le départ, six à débloquer) : une stat monte, une autre baisse. **Entre eux, ils s'additionnent** (+20 % et +15 % = +35 %) et une stat ne descend jamais sous 40 % à cause d'eux. Les PV max ne passent jamais sous 3. Permanents, pour **toute l'équipe** (`G.rel`), nouveaux venus compris. Un objet pris ne revient pas dans la partie. Tirés à la création de la couche (`r.rel3`). On ne peut le prendre qu'après s'en être écarté, pour ne pas choisir par accident à la fin du combat.
+
+| Objet | Bonus | Malus |
+|---|---|---|
+| Griffe d'obsidienne | Force +20 % | Vitesse −12 % |
+| Sablier renversé | Cadence +20 % | Force −12 % |
+| Plume de martinet | Vitesse +15 % | PV max −2 |
+| Cœur de pierre | PV max +4 | Vitesse −10 % |
+| Longue-vue fêlée | Portée +30 % | Cadence −12 % |
+| Ressort rouillé | Vitesse des tirs +35 % | Portée −10 % |
+| Enclume de poche | Force +15 % | Vitesse des tirs −20 % |
+| Masque de Croquette | Coups critiques +12 % | PV max −3 |
+| Bougie noire | Capacités : dégâts +30 % | Cadence −12 % |
+| Montre trop pressée | Capacités : recharge +25 % | PV max −3 |
+| Trèfle fané | Esquive +12 % | Force −12 % |
+| Aimant tordu | Chances de capture +20 % | Vitesse −10 % |
+| Gourde percée | PV max +8 | Force −25 % |
+| Métronome fou | Cadence +35 % | Portée −30 % |
+| Lentille noire | Portée +50 % | Vitesse −20 % |
+| Dé pipé | Coups critiques +25 % | Force −20 % |
+| Ailes de papier | Vitesse +30 % | PV max −4 |
+| Couronne fêlée | Force +45 % | PV max divisés par 2 |
 
 ## Personnages jouables et succès (jeu/defis.js, liste dans jeu/succes.js)
 Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagner. L'écran de choix montre la condition et la progression.
@@ -516,7 +537,7 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 
 - **Donjon, récompenses changées** : Mi-chemin → Gourde percée ; Chasseuse de champions → Métronome fou ; Spéléologue → Lentille noire ; Mythe vivant demande les quatre légendaires. « Premiers pas » est retiré.
 - **Donjon, nouveaux** : Alchimiste (première fusion) → Dé pipé ; Grand œuvre (6 créatures de fusion) → Fiole dorée ; Au sommet de son art (talent au rang III) → Ailes de papier ; Esprit d'équipe (5 talents d'équipe différents en même temps) → Tir arc-en-ciel ; Les mains vides (boss final sans aucun objet de boss) → Couronne fêlée.
-- **Objets de boss extrêmes**, tirés seulement une fois débloqués : Gourde percée (PV max +8, Force −20 %), Métronome fou (Cadence +45 %, Portée −25 %), Lentille noire (Portée +50 %, Vitesse −15 %), Dé pipé (critiques +30 %, Force −15 %), Ailes de papier (Vitesse +30 %, PV max −3), Couronne fêlée (Force +60 %, PV max divisés par 2).
+- **Objets de boss extrêmes**, tirés seulement une fois débloqués : Gourde percée, Métronome fou, Lentille noire, Dé pipé, Ailes de papier, Couronne fêlée (valeurs dans « Objets de boss »).
 - **Fiole dorée** : tenue par l'une des deux créatures à fusionner, second tirage à 60 % au lieu de 40 %. Elle ne se brise pas.
 - **Tirs gagnés en succès** : ils sortent aussi en salle au trésor.
 - **Déjà acquis** : personnages et récompenses obtenus avec les anciennes conditions restent débloqués (`x:…` dans la sauvegarde, repère `v2`). Une partie commencée avant la mise à jour ne valide ni « sans K.O. » ni « sans objet ».

@@ -61,10 +61,10 @@ def ailes():
     s=S();s.rows(1,2,['WW.........WW','WLWW.....WWLW','WLLWWW.WWWLLW','.WLLLW.WLLLW.','.WWLbW.WbLWW.','..WLLWkWLLW..','..WWLWkWLWW..','...WWWkWWW...','....WWkWW....','.....W.W.....'],{'W':'#ffffff','L':'#d8e8f8','b':'#ff9ea8','k':'#a88a5a'});return s.out()
 def couronne():
     s=S();s.rows(2,3,['Y....Y....Y','Yy..YYy..Yy','YYy.YYk.YYy','YYYyYkyYYYy','YWYYYYkYYYy','YWYYYkYYYYy','YRYYBkYYRYy','YYYYYYkYYYy','ooooooooooo','.ooooooooo.'],{'Y':'#f2c14e','y':'#c98a2b','W':'#fff4c8','k':'#1a0f08','R':'#ff5040','B':'#7af0ff','o':'#a87a34'});return s.out()
-L=[(griffe,"Griffe d'obsidienne",'Force +30 %','Vitesse −10 %'),(sablier,'Sablier renversé','Cadence +25 %','Force −10 %'),(plume,'Plume de martinet','Vitesse +15 %','PV max −1'),(coeur,'Cœur de pierre','PV max +4','Vitesse −10 %'),
-(longuevue,'Longue-vue fêlée','Portée +30 %','Cadence −10 %'),(ressort,'Ressort rouillé','Vitesse des tirs +35 %','Portée −10 %'),(enclume,'Enclume de poche','Force +20 %','Vitesse des tirs −20 %'),(masque,'Masque de Croquette','Coups critiques +15 %','PV max −2'),
-(bougie,'Bougie noire','Dégâts des capacités +30 %','Cadence −8 %'),(montre,'Montre trop pressée','Capacités : recharge +25 %','PV max −2'),(trefle,'Trèfle fané','Esquive +12 %','Force −8 %'),(aimant,'Aimant tordu','Chances de capture +20 %','Vitesse −6 %')]
-X=[(gourde,'Gourde percée','PV max +8','Force −20 %'),(metronome,'Métronome fou','Cadence +45 %','Portée −25 %'),(lentille,'Lentille noire','Portée +50 %','Vitesse −15 %'),(de,'Dé pipé','Coups critiques +30 %','Force −15 %'),(ailes,'Ailes de papier','Vitesse +30 %','PV max −3'),(couronne,'Couronne fêlée','Force +60 %','PV max divisés par 2')]
+L=[(griffe,"Griffe d'obsidienne",'Force +20 %','Vitesse −12 %'),(sablier,'Sablier renversé','Cadence +20 %','Force −12 %'),(plume,'Plume de martinet','Vitesse +15 %','PV max −2'),(coeur,'Cœur de pierre','PV max +4','Vitesse −10 %'),
+(longuevue,'Longue-vue fêlée','Portée +30 %','Cadence −12 %'),(ressort,'Ressort rouillé','Vitesse des tirs +35 %','Portée −10 %'),(enclume,'Enclume de poche','Force +15 %','Vitesse des tirs −20 %'),(masque,'Masque de Croquette','Coups critiques +12 %','PV max −3'),
+(bougie,'Bougie noire','Dégâts des capacités +30 %','Cadence −12 %'),(montre,'Montre trop pressée','Capacités : recharge +25 %','PV max −3'),(trefle,'Trèfle fané','Esquive +12 %','Force −12 %'),(aimant,'Aimant tordu','Chances de capture +20 %','Vitesse −10 %')]
+X=[(gourde,'Gourde percée','PV max +8','Force −25 %'),(metronome,'Métronome fou','Cadence +35 %','Portée −30 %'),(lentille,'Lentille noire','Portée +50 %','Vitesse −20 %'),(de,'Dé pipé','Coups critiques +25 %','Force −20 %'),(ailes,'Ailes de papier','Vitesse +30 %','PV max −4'),(couronne,'Couronne fêlée','Force +45 %','PV max divisés par 2')]
 def planche(out,L=None):
     L=L or globals()['L']
     import glob
