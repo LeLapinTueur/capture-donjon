@@ -4,11 +4,34 @@
 
 Rien pour l'instant. À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
+## Dix nouveaux succès (idées validées par l'auteur, à construire quand il dit « go »)
+
+Tous demandent de vaincre le boss final. Les conditions sont validées ; les récompenses sont des propositions.
+
+**Carnet des types** : une page de 14 cases, une par type, gardée d'une partie à l'autre. Gagner avec quatre créatures d'un même type allume sa case ; un double type compte pour ses deux types. Exclus faute d'espèces : Spectre (3), Dragon (3), Acier (2), Ténèbres (0). Espèces différentes ou doublons : à confirmer (proposé : différentes).
+
+| Succès | Condition | Récompense proposée |
+|---|---|---|
+| Esprit de clan | 1 case du carnet | Breloque Foulard de clan : Force +10 % si toute l'équipe partage un type |
+| Maître des clans | 5 cases | Objet de boss Totem : Force +25 % si toute l'équipe partage un type, sinon Force −15 % |
+| Carnet complet | les 14 cases | Nouveau personnage jouable : un caméléon original qui change de type à chaque couche (à dessiner) |
+| Toutes les couleurs | équipe réunissant 8 types différents | Breloque Ruban multicolore : Force +3 % par type différent dans l'équipe |
+| Petits mais costauds | aucune évolution pendant la partie | Breloque Caillou têtu : Force et PV en plus pour une créature qui peut encore évoluer |
+| Les trois amis | familles de Feuillon, Braisou et Goutto dans l'équipe | CT Triade : Plante, Feu et Eau à la fois |
+| Main de fer | aucun tir modifié | Objet de boss Gant de fer : Force +35 %, mais plus aucun nouveau tir modifié |
+| Poches vides | aucun achat | Breloque Bon d'achat : premier article de chaque couche à moitié prix |
+| Contre-la-montre | moins de 45 minutes de jeu (durée à régler, `G.time`) | Breloque Sandales du vent : Vitesse +15 % |
+| Tous champions | une victoire avec chacun des dix personnages | Partie de légende : commencer avec un légendaire capturé |
+
+- L'équipe est vérifiée à l'entrée de la grande porte **et** à la victoire.
+- Suivi par partie dans `G.defi` ; une partie commencée avant la mise à jour ne valide pas les défis « sans ».
+- Progression affichée comme pour les autres succès (ex. « Types : 3 / 14 »).
+
 ## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
 - **Équilibrage** : robot sur une partie entière, couches 1 à 9 (proposé).
-- **Partie de légende** : commencer avec un légendaire capturé (proposé).
+- **Partie de légende** : commencer avec un légendaire capturé (proposé, maintenant récompense de « Tous champions »).
 
 ## Tirs et fusions (✅ fait : tout est dans REGLES.md, « Machine de fusion »)
 
