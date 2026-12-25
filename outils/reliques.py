@@ -47,17 +47,33 @@ def aimant():
     return s.out()
 def montre():
     s=S();s.rows(2,0,['....YYY....','....Y.Y....','....BBB....','..BBBBBBB..','.BWWWkWWWB.','BWWWWWWWWWb','BWWWWrWWWWb','BkWWWrrrWkb','BWWWWWWWWWb','BWWWWWWWWWb','.BWWWkWWWb.','..bbbbbbb..'],{'Y':'#f2c14e','B':'#e8b85a','b':'#8a5a20','W':'#fbf4e0','k':'#5a4a3a','r':'#e8424a'});return s.out()
+def gourde():
+    s=S();s.rows(3,1,['...ccc...','...kkk...','..rBBBr..','.rLBBBBr.','.LBBBBBD.','LBBBBBBBD','LBBBkBBBD','LBBkkkBBD','LBBBkBBBD','.LBBBBBD.','..DDDDD..'],{'c':'#c98a2b','k':'#2a1a10','r':'#e8c890','L':'#d89a5a','B':'#a8683a','D':'#6a3a20'})
+    for x,y in((13,9),(14,11),(13,13)):s.p(x,y,'#7ad3ff')
+    return s.out()
+def metronome():
+    s=S();s.rows(2,1,['........RR.','.....w.RR..','....www....','....wRw....','...wRwww...','...RBBBw...','..RBBBBBb..','..BBWWWBb..','.BBBWkWBBb.','.BBBBBBBBb.','YYYYYYYYYYY','.k.......k.'],{'R':'#ff5040','w':'#e8b85a','B':'#a8602a','b':'#6a3818','W':'#fff4d6','k':'#2a1a10','Y':'#c98a2b'});return s.out()
+def lentille():
+    s=S();s.rows(2,1,['...YYYYY...','..YKKKKKY..','.YKpKKKKKY.','YKppKKKKKKy','YKpKKwKKKKy','YKKKwwwKKKy','YKKKKwKKKKy','YKKKKKKKKKy','.YKKKKKKKy.','..YKKKKKy..','...yyyyy...','.....y.....'],{'Y':'#e8b85a','y':'#8a5a20','K':'#1c1030','p':'#7a4ac0','w':'#c8a0ff'});return s.out()
+def de():
+    s=S();s.rows(2,2,['....WWWW...','..WWrWWrWW.','WWWWWWWWWWg','WWWrWWrWWgg','LLLWWWWggGG','LkLLLWgGGkG','LLLkLLGGGGG','LLLLLLGkGGG','LkLLkLGGGGk','.LLLLLGGkG.','...LLLGG...'],{'W':'#ffffff','r':'#e8424a','g':'#c8ccd8','L':'#e4e6ee','G':'#9aa0b4','k':'#e8424a'});return s.out()
+def ailes():
+    s=S();s.rows(1,2,['WW.........WW','WLWW.....WWLW','WLLWWW.WWWLLW','.WLLLW.WLLLW.','.WWLbW.WbLWW.','..WLLWkWLLW..','..WWLWkWLWW..','...WWWkWWW...','....WWkWW....','.....W.W.....'],{'W':'#ffffff','L':'#d8e8f8','b':'#ff9ea8','k':'#a88a5a'});return s.out()
+def couronne():
+    s=S();s.rows(2,3,['Y....Y....Y','Yy..YYy..Yy','YYy.YYk.YYy','YYYyYkyYYYy','YWYYYYkYYYy','YWYYYkYYYYy','YRYYBkYYRYy','YYYYYYkYYYy','ooooooooooo','.ooooooooo.'],{'Y':'#f2c14e','y':'#c98a2b','W':'#fff4c8','k':'#1a0f08','R':'#ff5040','B':'#7af0ff','o':'#a87a34'});return s.out()
 L=[(griffe,"Griffe d'obsidienne",'Force +30 %','Vitesse −10 %'),(sablier,'Sablier renversé','Cadence +25 %','Force −10 %'),(plume,'Plume de martinet','Vitesse +15 %','PV max −1'),(coeur,'Cœur de pierre','PV max +4','Vitesse −10 %'),
 (longuevue,'Longue-vue fêlée','Portée +30 %','Cadence −10 %'),(ressort,'Ressort rouillé','Vitesse des tirs +35 %','Portée −10 %'),(enclume,'Enclume de poche','Force +20 %','Vitesse des tirs −20 %'),(masque,'Masque de Croquette','Coups critiques +15 %','PV max −2'),
 (bougie,'Bougie noire','Dégâts des capacités +30 %','Cadence −8 %'),(montre,'Montre trop pressée','Capacités : recharge +25 %','PV max −2'),(trefle,'Trèfle fané','Esquive +12 %','Force −8 %'),(aimant,'Aimant tordu','Chances de capture +20 %','Vitesse −6 %')]
-def planche(out):
+X=[(gourde,'Gourde percée','PV max +8','Force −20 %'),(metronome,'Métronome fou','Cadence +45 %','Portée −25 %'),(lentille,'Lentille noire','Portée +50 %','Vitesse −15 %'),(de,'Dé pipé','Coups critiques +30 %','Force −15 %'),(ailes,'Ailes de papier','Vitesse +30 %','PV max −3'),(couronne,'Couronne fêlée','Force +60 %','PV max divisés par 2')]
+def planche(out,L=None):
+    L=L or globals()['L']
     import glob
     def f(z,b=False):
         for n in(['DejaVuSans-Bold.ttf'] if b else ['DejaVuSans.ttf']):
             try:return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+n,z)
             except OSError:pass
         return ImageFont.load_default()
-    cw,ch=330,150;W=cw*3+48;H=ch*4+100;im=Image.new('RGB',(W,H),'#0f0b16');d=ImageDraw.Draw(im)
+    cw,ch=330,150;W=cw*3+48;H=ch*((len(L)+2)//3)+100;im=Image.new('RGB',(W,H),'#0f0b16');d=ImageDraw.Draw(im)
     d.text((W/2,34),'Objets de boss',font=f(28,1),fill='#f2c14e',anchor='mm');d.text((W/2,64),"Trois au choix après chaque boss, un seul à prendre (ou aucun). Pour toute l'équipe.",font=f(14),fill='#b3a6c6',anchor='mm')
     for i,(fn,n,up,dn) in enumerate(L):
         x=18+(i%3)*(cw+6);y=88+(i//3)*(ch+1);d.rectangle([x,y,x+cw-6,y+ch-8],fill='#1d1628',outline='#a87a34',width=3)
@@ -71,11 +87,12 @@ def planche(out):
             while d.textlength(t,font=f(z))>cw-142:z-=.5
             d.text((x+126,y+yy),t,font=f(z),fill=c,anchor='lm')
     im.save(out)
-KEYS=['griffe','sablierR','plume','coeurP','longue','ressort','enclume','masque','bougie','montre','trefle','aimantR']
+KEYS=['griffe','sablierR','plume','coeurP','longue','ressort','enclume','masque','bougie','montre','trefle','aimantR','gourde','metronome','lentille','de','ailes','couronne']
 def export(path):
     out=[]
-    for k,(fn,*_) in zip(KEYS,L):
+    for k,(fn,*_) in zip(KEYS,L+X):
         g=fn().g;pal=sorted(set(g.values()));d=''.join('.' if (x,y) not in g else 'abcdefghijklmnop'[pal.index(g[(x,y)])] for y in range(16) for x in range(16));out.append(f" {k}:{{p:{pal!r},d:'{d}'}}")
     open(path,'w').write("/* Capture Donjon — data/reliques.js : objets de boss, 16 x 16 pixels (généré par outils/reliques.py export) */\nconst RELPX={\n"+',\n'.join(out)+'};\n')
 if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='export':export('data/reliques.js')
+elif __name__=='__main__' and len(sys.argv)>2:planche(sys.argv[2],X)
 elif __name__=='__main__':planche(sys.argv[1] if len(sys.argv)>1 else 'planche.png')

@@ -21,6 +21,8 @@ function fusNo(m){const d=sp(m.id);if(isFus(d))return'Déjà une fusion';if(isMy
 /* recettes possibles : un type chez l'une, l'autre type chez l'autre */
 function fusRecs(a,b){const A=sp(a.id),B=sp(b.id);return FUSR.filter(({t:[x,y]})=>(hasT(A,x)&&hasT(B,y))||(hasT(A,y)&&hasT(B,x)))}
 const fusBoost=(a,b)=>a.held==='noyau'||b.held==='noyau';
+/* Fiole dorée tenue par l'une des deux : meilleur second tirage */
+const fusT=(a,b)=>a.held==='fiole'||b.held==='fiole'?.6:FUS_T;
 const fusChance=(a,b)=>fusRecs(a,b).length?(fusBoost(a,b)?FUS_PC:FUS_P):0;
 const fusPick=(l,u)=>l[Math.min(l.length-1,Math.floor(u*l.length))];
 /* tir gagné par le parent qui ressort */
@@ -28,7 +30,7 @@ function fusShot(keep,lost,rec,u){if(rec&&!keep.pas.includes(rec.s))return rec.s
 /* la fusion : applique le résultat sur l'équipe et l'enregistre ; renvoie de quoi le raconter */
 function fuse(r,i,j){const F=fusRoll(r),a=G.team[i],b=G.team[j];if(F.used||!a||!b||a===b||fusNo(a)||fusNo(b))return null;
  const recs=fusRecs(a,b),rec=recs.length?fusPick(recs,F.d):null,p=fusChance(a,b),boost=!!rec&&fusBoost(a,b),active=G.team[G.act];F.used=true;
- const S=m=>({id:m.id,sh:!!m.shiny,lvl:m.lvl}),res={a:S(a),b:S(b),p,u1:F.a,u2:F.b,boost,rec:rec?rec.id:0};
+ const S=m=>({id:m.id,sh:!!m.shiny,lvl:m.lvl}),res={pt:fusT(a,b),a:S(a),b:S(b),p,u1:F.a,u2:F.b,boost,rec:rec?rec.id:0};
  /* breloques : elles reviennent dans le sac, sauf le noyau qui se brise (un seul) */
  let broke=!boost;const give=m=>{if(!m.held)return;if(m.held==='noyau'&&!broke){broke=true;m.held=null;return}(G.charms=G.charms||[]).push(m.held);m.held=null};
  if(boost)G.charmSeen=(G.charmSeen||[]).filter(k=>k!=='noyau');
@@ -42,7 +44,7 @@ function fuse(r,i,j){const F=fusRoll(r),a=G.team[i],b=G.team[j];if(F.used||!a||!
   if(!G.test){Store.caught[rec.id]=true;if(nm.shiny&&Store.shiny)Store.shiny[rec.id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(rec.id);updCount()}}
   G.act=active===a||active===b?G.team.indexOf(nm):G.team.indexOf(active);onTeamJoin(nm)}
  else{const keep=F.c<.5?a:b,lost=keep===a?b:a;give(lost);if(!broke&&keep.held==='noyau')give(keep);res.ok=false;res.keep=keep===a?0:1;res.lost=lost.id;G.team=G.team.filter(m=>m!==lost);out=keep;
-  if(F.b<FUS_T){const id=fusShot(keep,lost,rec,F.d);if(id){learnCard(keep,id);res.shot=id;res.won=true;know('c:'+id)}}
+  if(F.b<res.pt){const id=fusShot(keep,lost,rec,F.d);if(id){learnCard(keep,id);res.shot=id;res.won=true;know('c:'+id)}}
   G.act=active===lost?G.team.indexOf(keep):G.team.indexOf(active)}
  res.out=S(out);res.out.chroma=out.chroma||null;r.fus.res={ok:res.ok,won:!!res.won};P.inv=Math.max(P.inv||0,1);saveRun();return res}
 /* ---- la salle ---- */
@@ -105,7 +107,7 @@ function fusDrawPick(U,t,now){const T=G.team,[i,j]=U.s,a=T[i],b=T[j];fusHead('Ma
  const put=(m,k)=>m?()=>fusMon({id:m.id,sh:m.shiny},FMX(k),FMY-44+Math.sin(t*2+k)*4,1.9,{walk:true}):()=>{ctx.fillStyle='rgba(255,255,255,.35)';ctx.font=FF(34);ctx.fillText('?',FMX(k),FMY-46)};
  fusMachine(SCX,FMY,FMS,t,{a:put(a,-1),b:put(b,1),flow:!!(a&&b),out:()=>{ctx.fillStyle=a&&b?FMP.c:'rgba(255,255,255,.2)';ctx.font=FF(44);ctx.fillText('?',SCX,FMY-54)}});
  ctx.textAlign='center';if(a&&b){const p=fusChance(a,b),bo=p&&fusBoost(a,b),rec=fusRecs(a,b),kn=rec.filter(r=>Store.caught[r.id]);
-  const l1=p?`Créature nouvelle : ${Math.round(p*100)} %`:'Créature nouvelle : impossible',l2='Sinon, un des deux parents est perdu. Celui qui ressort a 40 % de chances de gagner un tir.';
+  const l1=p?`Créature nouvelle : ${Math.round(p*100)} %`:'Créature nouvelle : impossible',l2=`Sinon, un des deux parents est perdu. Celui qui ressort a ${Math.round(fusT(a,b)*100)} % de chances de gagner un tir.`;
   ctx.font=FF(19);ctx.fillStyle=p?FMP.c:'#9a90a8';ctx.fillText(l1,SCX,368);ctx.font=FF(14);ctx.fillStyle=bo?'#ffd98a':'#b3a6c6';ctx.fillText(p?(bo?'Le Noyau de fusion pousse les chances, puis se brise.':kn.length?`Recette connue : ${kn.map(r=>sp(r.id).name).join(' ou ')}`:'Leurs types réagissent entre eux…'):'Leurs types ne réagissent pas, mais un tir reste possible.',SCX,389);
   ctx.fillStyle='#e8dff5';ctx.font=FF(14);ctx.fillText(l2,SCX,412)}
  else{ctx.font=FF(16);ctx.fillStyle='#d8cde8';ctx.fillText(a?'Choisis la seconde créature':'Choisis deux créatures de ton équipe',SCX,376);ctx.font=FF(14);ctx.fillStyle='#9a90a8';ctx.fillText('Les légendaires et les créatures qui peuvent encore évoluer sont refusées.',SCX,400)}
@@ -125,7 +127,7 @@ function fusDrawAnim(U,t,now){const z=U.res,dt=Math.min(.05,(now-U.last)/1000);U
  if(T>r2&&T<r2+.5){ctx.save();ctx.globalAlpha=(1-(T-r2)/.5)*.7;uR(48,63,W-96,H-108,'#ffffff');ctx.restore()}
  if(T<r2){if(g1){fusGauge(392,z.p,z.u1,T<a1?null:(T-a1)/FA.g,'Premier tirage : une créature nouvelle',FMP.c,T>e1);if(T>e1){ctx.textAlign='center';ctx.font=FF(16);ctx.fillStyle=z.ok?'#7ad15a':'#ff8a7a';ctx.fillText(z.ok?'Réussi !':'Raté : un des deux parents est perdu',SCX,436)}}
   else{ctx.textAlign='center';ctx.font=FF(16);ctx.fillStyle='#9a90a8';ctx.fillText('Pas de créature nouvelle possible : un des deux parents est perdu',SCX,398)}
-  if(!z.ok&&T>r1-.05){fusGauge(490,FUS_T,z.u2,(T-a2)/FA.g,'Second tirage : un tir pour celui qui ressort','#f2c14e',T>e2);if(T>e2){ctx.textAlign='center';ctx.font=FF(16);ctx.fillStyle=z.won?'#7ad15a':'#ff8a7a';ctx.fillText(z.won?'Réussi !':'Raté : il ressort sans rien de plus',SCX,534)}}
+  if(!z.ok&&T>r1-.05){fusGauge(490,z.pt,z.u2,(T-a2)/FA.g,'Second tirage : un tir pour celui qui ressort','#f2c14e',T>e2);if(T>e2){ctx.textAlign='center';ctx.font=FF(16);ctx.fillStyle=z.won?'#7ad15a':'#ff8a7a';ctx.fillText(z.won?'Réussi !':'Raté : il ressort sans rien de plus',SCX,534)}}
   ctx.textAlign='center';ctx.font=FF(12.5);ctx.fillStyle='#8a7da0';ctx.fillText('Clic ou Espace : accélérer',SCX,582)}
  else{const d=sp(z.out.id),x=SCX-270,y=354;pxFramed(x,y,540,z.shot?192:120,{acc:z.ok?'#f2c14e':z.won?'#7ad15a':'#8a7da0',fill:'#211a2e'});ctx.textAlign='center';ctx.font=FF(24);ctx.fillStyle='#fff';ctx.fillText(`${z.out.sh?'✦ ':''}${d.name} · Nv ${z.out.lvl}`,SCX,y+40);ctx.font=FF(15);ctx.fillStyle='#b3a6c6';
   ctx.fillText(z.ok?`${tname(d)} · née de ${sp(z.a.id).name} et ${sp(z.b.id).name}`:`${sp(z.lost).name} est perdu`,SCX,y+64);if(z.ok)ctx.fillText('Elle garde la première capacité et les passifs de ses parents.',SCX,y+84);

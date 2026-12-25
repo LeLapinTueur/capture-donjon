@@ -22,7 +22,6 @@ function achvMap(name,cx,cy,size,pal){const M=ACHV_MAP[name],h=M.length,w=M[0].l
 function achvLegId(){const own=[145,150,144,146,151].find(id=>Store.caught&&Store.caught[id]);return own||145}
 /* illustration de chaque succès */
 const ACHV_ART={
- couche2:(x,y,t)=>{achvMap('stairs',x,y,84);goldTxt('2',x+30,y-18,22,'center')},
  couche5:(x,y,t)=>{achvMap('stairs',x,y,84);goldTxt('5',x+30,y-18,22,'center')},
  couche8:(x,y,t)=>{achvMap('stairs',x,y,84,{g:'#c8a0ff',o:'#6a4aa0'});goldTxt('8',x+30,y-18,22,'center')},
  final:(x,y)=>achvMap('crown',x,y,84),
@@ -41,7 +40,7 @@ const ACHV_ART={
  petaix:(x,y,t)=>drawMon(ctx,sp(145),x,y+26,1.3*SPR_K,{lx:Math.cos(t),ly:.3}),
  petaixnohit:(x,y,t)=>{achvMap('shield',x,y,86,{g:'#7af0ff'});achvMap('bolt',x+2,y-4,36)},
  petaixch:(x,y,t)=>{drawMon(ctx,sp(145),x,y+26,1.3*SPR_K,{sh:true,lx:Math.cos(t),ly:.3});const h=(t*90)%360;for(let k=0;k<4;k++){const a=t*2.4+k*1.57;ctx.fillStyle=`hsl(${(h+k*90)%360},90%,70%)`;ctx.fillRect(Math.round(x+Math.cos(a)*46),Math.round(y+Math.sin(a)*40),4,4)}}};
-function achvRewardIcon(u,x,y){if(u.k==='starter')drawMon(ctx,sp(u.id),x,y+14,.8*SPR_K,{still:true});else if(u.k==='bre')drawCharm(u.id,x,y,1.7);else if(u.k==='ct'||u.k==='tir')drawCT(u.id,x,y,1.7)}
+function achvRewardIcon(u,x,y){if(u.k==='starter')drawMon(ctx,sp(u.id),x,y+14,.8*SPR_K,{still:true});else if(u.k==='bre')drawCharm(u.id,x,y,1.7);else if(u.k==='rel')relIcon(u.id,x,y,2);else if(u.k==='ct'||u.k==='tir')drawCT(u.id,x,y,1.7)}
 /* ouverture, suite, fermeture */
 function achvOpen(){const q=ACH_Q.shift();if(!q)return;G.achvPrev='play';G.mode='achv';G.achv={a:q.a,t0:performance.now(),parts:Array.from({length:70},()=>({x:SCX+rnd(-40,40),y:ACHV_Y+140,vx:rnd(-260,260),vy:rnd(-420,-120),c:pick(['#f2c14e','#fff6dc','#7af0ff','#ff7ad8','#7ad15a']),r:pick([3,3,4,6])}))};
  for(const k in keys)keys[k]=false;mouse.down=false;try{jingle('level');setTimeout(()=>{try{atkSnd('ring')}catch(_){}},250)}catch(_){}}
@@ -73,7 +72,7 @@ function drawAchv(){const A=G.achv;if(!A)return;const now=performance.now(),u=(n
 /* ================= écran des succès (menu d'accueil) =================
    4 colonnes de cartes de pierre ; médaille illustrée (en silhouette tant que le succès n'est pas obtenu) ;
    jauge de progression en bronze ; panneau de détail du succès survolé ou choisi aux flèches. */
-const ACG={x:40,y:106,cols:4,gap:10};Object.defineProperty(ACG,'h',{get(){return Math.min(78,Math.floor(436/Math.ceil(ACH.length/ACG.cols))-6)}});const ACR2_=0,ACR2=i=>{const w=(W-2*ACG.x-ACG.gap*(ACG.cols-1))/ACG.cols;return{x:ACG.x+(i%ACG.cols)*(w+ACG.gap),y:ACG.y+Math.floor(i/ACG.cols)*(ACG.h+6),w,h:ACG.h}};
+const ACG={x:40,y:142,cols:4,gap:10};Object.defineProperty(ACG,'h',{get(){return Math.min(78,Math.floor(400/Math.ceil(achTabList().length/ACG.cols))-6)}});const ACR2_=0,ACR2=i0=>{const i=achTabList(achCat(ACH[i0])).indexOf(i0),w=(W-2*ACG.x-ACG.gap*(ACG.cols-1))/ACG.cols;return{x:ACG.x+(i%ACG.cols)*(w+ACG.gap),y:ACG.y+Math.floor(i/ACG.cols)*(ACG.h+6),w,h:ACG.h}};
 function achMedal(a,cx,cy,R0,ok,t){const p=3;ctx.save();ctx.fillStyle=ok?'#1a1420':'#141018';ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.fill();
  for(let k=0;k<40;k++){const an=k/40*6.283;ctx.fillStyle=ok?(k%4<2?'#f2c14e':'#a87a34'):'#3a3048';ctx.fillRect(Math.round((cx+Math.cos(an)*R0)/p)*p-1,Math.round((cy+Math.sin(an)*R0)/p)*p-1,p,p)}
  ctx.beginPath();ctx.arc(cx,cy,R0-3,0,7);ctx.clip();ctx.translate(cx,cy);ctx.scale(R0/64,R0/64);if(!ok){try{ctx.filter='brightness(0) invert(.28)'}catch(_){}ctx.globalAlpha=.8}
@@ -85,23 +84,22 @@ drawAchScreen=function(){const t=performance.now()/1000;homeBg(t);ctx.fillStyle=
  {const bw=360,bx=SCX-bw/2,by=64,f=got/n;ctx.fillStyle='#120d1a';ctx.fillRect(bx,by,bw,14);ctx.fillStyle='#5a3e18';ctx.fillRect(bx-3,by-3,bw+6,3);ctx.fillRect(bx-3,by+14,bw+6,3);ctx.fillRect(bx-3,by,3,14);ctx.fillRect(bx+bw,by,3,14);
   for(let x=0;x<bw*f;x+=3){ctx.fillStyle=(x/3)%2?'#f2c14e':'#e0a83e';ctx.fillRect(bx+x,by,3,14)}ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(bx,by,bw*f,3);
   ctx.font=F(12,700);ctx.fillStyle='#fff4e0';ctx.textAlign='center';ctx.fillText(`${got} / ${n}`,SCX,by+11.5);ctx.font=F(12);ctx.fillStyle='#b3a6c6';ctx.fillText(`Sauvegarde ${Store.slot} · chaque succès débloque un ajout pour tes prochaines parties`,SCX,by+34)}
- if(G.achSel==null||G.achSel>=n)G.achSel=0;ACH.forEach((a,i)=>{if(inR(mouse,ACR2(i))&&mouse.moved)G.achSel=i});
- ACH.forEach((a,i)=>{const c=ACR2(i),ok=!!Store.ach[a.id],sel=i===G.achSel;pxFramed(c.x,c.y,c.w,c.h,{fill:ok?'#241c2c':'#18131f',ring:sel?['#ffe9a0','#f2c14e','#8a6a20']:ok?['#c8a050','#8a6a30','#4a3418']:['#4a3d60','#33284a','#1d1628']});
+ achDrawTabs(t);const TL=achTabList();if(!TL.includes(G.achSel))G.achSel=TL[0];TL.forEach(i=>{if(inR(mouse,ACR2(i))&&mouse.moved)G.achSel=i});
+ TL.forEach(i=>{const a=ACH[i],c=ACR2(i),ok=!!Store.ach[a.id],sel=i===G.achSel;pxFramed(c.x,c.y,c.w,c.h,{fill:ok?'#241c2c':'#18131f',ring:sel?['#ffe9a0','#f2c14e','#8a6a20']:ok?['#c8a050','#8a6a30','#4a3418']:['#4a3d60','#33284a','#1d1628']});
   const sm=c.h<72,tiny=c.h<56;/* beaucoup de succès : une ligne sous le titre, la récompense reste dans le panneau du bas */achMedal(a,c.x+35,c.y+c.h/2,sm?Math.max(18,c.h/2-8):25,ok,t);const tx=c.x+68,tw=c.w-76;ctx.font=FF(14);const fs=ctx.measureText(a.n).width>tw?12:14;
   if(ok)goldTxt(a.n,tx,c.y+(sm?19:22),fs,'left');else{ctx.font=F(fs-1,700);ctx.fillStyle='#b3a6c6';ctx.textAlign='left';ctx.fillText(a.n,tx,c.y+(sm?19:22))}
   ctx.font=F(10.5);ctx.fillStyle=ok?'#d8cde8':'#7d7290';ctx.textAlign='left';const L=achWrap(a.d,tw),nl=sm?1:2;L.slice(0,nl).forEach((l,k)=>ctx.fillText(k===nl-1&&L.length>nl?l.replace(/.$/,'')+'…':l,tx,c.y+(tiny?c.h-8:sm?34:37)+k*12));if(tiny)return;
   ctx.font=F(10,700);ctx.fillStyle=ok?'#7dff8a':'#6d6380';let s=(ok?'✓ ':'')+unlockName(a.u);while(ctx.measureText(s).width>tw&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,tx,c.y+c.h-10)});
  /* détail */
  {const a=ACH[G.achSel],ok=!!Store.ach[a.id],x=40,y=H-90,w=W-80,h=56;pxFramed(x,y,w,h,{fill:'#1c1626',ring:['#c8a050','#8a6a30','#4a3418']});
-  ctx.textAlign='left';if(ok)goldTxt(a.n,x+18,y+24,17,'left');else{ctx.font=F(16,700);ctx.fillStyle='#d8cde8';ctx.fillText(a.n,x+18,y+24)}ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.fillText(a.d,x+18,y+44);
+  ctx.textAlign='left';if(ok)goldTxt(a.n,x+18,y+24,17,'left');else{ctx.font=F(16,700);ctx.fillStyle='#d8cde8';ctx.fillText(a.n,x+18,y+24)}ctx.font=F(12);ctx.fillStyle='#c8bcd8';{const pg=!ok&&achProg(a.id);ctx.fillText(a.d,x+18,y+44);if(pg){const dw=ctx.measureText(a.d).width;ctx.fillStyle='#f2c14e';ctx.font=F(12,700);ctx.fillText('  ·  '+pg,x+18+dw,y+44)}}
   ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(x+w-250,y+h/2,20,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(x+w-250,y+h/2,19,0,7);ctx.clip();if(!ok){try{ctx.filter='grayscale(1) brightness(.6)'}catch(_){}}try{achvRewardIcon(a.u,x+w-250,y+h/2)}catch(_){}ctx.restore();
   ctx.font=F(10,700);ctx.fillStyle='#9be7ff';ctx.fillText(ok?'DÉBLOQUÉ':'À DÉBLOQUER',x+w-220,y+22);ctx.font=FF(15);ctx.fillStyle=ok?'#fff4e0':'#a898c0';let s=unlockName(a.u);while(ctx.measureText(s).width>200&&s.length>4)s=s.slice(0,-2)+'…';ctx.fillText(s,x+w-220,y+42)}
- ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText('Flèches ou souris : parcourir     Échap ou clic : retour',SCX,H-12)};
+ ctx.textAlign='center';ctx.fillStyle='#6d6380';ctx.font=F(12);ctx.fillText('Flèches ou souris : parcourir     Tab : rubrique suivante     Échap ou clic : retour',SCX,H-12)};
 /* ================= succès agrandi (clic sur une carte, ou Entrée) =================
    La carte s'agrandit : grande médaille, ce qu'est le défi, comment l'obtenir, et ce qu'il débloque (avec la
    description de la récompense). ← → : succès voisin · Échap, Entrée ou clic à côté : fermer. */
-const ACH_TIP={couche2:'Vaincs le boss de la première couche, puis prends l\'escalier qui apparaît au centre de sa salle.',
- couche5:'Survis jusqu\'au bout de la couche 4 : vaincs son boss et descends.',
+const ACH_TIP={couche5:'Survis jusqu\'au bout de la couche 4 : vaincs son boss et descends.',
  couche8:'Tiens jusqu\'à la couche 8 : garde une équipe variée et des soins pour les combats de boss.',
  final:'Réunis les 8 clés des boss et ouvre la grande porte de la couche 9 pour affronter le Grand Croquetteur.',
  finalhard:'Le même défi que « Libératrice », mais en choisissant la difficulté Aguerrie au début de la partie.',
@@ -122,13 +120,14 @@ const ACH_TIP={couche2:'Vaincs le boss de la première couche, puis prends l\'es
 function achRewardInfo(u){try{if(u.k==='starter'){const d=sp(u.id);return{t:`Nouveau starter : ${d.name}`,d:`Type ${TD[d.type].n}${d.type2?' / '+TD[d.type2].n:''}. Tu pourras le choisir comme créature de départ au début d'une partie.`}}
  if(u.k==='bre')return{t:`Breloque : ${BRE[u.id][0]}`,d:`${BRE[u.id][1]}. Elle pourra apparaître dans les récompenses et les boutiques de tes prochaines parties.`};
  if(u.k==='ct'){const A=abGet(u.id);return{t:`CT : ${A.n}`,d:`${A.desc}. Capacité de type ${TD[A.ty].n}, recharge ${A.cd} s. Elle pourra être proposée à tes créatures de ce type, en montée de niveau et en boutique.`}}
- if(u.k==='tir'){const T=pasGet(u.id);return{t:`Tir : ${T?T.n:'?'}`,d:`${T?T.desc:''}. Ce tir spécial pourra être proposé à tes créatures de type ${TD[u.id.split(':')[1]]?TD[u.id.split(':')[1]].n:''}.`}}}catch(_){}return{t:unlockName(u),d:''}}
+ if(u.k==='rel'){const E=RELS[u.id];return{t:`Objet de boss : ${E.n}`,d:`${E.u}, mais ${E.v}. Il pourra apparaître parmi les trois objets proposés après un boss.`}}
+ if(u.k==='tir'){const T=pasGet(u.id);return{t:`Tir : ${T?T.n:'?'}`,d:`${T?T.desc:''}. Ce tir spécial pourra sortir en salle au trésor, et plus rarement en CT.`}}}catch(_){}return{t:unlockName(u),d:''}}
 const AZ={w:700,h:464};
 function achZoomOpen(i){G.achZoom=i;G.achSel=i;G.achZt=performance.now();try{uiSnd('open')}catch(_){}}
 function achZoomClose(){G.achZoom=null;try{uiSnd('back')}catch(_){}}
-function achClick(p){if(G.achZoom!=null){const x=SCX-AZ.w/2,y=(H-AZ.h)/2;if(!inR(p,{x,y,w:AZ.w,h:AZ.h}))achZoomClose();return}for(let i=0;i<ACH.length;i++)if(inR(p,ACR2(i))){achZoomOpen(i);return}G={mode:'slotmenu',msel:4}}
-function achKey(e){const n=ACH.length;if(G.achZoom!=null){if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='KeyQ'){achZoomOpen((G.achZoom-1+n)%n);return}if(e.code==='ArrowRight'||e.code==='KeyD'){achZoomOpen((G.achZoom+1)%n);return}if(['Escape','Enter','Space','NumpadEnter','Backspace'].includes(e.code))achZoomClose();return}
- const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4,KeyA:-1,KeyQ:-1,KeyD:1,KeyW:-4,KeyZ:-4,KeyS:4}[e.code];if(d){G.achSel=clamp((G.achSel||0)+d,0,n-1);try{uiSnd('move')}catch(_){}return}
+function achClick(p){if(G.achZoom!=null){const x=SCX-AZ.w/2,y=(H-AZ.h)/2;if(!inR(p,{x,y,w:AZ.w,h:AZ.h}))achZoomClose();return}for(let k=0;k<ACH_TABS.length;k++)if(inR(p,ATB(k))){achSetTab(k);return}for(const i of achTabList())if(inR(p,ACR2(i))){achZoomOpen(i);return}G={mode:'slotmenu',msel:4}}
+function achKey(e){const n=ACH.length;if(G.achZoom!=null){if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='KeyQ'){achZoomOpen(achStep(G.achZoom,-1));return}if(e.code==='ArrowRight'||e.code==='KeyD'){achZoomOpen(achStep(G.achZoom,1));return}if(['Escape','Enter','Space','NumpadEnter','Backspace'].includes(e.code))achZoomClose();return}
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4,KeyA:-1,KeyQ:-1,KeyD:1,KeyW:-4,KeyZ:-4,KeyS:4}[e.code];if(e.code==='Tab'){achSetTab(((G.achTab||0)+1)%ACH_TABS.length);return}if(d){const TL=achTabList(),k=clamp(Math.max(0,TL.indexOf(G.achSel))+d,0,TL.length-1);G.achSel=TL[k];try{uiSnd('move')}catch(_){}return}
  if(['Enter','Space','NumpadEnter'].includes(e.code)){achZoomOpen(G.achSel||0);return}if(e.code==='Escape')G={mode:'slotmenu',msel:4}}
 {const o=drawAchScreen;drawAchScreen=function(){const z=G.achZoom;if(z!=null)mouse.moved=false;o();if(z!=null)drawAchZoom()}}
 function drawAchZoom(){const i=G.achZoom,a=ACH[i];if(!a)return;const ok=!!Store.ach[a.id],now=performance.now(),t=now/1000,u=Math.min(1,(now-G.achZt)/240),e=1-Math.pow(1-u,3),c=ACR2(i),
@@ -139,11 +138,11 @@ function drawAchZoom(){const i=G.achZoom,a=ACH[i];if(!a)return;const ok=!!Store.
  const mx=tx+150,my=ty+128;if(ok){ctx.save();ctx.translate(mx,my);ctx.rotate(t*.4);for(let k=0;k<12;k++){ctx.rotate(Math.PI/6);ctx.fillStyle=k%2?'rgba(242,193,78,.14)':'rgba(255,246,220,.06)';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-12,-110);ctx.lineTo(12,-110);ctx.closePath();ctx.fill()}ctx.restore()}
  achMedal(a,mx,my,72,ok,t);
  {const lab=ok?'OBTENU':'À DÉBLOQUER';ctx.font=F(13,700);const lw=ctx.measureText(lab).width+28;ctx.fillStyle=ok?'#5a3e18':'#2a2236';ctx.fillRect(mx-lw/2,my+84,lw,24);ctx.fillStyle=ok?'#f2c14e':'#4a3d60';ctx.fillRect(mx-lw/2,my+84,lw,3);ctx.fillRect(mx-lw/2,my+105,lw,3);ctx.fillStyle=ok?'#fff4e0':'#a898c0';ctx.textAlign='center';ctx.fillText(lab,mx,my+101)}
- ctx.font=F(11);ctx.fillStyle='#7d7290';ctx.textAlign='center';ctx.fillText(`Succès ${i+1} sur ${ACH.length}`,mx,my+128);
+ ctx.font=F(11);ctx.fillStyle='#7d7290';ctx.textAlign='center';ctx.fillText(`${ACH_TABS[G.achTab||0][1]} : ${achTabList().indexOf(i)+1} sur ${achTabList().length}`,mx,my+128);
  /* textes */
  const rx=tx+290,rw=AZ.w-320;ctx.textAlign='left';if(ok)goldTxt(a.n,rx,ty+50,26,'left');else{ctx.font=F(24,700);ctx.fillStyle='#e6dcf2';ctx.fillText(a.n,rx,ty+50)}
  ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('LE DÉFI',rx,ty+80);ctx.font=FF(16);ctx.fillStyle='#fff4e0';achWrap(a.d,rw).forEach((l,k)=>ctx.fillText(l,rx,ty+100+k*20));
- let yy=ty+100+achWrap(a.d,rw).length*20+14;ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('COMMENT L\'OBTENIR',rx,yy);yy+=20;ctx.font=F(13);ctx.fillStyle='#d8cde8';for(const l of achWrap(ACH_TIP[a.id]||a.d,rw)){ctx.fillText(l,rx,yy);yy+=18}
+ let yy=ty+100+achWrap(a.d,rw).length*20+14;ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('COMMENT L\'OBTENIR',rx,yy);yy+=20;ctx.font=F(13);ctx.fillStyle='#d8cde8';for(const l of achWrap(ACH_TIP[a.id]||a.d,rw)){ctx.fillText(l,rx,yy);yy+=18}{const pg=!ok&&achProg(a.id);if(pg){ctx.fillStyle='#f2c14e';ctx.font=F(13,700);ctx.fillText(pg,rx,yy+4)}}
  /* récompense */
  const by=ty+AZ.h-158;ctx.fillStyle='#5a3e18';for(let xx=tx+30;xx<tx+AZ.w-30;xx+=8)ctx.fillRect(xx,by-14,4,3);
  const R=achRewardInfo(a.u),ix=tx+70,iy=by+46;ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(ix,iy,36,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(ix,iy,34,0,7);ctx.clip();

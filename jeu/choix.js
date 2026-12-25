@@ -29,7 +29,7 @@ function drawTitle(){for(const id of[1,4,7])markSeen(id);const now=performance.n
  if(lk){try{ctx.filter='brightness(0)'}catch(_){}ctx.globalAlpha*=.7}
  drawMon(ctx,d,LX+off,240,4.2,{still:lk,noShadow:true});ctx.restore();
  ctx.textAlign='center';ctx.fillStyle=lk?'#6d6380':'#fff';ctx.font=F(30,700);ctx.fillText(lk?'???':d.name,LX,352);
- if(lk){ctx.fillStyle='#8a7da0';ctx.font=F(13,700);ctx.fillText('🔒 À débloquer',LX,380);ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(A?`Succès « ${A.n} »`:'',LX,404);ctx.fillStyle='#d8cde8';ctx.font=F(14,600);wrap(A?A.d:'',LX,428,300,18)}
+ if(lk){ctx.fillStyle='#8a7da0';ctx.font=F(13,700);ctx.fillText('🔒 À débloquer',LX,380);ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(A?`Succès « ${A.n} »`:'',LX,404);ctx.fillStyle='#d8cde8';ctx.font=F(14,600);wrap(A?A.d:'',LX,426,300,18);const pg=A&&achProg(A.id);if(pg){ctx.fillStyle='#f2c14e';ctx.font=F(13,700);ctx.textAlign='center';ctx.fillText(pg,LX,467)}}
  else{const ts=[d.type,d.type2].filter(Boolean);ctx.font=F(13,700);const ws=ts.map(x=>ctx.measureText(TD[x].n).width+22);let x=LX-(ws.reduce((a,b)=>a+b,0)+(ws.length-1)*8)/2;
   ts.forEach((ty,k)=>{ctx.fillStyle=TD[ty].c;rr(x,364,ws[k],22,11);ctx.fill();ctx.fillStyle='#14101c';ctx.textAlign='center';ctx.fillText(TD[ty].n,x+ws[k]/2,380);x+=ws[k]+8});
   const hv=inR(mouse,TGO),ly=hv?-2:0;woodBtn(TGO.x,TGO.y+ly,TGO.w,TGO.h,true,false,now/1000,12,777);if(hv)plateSparkles(TGO.x,TGO.y+ly,TGO.w,TGO.h,now/1000);drawCupule(ctx,TGO.x+28,TGO.y+ly+TGO.h/2,9,'basic',Math.sin(now/200)*.3,0);

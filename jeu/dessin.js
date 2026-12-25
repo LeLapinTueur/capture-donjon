@@ -350,7 +350,7 @@ function drawBigMap(){ctx.fillStyle='rgba(6,4,10,.86)';ctx.fillRect(0,0,W,H);con
 /* drawHUD : voir hud.js */
 function wrap(t,x,y,mw,lh){let line='',yy=y;for(const wd of t.split(' ')){const tst=line?line+' '+wd:wd;if(ctx.measureText(tst).width>mw&&line){ctx.fillText(line,x,yy);line=wd;yy+=lh}else line=tst}ctx.fillText(line,x,yy)}
 function bg(){const g=ctx.createRadialGradient(SCX,H/2,60,SCX,H/2,600);g.addColorStop(0,'#2a2040');g.addColorStop(1,'#0c0912');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
-const XSTART=[[25,'elec'],[74,'roche'],[147,'dragon'],[124,'glace'],[66,'combat'],[92,'spectre']];/* starters à débloquer (voir succes.js) */
+const XSTART=[[133,'normal'],[74,'roche'],[92,'spectre'],[25,'elec'],[66,'combat'],[124,'glace'],[147,'dragon']];/* starters à débloquer (voir succes.js) */
 const CARDS=[1,4,7].map((id,i)=>({id,x:130+i*250,y:186,w:200,h:228})),XCARDS=XSTART.map(([id,t],i)=>({id,t,x:SCX-(6*148-8)/2+i*148,y:422,w:140,h:76,i})),SLR=n=>({x:SCX-345+(n-1)*235,y:516,w:220,h:44});
 /* drawTitle : voir choix.js */
 const RC=i=>({x:40+i*180,y:250,w:160,h:200});

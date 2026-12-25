@@ -4,14 +4,6 @@
 
 Rien pour l'instant. À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
-## Succès et personnages jouables (en discussion avec l'auteur)
-
-- Décidé : les six personnages sont trop faciles à obtenir. Nouvelles conditions (« bien mieux ») : Briloi = finir la couche 6 sans aucun K.O. ; Spectrel = salle secrète de 6 couches dans une même partie ; Zapik = 3 boss sans prendre un coup dans une même partie ; Tépius = une arène sans être touché, couche 5 ou plus ; Kabayne = 100 espèces ; Fua = boss final en Aguerrie.
-- Décidé : la **première victoire** donne un personnage. Proposé : **Moa** (133, Normal, trois évolutions selon la breloque). À valider.
-- Les personnages déjà débloqués restent acquis ; montrer la progression sur l'écran de choix ; les anciennes conditions faciles restent des succès à petite récompense (CT, breloque).
-- À corriger : les 8 tirs gagnés en succès n'apparaissent presque jamais (seulement en CT) → les ajouter à la salle au trésor.
-- À voir ensuite : « Mythe vivant » en doublon, succès pour la fusion, les talents et les objets de boss.
-
 ## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).

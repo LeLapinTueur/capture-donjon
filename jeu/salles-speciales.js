@@ -47,10 +47,10 @@ function specialUpd(r,dt){const t=r.type;r.icd=Math.max(0,(r.icd||0)-dt);
  if(t==='arene')arenaUpd(r,dt)}
 function arenaUpd(r,dt){const A=r.ar;if(!A)return;
  if(A.ph==='idle'){pushOut(GONG_X,GONG_Y+20,34);let hitG=dist(P.x,P.y,GONG_X,GONG_Y+20)<50&&r.icd<=0;for(const b of G.pb||[])if(b.l>0&&dist(b.x,b.y,GONG_X,GONG_Y)<30){b.l=0;hitG=true}
-  if(hitG){A.ph='fight';A.w=0;A.next=1.1;A.gt=performance.now();r.cleared=false;G.shake=.35;gongSnd();burst(GONG_X,GONG_Y,'#ffcf6a',26,220);msg('Le gong résonne : le défi commence ! Les portes se ferment…')}return}
+  if(hitG){A.ph='fight';A.h0=G.bossHits||0;A.w=0;A.next=1.1;A.gt=performance.now();r.cleared=false;G.shake=.35;gongSnd();burst(GONG_X,GONG_Y,'#ffcf6a',26,220);msg('Le gong résonne : le défi commence ! Les portes se ferment…')}return}
  if(A.ph==='fight')pushOut(GONG_X,GONG_Y+20,34);
  if(A.ph==='fight'&&!r.enemies.some(e=>e.hp>0)){A.next-=dt;if(A.next<=0){if(A.w<3){A.w++;const n=Math.min(3+Math.ceil(G.floor/2)+A.w,9);for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>180),L=rollLvl(),e=mkMonEnemy(enemySpecies(),x,y,L.l+1+A.w,L.elite||(A.w===3&&i===0));r.enemies.push(e);burst(x,y,'#e0524a',12,120)}msg(`Vague ${A.w} / 3`);A.next=1}
-  else{A.ph='done';ach('arene');clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
+  else{A.ph='done';ach('arene');if(G.floor>=5&&A.h0===(G.bossHits||0))ach('gladiateur');clearRoom(r);const ids=A.ids&&A.ids.length?A.ids:[rollCharm(),rollCharm(),rollCharm()].filter(Boolean);ids.forEach((c,i)=>r.pick.push({x:CX-130+i*130,y:CY-110,k:'charm',id:c,ped:true,grp:'arena'}));msg('Défi réussi ! Choisis UNE breloque');jingle('capture');saveRun()}}}}
 /* ---- autel d'offrande : œuf derrière une grille au bord du vide ---- */
 const ALT_X=CX,ALT_Y=CY+50,CAGE_Y=IY0+62,VOID_Y=IY0+128,ALT_CH=[.1,.15,.2,.25,.3];
 function altState(r){if(!r.alt)r.alt={eggId:r.eggId||eggSpecies(),tries:0,st:(r.egg||G.egg)?'none':'egg',t0:0};return r.alt}

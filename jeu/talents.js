@@ -71,22 +71,29 @@ const RELS={
  bougie:{n:'Bougie noire',u:'Capacités : dégâts +30 %',v:'Cadence −8 %',e:{abdmg:1.3,rate:.92}},
  montre:{n:'Montre trop pressée',u:'Capacités : recharge +25 %',v:'PV max −2',e:{cdr:1.25,hp:-2}},
  trefle:{n:'Trèfle fané',u:'Esquive +12 %',v:'Force −8 %',e:{dodge:.12,dmg:.92}},
- aimantR:{n:'Aimant tordu',u:'Chances de capture +20 %',v:'Vitesse −6 %',e:{cap:1.2,spd:.94}}};
+ aimantR:{n:'Aimant tordu',u:'Chances de capture +20 %',v:'Vitesse −6 %',e:{cap:1.2,spd:.94}},
+ /* extrêmes : à débloquer par des succès */
+ gourde:{n:'Gourde percée',u:'PV max +8',v:'Force −20 %',e:{hp:8,dmg:.8}},
+ metronome:{n:'Métronome fou',u:'Cadence +45 %',v:'Portée −25 %',e:{rate:1.45,rg:.75}},
+ lentille:{n:'Lentille noire',u:'Portée +50 %',v:'Vitesse −15 %',e:{rg:1.5,spd:.85}},
+ de:{n:'Dé pipé',u:'Coups critiques +30 %',v:'Force −15 %',e:{crit:.3,dmg:.85}},
+ ailes:{n:'Ailes de papier',u:'Vitesse +30 %',v:'PV max −3',e:{spd:1.3,hp:-3}},
+ couronne:{n:'Couronne fêlée',u:'Force +60 %',v:'PV max divisés par 2',e:{dmg:1.6,hpK:.5}}};
 const relOk=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(RELS,k);
-function relRoll(){const l=Object.keys(RELS).filter(k=>!(G.rel||[]).includes(k)).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]);return l.slice(0,3).map(x=>x[1])}
+function relRoll(){const l=Object.keys(RELS).filter(k=>!(G.rel||[]).includes(k)&&!isLockedU('rel',k)).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]);return l.slice(0,3).map(x=>x[1])}
 /* PV max des objets : appliqués une fois à chacun, y compris aux nouveaux venus */
-function relSync(){if(!G.team)return;let w=0;for(const k of G.rel||[])w+=RELS[k].e.hp||0;for(const m of G.team){const d=w-(m.relHp||0);if(!d)continue;m.relHp=w;m.max=Math.max(1,m.max+d);m.hp=m.ko?m.hp:clamp(m.hp+Math.max(0,d),1,m.max)}}
+function relSync(){if(!G.team)return;let w=0,K=1;for(const k of G.rel||[]){w+=RELS[k].e.hp||0;K*=RELS[k].e.hpK||1}for(const m of G.team){const b=m.max-(m.relHp||0),n=K===1?w:Math.max(1,Math.round((b+w)*K))-b,d=n-(m.relHp||0);if(!d)continue;m.relHp=n;m.max=Math.max(1,m.max+d);m.hp=m.ko?m.hp:clamp(m.hp+Math.max(0,d),1,m.max)}}
 function relDrop(r){let L=(r.rel3||[]).filter(k=>relOk(k)&&!(G.rel||[]).includes(k));for(const k of relRoll())if(L.length<3&&!L.includes(k))L.push(k);L.slice(0,3).forEach((k,i)=>r.pick.push({x:CX-190+i*190,y:CY-104,k:'rel',id:k,ped:true,grp:'rel',t0:performance.now()}));if(L.length)msg('Trois objets apparaissent : prends-en un seul, ou aucun')}
 function relTake(r,p){if(!p.arm)return;const E=RELS[p.id];p.dead=true;(G.rel=G.rel||[]).push(p.id);know('r:'+p.id);relSync();burst(p.x,p.y-10,'#f2c14e',30,200);burst(p.x,p.y-10,'#ffffff',14,140);jingle('level');txt(p.x,p.y-54,E.n+' !','#f2c14e');msg(`${E.n} pour toute l'équipe : ${E.u}, ${E.v}`);for(const q of r.pick)if(q!==p&&q.grp===p.grp){q.dead=true;burst(q.x,q.y-10,'#9a90a8',14,100)}saveRun()}
 {const o=genFloor;genFloor=function(...a){const x=o.apply(this,a);for(const r of Object.values(G.rooms||{}))if(r.type==='boss'&&!r.rel3)r.rel3=relRoll();return x}}
 {const o=update;update=function(dt){o(dt);if(!G.team||!G.rooms)return;relSync();const r=R();/* on ne prend un objet qu'après s'en être écarté : pas de choix par accident à la fin du combat */if(r&&r.pick)for(const p of r.pick)if(p.k==='rel'&&!p.arm&&dist(p.x,p.y,P.x,P.y)>P.r+24)p.arm=1}}
 /* salle au trésor : un tir (4 fois sur 10), une breloque (3) ou une CT (3) */
-function treasureDrop(r){const x=Math.random(),tir=tirList();if(x<.4&&tir.length){const a=act(),l=tir.filter(id=>!a||!a.pas.includes(id));r.pick.push({x:CX,y:CY,k:'tir',id:pick(l.length?l:tir),ped:true});msg('Salle au trésor : un tir ! Il ira à la créature qui le ramasse');return}
+function treasureDrop(r){const x=Math.random(),tir=[...tirList(),...Object.keys(TIRX).filter(k=>k.endsWith(':1')&&!lockedId(k))];/* tirs gagnés en succès compris */if(x<.4&&tir.length){const a=act(),l=tir.filter(id=>!a||!a.pas.includes(id));r.pick.push({x:CX,y:CY,k:'tir',id:pick(l.length?l:tir),ped:true});msg('Salle au trésor : un tir ! Il ira à la créature qui le ramasse');return}
  const c=x<.7?rollCharm():null;if(c){r.pick.push({x:CX,y:CY,k:'charm',id:c,ped:true});msg('Salle au trésor : une breloque repose sur un piédestal');return}r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}
 /* ---- sauvegarde ---- */
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team||!s.team)return;s.rel=[...(G.rel||[])];s.team.forEach((t,i)=>{const m=G.team[i];if(m){t.tal={...(m.tal||{})};t.relHp=m.relHp||0}});Store.saveProgress()}}
 function talClean(t){const o={};if(t&&typeof t==='object')for(const k of Object.keys(t).slice(0,60)){const A=talGet('K:'+k);if(A&&A.k!=='ent'&&t[k]>=1)o[k]=Math.min(TAL_MAX,Math.round(+t[k]))}return o}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&Array.isArray(x.team)){r.rel=Array.isArray(x.rel)?[...new Set(x.rel.filter(relOk))]:[];r.team.forEach((m,i)=>{const q=x.team[i]||{};m.tal=talClean(q.tal);m.relHp=Number.isInteger(q.relHp)&&Math.abs(q.relHp)<20?q.relHp:0})}return r}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&Array.isArray(x.team)){r.rel=Array.isArray(x.rel)?[...new Set(x.rel.filter(relOk))]:[];r.team.forEach((m,i)=>{const q=x.team[i]||{};m.tal=talClean(q.tal);m.relHp=Number.isInteger(q.relHp)&&Math.abs(q.relHp)<99?q.relHp:0})}return r}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.rel=snap&&Array.isArray(snap.rel)?[...snap.rel]:[];G.team.forEach((m,i)=>{const q=snap&&snap.team[i];m.tal=q&&q.tal?{...q.tal}:m.tal||{};m.relHp=q&&q.relHp||0});relSync();saveRun()}}
 /* une fusion garde les meilleurs rangs de ses deux parents */
 {const o=fuse;fuse=function(r,i,j){const a=G.team[i],b=G.team[j],z=o(r,i,j);if(z&&z.ok&&a&&b){const n=G.team.find(m=>m!==a&&m!==b&&m.id===z.out.id&&!m.tal);if(n){n.tal={};for(const p of[a,b])for(const k in p.tal||{})n.tal[k]=Math.max(n.tal[k]||0,p.tal[k]);relSync();saveRun()}}return z}}

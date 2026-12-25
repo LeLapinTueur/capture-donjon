@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.evaluate("G={mode:'ach',achSel:0}");pg.wait_for_timeout(200)
     pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowDown');pg.wait_for_timeout(200)
     check(pg.evaluate("G.achSel")==5,'écran des succès : les flèches déplacent la sélection')
-    last=pg.evaluate("(()=>{const r=ACR2(ACH.length-1);return r.y+r.h})()")
+    last=pg.evaluate("Math.max(...[0,1,2].map(k=>{G.achTab=k;const v=Math.max(...achTabList().map(i=>{const r=ACR2(i);return r.y+r.h}));G.achTab=0;return v}))")
     check(last<pg.evaluate("H-90"),f'les {pg.evaluate("ACH.length")} succès tiennent au-dessus du panneau de détail')
     pg.locator('#game').screenshot(path='/tmp/ach_menu.png')
     pg.evaluate("achClick((()=>{const r=ACR2(2);return{x:r.x+20,y:r.y+20}})())");pg.wait_for_timeout(400)

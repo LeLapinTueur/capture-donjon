@@ -26,7 +26,7 @@ let LABW=null;/* état du laboratoire pendant le chargement d'une partie : les s
 function winNow(){G.lab=null;G.desc=null;G.mode='win';G.endT=performance.now();clearRun();jingle('floor')}
 function finalBye(r,tr){r.bye={ph:'fall',t:0,x:tr.x,y:tr.y,face:tr.face||1,solo:!!G.solo&&soloHolds()&&legOpen(),lock:!legOpen()};jingle('capture');
  /* succès acquis tout de suite (même si on quitte), mais montrés après les derniers mots */
- const n=ACH_Q.length;ach('final');if(G.solo&&soloHolds())ach('lupsolo');if(G.diff==='hard')ach('finalhard');r.bye.q=ACH_Q.splice(n);
+ const n=ACH_Q.length;ach('final');if(G.solo&&soloHolds())ach('lupsolo');if(G.diff==='hard')ach('finalhard');if(!(G.rel||[]).length&&!G.defi.old)ach('mains');r.bye.q=ACH_Q.splice(n);
  /* les quatre étoiles de Croo : le ciel s'ouvrira aussi (croo-ciel.js) */
  r.bye.sky=typeof crooSkyReady==='function'&&crooSkyReady();if(r.bye.solo||r.bye.sky){G.lab={st:'asc',sky:r.bye.sky,team:!r.bye.solo};saveRun()}else clearRun()}
 function byeUpd(dt){const r=R(),B=r&&r.bye;if(!B||G.mode!=='play')return;B.t+=dt;const once=(k,f)=>{if(!B['s'+k]&&B.t>=k){B['s'+k]=1;f()}};

@@ -123,8 +123,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - **Carnet** (bestiaire et encyclopédie) : refait à la charte du jeu (bois, pierre, bronze, doré, police pixel) ; liseré de rareté sur les cartes capturées, bordure arc-en-ciel pour les chromatiques ; jauges de progression sous les titres. Correctif : les icônes de cœur de l'encyclopédie s'affichent en taille normale.
 - **Écran des succès** (menu d'accueil) : 4 colonnes de cartes de pierre ; chaque carte a sa médaille illustrée (en silhouette grise avec un cadenas tant que le succès n'est pas obtenu), le nom, la condition et la récompense ; jauge de progression en bronze ; panneau de détail en bas pour le succès survolé ou choisi aux flèches (récompense avec son icône).
   - **Clic sur un succès (ou Entrée)** : la carte s'agrandit : grande médaille (rayons si obtenu), étiquette OBTENU / À DÉBLOQUER, le défi, **comment l'obtenir** (un conseil par succès, sans dévoiler les secrets des légendaires) et **ce qu'il débloque** avec la description complète de la récompense. ← → : succès voisin ; Échap, Entrée ou clic à côté : fermer.
-- 15 succès par sauvegarde (menu d'accueil « Succès »). Rien ne compte en mode test.
-- Chaque succès débloque un ajout pour les parties suivantes : 6 starters (touches 4 à 9 sur l'écran de choix), 3 CT, 3 breloques, 3 modifications de tir.
+- 43 succès par sauvegarde, en trois rubriques (onglets ou touche Tab) : Personnages (7), Donjon (16), Légendaires (20, Croo compris). Rien ne compte en mode test.
+- Chaque succès débloque un ajout pour les parties suivantes : personnage jouable, CT, breloque, tir ou objet de boss. Détail : « Personnages jouables et succès ».
 - Rien de ce qui existait avant n'est verrouillé. Un ajout verrouillé n'apparaît ni en boutique, ni en récompense ; l'encyclopédie indique le succès qui le débloque.
 - Écran de choix du starter : une créature à la fois (← → ou flèches à l'écran), avec style de jeu, stats de base, capacités à apprendre et évolutions. ↑ ↓ changent la difficulté, Entrée lance la partie, 1 à 9 lancent directement. Les starters verrouillés montrent une silhouette et le succès qui les débloque.
 - Bestiaire, Encyclopédie et Succès appartiennent à une sauvegarde : on les ouvre depuis le menu de la sauvegarde (Jouer → Sauvegarde N), plus depuis l'accueil ni sous le jeu.
@@ -501,3 +501,23 @@ Choisis en montant de niveau, trois rangs (I à III), gardés dans `m.tal`. La c
 ## Objets de boss (jeu/talents.js, dessins outils/reliques.py → data/reliques.js)
 Douze objets : une stat monte, une autre baisse. Permanents, pour **toute l'équipe** (`G.rel`), nouveaux venus compris. Un objet pris ne revient pas dans la partie. Tirés à la création de la couche (`r.rel3`). On ne peut le prendre qu'après s'en être écarté, pour ne pas choisir par accident à la fin du combat.
 
+## Personnages jouables et succès (jeu/defis.js, liste dans jeu/succes.js)
+Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagner. L'écran de choix montre la condition et la progression.
+
+| Personnage | Succès | Condition |
+|---|---|---|
+| Moa | Libératrice | première victoire contre le boss final |
+| Briloi | Roc inébranlable | finir la couche 6 sans aucun K.O. dans l'équipe |
+| Spectrel | Passe-muraille | salle secrète de 6 couches dans la même partie |
+| Zapik | Éclair insaisissable | 3 boss sans prendre un coup dans la même partie |
+| Tépius | Gladiateur parfait | arène sans être touché, couche 5 ou plus |
+| Kabayne | Collectionneuse | 100 espèces au bestiaire (fusions non comptées) |
+| Fua | Légende du donjon | boss final en Aguerrie |
+
+- **Donjon, récompenses changées** : Mi-chemin → Gourde percée ; Chasseuse de champions → Métronome fou ; Spéléologue → Lentille noire ; Mythe vivant demande les quatre légendaires. « Premiers pas » est retiré.
+- **Donjon, nouveaux** : Alchimiste (première fusion) → Dé pipé ; Grand œuvre (6 créatures de fusion) → Fiole dorée ; Au sommet de son art (talent au rang III) → Ailes de papier ; Esprit d'équipe (5 talents d'équipe différents en même temps) → Tir arc-en-ciel ; Les mains vides (boss final sans aucun objet de boss) → Couronne fêlée.
+- **Objets de boss extrêmes**, tirés seulement une fois débloqués : Gourde percée (PV max +8, Force −20 %), Métronome fou (Cadence +45 %, Portée −25 %), Lentille noire (Portée +50 %, Vitesse −15 %), Dé pipé (critiques +30 %, Force −15 %), Ailes de papier (Vitesse +30 %, PV max −3), Couronne fêlée (Force +60 %, PV max divisés par 2).
+- **Fiole dorée** : tenue par l'une des deux créatures à fusionner, second tirage à 60 % au lieu de 40 %. Elle ne se brise pas.
+- **Tirs gagnés en succès** : ils sortent aussi en salle au trésor.
+- **Déjà acquis** : personnages et récompenses obtenus avec les anciennes conditions restent débloqués (`x:…` dans la sauvegarde, repère `v2`). Une partie commencée avant la mise à jour ne valide ni « sans K.O. » ni « sans objet ».
+- Suivi d'une partie : `G.defi` (salles secrètes, boss sans coup, K.O.), gardé au rechargement. Test : tests/test_defis.py.
