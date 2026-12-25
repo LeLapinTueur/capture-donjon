@@ -4,6 +4,13 @@
 
 Rien pour l'instant. À surveiller en jouant : l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
+## Puissance : varier les sources (en discussion)
+
+Constat : un tir est proposé à chaque niveau (100 % des offres), chaque boss en offre un d'office, et 20 % des CT en sont ; ils s'empilent sans limite, le jeu devient facile.
+- Décidé : **pas de limite du nombre de tirs** (frustrant).
+- Décidé : **boss = objet de stats** qui monte une stat et en baisse une autre, à prendre ou à laisser (« j'adore »), à la place du tir offert.
+- Décidé : varier ce que donnent les niveaux, les CT et les salles au trésor. Répartition proposée, à valider.
+
 ## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
