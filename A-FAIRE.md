@@ -4,6 +4,8 @@
 
 - **Parler aux marchands** : la fenêtre s'ouvre de trop loin. **Décidé par l'auteur : plus proche**, sans touche. Réduire la zone `inTalk` (`jeu/marchands.js`, aujourd'hui 64 px de chaque côté et 56 px devant l'étal) : il faut venir au comptoir, en face du marchand ; longer l'étal ne doit plus rien ouvrir.
 - **Super Cupule (chapeau d'argent) trop efficace** : aujourd'hui ×2 (`BALLS.super.m`, `jeu/etat.js`). La baisser ; valeur à valider avec l'auteur (proposé : ×1,5). Mettre à jour l'encyclopédie et REGLES.md.
+- **Clé de boss : la faire apparaître plus loin de l'escalier** (`bossEnd`, `jeu/boss.js`).
+- **Objets de boss (3 socles) : pareil, plus loin de l'escalier** (`relDrop`, `jeu/talents.js`). Vérifier qu'ils ne se gênent pas avec la clé, le butin, les portes et Dame Brume.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
