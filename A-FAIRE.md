@@ -3,6 +3,7 @@
 ## Retours de jeu (à modifier plus tard)
 
 - **Parler aux marchands** : la fenêtre s'ouvre de trop loin. **Décidé par l'auteur : plus proche**, sans touche. Réduire la zone `inTalk` (`jeu/marchands.js`, aujourd'hui 64 px de chaque côté et 56 px devant l'étal) : il faut venir au comptoir, en face du marchand ; longer l'étal ne doit plus rien ouvrir.
+- **Super Cupule (chapeau d'argent) trop efficace** : aujourd'hui ×2 (`BALLS.super.m`, `jeu/etat.js`). La baisser ; valeur à valider avec l'auteur (proposé : ×1,5). Mettre à jour l'encyclopédie et REGLES.md.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
