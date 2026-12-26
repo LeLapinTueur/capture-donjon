@@ -41,23 +41,29 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
 - Total visé : 53 succès, 11 personnages jouables.
 
-## Récompenses des légendaires chromatiques (à revoir, demandé par l'auteur)
+## Pouvoirs irisés des légendaires chromatiques (validés par l'auteur, à construire quand il dit « go »)
 
-Aujourd'hui : une simple breloque de stats, trop faible pour un exploit aussi rare. Idée de l'auteur : débloquer une **version améliorée de leur pouvoir spécial**. Effets ci-dessous proposés, à valider.
+Capturer un légendaire chromatique débloque son **second pouvoir spécial** : même thème, rôle différent. Deux pouvoirs par légendaire, pas plus (règle pour les futurs légendaires aussi).
 
-| Légendaire | Pouvoir actuel | Version irisée proposée |
+| Légendaire | Pouvoir normal | Pouvoir irisé (validé) |
 |---|---|---|
-| Pétaix | Cerf-volant d'orage (5 s, foudroie le plus proche) | deux cerfs-volants, et la foudre rebondit sur un 2e ennemi |
-| Oumoark | Renaissance (1/3 des PV, une fois par couche) | revient avec tous ses PV, dans une explosion de feu qui blesse la salle |
-| Quazuix | Miroir de givre (4 s, renvoie les tirs) | éclate à la fin et gèle les ennemis proches |
-| Lupior | Double psychique (6 s, double à 70 %) | deux doubles |
-| Croo | Caprice (un pouvoir au hasard, les quatre 1 fois sur 10) | deux pouvoirs à chaque fois, les quatre 1 fois sur 4 |
+| Pétaix | Cerf-volant d'orage (attaque) | **Œil du cyclone** : cercle de vent qui repousse les ennemis et dévie les tirs |
+| Oumoark | Renaissance (survie) | **Pluie de braises** : des flammes tombent sur toute la salle |
+| Quazuix | Miroir de givre (défense) | **Grand gel** : fige tous les ennemis quelques secondes |
+| Lupior | Double psychique (attaque) | **Permutation** : échange sa place avec un ennemi et l'étourdit |
+| Croo | Caprice (hasard) | **Farce** : change les tirs ennemis en étoiles inoffensives |
 
-- **Décidé par l'auteur : la version irisée est un pouvoir DIFFÉRENT**, qui s'ajoute au normal et ne le remplace pas. Une créature qui a le Cerf-volant d'orage peut aussi trouver le Cerf-volant irisé et porter les deux (touches A et E).
-- Le succès du chromatique débloque la CT irisée, à trouver comme les autres CT (offres de niveau, boutiques). Le chromatique capturé connaît les deux versions (proposé).
-- Équilibre (proposé) : recharge propre à chaque pouvoir, plus longue pour l'irisé (environ 18 s au lieu de 14). Renaissance et Renaissance irisée : chacune une fois par couche, la normale d'abord.
-- Nom, icône et couleurs distincts pour ne pas les confondre.
-- Breloques actuelles (Plume irisée, Plume solaire, Plume boréale, Troisième œil, Couronne étoilée) : gardées en plus (proposé). Ce qui est déjà gagné reste acquis, et le succès déjà obtenu donne la version irisée.
+- **Décidé** : l'irisé est un pouvoir différent, qui s'ajoute au normal. Une créature peut trouver et porter les deux (touches A et E).
+- Le succès du chromatique débloque la CT irisée, à trouver comme les autres CT (offres de niveau, boutiques). Le chromatique capturé connaît les deux (proposé).
+- Recharge propre à chaque pouvoir, plus longue pour l'irisé, environ 18 s (proposé). Prévoir l'effet sur les boss : Grand gel, Permutation et le recul de l'Œil du cyclone réduits ou sans effet sur eux.
+- Nom, icône et couleurs irisées distincts.
+- Breloques actuelles (Plume irisée, Plume solaire, Plume boréale, Troisième œil, Couronne étoilée) gardées en plus (proposé). Un succès déjà obtenu donne le pouvoir irisé tout de suite.
+- Les pouvoirs irisés de Croo restent secrets (« ??? ») tant qu'on ne les a pas, comme ses succès.
+
+## Futures créatures (vision de l'auteur)
+
+- But à long terme : autant de créatures que de Pokémon, donc d'autres légendaires, toujours en designs originaux.
+- Proposé : vagues de 30 à 50, chacune avec un nouveau décor, un ou deux légendaires (quête, combat, deux pouvoirs) et quelques tirs ou talents.
 
 ## Idées pas encore commencées
 
