@@ -6,7 +6,7 @@
      comme par magie à côté de l'escalier (scintillement, contour, puis elle se remplit de bas en haut).
    · On lui parle en s'approchant : panneau de bois, les légendaires (en silhouette tant qu'on ne les a pas vus).
      Choisir un légendaire : sa prochaine comptine (gratuite). Une nouvelle comptine seulement après une
-     nouvelle victoire ; sinon elle répète ce qu'on sait.
+     nouvelle victoire ; sinon elle dit qu'il faut finir le jeu une nouvelle fois, puis répète ce qu'on sait.
    · Aide (« Bénédiction de l'orage » pour Pétaix) : 10 pièces + 2 par comptine connue. En couche 3, une créature
      Électrik apparaît à capturer et la boutique vend une attaque Électrik.
    · Elle ne revient pas tant qu'on n'a pas gagné une nouvelle partie depuis qu'on lui a acheté son aide.
@@ -17,7 +17,9 @@ const BRUME_START=[1,4,7];
 const BRUME_LEG=[{k:'petaix',id:145},{k:'lupior',id:150},{k:'quazuix',id:144},{k:'oumoark',id:146}];
 const BRUME_C={petaix:['Au troisième palier sommeille un gardien, / l\'orage le regarde et n\'attend qu\'un témoin.','Que la foudre lui porte le tout dernier assaut, / et l\'orage au vainqueur confiera son joyau.','Veille sur ce joyau jusqu\'au cinquième seuil : / s\'il se brise en chemin, le ciel prendra le deuil.','Traverse la tempête sans une égratignure, / ses ailes brilleront de couleurs vives et pures.']};
 const BRUME_L={hi:['Approche sans crainte, la brume est mon logis ; / qui prouve sa valeur entend ce que je dis.','Je viens et je repars au gré des nuées ; / choisis un légendaire, je dirai sa destinée.'],
- rep:'Une comptine par victoire, pas une de plus ; / reviens victorieux, et tu en sauras plus.',none:'Celui-là dort encore au creux de mes secrets ; / reviens bien plus tard, quand la brume sera prête.',all:'Tu sais tout de lui, je n\'ai plus rien à chanter ; / va donc à sa rencontre, le ciel va t\'écouter.',
+ /* rep : on ne sait encore rien de ce légendaire ; again : on connaît déjà sa dernière comptine */
+ rep:'Une seule comptine par victoire, telle est ma loi ; / finis le jeu une nouvelle fois, et je parlerai de celui-là.',
+ again:'Cette comptine, tu la connais déjà ; / finis le jeu une nouvelle fois, et la suite viendra.',none:'Celui-là dort encore au creux de mes secrets ; / reviens bien plus tard, quand la brume sera prête.',all:'Tu sais tout de lui, je n\'ai plus rien à chanter ; / va donc à sa rencontre, le ciel va t\'écouter.',
  buy:'Que l\'orage te guide et te soit favorable ; / en couche trois, la foudre te sera secourable.',buyO:'Que la braise te garde au creux de ta main ; / au deuxième palier, une flamme est en chemin.',buyQ:'Que le givre te suive et marche dans tes pas ; / au quatrième marchand, l\'hiver t\'attendra.',poor:'Il te manque {n} pièce{s} ; la brume a un prix, / reviens les poches pleines, et tout sera permis.',got:'Ma bénédiction veille déjà sur ta route.',bye:'La brume se referme… à ta prochaine victoire.'};
 /* ---- sauvegarde (par emplacement, jamais en mode test) ---- */
 const BRUME_TEST={};
@@ -87,7 +89,7 @@ function brumeAct(){const T=G.brumeOpen;if(!T)return;const row=brumeRows()[T.sel
  if(row.type==='leg'){const key=row.key,cs=BRUME_C[key];
   if(!cs){sayBrume(BRUME_L.none);return}const n=bGet('bh:'+key),mx=brumeMax(key),w=bGet('win');
   if(n<mx&&bGet('bHintW')!==w+1){bSet('bh:'+key,n+1);bSet('bHintW',w+1);sayBrume(cs[n]);try{jingle('level')}catch(_){}msg(`Nouvelle comptine sur ${sp(row.id).name} (onglet Indices de la fiche)`);return}
-  if(n===0){sayBrume(BRUME_L.rep);return}if(n>=mx){sayBrume(T.lastAll?cs[Math.floor(Math.random()*n)]:BRUME_L.all);T.lastAll=!T.lastAll;return}sayBrume(cs[n-1]+'  —  '+BRUME_L.rep.split(' / ')[0]);return}
+  if(n===0){sayBrume(BRUME_L.rep);return}if(n>=mx){sayBrume(T.lastAll?cs[Math.floor(Math.random()*n)]:BRUME_L.all);T.lastAll=!T.lastAll;return}T.again=T.again===key?null:key;sayBrume(T.again?BRUME_L.again:cs[n-1]);return}/* en insistant, elle répète la comptine */
  if(row.type==='aid'){if(G.aid===row.leg){sayBrume(BRUME_L.got);return}const pr=brumePrice(row.leg);if(G.coins<pr){const m=pr-G.coins;sayBrume(BRUME_L.poor.replace('{n}',m).replace('{s}',m>1?'s':''));T.flash=performance.now();return}
   G.coins-=pr;G.aid=row.leg;bSet('bBuyW',bGet('win')+1);sayBrume(row.leg==='oumoark'?BRUME_L.buyO:row.leg==='quazuix'?BRUME_L.buyQ:BRUME_L.buy);try{jingle('capture')}catch(_){}burst(P.x,P.y,'#7af0ff',18,140);saveRun()}}
 function brumeKey(e){const T=G.brumeOpen;if(!T)return;const c=e.code,n=brumeRows().length;
@@ -112,7 +114,7 @@ function drawBrume(){const T=G.brumeOpen;if(!T)return;const t=performance.now()/
   if(row.type==='leg')drawLegIcon(row.id,c.x+38,c.y+c.h/2+6,(sm?.5:.62)*SPR_K);else drawOrbPx(c.x+38,c.y+c.h/2,sm?1.2:1.6,t,1,BRUME_AID[row.leg][4]);ctx.restore();
   if(row.type==='leg'){const seen=!!Store.seen[row.id],key=row.key,n=bGet('bh:'+key),mx=brumeMax(key);goldTxt(seen?sp(row.id).name:'???',c.x+76,c.y+y1,fs,'left',seen?'#ffd8a0':'#c8bcd8');
    ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_C[key]?`Comptines connues : ${n} / ${Math.max(mx,3)}`:'Garde encore ses secrets…',c.x+76,c.y+y2);
-   ctx.font=FF(15);ctx.fillStyle=sel?'#f2c14e':'#a898c0';ctx.textAlign='right';ctx.fillText('Écouter',c.x+c.w-18,c.y+c.h/2+5)}
+   const wait=BRUME_C[key]&&n<mx&&bGet('bHintW')===bGet('win')+1;ctx.font=FF(15);ctx.fillStyle=wait?'#8a7da0':sel?'#f2c14e':'#a898c0';ctx.textAlign='right';ctx.fillText(wait?'Après une victoire':'Écouter',c.x+c.w-18,c.y+c.h/2+5)}
   else{const pr=brumePrice(row.leg),own=G.aid===row.leg,poor=!own&&G.coins<pr;goldTxt(BRUME_AID[row.leg][0],c.x+76,c.y+y1,fs,'left',BRUME_AID[row.leg][2]);ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_AID[row.leg][1],c.x+76,c.y+y2);
    if(own){ctx.font=FF(16);ctx.fillStyle='#7ad15a';ctx.textAlign='right';ctx.fillText('Acquise',c.x+c.w-18,c.y+c.h/2+6)}else{const s=`${pr}`;ctx.font=FF(20);const sw=ctx.measureText(s).width;coin(c.x+c.w-32-sw,c.y+c.h/2-2,9);goldTxt(s,c.x+c.w-18,c.y+c.h/2+6,20,'right',poor?'#ff8a8a':null)}}});
  ctx.save();ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('↑ ↓ : choisir     Entrée / clic : écouter ou acheter     Échap : partir',BW.x+BW.w/2,BW.y+BW.h-12);ctx.restore()}
