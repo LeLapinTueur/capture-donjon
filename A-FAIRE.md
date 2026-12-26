@@ -6,6 +6,11 @@
 - **Super Cupule (chapeau d'argent) trop efficace** : aujourd'hui ×2 (`BALLS.super.m`, `jeu/etat.js`). La baisser ; valeur à valider avec l'auteur (proposé : ×1,5). Mettre à jour l'encyclopédie et REGLES.md.
 - **Clé de boss : la faire apparaître plus loin de l'escalier** (`bossEnd`, `jeu/boss.js`).
 - **Objets de boss (3 socles) : pareil, plus loin de l'escalier** (`relDrop`, `jeu/talents.js`). Vérifier qu'ils ne se gênent pas avec la clé, le butin, les portes et Dame Brume.
+- **Boutique, Rappel au choix** : choisir quelle créature K.O. ranimer (aujourd'hui la première de l'équipe, `jeu/couches.js` et `jeu/marchands.js`). Fenêtre de choix de l'équipe, Échap annule sans payer.
+- **Boutique, deux nouveaux objets chez Mélisse** :
+  - soin complet d'**une** créature au choix, plus cher que la Potion (proposé : « Nectar », 18 pièces ; créature debout seulement) ;
+  - **50 pièces** : toute l'équipe debout et tous les PV rendus (nom proposé : « Grand festin »).
+  - À prévoir : un seul de chaque par couche (proposé) ; étal de Mélisse à 6 lignes, donc à resserrer ; dessins, encyclopédie, REGLES.md. La Carte de membre (−20 %) s'applique. Un K.O. ranimé compte toujours comme un K.O. pour « Roc inébranlable ».
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
