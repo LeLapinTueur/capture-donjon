@@ -41,6 +41,22 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
 - Total visé : 53 succès, 11 personnages jouables.
 
+## Récompenses des légendaires chromatiques (à revoir, demandé par l'auteur)
+
+Aujourd'hui : une simple breloque de stats, trop faible pour un exploit aussi rare. Idée de l'auteur : débloquer une **version améliorée de leur pouvoir spécial**. Effets ci-dessous proposés, à valider.
+
+| Légendaire | Pouvoir actuel | Version irisée proposée |
+|---|---|---|
+| Pétaix | Cerf-volant d'orage (5 s, foudroie le plus proche) | deux cerfs-volants, et la foudre rebondit sur un 2e ennemi |
+| Oumoark | Renaissance (1/3 des PV, une fois par couche) | revient avec tous ses PV, dans une explosion de feu qui blesse la salle |
+| Quazuix | Miroir de givre (4 s, renvoie les tirs) | éclate à la fin et gèle les ennemis proches |
+| Lupior | Double psychique (6 s, double à 70 %) | deux doubles |
+| Croo | Caprice (un pouvoir au hasard, les quatre 1 fois sur 10) | deux pouvoirs à chaque fois, les quatre 1 fois sur 4 |
+
+- Le chromatique capturé connaît directement la version irisée ; le succès la débloque aussi en CT pour les autres créatures (proposé), avec un aspect irisé.
+- Elle remplace la version normale : impossible de porter les deux (proposé).
+- Breloques actuelles (Plume irisée, Plume solaire, Plume boréale, Troisième œil, Couronne étoilée) : gardées en plus (proposé). Ce qui est déjà gagné reste acquis, et le succès déjà obtenu donne la version irisée.
+
 ## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
