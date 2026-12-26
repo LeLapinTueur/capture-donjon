@@ -53,8 +53,10 @@ Aujourd'hui : une simple breloque de stats, trop faible pour un exploit aussi ra
 | Lupior | Double psychique (6 s, double à 70 %) | deux doubles |
 | Croo | Caprice (un pouvoir au hasard, les quatre 1 fois sur 10) | deux pouvoirs à chaque fois, les quatre 1 fois sur 4 |
 
-- Le chromatique capturé connaît directement la version irisée ; le succès la débloque aussi en CT pour les autres créatures (proposé), avec un aspect irisé.
-- Elle remplace la version normale : impossible de porter les deux (proposé).
+- **Décidé par l'auteur : la version irisée est un pouvoir DIFFÉRENT**, qui s'ajoute au normal et ne le remplace pas. Une créature qui a le Cerf-volant d'orage peut aussi trouver le Cerf-volant irisé et porter les deux (touches A et E).
+- Le succès du chromatique débloque la CT irisée, à trouver comme les autres CT (offres de niveau, boutiques). Le chromatique capturé connaît les deux versions (proposé).
+- Équilibre (proposé) : recharge propre à chaque pouvoir, plus longue pour l'irisé (environ 18 s au lieu de 14). Renaissance et Renaissance irisée : chacune une fois par couche, la normale d'abord.
+- Nom, icône et couleurs distincts pour ne pas les confondre.
 - Breloques actuelles (Plume irisée, Plume solaire, Plume boréale, Troisième œil, Couronne étoilée) : gardées en plus (proposé). Ce qui est déjà gagné reste acquis, et le succès déjà obtenu donne la version irisée.
 
 ## Idées pas encore commencées
