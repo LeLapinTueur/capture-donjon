@@ -2,7 +2,9 @@
 
 ## Retours de jeu (à modifier plus tard)
 
-Rien pour l'instant. À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
+- **Parler aux marchands** : la fenêtre s'ouvre de trop loin. Deux pistes données par l'auteur : réduire la distance, ou parler avec une touche (à choisir). Code : `jeu/marchands.js`, juste avant `openTrade`. À appliquer pareil à Barnabé et Dame Brume si on choisit la touche (proposé).
+
+À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
 ## Dix nouveaux succès (idées validées par l'auteur, à construire quand il dit « go »)
 
