@@ -2,7 +2,7 @@
 
 ## Retours de jeu (à modifier plus tard)
 
-- **Parler aux marchands** : la fenêtre s'ouvre de trop loin. Deux pistes données par l'auteur : réduire la distance, ou parler avec une touche (à choisir). Code : `jeu/marchands.js`, juste avant `openTrade`. À appliquer pareil à Barnabé et Dame Brume si on choisit la touche (proposé).
+- **Parler aux marchands** : la fenêtre s'ouvre de trop loin. **Décidé par l'auteur : plus proche**, sans touche. Réduire la zone `inTalk` (`jeu/marchands.js`, aujourd'hui 64 px de chaque côté et 56 px devant l'étal) : il faut venir au comptoir, en face du marchand ; longer l'étal ne doit plus rien ouvrir.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
