@@ -3,11 +3,13 @@
 /* couches où une salle de capture est garantie (ex. [1,4,6]) */
 const CAP_SURE=[1];
 const SHOPY=[CY-165,CY-62,CY+42];
-const ITEMN={basic:'Cupule',super:'Super Cupule',hyper:'Hyper Cupule',potion:'Potion',rappel:'Rappel',bomb:'Baie Boum',pkey:'Passe-partout',candy:'Super Bonbon'};
+const ITEMN={basic:'Cupule',super:'Super Cupule',hyper:'Hyper Cupule',potion:'Potion',rappel:'Rappel',nectar:'Nectar',festin:'Grand festin',bomb:'Baie Boum',pkey:'Passe-partout',candy:'Super Bonbon'};
 /* les « balls » du jeu sont des Cupules : coque colorée, chapeau de métal quadrillé qui bascule sur une charnière, fermoir en gemme */
-const BALLS={basic:{n:'Cupule',c:'#e94444',m:1},super:{n:'Super Cupule',c:'#3f7bff',m:2},hyper:{n:'Hyper Cupule',c:'#8a4ad8',m:3.2}},BK=['basic','super','hyper'];
+const BALLS={basic:{n:'Cupule',c:'#e94444',m:1},super:{n:'Super Cupule',c:'#3f7bff',m:1.5},hyper:{n:'Hyper Cupule',c:'#8a4ad8',m:3.2}},BK=['basic','super','hyper'];
 /* points de compétence : +15 % par point ; la vitesse de déplacement reste à +10 %, pour garder une créature maniable */
 const UPK=[['spd','Vitesse','+10 % de vitesse de déplacement',.1],['dmg','Force','+15 % de dégâts',.15],['rate','Cadence de tir','+15 % de tirs par seconde',.15],['ss','Vitesse des tirs','+15 % de vitesse des projectiles',.15],['range','Portée','+15 % de distance d\'attaque',.15]],UPP=Object.fromEntries(UPK.map(u=>[u[0],u[3]])),LV_CAP=3;
+/* ce qu'on peut améliorer avec les points : la vitesse des tirs ne monte plus que par les vitamines */
+const UPS=UPK.filter(u=>u[0]!=='ss');
 const xpNeed=l=>Math.round(10+4*l+.3*l*l);
 function makeMon(id,lvl){const m=sp(id).st.hp+Math.floor((lvl-1)/2),up={spd:0,dmg:0,rate:0,ss:0,range:0};const mon={id,lvl,xp:0,up,pts:lvl-1+soloPts(id,lvl),max:m,hp:m,ko:false,ups:0,fx:CX,fy:CY,fcd:rnd(.3,1),heal:9,ab:[],pas:[],cds:[0,0],rcd:[0,0],offers:[]};
  for(const L of learnLevels(sp(id)))if(L<=lvl){const pool=[...(mon.ab.length<2?abList(sp(id)):[]),...pasList(sp(id))].filter(x=>!mon.ab.includes(x)&&!mon.pas.includes(x));if(pool.length)learnCard(mon,pick(pool))}

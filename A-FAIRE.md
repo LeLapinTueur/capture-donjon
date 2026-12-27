@@ -2,28 +2,7 @@
 
 ## Retours de jeu (à modifier plus tard)
 
-- **Parler aux marchands** : la fenêtre s'ouvre de trop loin. **Décidé par l'auteur : plus proche**, sans touche. Réduire la zone `inTalk` (`jeu/marchands.js`, aujourd'hui 64 px de chaque côté et 56 px devant l'étal) : il faut venir au comptoir, en face du marchand ; longer l'étal ne doit plus rien ouvrir.
-- **Super Cupule (chapeau d'argent) trop efficace** : aujourd'hui ×2 (`BALLS.super.m`, `jeu/etat.js`). La baisser ; valeur à valider avec l'auteur (proposé : ×1,5). Mettre à jour l'encyclopédie et REGLES.md.
-- **Clé de boss : la faire apparaître plus loin de l'escalier** (`bossEnd`, `jeu/boss.js`).
-- **Objets de boss (3 socles) : pareil, plus loin de l'escalier** (`relDrop`, `jeu/talents.js`). Vérifier qu'ils ne se gênent pas avec la clé, le butin, les portes et Dame Brume.
-- **Boutique, Rappel au choix** : choisir quelle créature K.O. ranimer (aujourd'hui la première de l'équipe, `jeu/couches.js` et `jeu/marchands.js`). Fenêtre de choix de l'équipe, Échap annule sans payer.
-- **Boutique, deux nouveaux objets chez Mélisse** :
-  - soin complet d'**une** créature au choix, plus cher que la Potion (proposé : « Nectar », 18 pièces ; créature debout seulement) ;
-  - **50 pièces** : toute l'équipe debout et tous les PV rendus (nom proposé : « Grand festin »).
-  - À prévoir : un seul de chaque par couche (proposé) ; étal de Mélisse à 6 lignes, donc à resserrer ; dessins, encyclopédie, REGLES.md. La Carte de membre (−20 %) s'applique. Un K.O. ranimé compte toujours comme un K.O. pour « Roc inébranlable ».
-- **BUG, créature capturée perdue quand l'œuf éclot juste après** (équipe de 4). Cause trouvée : la capture met la créature dans `G.pending` et ouvre le choix, puis `joinTeam` (éclosion, 1,4 s plus tard, `jeu/salles-speciales.js`) écrase `G.pending` : la première disparaît sans choix. Attendu : choisir pour l'une, **puis** pour l'autre.
-  - Correction : file d'attente des arrivées ; l'éclosion attend la fin du choix (et de tout autre écran ouvert : évolution, talent, menu). Passer aussi la prison par cette file.
-  - À vérifier : rechargement pendant l'éclosion ou pendant un choix (ne rien perdre), départ de couche. Écrire un test capture + éclosion avec équipe pleine.
-- **Tirs modifiés dans le sac** : un tir ramassé (salle au trésor…) ou acheté va dans le sac, comme une CT, au lieu d'être donné tout de suite à la créature active. On choisit ensuite à qui le donner, et quand. Garder dans la sauvegarde de la partie ; icône et texte dans le sac ; mettre à jour REGLES.md et les tests de la salle au trésor.
-- **Sac, liste des breloques à revoir** (`jeu/sac.js`) : illisible quand on en a beaucoup. Constaté : **seules les 14 premières s'affichent, les suivantes sont invisibles et inutilisables** (vérifié avec 27) ; que des petites icônes sans nom ; les doublons prennent chacun une case. Vérifier la même limite pour les CT.
-  - Proposé : le Sac en rubriques (Breloques, CT et tirs, Vitamines et bonbons), chaque breloque en ligne avec icône, **nom et effet**, doublons regroupés (×2), défilement ou pages, tri par effet (Force, Vitesse, Survie, Capacités, Capture et butin). Prévoir la place des tirs ramassés, qui iront aussi dans le sac.
-  - Au passage : noms des créatures coupés en haut du Sac (« Br… »).
 - **Dame Brume** : ✅ elle vient à chaque partie. Reste proposé : montrer dans l'onglet « Indices » les victoires des trois starters (✔ ou ✘).
-- **RISQUE DE PERTE DE PROGRESSION, sauvegarde** (`initStore`, `jeu/bestiaire.js`) : au chargement, la sauvegarde du compte remplace toujours celle du navigateur, même si elle est plus ancienne. Si le compte est injoignable pendant une session (plus de 10 s, ou écriture ratée sans message), tout ce qui y a été gagné, victoires comprises, est effacé au chargement suivant. Même risque avec deux onglets ou deux appareils ouverts.
-  - Correction : dater chaque sauvegarde, garder la plus récente, et fusionner ce qui ne se perd jamais (bestiaire, succès, compteurs de victoires au maximum) ; réessayer une écriture ratée et prévenir. Attention à « Effacer un emplacement », qui ne doit pas être annulé par la fusion. Test à écrire.
-- **Vitesse des tirs : la retirer des améliorations** (décidé) : plus de point à y mettre en montée de niveau (`UPK`, `jeu/etat.js` ; onglet Progression, touches 1 à 5). La stat reste et ne monte plus que par les **pilules** (vitamines).
-  - Points déjà dépensés dans une partie en cours : les rendre pour les remettre ailleurs (proposé). `UPK` sert aussi à la Fiche, aux Statistiques et à l'apprentissage auto : la garder visible, mais non améliorable.
-  - À confirmer : objets qui la modifient en plus d'autre chose (Lunette, Couronne étoilée, bonus chromatique) et objets de boss Ressort rouillé et Enclume de poche. Proposé : les laisser.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 

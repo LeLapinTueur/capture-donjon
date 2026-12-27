@@ -68,7 +68,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
- if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
+ if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['nectar',18],['festin',50],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : va parler aux marchands')}
  if(r.type==='combat'){
@@ -223,7 +223,9 @@ function release(i){const arr=[...G.team,G.pending],cur=G.team[G.act],gone=arr.s
 function nextFloor(){if(G.pension){G.pension.ups=0;if(G.team.length<4){const m=G.pension;G.pension=null;m.hp=m.max;m.ko=false;G.team.push(m);msg(`La pension te rend ${sp(m.id).name} (Nv ${m.lvl})`)}}for(const k in G.rooms)for(const p of G.rooms[k].pick||[])if(p.k==='key'&&!(G.keys||[]).includes(p.id)){(G.keys=G.keys||[]).push(p.id);p.dead=true;msg(`Clé de ${BOSSES[p.id].n} récupérée en passant`)}jingle('floor');G.floor++;achFloor(G.floor);G.team.forEach(m=>{m.endured=false;m.berried=false;if(!m.ko)m.hp=Math.min(m.max,m.hp+2);m.ups=0;m.capMsg=false;if(xpFull(m)){m.xp=0;levelUp(m)}});saveRun();genFloor();enter('0,0',null)}
 function buy(r,it){
  const pr=price(it);if(G.coins>=pr&&it.k!=='charm'&&it.k!=='ct')know('i:'+it.k);if(G.coins<pr){if(G.sc<=0){msg(`Il faut ${pr} pièces`);G.sc=1.5}return}
- if(it.k==='rappel'){const k=G.team.find(t=>t.ko);if(!k){if(G.sc<=0){msg('Personne à ranimer');G.sc=1.5}return}k.ko=false;k.hp=Math.ceil(k.max/2)}
+ if(it.k==='rappel'){const k=G.healT&&G.healT.ko?G.healT:G.team.find(t=>t.ko);if(!k){if(G.sc<=0){msg('Personne à ranimer');G.sc=1.5}return}k.ko=false;k.hp=Math.ceil(k.max/2)}
+ else if(it.k==='nectar'){const k=G.healT&&!G.healT.ko?G.healT:G.team.find(t=>!t.ko&&t.hp<t.max);if(!k||k.hp>=k.max)return;k.hp=k.max}
+ else if(it.k==='festin'){if(G.team.every(t=>!t.ko&&t.hp>=t.max))return;for(const t of G.team){t.ko=false;t.hp=t.max}}
  else if(it.k==='potion'){if(G.team.every(t=>t.ko||t.hp>=t.max)){if(G.sc<=0){msg('Équipe déjà en pleine forme');G.sc=1.5}return}G.team.forEach(t=>{if(!t.ko)t.hp=Math.min(t.max,t.hp+4)})}
  else if(it.k==='charm'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCharm(it.id,it.x,it.y);return}
  else if(it.k==='ct'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCT(it.id,it.x,it.y);return}

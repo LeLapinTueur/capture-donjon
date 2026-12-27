@@ -27,11 +27,12 @@ const pickL=a=>a[Math.floor(Math.random()*a.length)];
 function shopStalls(r){if(r.stalls&&r.stallsG===COLS+'x'+ROWS)return r.stalls;const top=!!nb(r,0,-1),y=IY0+86,xs=top?[CX-270,CX-112,CX+215]:[CX-240,CX,CX+240];
  r.stalls=xs.map((x,i)=>({i,x,y}));r.stallsG=COLS+'x'+ROWS;for(const it of r.items){const S=r.stalls[it.row];if(S){it.x=S.x;it.y=S.y-10}}return r.stalls}
 const stallRect=S=>({x0:S.x-78,x1:S.x+78,y0:IY0,y1:S.y+30});
-const inTalk=(S,x,y)=>Math.abs(x-S.x)<64&&y>S.y+28&&y<S.y+84;
+/* il faut venir au comptoir, bien en face ; longer l'étal n'ouvre rien */
+const inTalk=(S,x,y)=>Math.abs(x-S.x)<30&&y>S.y+28&&y<S.y+54;
 /* ---------- mise à jour dans la salle : collisions avec les étals, ouverture du dialogue ---------- */
 function shopUpdate(r,dt){const ST=shopStalls(r);
  for(const S of ST){const q=stallRect(S),pr=P.r*.8;if(P.x>q.x0-pr&&P.x<q.x1+pr&&P.y>q.y0&&P.y<q.y1+pr){const dl=P.x-(q.x0-pr),dr=(q.x1+pr)-P.x,dd=(q.y1+pr)-P.y;const m=Math.min(dl,dr,dd);if(m===dd)P.y=q.y1+pr;else if(m===dl)P.x=q.x0-pr;else P.x=q.x1+pr}}
- const here=ST.find(S=>inTalk(S,P.x,P.y));if(!here){G.tradeLock=null;return}
+ const q0=G.shopQ||P,side=Math.abs(P.x-q0.x)>Math.abs(P.y-q0.y)+.3;G.shopQ={x:P.x,y:P.y};const here=ST.find(S=>inTalk(S,P.x,P.y));if(!here){G.tradeLock=null;return}if(side)return;
  if(G.tradeLock===here.i||performance.now()-(G.enterT||0)<500)return;openTrade(r,here.i)}
 function stallItems(r,i){return r.items.filter(it=>it.row===i)}
 function openTrade(r,i){const M=MERCH[i],its=stallItems(r,i),left=its.filter(it=>!it.dead);G.trade={r,i,sel:Math.max(0,its.findIndex(it=>!it.dead)),line:left.length?pickL(M.hi):M.empty,t0:performance.now(),flash:0};G.tradeLock=i;G.mode='trade';for(const k in keys)keys[k]=false;try{uiSnd('open')}catch(_){}}
@@ -41,7 +42,7 @@ function sayTrade(s){const T=G.trade;if(!T)return;T.line=s;T.t0=performance.now(
 function itemDesc(it){const E=typeof ENCY_ITEMS!=='undefined'?ENCY_ITEMS.find(e=>e[0]===it.k):null;
  if(it.k==='charm')return BRE[it.id][1];if(it.k==='ct'){const A=cardGet(it.id);return`${TD[A.ty].n} · ${A.pas?'passif':'capacité'} — ${A.desc}`}
  if(it.k==='vit')return(G.vitKnown||[]).includes(it.v)?VIT[it.v].d:'+1 ou −1 sur une stat : surprise à l\'avalement';
- if(it.k==='potion')return'Rend 4 PV à toute l\'équipe';if(it.k==='rappel')return'Ranime une créature K.O. avec la moitié de ses PV';
+ if(it.k==='potion')return'Rend 4 PV à toute l\'équipe';if(it.k==='rappel')return'Ranime une créature au choix (moitié des PV)';if(it.k==='nectar')return'Tous ses PV à une créature debout, au choix';if(it.k==='festin')return'Toute l\'équipe debout, avec tous ses PV';
  return E?E[2]:''}
 function itemName(it){return it.k==='charm'?BRE[it.id][0]:it.k==='ct'?'CT : '+cardGet(it.id).n:it.k==='vit'?vitName(it.v):ITEMN[it.k]}
 function drawItemIcon(it,x,y,s){if(it.k==='charm')drawCharm(it.id,x,y,1.3*s);else if(it.k==='ct')drawCT(it.id,x,y,1.3*s);else if(it.k==='vit')drawVit(x,y,2*s,it.v);else if(BALLS[it.k])drawBall(x,y,12*s,it.k);else{ctx.save();ctx.translate(x,y);ctx.scale(s,s);itemIcon(it.k,0,0);ctx.restore()}}
@@ -51,6 +52,9 @@ function tradeBuy(){const T=G.trade;if(!T)return;const M=MERCH[T.i],its=stallIte
  if(G.coins<pr){const n=pr-G.coins;sayTrade(pickL(M.poor).replace('{n}',n).replace('{s}',n>1?'s':''));T.flash=performance.now();try{uiSnd('back')}catch(_){}return}
  if(it.k==='rappel'&&!G.team.some(t=>t.ko)){sayTrade('Personne n\'est K.O. : garde tes pièces pour plus tard.');return}
  if(it.k==='potion'&&G.team.every(t=>t.ko||t.hp>=t.max)){sayTrade('Ton équipe est en pleine forme, garde tes pièces.');return}
+ if(it.k==='festin'&&G.team.every(t=>!t.ko&&t.hp>=t.max)){sayTrade('Tout le monde est debout et en pleine forme. Garde ce festin pour un jour sombre.');return}
+ if(it.k==='nectar'&&!G.team.some(t=>!t.ko&&t.hp<t.max)){sayTrade('Personne n\'en a besoin. Le nectar ne ranime pas une créature K.O.');return}
+ if((it.k==='rappel'||it.k==='nectar')&&!T.who){healPick(it);return}
  const S=shopStalls(T.r)[T.i];it.x=S.x;it.y=S.y-10;buy(T.r,it);
  if(G.mode!=='trade'){G.trade=null;return}
  if(it.dead){const left=its.filter(x=>!x.dead);sayTrade(left.length?pickL(M.buy):M.empty);const nx=its.findIndex(x=>!x.dead);if(nx>=0&&its[T.sel].dead)T.sel=nx}}
@@ -118,7 +122,7 @@ function drawStall(S,r,t){const M=MERCH[S.i],x=S.x,y=S.y,near=Math.hypot(P.x-x,P
  ctx.fillStyle=M.aw[0];ctx.beginPath();ctx.moveTo(x-40,y-5);ctx.lineTo(x+40,y-5);ctx.lineTo(x+34,y+20);ctx.lineTo(x,y+26);ctx.lineTo(x-34,y+20);ctx.closePath();ctx.fill();ctx.strokeStyle=OUTL;ctx.lineWidth=2;ctx.stroke();ctx.strokeStyle='#d8b860';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-36,y+16);ctx.lineTo(x,y+22);ctx.lineTo(x+36,y+16);ctx.stroke();
  stallIcon(M.ic,x,y+8,1,M);
  /* marchandises posées sur le comptoir */
- const left=its.filter(it=>!it.dead),n=left.length;left.forEach((it,k)=>{const ix=x+(k-(n-1)/2)*30,iy=y-16+Math.sin(t*2+k)*.8;drawItemIcon(it,ix,iy,.62)});
+ const left=its.filter(it=>!it.dead),n=left.length;left.forEach((it,k)=>{const ix=x+(k-(n-1)/2)*Math.min(30,142/n),iy=y-16+Math.sin(t*2+k)*.8;drawItemIcon(it,ix,iy,.62)});
  /* auvent rayé à festons */
  const ay=y-76;for(let k=0;k<8;k++){ctx.fillStyle=M.aw[k%2];ctx.beginPath();ctx.moveTo(x-80+k*20,ay);ctx.lineTo(x-80+(k+1)*20,ay);ctx.lineTo(x-80+(k+1)*20,ay+18);ctx.quadraticCurveTo(x-80+k*20+10,ay+28,x-80+k*20,ay+18);ctx.closePath();ctx.fill()}
  ctx.strokeStyle=OUTL;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-80,ay);ctx.lineTo(x+80,ay);for(let k=8;k>0;k--){ctx.lineTo(x-80+k*20,ay+18);ctx.quadraticCurveTo(x-80+k*20-10,ay+28,x-80+(k-1)*20,ay+18)}ctx.closePath();ctx.stroke();
@@ -132,7 +136,7 @@ function stallIcon(k,x,y,s,M){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.f
  else{ctx.fillStyle='#c8a0ff';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(5,-1);ctx.lineTo(0,6);ctx.lineTo(-5,-1);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(-1.5,-3,2,2)}ctx.restore()}
 function drawShop(r,t){for(const S of shopStalls(r))drawStall(S,r,t)}
 /* ---------- fenêtre de dialogue et d'achat ---------- */
-const TW={x:80,y:104,w:800,h:500},TL=(k)=>({x:TW.x+262,y:TW.y+124+k*88,w:TW.w-286,h:80});
+const TW={x:80,y:104,w:800,h:500},/* au-delà de 4 articles, les lignes se resserrent */TL=(k)=>{const n=G.trade?stallItems(G.trade.r,G.trade.i).length:4,s=n>4?Math.floor(356/n):88;return{x:TW.x+262,y:TW.y+(n>4?118:124)+k*s,w:TW.w-286,h:s-(n>4?5:8)}};
 function drawTrade(){const T=G.trade;if(!T)return;const M=MERCH[T.i],its=stallItems(T.r,T.i),t=performance.now()/1000;
  ctx.save();ctx.fillStyle='rgba(6,4,10,.6)';ctx.fillRect(0,0,W,H);ctx.restore();
  mPanel(TW.x,TW.y,TW.w,TW.h,null,M.c);
@@ -146,21 +150,31 @@ function drawTrade(){const T=G.trade;if(!T)return;const M=MERCH[T.i],its=stallIt
   ctx.fillStyle='#e8d8b0';ctx.beginPath();ctx.moveTo(bx+2,by+30);ctx.lineTo(bx-16,by+44);ctx.lineTo(bx+2,by+50);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(bx,by+30);ctx.lineTo(bx-16,by+44);ctx.lineTo(bx,by+50);ctx.stroke();
   const n=Math.floor((performance.now()-T.t0)*.05),s=T.line.slice(0,n);ctx.font=FF(18,400);ctx.fillStyle='#3a2410';ctx.textAlign='left';let line='',yy=by+34;for(const w of s.split(' ')){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>bw-36&&line){ctx.fillText(line,bx+18,yy);line=w;yy+=24}else line=tt}ctx.fillText(line,bx+18,yy);ctx.restore()}
  /* articles */
- its.forEach((it,k)=>{const c=TL(k),sel=k===T.sel,sold=!!it.dead,pr=price(it),poor=!sold&&G.coins<pr;drawPlate(c.x,c.y,c.w,c.h,sel&&!sold,sold,t,10,900+k*31+T.i*7);
+ its.forEach((it,k)=>{const c=TL(k),sm=c.h<70,sel=k===T.sel,sold=!!it.dead,pr=price(it),poor=!sold&&G.coins<pr;drawPlate(c.x,c.y,c.w,c.h,sel&&!sold,sold,t,10,900+k*31+T.i*7);
   if(sel){ctx.save();ctx.strokeStyle=sold?'rgba(200,180,220,.5)':'#f2c14e';ctx.lineWidth=2;rr(c.x+3,c.y+3,c.w-6,c.h-6,8);ctx.stroke();ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.moveTo(c.x-12,c.y+c.h/2-7);ctx.lineTo(c.x-3,c.y+c.h/2);ctx.lineTo(c.x-12,c.y+c.h/2+7);ctx.closePath();ctx.fill();ctx.restore()}
   ctx.save();if(sold)ctx.globalAlpha=.4;
   {const rg=ctx.createLinearGradient(0,c.y+10,0,c.y+70);rg.addColorStop(0,'#d8a650');rg.addColorStop(1,'#4a3414');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(c.x+42,c.y+c.h/2,28,0,7);ctx.fill();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(c.x+42,c.y+c.h/2,25.5,0,7);ctx.fill();const ig=ctx.createRadialGradient(c.x+42,c.y+c.h/2-4,1,c.x+42,c.y+c.h/2,26);ig.addColorStop(0,M.c+'44');ig.addColorStop(1,M.c+'05');ctx.fillStyle=ig;ctx.beginPath();ctx.arc(c.x+42,c.y+c.h/2,25.5,0,7);ctx.fill()}
   drawItemIcon(it,c.x+42,c.y+c.h/2,1.15);
-  const nm=itemName(it);goldTxt(nm,c.x+84,c.y+29,19,'left',it.k==='charm'?'#ffe2a0':it.k==='ct'?'#c8f0ff':'#fff4e0');
-  ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';const maxw=c.w-84-130;let d=itemDesc(it),l1='',l2='';for(const w of d.split(' ')){if(!l2&&ctx.measureText(l1+w).width<maxw)l1+=w+' ';else l2+=w+' '}if(ctx.measureText(l2).width>maxw){while(l2.length&&ctx.measureText(l2+'…').width>maxw)l2=l2.slice(0,-1);l2+='…'}ctx.fillText(l1.trim(),c.x+84,c.y+50);if(l2)ctx.fillText(l2.trim(),c.x+84,c.y+66);
+  const nm=itemName(it);goldTxt(nm,c.x+84,c.y+(sm?22:29),sm?17:19,'left',it.k==='charm'?'#ffe2a0':it.k==='ct'?'#c8f0ff':'#fff4e0');
+  ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';const maxw=c.w-84-(sm?96:130);let d=itemDesc(it),l1='',l2='';for(const w of d.split(' ')){if(!l2&&ctx.measureText(l1+w).width<maxw)l1+=w+' ';else l2+=w+' '}if(ctx.measureText(l2).width>maxw){while(l2.length&&ctx.measureText(l2+'…').width>maxw)l2=l2.slice(0,-1);l2+='…'}ctx.fillText(l1.trim()+(sm&&l2?'…':''),c.x+84,c.y+(sm?41:50));if(l2&&!sm)ctx.fillText(l2.trim(),c.x+84,c.y+66);
   {const s=`${pr}`;ctx.font=FF(22);const sw=ctx.measureText(s).width;coin(c.x+c.w-34-sw,c.y+c.h/2-2,10);goldTxt(s,c.x+c.w-20,c.y+c.h/2+6,22,'right',poor?'#ff8a8a':null)}
   ctx.restore();
   if(sold){ctx.save();ctx.translate(c.x+c.w-96,c.y+c.h/2);ctx.rotate(-.18);ctx.strokeStyle='#c83a3a';ctx.lineWidth=2.5;rr(-40,-15,80,30,5);ctx.stroke();ctx.font=FF(18);ctx.fillStyle='#e85050';ctx.textAlign='center';ctx.fillText('Vendu',0,6);ctx.restore()}});
  /* aide */
- ctx.save();ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('↑ ↓ : choisir     Entrée / clic : acheter     Échap : partir',TW.x+TW.w/2,TW.y+TW.h-14);ctx.restore()}
+ ctx.save();ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('↑ ↓ : choisir     Entrée / clic : acheter     Échap : partir',TW.x+TW.w/2,TW.y+TW.h-14);ctx.restore();if(T.pick)drawHealPick(T,t)}
 function tradeMove(d){const T=G.trade;if(!T)return;const n=stallItems(T.r,T.i).length;if(!n)return;T.sel=(T.sel+d+n)%n;try{uiSnd('move')}catch(_){}}
-function tradeKey(e){const c=e.code;if(c==='Escape'||c==='Backspace'||c==='ArrowLeft'||c==='KeyQ'||c==='KeyA'){const M=MERCH[G.trade.i];msg(`${M.n} : « ${M.bye} »`);closeTrade();return}
+function tradeKey(e){const c=e.code;if(G.trade&&G.trade.pick){healKey(c);return}if(c==='Escape'||c==='Backspace'||c==='ArrowLeft'||c==='KeyQ'||c==='KeyA'){const M=MERCH[G.trade.i];msg(`${M.n} : « ${M.bye} »`);closeTrade();return}
  if(c==='ArrowUp'||c==='KeyW'||c==='KeyZ')tradeMove(-1);else if(c==='ArrowDown'||c==='KeyS')tradeMove(1);
  else if(c==='Enter'||c==='NumpadEnter'||c==='Space')tradeBuy();else{const n=c.match(/^(Digit|Numpad)(\d)$/);if(n&&+n[2]>=1){const k=+n[2]-1;if(k<stallItems(G.trade.r,G.trade.i).length){G.trade.sel=k;tradeBuy()}}}}
-function tradeClick(p){const T=G.trade;if(!T)return;if(!inR(p,TW)){closeTrade();return}const its=stallItems(T.r,T.i);for(let k=0;k<its.length;k++)if(inR(p,TL(k))){T.sel=k;tradeBuy();return}}
-function tradeHover(p){const T=G.trade;if(!T)return;const its=stallItems(T.r,T.i);for(let k=0;k<its.length;k++)if(inR(p,TL(k)))T.sel=k}
+function tradeClick(p){const T=G.trade;if(!T)return;if(T.pick){for(let k=0;k<G.team.length;k++)if(inR(p,HPC(k))){T.pick.sel=k;healGo();return}T.pick=null;return}if(!inR(p,TW)){closeTrade();return}const its=stallItems(T.r,T.i);for(let k=0;k<its.length;k++)if(inR(p,TL(k))){T.sel=k;tradeBuy();return}}
+function tradeHover(p){const T=G.trade;if(!T)return;if(T.pick){for(let k=0;k<G.team.length;k++)if(inR(p,HPC(k)))T.pick.sel=k;return}const its=stallItems(T.r,T.i);for(let k=0;k<its.length;k++)if(inR(p,TL(k)))T.sel=k}
+/* ---------- Rappel et Nectar : choisir la créature (Échap annule sans payer) ---------- */
+const HPC=k=>{const n=G.team.length,w=168,g=12;return{x:SCX-(n*w+(n-1)*g)/2+k*(w+g),y:262,w,h:176}};
+const healOk=(it,m)=>it.k==='rappel'?m.ko:!m.ko&&m.hp<m.max;
+function healPick(it){G.trade.pick={it,sel:Math.max(0,G.team.findIndex(m=>healOk(it,m)))};try{uiSnd('open')}catch(_){}}
+function healGo(){const T=G.trade,K=T&&T.pick;if(!K)return;const m=G.team[K.sel];if(!m||!healOk(K.it,m)){try{uiSnd('back')}catch(_){}return}T.pick=null;T.who=m;G.healT=m;try{tradeBuy()}finally{G.healT=null;if(G.trade)G.trade.who=null}msg(K.it.k==='rappel'?`${sp(m.id).name} est de nouveau debout`:`${sp(m.id).name} retrouve tous ses PV`);saveRun()}
+function healKey(c){const K=G.trade.pick,n=G.team.length;if(c==='Escape'||c==='Backspace'){G.trade.pick=null;try{uiSnd('back')}catch(_){}return}
+ if(['ArrowLeft','KeyA','KeyQ'].includes(c))K.sel=(K.sel+n-1)%n;else if(['ArrowRight','KeyD'].includes(c))K.sel=(K.sel+1)%n;else if(c==='Enter'||c==='NumpadEnter'||c==='Space'){healGo();return}else{const q=c.match(/^(Digit|Numpad)([1-4])$/);if(q&&+q[2]<=n){K.sel=+q[2]-1;healGo()}return}try{uiSnd('move')}catch(_){}}
+function drawHealPick(T,t){const K=T.pick;ctx.save();ctx.fillStyle='rgba(6,4,10,.78)';ctx.fillRect(0,0,W,H);ctx.restore();const n=G.team.length,w=Math.max(470,n*180+30);mPanel(SCX-w/2,186,w,290,null,'#7ad15a');goldTxt(K.it.k==='rappel'?'Qui ranimer ?':'Qui soigner ?',SCX,232,24,'center');
+ G.team.forEach((m,k)=>{const c=HPC(k),d=sp(m.id),ok=healOk(K.it,m),sel=k===K.sel;drawPlate(c.x,c.y,c.w,c.h,sel&&ok,!ok,t,10,300+k*31);if(sel){ctx.strokeStyle=ok?'#f2c14e':'rgba(200,180,220,.5)';ctx.lineWidth=2;rr(c.x+3,c.y+3,c.w-6,c.h-6,8);ctx.stroke()}ctx.save();if(!ok)ctx.globalAlpha=.4;drawMon(ctx,d,c.x+c.w/2,c.y+68,1.5,{still:!sel,dir:'front',sh:m.shiny});ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(15,700);ctx.fillText(d.name,c.x+c.w/2,c.y+112);ctx.fillStyle=m.ko?'#ff8a7a':'#c8bcd8';ctx.font=F(13,600);ctx.fillText(m.ko?`Nv ${m.lvl} · K.O.`:`Nv ${m.lvl} · ${pvTxt(m.hp)}/${m.max} PV`,c.x+c.w/2,c.y+132);ctx.fillStyle=ok?'#7ad15a':'#8a7da0';ctx.font=F(12,700);ctx.fillText(ok?`→ ${K.it.k==='rappel'?Math.ceil(m.max/2):m.max}/${m.max} PV`:m.ko?'K.O. : Rappel':K.it.k==='rappel'?'debout':'pleine forme',c.x+c.w/2,c.y+156);ctx.restore()});
+ ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('← → : choisir     Entrée / clic : confirmer     Échap : annuler sans payer',SCX,462)}

@@ -35,7 +35,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
   if(G.menuTab==='inv'){invDown(p);return}
   if(G.menuTab==='stats'&&G.team[G.menuSel]&&pouvN(G.team[G.menuSel])&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
   G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null}});
-  if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPK.length;i++)if(inR(p,UR(i)))spend(i)}return}
+  if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPS.length;i++)if(inR(p,UR(i)))spend(i)}return}
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}
  if(G.mode==='over'||G.mode==='win'){if(G.mode==='win'&&performance.now()-(G.endT||0)<1500)return;G={mode:'home',msel:0};return}
  if(e.button===2)throwBall(p.x+CAM.x-P.x,p.y+CAM.y-P.y);else if(e.button===0)mouse.down=true});
@@ -79,7 +79,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
   else if(e.code==='ArrowLeft'){G.menuSel=(G.menuSel+G.team.length-1)%G.team.length;G.pendCard=null}else if(e.code==='ArrowRight'){G.menuSel=(G.menuSel+1)%G.team.length;G.pendCard=null}
   else if(G.menuTab==='pouv'&&(e.code==='ArrowUp'||e.code==='ArrowDown'))pouvScroll(e.code==='ArrowUp'?-70:70);
   else if(G.menuTab==='inv')invKey(e.code);
-  else if(G.menuTab==='up'){if(G.pendCard!=null&&(e.code==='KeyQ'||e.code==='KeyE'))placeSlot(e.code==='KeyQ'?0:1);else if((G.team[G.menuSel]||{offers:[]}).offers.length&&n>=1&&n<=3)chooseCard(n-1);else if(e.code==='Digit0'||e.code==='Numpad0')skipOffer();else if(n>=1&&n<=UPK.length)spend(n-1)}return}
+  else if(G.menuTab==='up'){if(G.pendCard!=null&&(e.code==='KeyQ'||e.code==='KeyE'))placeSlot(e.code==='KeyQ'?0:1);else if((G.team[G.menuSel]||{offers:[]}).offers.length&&n>=1&&n<=3)chooseCard(n-1);else if(e.code==='Digit0'||e.code==='Numpad0')skipOffer();else if(n>=1&&n<=UPS.length)spend(n-1)}return}
  if(G.mode==='over'||G.mode==='win'){if((e.code==='Enter'||e.code==='Space')&&!(G.mode==='win'&&performance.now()-(G.endT||0)<1500))G={mode:'home',msel:0};return}
  if(e.code==='Escape'&&G.mode==='play'){G.mode='pause';G.msel=0;for(const k in keys)keys[k]=false;mouse.down=false;return}
  if(e.code==='Space')toggleHold();

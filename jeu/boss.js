@@ -116,7 +116,7 @@ function startBoss(r){const b=r.boss;b.ph='mons';G.bossHits=0;const n=Math.min(5
 function bossUpd(r,dt){const b=r.boss;if(!b||b.ph==='done'||b.ph==='wait')return;const tr=r.enemies.find(e=>e.kind==='trainer');if(!tr)return;
  if(b.ph==='mons'&&!r.enemies.some(e=>e.boss&&e.hp>0)){b.ph='trainer';tr.shield=false;tr.cd=1.2;burst(tr.x,tr.y,'#9be7ff',24,200);G.shake=.2;txt(tr.x,tr.y-44,BOSSES[b.bk]?BOSSES[b.bk].rage:pick(RAGE),'#ff9f68');msg(`${b.name} entre dans le combat ! Bats-le avant qu'il ne s'enfuie`)}
  if(b.ph==='trainer'){tr.tm-=dt;if(tr.tm<=0)bossEnd(r,false)}}
-function bossEnd(r,won){const b=r.boss,tr=r.enemies.find(e=>e.kind==='trainer');if(!tr||b.ph==='done')return;b.ph='done';if(won&&!G.bossHits){ach('nohit');defiClean()}if(b.final){finalWin(r,tr);return}const x=CX,y=CY-120;G.eb=[];G.lobs=[];G.haz=[];G.rings=[];G.strikes=[];if(won)G.bWon=(G.bWon||0)+1;else G.bFled=(G.bFled||0)+1;if(b.bk&&BOSSES[b.bk]&&!(G.keys||[]).includes(b.bk))r.pick.push({x:CX,y:CY+30,k:'key',id:b.bk,t0:performance.now()});
+function bossEnd(r,won){const b=r.boss,tr=r.enemies.find(e=>e.kind==='trainer');if(!tr||b.ph==='done')return;b.ph='done';if(won&&!G.bossHits){ach('nohit');defiClean()}if(b.final){finalWin(r,tr);return}const x=CX,y=CY-120;G.eb=[];G.lobs=[];G.haz=[];G.rings=[];G.strikes=[];if(won)G.bWon=(G.bWon||0)+1;else G.bFled=(G.bFled||0)+1;if(b.bk&&BOSSES[b.bk]&&!(G.keys||[]).includes(b.bk))r.pick.push({...pickSpot(r,CX-210,CY+20),k:'key',id:b.bk,t0:performance.now()});
  for(const e of r.enemies){e.hp=0;e.dead=true;if(e!==tr)burst(e.x,e.y,'#cfc6ff',10,90)}
  if(won){burst(tr.x,tr.y,BCOL,30,220);burst(tr.x,tr.y,'#7a2a9a',20,160);G.shake=.3;jingle('capture');txt(tr.x,tr.y-44,'Impossible… La Team Croquette se souviendra de toi…','#ff9f68');msg(`${b.name} est vaincu ! Ses créatures sont libérées de la corruption`);gainXp(b.admin?40:25,tr.lvl,x,y);
   relDrop(r);{const c=rollCharm();if(c)r.pick.push({x:CX+120,y:CY+96,k:'charm',id:c})}addPick(r,CX-120,CY+96,'superball');addPick(r,CX-60,CY+112,'coin5');addPick(r,CX+60,CY+112,'heart')}
@@ -298,7 +298,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   else if(p.k==='candy'){pickCandy(p);continue}
   else if(p.k==='ct'){gainCT(p.id,p.x,p.y)}
   else if(p.k==='rel'){relTake(r,p);continue}
-  else if(p.k==='tir'){const a=act(),pool=tirList().filter(id=>!a.pas.includes(id));if(pool.length){const id=p.id&&!a.pas.includes(p.id)&&pasGet(p.id)?p.id:pick(pool),T=pasGet(id);a.pas.push(id);know('c:'+id);txt(p.x,p.y-10,T.n+' !','#ff9f68');msg(`${sp(a.id).name} obtient ${T.n} : ${T.desc}`)}else{G.coins+=10;txt(p.x,p.y,'+10','#ffd84a')}pickSnd('buy');burst(p.x,p.y,'#ff9f68',18,160)}
+  else if(p.k==='tir'){/* un tir ramassé va dans le sac, comme une CT */const L=tirList(),id=p.id&&pasGet(p.id)?p.id:pick(L.filter(i=>!(G.cts||[]).includes(i)).length?L.filter(i=>!(G.cts||[]).includes(i)):L);gainCT(id,p.x,p.y);pickSnd('buy')}
   else if(p.k==='ball'){G.balls.basic++;txt(p.x,p.y,'+1 Cupule','#ff9090');pickSnd('ball')}else if(p.k==='superball'){G.balls.super++;txt(p.x,p.y,'+1 Super Cupule','#7aa6ff');pickSnd('superball')}
   else{const a=act();if(a.hp>=a.max)continue;const v=p.k==='miniheart'?1:2;a.hp=Math.min(a.max,a.hp+v);txt(p.x,p.y,`+${v} PV`,p.k==='miniheart'?'#7dff8a':'#ff7a8a');pickSnd('heart')}p.dead=true}
  r.pick=r.pick.filter(p=>!p.dead);

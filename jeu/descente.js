@@ -8,6 +8,8 @@ const DESC_WALK=1.1,DESC_GEN=1.5,DESC_OPEN=3.8,DESC_END=4.3,DESC_MAX=9,STW=84,ST
 function trapSpot(r){const x=CX,y=CY;
  if(r&&r.grid){const c0=Math.floor((x-STW/2-IX0)/TS),c1=Math.floor((x+STW/2-IX0)/TS),w0=Math.floor((y-STH/2-IY0)/TS),w1=Math.floor((y+STH/2-IY0)/TS);for(let w=w0;w<=w1;w++)for(let c=c0;c<=c1;c++)if(c>=0&&c<COLS&&w>=0&&w<ROWS)r.grid[w*COLS+c]=0}
  return{x,y,side:P.x<x?1:-1}}
+/* place libre pour un butin important, loin de l'escalier : on retire les rochers dessous */
+function pickSpot(r,x,y){if(r&&r.grid)for(const[dx,dy]of[[0,0],[-20,0],[20,0],[0,-20],[0,20]]){const c=Math.floor((x+dx-IX0)/TS),w=Math.floor((y+dy-IY0)/TS);if(c>=0&&c<COLS&&w>=0&&w<ROWS)r.grid[w*COLS+c]=0}return{x,y}}
 function openStairs(r,k){const s=trapSpot(r);G.trap={k,arm:1.4,...s,t0:performance.now()};G.shake=.35;atkSnd('thud');setTimeout(()=>{if(G.trap)burst(s.x,s.y,'#b8a890',26,170)},120);msg('La voie est libre : un escalier s\'ouvre au centre de la salle')}
 function stairsFix(){const T=G.trap;if(T&&T.x==null){const r=G.rooms[T.k];Object.assign(T,trapSpot(r));T.t0=0}}
 function stairsUpd(dt){const T=G.trap;if(!T||T.k!==G.cur)return;stairsFix();T.arm-=dt;const on=Math.abs(P.x-T.x)<STW/2-8&&Math.abs(P.y-T.y)<STH/2-6;if(!on)T.off=1;if(T.arm<=0&&on&&T.off)startDescend()}

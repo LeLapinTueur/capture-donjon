@@ -18,19 +18,19 @@ with sync_playwright() as p:
     check(1.35<r[1]/r[0]<1.55,f'le tir va vraiment plus loin {r}')
     # maximum
     r=ev("(()=>{let bad=0,big=0;for(const d of DEX){const m={id:d.id,up:{range:60}},R0=d.st.ss*d.st.range,q=R0*reachK(m);if(q>Math.max(REACH_MAX,R0)+.01)bad++;if(R0>=REACH_MAX)big++}return[bad,big]})()");check(r[0]==0,f'portée plafonnée pour les 151 {r}')
-    check(ev("(()=>{const m=go(4);m.pts=40;let n=0;G.menuSel=0;for(let i=0;i<40;i++)spend(4);return m.pts>0&&reachFull(m)&&m.up.range+m.pts===40})()"),'au maximum, plus aucun point n’est dépensé')
+    check(ev("(()=>{const m=go(4);m.pts=40;let n=0;G.menuSel=0;for(let i=0;i<40;i++)spend(3);return m.pts>0&&reachFull(m)&&m.up.range+m.pts===40})()"),'au maximum, plus aucun point n’est dépensé')
     # menu
     ev("(()=>{const m=go(7);for(let i=0;i<9;i++)levelUp(m);m.offers=[];m.pts=6;m.up={spd:1,dmg:3,rate:2,ss:-1,range:2};openMenu();G.menuTab='up';G.menuSel=0})()");pg.wait_for_timeout(300)
-    check(ev("UPK.every((u,i)=>UR(i).x>=40&&UR(i).x+UR(i).w<=W-40)&&UPK.length===5"),'cinq cartes dans l’onglet Progression')
-    pg.keyboard.press('Digit5');check(ev("act().up.range===3&&act().pts===5"),'touche 5 : Portée')
-    bx=pg.locator('#game').bounding_box();k=bx['width']/960;c=ev("UR(4)");pg.mouse.click(bx['x']+(c['x']+30)*k,bx['y']+(c['y']+30)*k);check(ev("act().up.range===4&&act().pts===4"),'clic : Portée')
+    check(ev("UPS.every((u,i)=>UR(i).x>=40&&UR(i).x+UR(i).w<=W-40)&&UPS.length===4&&!UPS.some(u=>u[0]==='ss')"),'quatre cartes dans l’onglet Progression')
+    pg.keyboard.press('Digit4');check(ev("act().up.range===3&&act().pts===5"),'touche 4 : Portée')
+    bx=pg.locator('#game').bounding_box();k=bx['width']/960;c=ev("UR(3)");pg.mouse.click(bx['x']+(c['x']+30)*k,bx['y']+(c['y']+30)*k);check(ev("act().up.range===4&&act().pts===4"),'clic : Portée')
     pg.wait_for_timeout(600);pg.locator('#game').screenshot(path='/tmp/pt_prog.png');ev("G.menuTab='fiche';G.menuTab=MTABS[0][0]");pg.wait_for_timeout(300);pg.locator('#game').screenshot(path='/tmp/pt_fiche.png')
     ev("G.menuTab='carac'");pg.wait_for_timeout(300);pg.locator('#game').screenshot(path='/tmp/pt_carac.png');ev("closeMenu()")
     # vitamines
     r=ev("(()=>{const m=go(4);G.menuSel=0;const out=[];for(const v of[11,12,12]){G.vits=[v];takeVit(0,m);out.push(m.up.range)}return[out,VIT.length,VLOOK.length,VIT[10].e.rand,new Set(G.vitLook).size]})()");check(r==[[1,0,-1],13,13,1,13],f'Magnésium et Vitamine trouble {r}')
     check(ev("(()=>{const s=new Set();for(let i=0;i<3000;i++)s.add(rollVit());return s.size})()")==13,'toutes les vitamines peuvent tomber')
     # sauvegarde
-    r=ev("(()=>{const m=go(4);m.up={spd:0,dmg:2,rate:-1,ss:0,range:3};saveRun();const s=JSON.parse(JSON.stringify(Store.runs[Store.slot])),a=sanitizeRun(s).team[0].up;const old=JSON.parse(JSON.stringify(s));delete old.team[0].up.range;old.vitLook=[10,9,8,7,6,5,4,3,2,1,0];old.vits=[3];const q=sanitizeRun(old);T.newGame(null,q);G.intro=null;const m2=act();m2.pts=1;G.menuSel=0;spend(4);return[a,q.vitLook,m2.up.range,Number.isFinite(mst(m2).range)]})()")
+    r=ev("(()=>{const m=go(4);m.up={spd:0,dmg:2,rate:-1,ss:0,range:3};saveRun();const s=JSON.parse(JSON.stringify(Store.runs[Store.slot])),a=sanitizeRun(s).team[0].up;const old=JSON.parse(JSON.stringify(s));delete old.team[0].up.range;old.vitLook=[10,9,8,7,6,5,4,3,2,1,0];old.vits=[3];const q=sanitizeRun(old);T.newGame(null,q);G.intro=null;const m2=act();m2.pts=1;G.menuSel=0;spend(3);return[a,q.vitLook,m2.up.range,Number.isFinite(mst(m2).range)]})()")
     check(r[0]=={'spd':0,'dmg':2,'rate':-1,'ss':0,'range':3},f'points gardés, malus compris {r[0]}');check(r[1]==[10,9,8,7,6,5,4,3,2,1,0,11,12] and r[2]==1 and r[3],f'ancienne partie : couleurs conservées, Portée utilisable {r[1:]}')
     # ennemis
     r=ev("[1,11,24].map(powK)");check(near(r[0],1) and 1.16<r[1]<1.18 and 1.26<r[2]<1.28,f'PV des ennemis : +{(r[1]-1)*100:.0f} % au niveau 11, +{(r[2]-1)*100:.0f} % au niveau 24')
