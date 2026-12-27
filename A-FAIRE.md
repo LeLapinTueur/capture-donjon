@@ -64,11 +64,12 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 | Kabayne | Tir verglas | les tirs laissent une traînée de glace qui ralentit |
 | Fua | Tir du dragon | tous les 10 tirs, un dragon traverse la salle |
 
-**2. Victoire en solo avec lui** (un succès par starter)
-- Décidé : finir la partie avec le starter **seul, sans aucune capture**. Récompense : commencer avec sa version **chromatique**.
+**2. Victoire en solo avec lui, en Aguerrie** (un succès par starter)
+- Décidé : finir la partie **en Aguerrie** avec le starter **seul, sans aucune capture**. Récompense : commencer avec sa version **chromatique**.
 - Même règle que « Seuls contre tous » (`G.solo`, `soloHolds()`, jeu/lupior.js) : ni capture, ni échange, ni œuf, ni prisonnier. Ce succès reste et donne toujours le Lien d'âme à la première fois.
 - **Décidé : on choisit à chaque partie** entre la version normale et la chromatique, sur l'écran de choix (bouton ✦ sur la carte du starter, dernier choix gardé en mémoire : proposé).
-- Validé : toutes difficultés ; vrai chromatique avec son bonus.
+- **Décidé : en difficulté Aguerrie uniquement.** Vrai chromatique avec son bonus (validé).
+- Gagner en solo en Aguerrie valide donc aussi le premier succès du même starter (il est resté dans l'équipe) : les deux récompenses d'un coup.
 - **Décidé : les chromatiques des starters sont bloqués pendant les parties.** Impossible d'en croiser un ; le solo est le seul moyen. S'applique partout où un chromatique peut sortir : rencontres, prison, œuf, échange de Barnabé, etc., et à toute la famille (évolutions comprises, validé). Le tirage chromatique est simplement ignoré : la créature apparaît en couleurs normales.
 - Du coup, le ✦ du bestiaire se gagne pour eux par ce succès (validé) ; toujours pas « Éclat rare ». Un chromatique de starter déjà capturé avant la mise à jour garde son ✦, mais ne débloque pas la version au départ (validé).
 
