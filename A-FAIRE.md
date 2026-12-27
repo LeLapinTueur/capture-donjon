@@ -45,7 +45,7 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 
 - Un succès par personnage de départ : gagner une partie en **Aguerrie** en ayant commencé avec lui (10 aujourd'hui, 11 avec le caméléon).
 - **À trancher par l'auteur** : le starter doit-il être encore dans l'équipe à la victoire ? Proposé : oui, évolué ou K.O. accepté, mais c'est l'original qui compte (pas une autre créature de la même espèce capturée en route). Prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
-- Récompense proposée : pouvoir commencer avec sa version **chromatique**, et une couronne dorée sur sa carte à l'écran de choix.
+- Récompense proposée : pouvoir commencer avec sa version **chromatique**, et une couronne dorée sur sa carte à l'écran de choix. Couleurs seulement (proposé) : pas le bonus chromatique (+25 % ou +1 projectile), et ça ne compte ni pour « Éclat rare » ni pour le ✦ du bestiaire.
 - « Légende du donjon » (Fua) reste : la première victoire en Aguerrie donne les deux. « Tous champions » reste valable dans toutes les difficultés.
 - Les victoires passées en Aguerrie ne sont pas enregistrées par starter (`win:<id>` ne garde pas la difficulté) : prévoir `winh:<id>`.
 
