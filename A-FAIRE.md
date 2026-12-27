@@ -20,6 +20,9 @@
 
 - But à long terme : autant de créatures que de Pokémon, donc d'autres légendaires, toujours en designs originaux.
 - Proposé : vagues de 30 à 50, chacune avec un nouveau décor, un ou deux légendaires (quête, combat, deux pouvoirs) et quelques tirs ou talents.
+- **Des générations** (idée de l'auteur, en discussion) : ajouter du monde par générations, en s'inspirant de l'organisation d'un grand bestiaire, avec des créatures originales. Souci relevé : pas assez de Ténèbres, Acier, Dragon, etc.
+  - Compté sur les 151 (type 1 + type 2) : Ténèbres 0, Acier 2, Spectre 3, Dragon 3, Fée 5, Glace 5, Combat 8, Électrik 9, Roche 11, Feu 12, Insecte 12, Plante 14, Sol 14, Psy 14, Vol 19, Normal 22, Eau 32, Poison 33.
+  - Proposé (rien de décidé) : reprendre le principe des générations, pas la liste espèce par espèce ; fixer nos propres quotas. Génération 2 = 60 créatures en deux vagues de 30, surtout à deux types : Ténèbres 14, Acier 12, Dragon 10, Spectre 10, Fée 10, Glace 8, Combat 7, Électrik 5, le reste ailleurs ; presque pas d'Eau, de Poison ni de Normal. Trois starters, un ou deux légendaires, nouveaux décors (nuit, forge, nid de dragons). Débloquée par une victoire. Ténèbres devient la 18e case du Carnet des types.
 
 ## Idées pas encore commencées
 
