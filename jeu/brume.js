@@ -9,7 +9,7 @@
      nouvelle victoire ; sinon elle dit qu'il faut finir le jeu une nouvelle fois, puis répète ce qu'on sait.
    · Aide (« Bénédiction de l'orage » pour Pétaix) : 10 pièces + 2 par comptine connue. En couche 3, une créature
      Électrik apparaît à capturer et la boutique vend une attaque Électrik.
-   · Elle ne revient pas tant qu'on n'a pas gagné une nouvelle partie depuis qu'on lui a acheté son aide.
+   · Elle vient à chaque partie. Si l'on a acheté son aide sans avoir gagné depuis, elle le dit et ne donne ni ne vend rien.
    · Onglet « Indices » dans la fiche (F) : les comptines récoltées, par légendaire.
    Sauvegarde par emplacement dans Store.stat : win, win:<starter>, bh:<légendaire>, bHintW, bBuyW
    (rien n'est compté ni gardé en mode test). */
@@ -19,6 +19,8 @@ const BRUME_C={petaix:['Au troisième palier sommeille un gardien, / l\'orage le
 const BRUME_L={hi:['Approche sans crainte, la brume est mon logis ; / qui prouve sa valeur entend ce que je dis.','Je viens et je repars au gré des nuées ; / choisis un légendaire, je dirai sa destinée.'],
  /* rep : on ne sait encore rien de ce légendaire ; again : on connaît déjà sa dernière comptine */
  rep:'Une seule comptine par victoire, telle est ma loi ; / finis le jeu une nouvelle fois, et je parlerai de celui-là.',
+ /* shut : aide déjà achetée, pas de victoire depuis */
+ shut:'J\'ai déjà vendu mon aide, ma lanterne est vide ; / gagne une partie, et je serai de nouveau ton guide.',
  again:'Cette comptine, tu la connais déjà ; / finis le jeu une nouvelle fois, et la suite viendra.',none:'Celui-là dort encore au creux de mes secrets ; / reviens bien plus tard, quand la brume sera prête.',all:'Tu sais tout de lui, je n\'ai plus rien à chanter ; / va donc à sa rencontre, le ciel va t\'écouter.',
  buy:'Que l\'orage te guide et te soit favorable ; / en couche trois, la foudre te sera secourable.',buyO:'Que la braise te garde au creux de ta main ; / au deuxième palier, une flamme est en chemin.',buyQ:'Que le givre te suive et marche dans tes pas ; / au quatrième marchand, l\'hiver t\'attendra.',poor:'Il te manque {n} pièce{s} ; la brume a un prix, / reviens les poches pleines, et tout sera permis.',got:'Ma bénédiction veille déjà sur ta route.',bye:'La brume se referme… à ta prochaine victoire.'};
 /* ---- sauvegarde (par emplacement, jamais en mode test) ---- */
@@ -33,7 +35,7 @@ const legOpen=()=>!!(window.LEG_LIBRE||(typeof G!=='undefined'&&G.test)||brumeUn
 const brumeMax=k=>BRUME_C[k]?(BRUME_C[k].length-1+(Store.caught[BRUME_LEG.find(l=>l.k===k).id]?1:0)):0;
 const brumePrice=k=>10+2*bGet('bh:'+k);
 /* ---- victoires par starter ---- */
-{const o=newGame;newGame=function(id,snap){o(id,snap);G.startId=snap?(snap.startId||0):id;G.aid=snap&&snap.aid||null;G.aidC=!!(snap&&snap.aidC);G.brume=null}}
+{const o=newGame;newGame=function(id,snap){o(id,snap);G.startId=snap?(snap.startId||0):id;G.aid=snap&&snap.aid||null;G.aidC=!!(snap&&snap.aidC);G.brume=null;G.brHold=null}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.startId=G.startId||0;s.aid=G.aid||null;s.aidC=!!G.aidC;Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object'){r.startId=Number.isInteger(x.startId)&&x.startId>=1&&x.startId<=DEXN?x.startId:0;r.aid=['petaix','oumoark','quazuix'].includes(x.aid)?x.aid:null;r.aidC=!!x.aidC}return r}}
 {const o=finalWin;finalWin=function(r,tr){o(r,tr);statAdd('win');if(G.startId)statAdd('win:'+G.startId)}}
@@ -42,10 +44,16 @@ const brumePrice=k=>10+2*bGet('bh:'+k);
 {const o=initBoss;initBoss=function(r){o(r);G.trHit=false}}
 {const o=hurt;hurt=function(ty,lv,src){const m=act(),h=m?m.hp:0;o(ty,lv,src);if(m&&m.hp<h&&R().type==='boss'&&((G._hb&&G._hb.tr)||(src&&src.kind==='trainer')))G.trHit=true}}
 /* ---- apparition ---- */
-function brumeCan(){return brumeUnlocked()&&bGet('bBuyW')!==bGet('win')+1}
-{const o=bossEnd;bossEnd=function(r,won){const b=r.boss,was=!b||b.ph==='done';o(r,won);if(was||!b||b.final||!won||G.floor!==1||G.trHit||!brumeCan())return;const k=G.cur;
- setTimeout(()=>{if(G.cur!==k||G.mode==='over')return;msg('Votre valeur a été prouvée');jingle('chroma');setTimeout(()=>{if(G.cur!==k)return;G.brume={k,x:CX+130,y:CY+16,t0:performance.now(),greet:false};atkSnd('rise',CX+130,CY)},900)},2200)}}
-{const o=nextFloor;nextFloor=function(){G.brume=null;o()}}
+/* elle vient à chaque partie ; aide achetée et aucune victoire depuis : elle vient quand même, mais ne donne et ne vend rien */
+function brumeCan(){return brumeUnlocked()}
+const brumeShut=()=>!G.aid&&bGet('bBuyW')===bGet('win')+1;
+{const o=bossEnd;bossEnd=function(r,won){const b=r.boss,was=!b||b.ph==='done';o(r,won);if(was||!b||b.final||G.floor!==1||!brumeCan())return;const k=G.cur,RS=G.rooms,ok=()=>G.rooms===RS&&G.floor===1&&G.mode!=='over';
+ if(!won||G.trHit){setTimeout(()=>{if(ok())msg(won?'Le dresseur t\'a touché : Dame Brume ne se montre pas cette fois':'Le dresseur s\'est enfui : Dame Brume ne se montre pas cette fois')},2200);return}
+ /* l'escalier attend qu'elle soit là ; sortir par une porte ne l'empêche plus de venir */
+ G.brHold={k,t:performance.now()+4700};
+ setTimeout(()=>{if(!ok())return;msg('Votre valeur a été prouvée');jingle('chroma');setTimeout(()=>{if(!ok())return;G.brume={k,x:CX+130,y:CY+16,t0:performance.now(),greet:false};if(G.cur===k)atkSnd('rise',CX+130,CY)},900)},2200)}}
+{const o=stairsUpd;stairsUpd=function(dt){const H=G.brHold,T=G.trap;if(H&&T&&T.k===H.k&&G.cur===H.k&&G.floor===1){if(performance.now()<H.t){T.off=0;return}G.brHold=null}o(dt)}}
+{const o=nextFloor;nextFloor=function(){G.brume=null;G.brHold=null;o()}}
 const BR_IN=2.6;
 function brumeUpd(){const B=G.brume;if(!B||G.cur!==B.k||G.mode!=='play')return;const u=(performance.now()-B.t0)/1000,d=dist(P.x,P.y,B.x,B.y);
  if(u>BR_IN&&!B.greet&&d<160){B.greet=true;msg('Dame Brume : « Approche… »')}
@@ -82,15 +90,15 @@ function drawBrumeWorld(t){const B=G.brume;if(!B||G.cur!==B.k)return;const u=(pe
 const BW={x:80,y:104,w:800,h:500},BL=k=>{const nr=brumeRows().length,st=nr>7?44:nr>6?50:nr>5?60:72;return{x:BW.x+262,y:BW.y+(st<72?118:122)+k*st,w:BW.w-286,h:st-(st<60?5:6)}};
 const BRUME_AID={petaix:['Bénédiction de l\'orage','Couche 3 : une créature et une attaque Électrik','#c8f6ff','#7af0ff','orage'],oumoark:['Bénédiction des braises','Couche 2 : une créature Feu à capturer','#ffd8a0','#ff8a2a','feu'],quazuix:['Bénédiction du givre','Couche 4 : une CT Glace à prix doux en boutique','#e8fbff','#9be7ff','glace']};
 function brumeRows(){const rows=BRUME_LEG.map(l=>({type:'leg',key:l.k,id:l.id}));for(const k of['petaix','oumoark','quazuix'])if(bGet('bh:'+k)>0)rows.push({type:'aid',leg:k});return rows}
-function openBrume(){const B=G.brume;G.mode='brume';G.brumeOpen={sel:0,line:pickL(BRUME_L.hi),t0:performance.now()};for(const k in keys)keys[k]=false;mouse.down=false;try{uiSnd('open')}catch(_){}}
+function openBrume(){const B=G.brume;G.mode='brume';G.brumeOpen={sel:0,line:brumeShut()?BRUME_L.shut:pickL(BRUME_L.hi),t0:performance.now()};for(const k in keys)keys[k]=false;mouse.down=false;try{uiSnd('open')}catch(_){}}
 function closeBrume(){const T=G.brumeOpen;G.brumeOpen=null;if(G.brume)G.brume.lock=true;resumePlay();msg(`Dame Brume : « ${BRUME_L.bye} »`)}
 function sayBrume(s){const T=G.brumeOpen;T.line=s;T.t0=performance.now()}
 function brumeAct(){const T=G.brumeOpen;if(!T)return;const row=brumeRows()[T.sel];if(!row)return;
  if(row.type==='leg'){const key=row.key,cs=BRUME_C[key];
   if(!cs){sayBrume(BRUME_L.none);return}const n=bGet('bh:'+key),mx=brumeMax(key),w=bGet('win');
-  if(n<mx&&bGet('bHintW')!==w+1){bSet('bh:'+key,n+1);bSet('bHintW',w+1);sayBrume(cs[n]);try{jingle('level')}catch(_){}msg(`Nouvelle comptine sur ${sp(row.id).name} (onglet Indices de la fiche)`);return}
-  if(n===0){sayBrume(BRUME_L.rep);return}if(n>=mx){sayBrume(T.lastAll?cs[Math.floor(Math.random()*n)]:BRUME_L.all);T.lastAll=!T.lastAll;return}T.again=T.again===key?null:key;sayBrume(T.again?BRUME_L.again:cs[n-1]);return}/* en insistant, elle répète la comptine */
- if(row.type==='aid'){if(G.aid===row.leg){sayBrume(BRUME_L.got);return}const pr=brumePrice(row.leg);if(G.coins<pr){const m=pr-G.coins;sayBrume(BRUME_L.poor.replace('{n}',m).replace('{s}',m>1?'s':''));T.flash=performance.now();return}
+  if(n<mx&&bGet('bHintW')!==w+1&&!brumeShut()){bSet('bh:'+key,n+1);bSet('bHintW',w+1);sayBrume(cs[n]);try{jingle('level')}catch(_){}msg(`Nouvelle comptine sur ${sp(row.id).name} (onglet Indices de la fiche)`);return}
+  if(n===0){sayBrume(brumeShut()?BRUME_L.shut:BRUME_L.rep);return}if(n>=mx){sayBrume(T.lastAll?cs[Math.floor(Math.random()*n)]:BRUME_L.all);T.lastAll=!T.lastAll;return}T.again=T.again===key?null:key;sayBrume(T.again?(brumeShut()?BRUME_L.shut:BRUME_L.again):cs[n-1]);return}/* en insistant, elle répète la comptine */
+ if(row.type==='aid'){if(G.aid===row.leg){sayBrume(BRUME_L.got);return}if(bGet('bBuyW')===bGet('win')+1){sayBrume(BRUME_L.shut);return}const pr=brumePrice(row.leg);if(G.coins<pr){const m=pr-G.coins;sayBrume(BRUME_L.poor.replace('{n}',m).replace('{s}',m>1?'s':''));T.flash=performance.now();return}
   G.coins-=pr;G.aid=row.leg;bSet('bBuyW',bGet('win')+1);sayBrume(row.leg==='oumoark'?BRUME_L.buyO:row.leg==='quazuix'?BRUME_L.buyQ:BRUME_L.buy);try{jingle('capture')}catch(_){}burst(P.x,P.y,'#7af0ff',18,140);saveRun()}}
 function brumeKey(e){const T=G.brumeOpen;if(!T)return;const c=e.code,n=brumeRows().length;
  if(c==='Escape'||c==='Backspace'||c==='KeyQ'||c==='KeyA'||c==='ArrowLeft'){closeBrume();return}
@@ -114,9 +122,9 @@ function drawBrume(){const T=G.brumeOpen;if(!T)return;const t=performance.now()/
   if(row.type==='leg')drawLegIcon(row.id,c.x+38,c.y+c.h/2+6,(sm?.5:.62)*SPR_K);else drawOrbPx(c.x+38,c.y+c.h/2,sm?1.2:1.6,t,1,BRUME_AID[row.leg][4]);ctx.restore();
   if(row.type==='leg'){const seen=!!Store.seen[row.id],key=row.key,n=bGet('bh:'+key),mx=brumeMax(key);goldTxt(seen?sp(row.id).name:'???',c.x+76,c.y+y1,fs,'left',seen?'#ffd8a0':'#c8bcd8');
    ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_C[key]?`Comptines connues : ${n} / ${Math.max(mx,3)}`:'Garde encore ses secrets…',c.x+76,c.y+y2);
-   const wait=BRUME_C[key]&&n<mx&&bGet('bHintW')===bGet('win')+1;ctx.font=FF(15);ctx.fillStyle=wait?'#8a7da0':sel?'#f2c14e':'#a898c0';ctx.textAlign='right';ctx.fillText(wait?'Après une victoire':'Écouter',c.x+c.w-18,c.y+c.h/2+5)}
-  else{const pr=brumePrice(row.leg),own=G.aid===row.leg,poor=!own&&G.coins<pr;goldTxt(BRUME_AID[row.leg][0],c.x+76,c.y+y1,fs,'left',BRUME_AID[row.leg][2]);ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_AID[row.leg][1],c.x+76,c.y+y2);
-   if(own){ctx.font=FF(16);ctx.fillStyle='#7ad15a';ctx.textAlign='right';ctx.fillText('Acquise',c.x+c.w-18,c.y+c.h/2+6)}else{const s=`${pr}`;ctx.font=FF(20);const sw=ctx.measureText(s).width;coin(c.x+c.w-32-sw,c.y+c.h/2-2,9);goldTxt(s,c.x+c.w-18,c.y+c.h/2+6,20,'right',poor?'#ff8a8a':null)}}});
+   const wait=BRUME_C[key]&&n<mx&&(brumeShut()||bGet('bHintW')===bGet('win')+1);ctx.font=FF(15);ctx.fillStyle=wait?'#8a7da0':sel?'#f2c14e':'#a898c0';ctx.textAlign='right';ctx.fillText(wait?'Après une victoire':'Écouter',c.x+c.w-18,c.y+c.h/2+5)}
+  else{const pr=brumePrice(row.leg),own=G.aid===row.leg,shut=!own&&bGet('bBuyW')===bGet('win')+1,poor=!own&&G.coins<pr;goldTxt(BRUME_AID[row.leg][0],c.x+76,c.y+y1,fs,'left',BRUME_AID[row.leg][2]);ctx.font=F(12);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';ctx.fillText(BRUME_AID[row.leg][1],c.x+76,c.y+y2);
+   if(own){ctx.font=FF(16);ctx.fillStyle='#7ad15a';ctx.textAlign='right';ctx.fillText('Acquise',c.x+c.w-18,c.y+c.h/2+6)}else if(shut){ctx.font=FF(15);ctx.fillStyle='#8a7da0';ctx.textAlign='right';ctx.fillText('Après une victoire',c.x+c.w-18,c.y+c.h/2+5)}else{const s=`${pr}`;ctx.font=FF(20);const sw=ctx.measureText(s).width;coin(c.x+c.w-32-sw,c.y+c.h/2-2,9);goldTxt(s,c.x+c.w-18,c.y+c.h/2+6,20,'right',poor?'#ff8a8a':null)}}});
  ctx.save();ctx.font=F(12.5);ctx.fillStyle='#8a7da0';ctx.textAlign='center';ctx.fillText('↑ ↓ : choisir     Entrée / clic : écouter ou acheter     Échap : partir',BW.x+BW.w/2,BW.y+BW.h-12);ctx.restore()}
 /* ---- l'aide de Pétaix ---- */
 function aidElecSpecies(){const pool=DEX.filter(d=>!isMythe(d)&&hasT(d,'elec')&&EVO[d.id].stage===1&&['commun','peu'].includes(d.tier));return pick(pool.length?pool:DEX.filter(d=>!isMythe(d)&&hasT(d,'elec'))).id}

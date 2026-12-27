@@ -45,7 +45,9 @@ with sync_playwright() as p:
     pg.evaluate("G.coins=20;G.brumeOpen.t0=-1e9;brumeAct()")
     check(pg.evaluate("G.aid")=='petaix' and pg.evaluate("G.coins")==8,'aide achetée : 10 + 2 par comptine = 12 pièces')
     pg.wait_for_timeout(1200);pg.locator('#game').screenshot(path='/tmp/br_achat.png')
-    check(not pg.evaluate("brumeCan()"),'après un achat : elle ne revient qu\'après une nouvelle victoire')
+    check(pg.evaluate("brumeCan()"),'après un achat : elle revient quand même')
+    r=pg.evaluate("(()=>{const w=bGet('win'),B0=G.brume,A=G.aid;G.aid=null;if(G.mode==='brume')closeBrume();G.mode='play';G.brume=B0||{k:G.cur,x:P.x,y:P.y,t0:0};G.coins=99;delete Store.stat.bHintW;openBrume();const l=G.brumeOpen.line===BRUME_L.shut,h=bGet('bh:petaix'),z=bGet('bh:lupior');G.brumeOpen.sel=1;brumeAct();const n=bGet('bh:lupior')===z&&G.brumeOpen.line===BRUME_L.shut;G.brumeOpen.sel=brumeRows().findIndex(r=>r.type==='aid');brumeAct();const v=G.coins===99&&!G.aid;bSet('win',w+1);closeBrume();G.mode='play';openBrume();const l2=G.brumeOpen.line!==BRUME_L.shut;G.brumeOpen.sel=brumeRows().findIndex(r=>r.type==='aid');brumeAct();const v2=!!G.aid&&G.coins<99;closeBrume();G.mode='play';return[l,n,v,l2,v2]})()");check(r==[True]*5,f'sans victoire : elle le dit, ni comptine ni aide ; après une victoire : tout rouvre {r}')
+    r=pg.evaluate("(()=>{G.floor=1;G.cur=G.cur;G.trap={k:G.cur,arm:0,x:P.x,y:P.y,off:1};G.brHold={k:G.cur,t:performance.now()+9999};const o=startDescend;let n=0;startDescend=()=>{n++};stairsUpd(.1);const a=n;G.brHold.t=0;stairsUpd(.1);const b=n;P.x+=200;stairsUpd(.1);P.x-=200;stairsUpd(.1);startDescend=o;G.trap=null;return[a,b,n]})()");check(r==[0,0,1],f'l’escalier attend Dame Brume, sans descente surprise {r}')
     pg.evaluate("brumeKey({code:'Escape'})");check(pg.evaluate("G.mode")=='play','Échap : on la quitte')
     # l'aide en couche 3
     pg.evaluate("G.floor=2;nextFloor();G.mode='play'")
