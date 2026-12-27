@@ -16,6 +16,9 @@
   - À vérifier : rechargement pendant l'éclosion ou pendant un choix (ne rien perdre), départ de couche. Écrire un test capture + éclosion avec équipe pleine.
 - **Dame Brume, faire attendre l'escalier** : elle met environ 3 s à arriver (`bossEnd`, `jeu/brume.js`) et ne vient pas si on quitte la salle avant. Quand elle doit venir, l'escalier de la couche 1 ne s'ouvre qu'une fois qu'elle est là.
 - **Tirs modifiés dans le sac** : un tir ramassé (salle au trésor…) ou acheté va dans le sac, comme une CT, au lieu d'être donné tout de suite à la créature active. On choisit ensuite à qui le donner, et quand. Garder dans la sauvegarde de la partie ; icône et texte dans le sac ; mettre à jour REGLES.md et les tests de la salle au trésor.
+- **Sac, liste des breloques à revoir** (`jeu/sac.js`) : illisible quand on en a beaucoup. Constaté : **seules les 14 premières s'affichent, les suivantes sont invisibles et inutilisables** (vérifié avec 27) ; que des petites icônes sans nom ; les doublons prennent chacun une case. Vérifier la même limite pour les CT.
+  - Proposé : le Sac en rubriques (Breloques, CT et tirs, Vitamines et bonbons), chaque breloque en ligne avec icône, **nom et effet**, doublons regroupés (×2), défilement ou pages, tri par effet (Force, Vitesse, Survie, Capacités, Capture et butin). Prévoir la place des tirs ramassés, qui iront aussi dans le sac.
+  - Au passage : noms des créatures coupés en haut du Sac (« Br… »).
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
