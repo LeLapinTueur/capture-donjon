@@ -18,7 +18,7 @@ const defiNew=()=>({secret:0,clean:0,ko:false,old:false,v3:true,evo:false,buy:fa
 {const o=newGame;newGame=function(id,snap){const d=snap&&snap.defi,D=!snap?defiNew():d?{...defiNew(),v3:false,...d}:{secret:0,clean:0,ko:true,old:true};o(id,snap);G.defi=D;saveRun()}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team||!G.defi)return;s.defi={...G.defi};Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x),d=x&&x.defi;if(r&&d&&typeof d==='object')r.defi={secret:clamp(Math.round(+d.secret)||0,0,20),clean:clamp(Math.round(+d.clean)||0,0,20),ko:!!d.ko,old:!!d.old,v3:!!d.v3,evo:!!d.evo,buy:!!d.buy,tir:!!d.tir,door:Array.isArray(d.door)?d.door.filter(i=>Number.isInteger(i)&&i>=1&&i<=DEXN).slice(0,4):null};return r}}
-function defiRec(k,v){if(G.test||v<=(Store.stat[k]||0))return;Store.stat[k]=v;Store.saveProgress()}
+function defiRec(k,v){if(G.test||funRun()||v<=(Store.stat[k]||0))return;Store.stat[k]=v;Store.saveProgress()}
 function defiClean(){const D=G.defi;if(!D)return;D.clean++;defiRec('bCln',D.clean);if(D.clean>=3)ach('eclair3')}
 {const o=statAdd;statAdd=function(k,n){o(k,n);if(k!=='secret'||!G.defi)return;G.defi.secret++;defiRec('bSec',G.defi.secret);if(G.defi.secret>=6)ach('muraille')}}
 {const o=hurt;hurt=function(...a){const n=G.team.filter(m=>m.ko).length,D=G.defi;o(...a);if(D&&!D.ko&&G.team.filter(m=>m.ko).length>n){D.ko=true}}}

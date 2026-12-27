@@ -49,8 +49,8 @@ function achSlotLoad(v,slot){for(const n of[1,2,3]){Store.achSlots[n]={};Store.s
 function achSlotData(){return{ach:{1:Object.keys(Store.achSlots[1]),2:Object.keys(Store.achSlots[2]),3:Object.keys(Store.achSlots[3])},stat:{1:Store.statSlots[1],2:Store.statSlots[2],3:Store.statSlots[3]}}}
 /* obtention */
 const ACH_Q=[];
-function ach(id){if(typeof G==='undefined'||G.test)return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
-function statAdd(k,n=1){if(G.test)return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
+function ach(id){if(typeof G==='undefined'||G.test||funRun())return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
+function statAdd(k,n=1){if(G.test||(funRun()&&/^(champ|secret|win)/.test(k)))return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
 function achDex(){const n=dexNb(Store.caught);if(n>=100)ach('dex100');if(n>=40)ach('dex40');if(n>=151)ach('dex151')}
 function achCapture(id,sh){achDex();if([144,145,146,150].every(i=>i===id||Store.caught[i]))ach('legend');if(sh)ach('shiny')}
 function achFloor(f){if(f>=5)ach('couche5');if(f>=8)ach('couche8')}

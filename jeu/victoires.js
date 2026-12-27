@@ -32,7 +32,7 @@ for(const k in IRACH){const a=ACH.find(x=>x.id===k);if(a)a.u2={k:'ct',id:IRIS[IR
 UNLOCK['starter:'+CHAM]='clan14';for(const a of ACH)for(const u of[a.u,a.u2])if(u)UNLOCK[u.k+':'+u.id]=a.id;
 /* ---- libellés des récompenses spéciales ---- */
 function winName(u){return u.k==='perm'?'Chromatiques ×2':u.k==='mode'?'Partie de légende':`Chromatique : ${sp(u.id).name}`}
-function winInfo(u){return u.k==='perm'?{t:'Pluie d\'étoiles',d:'Les créatures chromatiques sont deux fois plus fréquentes, pour toujours, sur cette sauvegarde.'}:u.k==='mode'?{t:'Partie de légende',d:'Les légendaires que tu as capturés s\'ajoutent à l\'écran de choix : commence une partie avec l\'un d\'eux.'}:{t:`${sp(u.id).name} chromatique`,d:'Bouton ✦ sur l\'écran de choix : commence avec sa version chromatique et son bonus, ou garde la normale. C\'est le seul moyen de l\'obtenir.'}}
+function winInfo(u){return u.k==='perm'?{t:'Pluie d\'étoiles',d:'Les créatures chromatiques sont deux fois plus fréquentes, pour toujours, sur cette sauvegarde.'}:u.k==='mode'?{t:'Partie de légende',d:'Les légendaires que tu as capturés s\'ajoutent à l\'écran de choix : commence une partie avec l\'un d\'eux, pour le plaisir (elle ne débloque aucun succès).'}:{t:`${sp(u.id).name} chromatique`,d:'Bouton ✦ sur l\'écran de choix : commence avec sa version chromatique et son bonus, ou garde la normale. C\'est le seul moyen de l\'obtenir.'}}
 function winIcon(u,x,y){if(u.k==='chro')drawMon(ctx,sp(u.id),x,y+14,.8*SPR_K,{still:true,sh:true});else if(u.k==='mode')drawMon(ctx,sp(145),x,y+14,.7*SPR_K,{still:true});else achvMap('star',x,y,36)}
 /* ---- breloques ---- */
 BRE.foulard=['Foulard de clan','+10 % de dégâts quand toute l\'équipe (2 créatures ou plus) partage un type',{clan:1},'#e0524a'];
@@ -50,13 +50,13 @@ const bonOn=()=>!!G.team&&G.bonF!==G.floor&&ownedCharms().includes('bon');
 {const o=brumeAct;brumeAct=function(){const a=G.aid;o();if(G.aid&&G.aid!==a&&G.defi)G.defi.buy=true}}
 {const o=startFinal;startFinal=function(r){if(G.defi)G.defi.door=G.team.map(m=>m.id);o(r)}}
 const defiTir=()=>{if(G.defi&&G.team&&G.team.some(m=>m.pas.some(isTir)))G.defi.tir=true};
-{const o=newGame;newGame=function(id,snap){const sh=!snap&&stShiny(id);o(id,snap);const m=G.team[0];if(!snap&&m){m.st0=true;if(sh){m.shiny=true;m.chroma=rollChroma();setTimeout(()=>{if(G.team&&G.team[0]===m)msg(`✦ ${CHROMA[m.chroma].n} : ${CHROMA[m.chroma].d}`)},2200)}const L=ST_LEG.indexOf(id);if(L>=0)m.ab=[[SIG_PETAIX,SIG_LUP,SIG_QUA,SIG_OUM][L]]}else if(snap){G.team.forEach((x,i)=>{if(snap.team[i]&&snap.team[i].st0)x.st0=true});G.bonF=snap.bonF||0}saveRun()}}
+{const o=newGame;newGame=function(id,snap){const sh=!snap&&stShiny(id);o(id,snap);const m=G.team[0];if(!snap&&m){m.st0=true;if(sh){m.shiny=true;m.chroma=rollChroma();setTimeout(()=>{if(G.team&&G.team[0]===m)msg(`✦ ${CHROMA[m.chroma].n} : ${CHROMA[m.chroma].d}`)},2200)}const L=ST_LEG.indexOf(id);if(L>=0){m.ab=[[SIG_PETAIX,SIG_LUP,SIG_QUA,SIG_OUM][L]];setTimeout(()=>{if(G.team&&funRun())msg('Partie de légende : pour le plaisir, aucun succès ne se débloque')},2600)}}else if(snap){G.team.forEach((x,i)=>{if(snap.team[i]&&snap.team[i].st0)x.st0=true});G.bonF=snap.bonF||0}saveRun()}}
 {const o=saveRun;saveRun=function(){defiTir();o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.team.forEach((t,i)=>{if(G.team[i]&&G.team[i].st0)t.st0=true});if(G.bonF)s.bonF=G.bonF;Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(!r||!x||!Array.isArray(x.team))return r;r.team.forEach((t,i)=>{if(x.team[i]&&x.team[i].st0)t.st0=true});r.bonF=Math.round(+x.bonF)||0;return r}}
 /* le starter d'origine (parties d'avant : même famille que la créature de départ) */
 const isSt0=m=>!!m&&(m.st0||(!G.team.some(x=>x.st0)&&evoRootId(m.id)===evoRootId(G.startId||0)));
 /* ---- victoire ---- */
-function defiWin(){const D=G.defi||{},ids=G.team.map(m=>m.id),door=D.door&&D.door.length?D.door:ids,both=f=>f(ids)&&f(door),id0=G.startId;if(G.test)return;defiTir();
+function defiWin(){const D=G.defi||{},ids=G.team.map(m=>m.id),door=D.door&&D.door.length?D.door:ids,both=f=>f(ids)&&f(door),id0=G.startId;if(G.test||funRun())return;defiTir();
  for(const t of TYC)if(both(L=>L.length===4&&L.every(i=>hasT(sp(i),t))))Store.stat['cl:'+t]=1;
  for(const k in CLANS)if(clanN()>=CLANS[k])ach(k);
  if(both(L=>teamTypes(L).size>=8))ach('coul8');if(both(L=>[1,4,7].every(r=>L.some(i=>evoRootId(i)===r))))ach('trois');
@@ -76,11 +76,15 @@ const ST_FAM=new Set(ST_ALL),shBlock=id=>ST_FAM.has(evoRootId(id));
 /* choix de la version chromatique, gardé d'une partie à l'autre */
 const TSH=(()=>{try{return JSON.parse(localStorage.getItem('cd.tsh')||'{}')||{}}catch(e){return{}}})(),shWon=id=>!!(Store.ach||{})['s_'+id],stShiny=id=>shWon(id)&&!!TSH[id];
 function tToggle(){const id=STARTERS[tSel];if(!shWon(id)){uiSnd('back');return}TSH[id]=!TSH[id];try{localStorage.setItem('cd.tsh',JSON.stringify(TSH))}catch(_){}uiSnd('ok')}
-/* ---- partie de légende : les légendaires capturés rejoignent l'écran de choix ---- */
+/* ---- partie de légende : les légendaires capturés rejoignent l'écran de choix ----
+   Pour le plaisir : aucun succès, aucun compteur de succès, aucune victoire comptée. Les captures vont au bestiaire. */
+function funRun(){return!!(G&&G.team&&ST_LEG.includes(G.startId))}
+{const o=finalWin;finalWin=function(r,t){const b=Store.stat.best,f=funRun();o(r,t);if(f){if(b)Store.stat.best=b;else delete Store.stat.best;Store.saveProgress()}}}
 function stSync(){const L=[...ST_ALL,...((Store.ach||{}).tous10?ST_LEG.filter(i=>Store.caught[i]):[])];if(L.join()!==STARTERS.join()){STARTERS.splice(0,STARTERS.length,...L);TMAX=null}if(tSel>=STARTERS.length)tSel=0}
 /* ---- écran de choix : ✦ et couronnes ---- */
 const TSHB={x:372,y:136,w:44,h:34};
 {const o=drawTitle;drawTitle=function(){stSync();const id=STARTERS[tSel],s=stShiny(id),q=drawMon;/* la version choisie s'affiche */if(s)drawMon=function(g,d,x,y,z,k){return q(g,d,x,y,z,d.id===id?{...k,sh:true}:k)};try{o()}finally{drawMon=q}
+ if(ST_LEG.includes(id)){ctx.save();ctx.textAlign='center';ctx.font=F(13,700);ctx.fillStyle='#e08a2e';ctx.fillText('Partie pour le plaisir : aucun succès',285,468);ctx.restore()}
  if(stLocked(tSel)||!ST_ALL.includes(id))return;const t=performance.now()/1000,b=TSHB,w=shWon(id),hv=inR(mouse,b);ctx.save();woodBtn(b.x,b.y,b.w,b.h,(s||hv)&&w,!w,t,8,655);ctx.font=F(20,700);ctx.textAlign='center';ctx.fillStyle=!w?'#5a4d70':s?'#ffe066':'#d8c8a8';ctx.fillText('✦',b.x+b.w/2,b.y+24);
  ctx.font=F(12,600);ctx.fillStyle=w?'#d8cde8':'#8a7da0';if(hv){const m=w?(s?'Chromatique (C : normal)':'Normal (C : chromatique)'):'Gagne en Aguerrie avec lui seul';ctx.textAlign='right';const tw=ctx.measureText(m).width;ctx.fillStyle='rgba(12,9,18,.92)';ctx.fillRect(b.x+b.w-tw-10,b.y-24,tw+14,20);ctx.fillStyle='#e8def5';ctx.fillText(m,b.x+b.w-3,b.y-10)}
  /* ses deux succès */
