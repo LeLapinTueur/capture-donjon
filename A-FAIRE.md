@@ -41,6 +41,14 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
 - Total visé : 53 succès, 11 personnages jouables.
 
+## Succès du mode Aguerrie, un par starter (demandé par l'auteur, règle à confirmer)
+
+- Un succès par personnage de départ : gagner une partie en **Aguerrie** en ayant commencé avec lui (10 aujourd'hui, 11 avec le caméléon).
+- **À trancher par l'auteur** : le starter doit-il être encore dans l'équipe à la victoire ? Proposé : oui, évolué ou K.O. accepté, mais c'est l'original qui compte (pas une autre créature de la même espèce capturée en route). Prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
+- Récompense proposée : pouvoir commencer avec sa version **chromatique**, et une couronne dorée sur sa carte à l'écran de choix.
+- « Légende du donjon » (Fua) reste : la première victoire en Aguerrie donne les deux. « Tous champions » reste valable dans toutes les difficultés.
+- Les victoires passées en Aguerrie ne sont pas enregistrées par starter (`win:<id>` ne garde pas la difficulté) : prévoir `winh:<id>`.
+
 ## Pouvoirs irisés des légendaires chromatiques (validés par l'auteur, à construire quand il dit « go »)
 
 Capturer un légendaire chromatique débloque son **second pouvoir spécial** : même thème, rôle différent. Deux pouvoirs par légendaire, pas plus (règle pour les futurs légendaires aussi).
