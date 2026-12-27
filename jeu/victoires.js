@@ -111,3 +111,8 @@ Object.assign(ACHV_ART,{clan1:(x,y)=>vTypes(x,y,['feu','feu','feu','feu'],27,17)
 /* ---- le carnet : 14 cases ---- */
 function drawCarnet(x,y,w,small){const s=small?11:16,c=7,gx=w/c,gy=small?30:55;TY14.forEach((t,i)=>{const px=x+gx*(i%c+.5),py=y+gy*(Math.floor(i/c)+.5),on=!!(Store.stat||{})['cl:'+t];typeDot(t,px,py,s,on);if(!small){ctx.textAlign='center';ctx.font=F(11,600);ctx.fillStyle=on?'#ffe9a0':'#6d6380';ctx.fillText(TD[t].n,px,py+s+14)}})}
 {const o=drawAchScreen;drawAchScreen=function(){o();if(G.achZoom!=null||(G.achTab||0)!==2)return;const x=40,y=399,w=W-80,h=149;mPanel(x,y,w,h,null,'#f2c14e');goldTxt(`Carnet des types · ${clanN()} / 14`,x+20,y+25,17,'left');ctx.font=F(12);ctx.fillStyle='#b3a6c6';ctx.textAlign='right';ctx.fillText('gagner avec 4 espèces d\'un même type allume sa case',x+w-20,y+24);drawCarnet(x+10,y+29,w-20,false)}}
+/* ---- mode test : onglet « Nouveaux » ---- */
+const TST_NEW=[['CT des starters',Object.values(CTS).map(id=>[abGet(id).n,()=>tstAb(id)])],['Pouvoirs irisés',[...Object.values(IRIS).map(id=>[abGet(id).n,()=>tstAb(id)]),['Jouer Bigarou',()=>{const m=act(),n=makeMon(CHAM,m.lvl);n.fx=P.x;n.fy=P.y;G.team[G.act]=n;tstSay('Il change de type à chaque couche')}]]],['Tirs des starters',Object.values(TIRS_ST).map(id=>[pasGet(id).n,()=>{const m=act();if(m.pas.includes(id)){m.pas=m.pas.filter(x=>x!==id);tstSay(`${pasGet(id).n} : retiré`)}else{m.pas.push(id);tstSay(`${pasGet(id).n} : ajouté`)}}])]];
+function tstAb(id){const m=act(),k=m.ab.includes(id)?m.ab.indexOf(id):m.ab.length<2?m.ab.length:(G.tstK=(G.tstK||0)^1);m.ab[k]=id;m.cds=[0,0];tstSay(`${abGet(id).n} est sur la touche ${k?'E':'A'}`)}
+TST_TABS.push('Nouveaux');
+{const o=tstCols;tstCols=function(){return tstTab===TST_TABS.indexOf('Nouveaux')?TST_NEW:o()}}

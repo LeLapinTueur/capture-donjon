@@ -594,3 +594,4 @@ Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus 
 
 ## Bigarou (jeu/bigarou.js, dessin outils/lot16.py)
 - Espèce n° 158, unique : jamais rencontrée, hors des 151 et des fusions. À chaque couche, il change de type : couleurs, façon de tirer, faiblesses et pouvoirs proposés. L'ordre est tiré au début de la partie et sauvegardé.
+- **Mode test**, onglet « Nouveaux » : chaque pouvoir et tir des starters, les pouvoirs irisés, et « Jouer Bigarou ».

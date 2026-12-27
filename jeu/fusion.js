@@ -17,7 +17,7 @@ for(const[id,n,st]of[[152,'mastobus',['braise','#ffd84a','#ff7a2a','eteint']],[1
 function fusRoll(r){if(!r.fus)r.fus={a:Math.random(),b:Math.random(),c:Math.random(),d:Math.random(),e:Math.random(),used:false};return r.fus}
 const fusLast=m=>{const e=EVO[m.id];return!!e&&e.stage>=e.len};
 /* pourquoi une créature ne peut pas entrer ('' = elle peut) */
-function fusNo(m){const d=sp(m.id);if(isFus(d))return'Déjà une fusion';if(isMythe(d)||m.id===CROO_ID)return'Légendaire : refusée';if(m.ko)return'K.O.';if(m.orb)return'Porte un orbe';if(!fusLast(m))return'Pas encore à sa dernière évolution';return''}
+function fusNo(m){const d=sp(m.id);if(isFus(d))return'Déjà une fusion';if(d.id===CHAM)return'Bigarou : refusé';if(isMythe(d)||m.id===CROO_ID)return'Légendaire : refusée';if(m.ko)return'K.O.';if(m.orb)return'Porte un orbe';if(!fusLast(m))return'Pas encore à sa dernière évolution';return''}
 /* recettes possibles : un type chez l'une, l'autre type chez l'autre */
 function fusRecs(a,b){const A=sp(a.id),B=sp(b.id);return FUSR.filter(({t:[x,y]})=>(hasT(A,x)&&hasT(B,y))||(hasT(A,y)&&hasT(B,x)))}
 const fusBoost=(a,b)=>a.held==='noyau'||b.held==='noyau';
