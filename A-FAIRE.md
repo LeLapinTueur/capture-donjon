@@ -14,6 +14,8 @@
 - **BUG, créature capturée perdue quand l'œuf éclot juste après** (équipe de 4). Cause trouvée : la capture met la créature dans `G.pending` et ouvre le choix, puis `joinTeam` (éclosion, 1,4 s plus tard, `jeu/salles-speciales.js`) écrase `G.pending` : la première disparaît sans choix. Attendu : choisir pour l'une, **puis** pour l'autre.
   - Correction : file d'attente des arrivées ; l'éclosion attend la fin du choix (et de tout autre écran ouvert : évolution, talent, menu). Passer aussi la prison par cette file.
   - À vérifier : rechargement pendant l'éclosion ou pendant un choix (ne rien perdre), départ de couche. Écrire un test capture + éclosion avec équipe pleine.
+- **Dame Brume, faire attendre l'escalier** : elle met environ 3 s à arriver (`bossEnd`, `jeu/brume.js`) et ne vient pas si on quitte la salle avant. Quand elle doit venir, l'escalier de la couche 1 ne s'ouvre qu'une fois qu'elle est là.
+- **Tirs modifiés dans le sac** : un tir ramassé (salle au trésor…) ou acheté va dans le sac, comme une CT, au lieu d'être donné tout de suite à la créature active. On choisit ensuite à qui le donner, et quand. Garder dans la sauvegarde de la partie ; icône et texte dans le sac ; mettre à jour REGLES.md et les tests de la salle au trésor.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
