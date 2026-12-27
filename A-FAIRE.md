@@ -26,6 +26,20 @@
       - Proposé : 2 écrans sur 2 (taille « big » déjà dans le jeu), la caméra suit le joueur ; pas de trous ni d'eau, peu de rochers, isolés et loin des portes, aucun couloir étroit ; cristal noir au centre ; arrivées annoncées au sol environ 1 s avant, jamais sur le joueur ; flèches au bord de l'écran vers les ennemis hors champ ; décor propre à la couche.
     - **Les vagues, décidé par l'auteur** : la salle ne change pas entre les vagues, pour le moment ; montée en douceur ; le nombre d'ennemis par vague dépend de la **couche** et reste le même pour ses 10 vagues : **4 à la première couche de la route, 5 à la deuxième, puis 7 au maximum**, jamais plus (compris : 4, 5, 6, puis 7 partout) ; **si la vague n'est pas finie après 15 secondes, la suivante se déclenche**.
       - Proposé : vague vidée avant 15 s → la suivante part aussitôt (1 à 2 s de souffle) ; dans une couche, la difficulté monte par le choix des ennemis (simples d'abord, puis tireurs et résistants, un champion en vague 10), pas par leur nombre ; 14 ennemis au plus en même temps (au-delà, le chrono attend ; les plus grandes salles actuelles vont jusqu'à 19) ; pas de chrono pendant les pauses (après 3, 6 et 9), qui commencent quand la salle est vide ; la vague boss attend que la salle soit vide.
+    - **Les boss de la route, décidé par l'auteur** : pas des dresseurs mais de **grands monstres**, avec plus de vie et des **attaques inédites** ; **10 boss**, tirés au hasard.
+      - Proposé : jamais deux fois le même dans une partie, tirage fait au départ et sauvegardé ; 7 rencontrés par partie (la dernière couche est au dresseur perdu) ; environ 3 fois la taille normale ; vie et dégâts selon la couche ; 2 attaques, une 3e à mi-vie ; chaque attaque annoncée ; vaincu = apaisé.
+      - À trancher : créatures uniques, ou versions géantes de créatures de la génération 2 qu'on peut capturer (préféré).
+      - Dix idées (noms provisoires, rien de validé) :
+        1. **Gloutombre** (Ténèbres) : avale les tirs, puis les recrache en une grosse boule ; s'ouvre quand il est gavé.
+        2. **Enclumor** (Acier) : aimant ; dévie les tirs, puis attire ou repousse le joueur.
+        3. **Anneloss** (Dragon / Roche) : long serpent dont le corps encercle le joueur et resserre l'espace ; seule la tête prend des dégâts.
+        4. **Cirelune** (Spectre / Feu) : intouchable tant que ses bougies brûlent autour de la salle ; il faut les éteindre.
+        5. **Miroitelle** (Fée / Psy) : trois reflets d'elle-même ; seule la vraie a une ombre.
+        6. **Givrecorne** (Glace / Combat) : ses charges laissent des murs de glace ; l'attirer dedans l'assomme.
+        7. **Tisseruine** (Insecte / Ténèbres) : tend des fils entre les murs, qui ralentissent ; on les coupe en tirant.
+        8. **Carillonde** (Électrik / Acier) : anneaux de son au rythme de la musique, avec un trou où passer.
+        9. **Racinoire** (Plante / Spectre) : s'enterre ; ses racines jaillissent là où le joueur se tenait une seconde plus tôt.
+        10. **Sablombre** (Sol / Dragon) : tourbillon de sable qui attire toute la salle vers sa gueule.
     - **Deux salles de récompense par couche, décidé par l'auteur** : une **breloque**, salle ouverte ; une **CT**, salle verrouillée qui demande un **Passe-partout**.
       - Proposé : les deux accessibles dès l'arrivée, avant les vagues ; Passe-partout toujours en vente à la boutique de la couche (7 pièces) et parfois lâché par une vague ; CT visible à travers la grille, tirée d'avance ; ces salles remplacent la salle au trésor.
     - Déjà dans le jeu et réutilisable : le gong et les vagues de l'arène, les 6 vagues de la couche 9, les grandes salles.
