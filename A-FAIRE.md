@@ -28,7 +28,8 @@
       - Proposé : vague vidée avant 15 s → la suivante part aussitôt (1 à 2 s de souffle) ; dans une couche, la difficulté monte par le choix des ennemis (simples d'abord, puis tireurs et résistants, un champion en vague 10), pas par leur nombre ; 14 ennemis au plus en même temps (au-delà, le chrono attend ; les plus grandes salles actuelles vont jusqu'à 19) ; pas de chrono pendant les pauses (après 3, 6 et 9), qui commencent quand la salle est vide ; la vague boss attend que la salle soit vide.
     - **Les boss de la route, décidé par l'auteur** : pas des dresseurs mais de **grands monstres**, avec plus de vie et des **attaques inédites** ; **10 boss**, tirés au hasard.
       - Proposé : jamais deux fois le même dans une partie, tirage fait au départ et sauvegardé ; 7 rencontrés par partie (la dernière couche est au dresseur perdu) ; environ 3 fois la taille normale ; vie et dégâts selon la couche ; 2 attaques, une 3e à mi-vie ; chaque attaque annoncée ; vaincu = apaisé.
-      - À trancher : créatures uniques, ou versions géantes de créatures de la génération 2 qu'on peut capturer (préféré).
+      - **Décidé par l'auteur : ce sont des versions géantes de créatures qu'on peut capturer.** Les 10 boss font donc partie du bestiaire de la génération 2.
+      - Proposé : le boss est la dernière évolution de sa famille ; les 10 familles (environ 25 créatures) forment la première vague de créatures à dessiner ; une version réduite de l'attaque du boss devient le pouvoir de l'espèce ; une fois le géant battu, sa famille a plus de chances d'apparaître dans les vagues bonus suivantes ; le géant lui-même ne se capture pas.
       - Dix idées (noms provisoires, rien de validé) :
         1. **Gloutombre** (Ténèbres) : avale les tirs, puis les recrache en une grosse boule ; s'ouvre quand il est gavé.
         2. **Enclumor** (Acier) : aimant ; dévie les tirs, puis attire ou repousse le joueur.
