@@ -8,6 +8,9 @@
   - À prévoir : répartition entre Vitesse, Force, Cadence et Portée (pas la vitesse des tirs, réservée aux pilules ; pas de Portée au-delà du maximum utile) ; tirage fait une seule fois et sauvegardé ; répartition affichée à l'arrivée et sur l'écran de choix quand l'équipe est pleine.
 - **Rochers ordinaires : plus rien dedans** (décidé), ni pièces ni autre objet. Seuls les rochers spéciaux (cadeaux) en donnent.
 - **Grand festin : un seul achat par partie** (décidé), au lieu d'un par couche. À garder dans la sauvegarde ; une fois acheté, il ne revient plus à l'étal.
+- **Délai pour capturer une créature étourdie** : trop court d'après l'auteur ; l'augmenter ou le retirer (à trancher). Proposé : **le retirer**, comme pour les légendaires, et garder la limite des 3 essais. Code : `DAZE_T`, `wildDazeUpd`, `jeu/capture2.js`.
+  - À prévoir si on le retire : plus aucune Cupule en poche → la créature repart (règle déjà faite pour les légendaires, `jeu/croo-monde.js`), pour ne pas rester bloqué ; bandeau « ∞ » ; possibilité de renoncer (quitter la salle).
+  - Le compte à rebours du combat (40 / 30 / 25 s selon la difficulté, plus le talent Sang-froid) ne change pas : il s'arrête déjà quand la créature est étourdie.
 
 À surveiller en jouant : la durée de « Contre-la-montre » (45 min, à régler sur une vraie partie gagnée), la force des nouveaux pouvoirs, le prix du Nectar (18), la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
