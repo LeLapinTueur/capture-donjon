@@ -30,8 +30,8 @@ function drawGift(r,t){if(r.gift==null||!r.grid||r.grid[r.gift]!==1)return;const
  if(dmg>0){ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=1.3;for(let k=0;k<dmg;k++){ctx.beginPath();ctx.moveTo(cx-8+k*4,cy-10+k*3);ctx.lineTo(cx-2+k*3,cy-2);ctx.lineTo(cx+4-k*2,cy+6);ctx.stroke()}}
  ctx.restore()}
 /* ---- rejoindre l'équipe (prison, œuf) ---- */
-function joinTeam(id,lvl,how){const nm=makeMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew&&!G.test){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}achDex();}
- jingle('capture');msg(`${sp(id).name} ${how} et rejoint l'équipe !${isNew?' (nouveau dans le bestiaire)':''}`);if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
+function joinTeam(id,lvl,how){const nm=joinMon(id,Math.max(1,lvl));nm.fx=P.x;nm.fy=P.y;const isNew=!Store.caught[id];if(isNew&&!G.test){Store.caught[id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(id);updCount()}achDex();}
+ jingle('capture');msg(`${sp(id).name} ${how} et rejoint l'équipe !${isNew?' (nouveau dans le bestiaire)':''}`);ptsMsg(nm);if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
 /* ---- œuf mystère ---- */
 function eggSpecies(){const x=Math.random(),tier=x<.75?'rare':'peu';let pool=DEX.filter(d=>d.tier===tier&&(d.stage||1)===1);if(!pool.length)pool=DEX.filter(d=>d.tier===tier);return pick(pool.length?pool:DEX).id}
 function eggTick(){const e=G.egg;if(!e)return;e.n--;if(e.n>0){txt(P.x,P.y-50,e.n===1?'L\'œuf bouge beaucoup !':'L\'œuf a bougé…','#fff3c4');return}G.egg=null;G.hatch={t0:performance.now(),id:e.id};burst(P.x,P.y-30,'#fff3c4',36,220);arrPush({id:e.id,lvl:lvlRef(),how:'sort de l\'œuf mystère',egg:true,at:performance.now()+1400});saveRun()}

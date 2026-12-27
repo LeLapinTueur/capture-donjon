@@ -66,7 +66,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  const m=e.code.match(/^(Digit|Numpad)(\d)$/),n=m?+m[2]:0;
  if(G.mode==='title'){titleKey(e,n);return}
  if(G.mode==='confirm'){if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='KeyO'||e.code==='KeyY')confirmNew(true);else if(e.code==='Escape'||e.code==='KeyN')confirmNew(false);return}
- if(e.code==='KeyR'){askNew();return}
+ if(e.code==='KeyR'&&G.mode!=='ach'){askNew();return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
  if(e.code==='KeyF'&&G.mode==='play'){openMenu();return}
  if(G.mode==='release'){if(n>=1&&n<=5)release(n-1);return}

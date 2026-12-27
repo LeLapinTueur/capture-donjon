@@ -68,7 +68,7 @@ function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
- if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['nectar',18],['festin',50],['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
+ if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['nectar',18],...(G.feast?[]:[['festin',50]]),['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : va parler aux marchands')}
  if(r.type==='combat'){
@@ -115,7 +115,7 @@ function genGrid(r,style){const N=COLS*ROWS,g=new Array(N).fill(0);r.grid=g;r.re
  g.fill(0);connected(r)}
 function doorOK(n){if(!n)return false;if(n.locked&&!tryUnlock(n))return false;if(n.type!=='arene'||(n.ar&&n.ar.ph==='done'))return true;const a=act();if(a.hp>=a.max)return true;if(G.hintCd<=0){msg('L\'arène n\'accepte que les créatures en pleine forme (PV au maximum)');G.hintCd=3}return false}
 function moveP(dx,dy){
- const r=R(),o=r.cleared,pr=P.r;let x=P.x+dx,y=P.y+dy;
+ const r=R(),o=r.cleared||dazeOut(r),pr=P.r;let x=P.x+dx,y=P.y+dy;
  const inX=Math.abs(x-CX)<=DH-pr,inY=Math.abs(y-CY)<=DH-pr;
  if(y<IY0+pr&&!(o&&inX&&doorOK(nb(r,0,-1))))y=Math.max(y,IY0+pr);
  if(y>IY1-pr&&!(o&&inX&&doorOK(nb(r,0,1))))y=Math.min(y,IY1-pr);
@@ -188,10 +188,10 @@ function wildAttack(w){shotLv=w.lvl;const a=Math.atan2(P.y-w.y,P.x-w.x),d=sp(w.i
  else{burst(w.x,w.y,c,14);const[x,y]=freeCell(R(),(x,y)=>dist(x,y,P.x,P.y)>200);w.x=w.tx=x;w.y=w.ty=y;const b=Math.atan2(P.y-y,P.x-x);for(const v of[200,240,280])sh(b,v);w.cd=2}}
 function chance(w,k){const hpF=(3*w.max-2*w.hp)/(3*w.max),bm=(BALLS[k]||BALLS.basic).m,st=w.para>0?1.5:w.frz>0?1.3:(w.burn>0||w.psn>0)?1.2:w.slow>0?1.1:1;return Math.min(1,hpF*TIERS[sp(w.id).tier].cr*bm*st*PS().cap*DF().cap)}
 function startCap(r,w,k){r.cap={x:w.x,y:w.y,k,p:Math.cbrt(chance(w,k)),sh:0,t:0,next:.7,wob:0,ok:false,end:0};burst(w.x,w.y,'#fff',16);G.eb=[]}
-function finishCap(r){jingle('capture');const w=r.wild,nm=makeMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
+function finishCap(r){jingle('capture');const w=r.wild,nm=joinMon(w.id,w.lvl);if(w.sh){nm.shiny=true;nm.chroma=rollChroma();if(!Store.shiny[w.id]&&!G.test){Store.shiny[w.id]=true;setTimeout(()=>Store.saveProgress(),0)}setTimeout(()=>{msg(`✦ Bonus chromatique : ${CHROMA[nm.chroma].n} (${CHROMA[nm.chroma].d})`);shinyFx(P.x,P.y)},600)}gainXp(20,w.lvl,w.x,w.y);nm.fx=P.x;nm.fy=P.y;r.wild=null;r.cap=null;G.captures++;const isNew=!Store.caught[w.id];msg(`Capturé ! ${sp(w.id).name} rejoint l'équipe${isNew?' (nouveau dans le bestiaire)':''}`);clearRoom(r);
  if(isNew&&!G.test){Store.caught[w.id]=true;Store.saveProgress();updateCard(w.id);updCount()}
  achCapture(w.id,w.sh);
- if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
+ ptsMsg(nm);if(G.team.length<4)G.team.push(nm);else{G.pending=nm;G.mode='release'}}
 /* PV affichés : les coups résistés enlèvent des demi-PV */
 const pvTxt=v=>String(Math.round(v*10)/10).replace('.',',');
 function hurt(ty,lv,src){if(P.inv>0||G.mode!=='play'||G.god)return;if(G.buff&&G.buff.shield>0){P.inv=.3;txt(P.x,P.y-30,'Protégé','#cdeffa');return}const m=act(),e=ty?effOn(ty,sp(m.id)):1;
@@ -225,7 +225,7 @@ function buy(r,it){
  const pr=price(it);if(G.coins>=pr&&it.k!=='charm'&&it.k!=='ct')know('i:'+it.k);if(G.coins<pr){if(G.sc<=0){msg(`Il faut ${pr} pièces`);G.sc=1.5}return}
  if(it.k==='rappel'){const k=G.healT&&G.healT.ko?G.healT:G.team.find(t=>t.ko);if(!k){if(G.sc<=0){msg('Personne à ranimer');G.sc=1.5}return}k.ko=false;k.hp=Math.ceil(k.max/2)}
  else if(it.k==='nectar'){const k=G.healT&&!G.healT.ko?G.healT:G.team.find(t=>!t.ko&&t.hp<t.max);if(!k||k.hp>=k.max)return;k.hp=k.max}
- else if(it.k==='festin'){if(G.team.every(t=>!t.ko&&t.hp>=t.max))return;for(const t of G.team){t.ko=false;t.hp=t.max}}
+ else if(it.k==='festin'){if(G.team.every(t=>!t.ko&&t.hp>=t.max))return;for(const t of G.team){t.ko=false;t.hp=t.max}feastDone()}
  else if(it.k==='potion'){if(G.team.every(t=>t.ko||t.hp>=t.max)){if(G.sc<=0){msg('Équipe déjà en pleine forme');G.sc=1.5}return}G.team.forEach(t=>{if(!t.ko)t.hp=Math.min(t.max,t.hp+4)})}
  else if(it.k==='charm'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCharm(it.id,it.x,it.y);return}
  else if(it.k==='ct'){G.coins-=pr;it.dead=true;pickSnd('buy');gainCT(it.id,it.x,it.y);return}

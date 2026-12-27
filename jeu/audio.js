@@ -92,39 +92,43 @@ function drums(kind,i,t,v){if(kind==='drive'){if(i%4===0)kick(t,.5*v);if(i===4||
  else if(kind==='heavy'){if(i%4===0||i===10)kick(t,.6*v);if(i===4||i===12){noise(t,.16,.3*v);kick(t,.2*v)}if(i%2===0)noise(t,.03,.07*v,true)}
  else if(kind==='march'){if(i===0||i===8)kick(t,.45*v);if(i===4||i===12)noise(t,.1,.2*v);if(i===14||i===15)noise(t,.05,.12*v);if(i%4===2)noise(t,.02,.05*v,true)}
  else if(kind==='gallop'){if(i%4===0||i%4===3)kick(t,.42*v);if(i===4||i===12)noise(t,.1,.22*v);if(i%2)noise(t,.025,.05*v,true)}}
+/* ordre des parties : T.form (jeu/musiques.js) commence par le premier ordre, puis en change à chaque tour ; sinon, parties mélangées */
+function musOrd(T,first){if(!T.form)return[...T.sec].sort(()=>Math.random()-.5).flat();let k=0;if(!first){do k=Math.floor(Math.random()*T.form.length);while(T.form.length>1&&k===SND.fk)}SND.fk=k;return T.form[k].flatMap(i=>T.sec[i])}
+/* musiques d'ambiance : elles reprennent où elles en étaient après un combat ou un passage en boutique */
+const MUS_RES=['menu','cave','mousse','cristal','volcan','base','labo','shop','secret','fusion'];
 function schedule(){const a=SND.ctx;if(!a||a.state!=='running')return;
- if(SND.want!==SND.cur){SND.cur=SND.want;SND.step=0;SND.next=a.currentTime+.08;SND.ord=null;if(SND.music)SND.music.gain.setValueAtTime(0,a.currentTime)}
+ if(SND.want!==SND.cur){const M=SND.mem=SND.mem||{};if(MUS_RES.includes(SND.cur)&&SND.ord)M[SND.cur]={s:SND.step-SND.step%16,o:SND.ord};SND.cur=SND.want;const m=MUS_RES.includes(SND.cur)&&M[SND.cur];SND.step=m?m.s:0;SND.next=a.currentTime+.08;SND.ord=m?m.o:null;if(m)SND.ordCur=SND.cur;if(SND.music)SND.music.gain.setValueAtTime(0,a.currentTime)}
  if(!SND.cur)return;const[base,vk]=SND.cur.split(':'),T=TRK[base];if(!T)return;const V=(vk&&BMUS[vk])||{};
  const bpm=(V.bpm||T.bpm)*(SND.bpmK||1),s16=60/bpm/4,g0=T.gain||1,tr=Math.pow(2,(V.tr||0)/12),lw=V.lead!=null?V.lead:T.lead!=null?T.lead:.25,ec=!!(V.echo||T.echo),arp=V.arp||T.arp||'std',hot=!!SND.intense;
  const drum=V.drum||(hot&&T.idrum?T.idrum:T.drum);
- SND.music.gain.setTargetAtTime(g0*OPT.mv*(SND.duck>a.currentTime?.25:(G.mode==='pause'||G.mode==='options'?.45:1)),a.currentTime,.08);
+ SND.music.gain.setTargetAtTime(g0*OPT.mv*(SND.duck>a.currentTime?.25:(G.mode==='pause'||G.mode==='options'||(G.mode==='ach'&&G.team)?.45:1)),a.currentTime,.08);
  const NS=T.steps||16;
  while(SND.next<a.currentTime+.12){const st=SND.step,i=st%NS,t=SND.next;let bi;
-  if(T.sec){if(!SND.ord||SND.ordCur!==SND.cur){SND.ordCur=SND.cur;SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}bi=SND.ord[Math.floor(st/NS)%SND.ord.length]}else bi=Math.floor(st/NS)%T.bars.length;
-  const b=T.bars[bi],tok=b.t[i],cn=(c,o)=>chordNotes(c,o).map(f=>f*tr);
+  if(T.sec){if(!SND.ord||SND.ordCur!==SND.cur){SND.ordCur=SND.cur;SND.ord=musOrd(T,true)}bi=SND.ord[Math.floor(st/NS)%SND.ord.length]}else bi=Math.floor(st/NS)%T.bars.length;
+  const b=T.bars[bi],tok=b.t[i],lv=b.lw!=null&&V.lead==null?b.lw:lw,dk=b.calm&&drum!=='none'&&drum!=='valse'?'soft':drum,cn=(c,o)=>chordNotes(c,o).map(f=>f*tr);
   if(T.amb){
    if(tok&&tok!=='.'&&tok!=='-'&&Math.random()<.85){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,'triangle',.13,ec)}
    if(i===0){const ch=cn(b.c,3);ch.forEach((f,k)=>tone(t+k*.06,f*(k===0?2:1),16*s16*.98,'triangle',.05));tone(t,cn(b.c,2)[0],16*s16*.98,'triangle',.12)}
    if(i===8&&Math.random()<.4){const ch=cn(b.c,5);tone(t,ch[Math.floor(Math.random()*3)],s16*3,.125,.025)}}
   else if(T.style==='organ'){
-   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.97,lw,.14,ec)}
+   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.97,lv,.14,ec)}
    if(i===0){cn(b.c,4).forEach(f=>tone(t,f,16*s16*.99,.5,.035));cn(b.c,3).forEach(f=>tone(t,f,16*s16*.99,'triangle',.06));tone(t,cn(b.c,2)[0],16*s16*.99,'triangle',.16)}
    if(i===8)tone(t,cn(b.c,2)[0]*2,8*s16*.95,'triangle',.07)}
   else if(T.style==='valse'){/* valse à trois temps : basse sur le 1er temps, accords sur les 2e et 3e */
-   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lw,.15,ec)}
+   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lv,.15,ec)}
    const ch=cn(b.c,4),r0=cn(b.c,2)[0];if(i===0)tone(t,r0,s16*3.6,'triangle',.24);if(i===4||i===8)ch.forEach(f=>tone(t,f,s16*1.4,.5,.04));if(i%2===0)tone(t,ch[(i/2)%3]*4,s16*.5,.125,.022)}
   else{
-   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lw,.16,ec)}
+   if(tok&&tok!=='.'&&tok!=='-'){let n=1;while(b.t[i+n]==='.')n++;lead(t,nf(tok)*tr,n*s16*.95,lv,.16,ec)}
    if(b.cm){const c2=b.cm[i];if(c2&&c2!=='.'&&c2!=='-'){let n=1;while(b.cm[i+n]==='.')n++;tone(t,nf(c2)*tr,n*s16*.95,.5,.065)}}
    const ch=cn(b.c,4);
    if(arp==='std')tone(t,ch[i%3]*(i%6<3?1:2),s16*.8,.125,.045);
    else if(arp==='slow'){if(i%2===0)tone(t,ch[(i/2)%3]*(i%8<4?1:2),s16*1.6,.125,.04)}
    else if(arp==='sparkle'){tone(t,ch[i%3]*(i%4<2?2:4),s16*.6,.125,.03)}
-   const bs=T.bass||'oct',r0=cn(b.c,2)[0];
+   const bs=b.calm?'oct':T.bass||'oct',r0=cn(b.c,2)[0];
    if(bs==='drive')tone(t,i%2?r0*2:r0,s16*.9,'triangle',.22);
    else if(i%2===0)tone(t,i%4===2?r0*2:r0,s16*1.8,'triangle',.22)}
-  drums(drum,i,t,1);
-  SND.next+=s16;SND.step=st+1;if(SND.step>=T.bars.length*NS){SND.step=0;if(T.sec)SND.ord=[...T.sec].sort(()=>Math.random()-.5).flat()}}}
+  drums(dk,i,t,1);
+  SND.next+=s16;SND.step=st+1;if(SND.step>=(T.sec?SND.ord:T.bars).length*NS){SND.step=0;if(T.sec)SND.ord=musOrd(T)}}}
 /* bruitages d'impact */
 function sfx(k,x){const a=SND.ctx;if(!a||a.state!=='running'||!SND.on)return;const t=a.currentTime+.005;
  if(k==='hurt'){const o=a.createOscillator(),g=a.createGain();o.setPeriodicWave(SND.pw[.5]);o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(70,t+.18);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(SND.fx||SND.master);o.start(t);o.stop(t+.22);

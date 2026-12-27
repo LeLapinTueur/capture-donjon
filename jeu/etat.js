@@ -14,6 +14,12 @@ const xpNeed=l=>Math.round(10+4*l+.3*l*l);
 function makeMon(id,lvl){const m=sp(id).st.hp+Math.floor((lvl-1)/2),up={spd:0,dmg:0,rate:0,ss:0,range:0};const mon={id,lvl,xp:0,up,pts:lvl-1+soloPts(id,lvl),max:m,hp:m,ko:false,ups:0,fx:CX,fy:CY,fcd:rnd(.3,1),heal:9,ab:[],pas:[],cds:[0,0],rcd:[0,0],offers:[]};
  for(const L of learnLevels(sp(id)))if(L<=lvl){const pool=[...(mon.ab.length<2?abList(sp(id)):[]),...pasList(sp(id))].filter(x=>!mon.ab.includes(x)&&!mon.pas.includes(x));if(pool.length)learnCard(mon,pick(pool))}
  return mon}
+/* une créature qui rejoint l'équipe (capture, prison, œuf, échange) arrive avec ses points déjà répartis au hasard ;
+   ceux qu'elle gagne ensuite se placent à la main. Le starter et les créatures de fusion gardent leurs points. */
+function rollPts(m){let n=m.pts||0;while(n-->0){const L=UPS.filter(u=>!(u[0]==='range'&&reachFull(m)));m.up[pick(L)[0]]++}m.pts=0;m.rp=1;return m}
+const ptsTxt=m=>UPS.filter(u=>m.up[u[0]]).map(u=>`${u[1].split(' ')[0]} +${m.up[u[0]]}`).join(' · ');
+const joinMon=(id,lvl)=>rollPts(makeMon(id,lvl));
+function ptsMsg(m){const s=ptsTxt(m);if(s)msg(`Ses points : ${s}`)}
 /* portée gagnée par les points : au-delà de REACH_MAX (la largeur d'une salle), un point de plus ne servirait à rien */
 const REACH_MAX=760;
 function reachK(m){const b=sp(m.id).st,r=b.ss*b.range,k=Math.max(.5,1+UPP.range*((m.up&&m.up.range)||0));return Math.min(k,Math.max(1,REACH_MAX/r))}

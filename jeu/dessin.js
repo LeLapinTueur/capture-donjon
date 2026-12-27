@@ -151,7 +151,7 @@ function drawCaveDoor(r,cx,cy,rot,mark,time,seed,kind){const RK=BIO().rock,R0=mu
  // repère de salle spéciale
  if(mark){const pul=.6+.4*Math.sin(time*3);ctx.fillStyle=mark;ctx.globalAlpha=.35*pul;ctx.beginPath();ctx.arc(0,-WT/2-5,8,0,7);ctx.fill();ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(0,-WT/2-10);ctx.lineTo(4,-WT/2-5);ctx.lineTo(0,-WT/2);ctx.lineTo(-4,-WT/2-5);ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(-1,-WT/2-8,1.5,2)}
  // éboulis qui bouchent l'entrée pendant le combat, puis s'écartent
- const open=r.cleared?Math.min(1,(performance.now()-(r.openT||0))/650):0;
+ const dzo=dazeOut(r,true),open=r.cleared||dzo?Math.min(1,(performance.now()-(G.dzO&&G.dzO.r===r?G.dzO.t:r.openT||0))/650):0;
  if(open<1){ctx.save();arch();ctx.clip();const bs=[[-18,8,13],[14,10,14],[-2,-6,12],[20,-8,9],[-22,-10,9],[0,16,10]];
   for(const[bx,by,q]of bs){const ox=bx*open*.8,oy=by+open*30,sc=1-open*.6;ctx.globalAlpha=1-open;ctx.fillStyle=RK[1];ctx.beginPath();ctx.ellipse(bx+ox+1,oy+2,q*sc,q*.82*sc,0,0,7);ctx.fill();ctx.fillStyle=RK[0];ctx.beginPath();ctx.ellipse(bx+ox,oy,q*sc,q*.8*sc,.3,0,7);ctx.fill();ctx.fillStyle=RK[2];ctx.beginPath();ctx.ellipse(bx+ox-q*.3*sc,oy-q*.35*sc,q*.35*sc,q*.2*sc,0,0,7);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx+ox-q*.2,oy-q*.1);ctx.lineTo(bx+ox+q*.15,oy+q*.25);ctx.stroke()}
   ctx.globalAlpha=1;ctx.restore()}
@@ -355,9 +355,10 @@ function bg(){const g=ctx.createRadialGradient(SCX,H/2,60,SCX,H/2,600);g.addColo
 const XSTART=[[133,'normal'],[74,'roche'],[92,'spectre'],[25,'elec'],[66,'combat'],[124,'glace'],[147,'dragon'],[158,'normal']];/* starters à débloquer (voir succes.js) */
 const CARDS=[1,4,7].map((id,i)=>({id,x:130+i*250,y:186,w:200,h:228})),XCARDS=XSTART.map(([id,t],i)=>({id,t,x:SCX-(6*148-8)/2+i*148,y:422,w:140,h:76,i})),SLR=n=>({x:SCX-345+(n-1)*235,y:516,w:220,h:44});
 /* drawTitle : voir choix.js */
-const RC=i=>({x:40+i*180,y:250,w:160,h:200});
+const RC=i=>({x:40+i*180,y:250,w:160,h:240});
 function drawRelease(){ctx.fillStyle='rgba(8,5,12,.88)';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.font=F(30,700);ctx.fillText('Équipe pleine : qui relâcher ?',SCX,170);
  ctx.fillStyle='#d8cde8';ctx.font=F(16);ctx.fillText('Touche 1 à 5 ou clic. La créature choisie quitte l\'équipe.',SCX,205);
  [...G.team,G.pending].forEach((m,i)=>{const c=RC(i),nw=i===4,d=sp(m.id);drawPlate(c.x,c.y,c.w,c.h,nw,false);
   drawMon(ctx,d,c.x+c.w/2,c.y+66,1.9,{sh:m.shiny});ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font=F(18,700);ctx.fillText(d.name,c.x+c.w/2,c.y+118);{const ty=[d.type,d.type2].filter(Boolean);ctx.font=F(12,700);const w=ty.map(k=>ctx.measureText(TD[k].n).width+14);let bx=c.x+c.w/2-(w.reduce((a,b)=>a+b,0)+(ty.length-1)*5)/2;for(const k of ty)bx+=badge(bx,c.y+142,k,true,12)+5;ctx.textAlign='center'}ctx.fillStyle='#b3a6c6';ctx.font=F(14);ctx.fillText(`Nv ${m.lvl} · ${m.ko?'K.O.':pvTxt(m.hp)+'/'+m.max+' PV'}`,c.x+c.w/2,c.y+166);
-  ctx.fillStyle=nw?'#f2c14e':'#8a7da0';ctx.font=F(15,700);ctx.fillText(nw?`[ ${i+1} ] nouveau`:`[ ${i+1} ]`,c.x+c.w/2,c.y+188)})}
+  /* points de chaque créature : aide à choisir */{const L=UPS.filter(u=>m.up&&m.up[u[0]]);ctx.font=F(11,700);const T=L.map(u=>`${u[1].slice(0,3)}. ${m.up[u[0]]>0?'+':''}${m.up[u[0]]}`),ws=T.map(s=>ctx.measureText(s).width),rows=T.length>2?[[0,2],[2,T.length]]:[[0,T.length]];ctx.textAlign='left';rows.forEach(([a,b],k)=>{let x=c.x+c.w/2-(ws.slice(a,b).reduce((q,v)=>q+v,0)+(b-a-1)*12)/2;for(let j=a;j<b;j++){ctx.fillStyle=STC[L[j][0]];ctx.fillText(T[j],x,c.y+184+k*15);x+=ws[j]+12}});ctx.textAlign='center'}
+  ctx.fillStyle=nw?'#f2c14e':'#8a7da0';ctx.font=F(15,700);ctx.fillText(nw?`[ ${i+1} ] nouveau`:`[ ${i+1} ]`,c.x+c.w/2,c.y+220)})}

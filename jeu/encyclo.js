@@ -22,7 +22,7 @@ const ENCY_ITEMS=[
  ['potion','Potion','Boutique : +4 PV à toute l\'équipe',()=>itemIcon('potion',32,32)],
  ['rappel','Rappel','Boutique : ranime la créature K.O. de ton choix avec la moitié de ses PV',()=>itemIcon('rappel',32,32)],
  ['nectar','Nectar','Boutique : rend tous ses PV à la créature debout de ton choix',()=>itemIcon('nectar',32,32)],
- ['festin','Grand festin','Boutique : toute l\'équipe est remise debout, avec tous ses PV',()=>itemIcon('festin',32,32)],
+ ['festin','Grand festin','Boutique : toute l\'équipe est remise debout, avec tous ses PV. Un seul par partie',()=>itemIcon('festin',32,32)],
  ['vit','Vitamine','+1 ou −1 sur une stat : on ne sait pas laquelle avant de l\'avaler',()=>drawVit(32,32,2.2,0)],
  ['candy','Super Bonbon','+1 niveau à la créature de ton choix, même K.O. (sans la ranimer)',()=>drawCandy(32,32,1.6)],
  ['egg','Œuf mystère','Gagné à l\'autel d\'offrande : il éclot après 4 salles',()=>{ctx.fillStyle='#fff3c4';ctx.beginPath();ctx.ellipse(32,33,11,14,0,0,7);ctx.fill();ctx.fillStyle='#e0b8ff';ctx.beginPath();ctx.arc(28,30,3,0,7);ctx.arc(36,38,2.5,0,7);ctx.fill()}],

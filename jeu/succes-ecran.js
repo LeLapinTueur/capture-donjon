@@ -125,10 +125,10 @@ function achRewardInfo(u){try{if(u.k==='perm'||u.k==='mode'||u.k==='chro')return
 const AZ={w:700,h:464};
 function achZoomOpen(i){G.achZoom=i;G.achSel=i;G.achZt=performance.now();try{uiSnd('open')}catch(_){}}
 function achZoomClose(){G.achZoom=null;try{uiSnd('back')}catch(_){}}
-function achClick(p){if(G.achZoom!=null){const x=SCX-AZ.w/2,y=(H-AZ.h)/2;if(!inR(p,{x,y,w:AZ.w,h:AZ.h}))achZoomClose();return}for(let k=0;k<ACH_TABS.length;k++)if(inR(p,ATB(k))){achSetTab(k);return}for(const i of achTabList())if(inR(p,ACR2(i))){achZoomOpen(i);return}G={mode:'slotmenu',msel:4}}
+function achClick(p){if(G.achZoom!=null){const x=SCX-AZ.w/2,y=(H-AZ.h)/2;if(!inR(p,{x,y,w:AZ.w,h:AZ.h}))achZoomClose();return}for(let k=0;k<ACH_TABS.length;k++)if(inR(p,ATB(k))){achSetTab(k);return}for(const i of achTabList())if(inR(p,ACR2(i))){achZoomOpen(i);return}achBack()}
 function achKey(e){const n=ACH.length;if(G.achZoom!=null){if(e.code==='ArrowLeft'||e.code==='KeyA'||e.code==='KeyQ'){achZoomOpen(achStep(G.achZoom,-1));return}if(e.code==='ArrowRight'||e.code==='KeyD'){achZoomOpen(achStep(G.achZoom,1));return}if(['Escape','Enter','Space','NumpadEnter','Backspace'].includes(e.code))achZoomClose();return}
  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4,KeyA:-1,KeyQ:-1,KeyD:1,KeyW:-4,KeyZ:-4,KeyS:4}[e.code];if(e.code==='Tab'){achSetTab(((G.achTab||0)+1)%ACH_TABS.length);return}if(d){const TL=achTabList(),k=clamp(Math.max(0,TL.indexOf(G.achSel))+d,0,TL.length-1);G.achSel=TL[k];try{uiSnd('move')}catch(_){}return}
- if(['Enter','Space','NumpadEnter'].includes(e.code)){achZoomOpen(G.achSel||0);return}if(e.code==='Escape')G={mode:'slotmenu',msel:4}}
+ if(['Enter','Space','NumpadEnter'].includes(e.code)){achZoomOpen(G.achSel||0);return}if(e.code==='Escape')achBack()}
 {const o=drawAchScreen;drawAchScreen=function(){const z=G.achZoom;if(z!=null)mouse.moved=false;o();if(z!=null)drawAchZoom()}}
 function drawAchZoom(){const i=G.achZoom,a=ACH[i];if(!a)return;const ok=!!Store.ach[a.id],now=performance.now(),t=now/1000,u=Math.min(1,(now-G.achZt)/240),e=1-Math.pow(1-u,3),c=ACR2(i),
  tx=SCX-AZ.w/2,ty=(H-AZ.h)/2,x=c.x+(tx-c.x)*e,y=c.y+(ty-c.y)*e,w=c.w+(AZ.w-c.w)*e,h=c.h+(AZ.h-c.h)*e;

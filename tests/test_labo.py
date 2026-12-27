@@ -46,7 +46,7 @@ with sync_playwright() as p:
     # l'œuf ne rejoint pas l'équipe au labo
     ev("()=>{lab();G.egg={id:7,n:1};const r=go('combat','');r.enemies=[];clearRoom(r)}");assert ev("G.team.length===1&&G.egg.n===1")
     # --- sauvegarde et reprise ---
-    ev("()=>{lab();window.v=go('cuves');window._w=v.wid;v.wsh=true;saveRun();window._s=JSON.parse(JSON.stringify(Store.runs[Store.slot]))}")
+    ev("()=>{lab();window.v=go('cuves');v.wid=DEX.find(d=>d.tier==='commun'&&!shBlock(d.id)).id;window._w=v.wid;v.wsh=true;saveRun();window._s=JSON.parse(JSON.stringify(Store.runs[Store.slot]))}")
     ev("newGame(4,sanitizeRun(_s));G.intro=null;G.mode='play'");pg.wait_for_timeout(250)
     r=ev("[labOn(),G.won,R().type,R().wid===_w,R().wsh,R().vat.st,Object.keys(G.rooms).length,coucheNom(G.floor)]");print('reprise',r);assert r==[True,True,'cuves',True,True,'shut',8,'Projet L']
     # une salle de combat quittée en plein combat est regénérée façon labo

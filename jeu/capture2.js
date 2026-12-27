@@ -1,17 +1,18 @@
 /* Capture Donjon — jeu/capture2.js */
 /* ================= capture : épuisement, étourdissement, caractères =================
    Épuisée : sous 25 % de PV, la créature halète (gouttes de sueur), ralentit et attaque moins ; chance ×1,2.
-   Étourdie : le coup qui devrait la mettre K.O. la laisse à 1 PV, étourdie 5 s (étoiles, elle ne bouge plus,
-   les tirs ne lui font plus rien, le chrono de fuite s'arrête). On a 3 essais de Cupule (chance ×1,5) ;
-   pendant chaque essai le compte à rebours des 5 s est en pause. Si elle se libère, elle reste étourdie
-   (pas d'enragement). Au bout des 5 s ou après 3 essais ratés, elle s'évanouit : capture ratée.
+   Étourdie : le coup qui devrait la mettre K.O. la laisse à 1 PV, étourdie (étoiles, elle ne bouge plus,
+   les tirs ne lui font plus rien, le chrono de fuite s'arrête). On a 3 essais de Cupule (chance ×1,5), sans
+   limite de temps. Si elle se libère, elle reste étourdie (pas d'enragement). Après 3 essais ratés, ou si l'on
+   n'a plus aucune Cupule (jeu/croo-monde.js), elle s'évanouit : capture ratée. Les portes s'ouvrent dès qu'il
+   n'y a plus d'ennemi : partir, c'est renoncer.
    Caractères (fixés à la création de la couche pour les salles de capture) :
    Calme (comportement de base) · Fuyarde (garde ses distances, file quand on approche, attaque peu) ·
    Agressive (fonce sur toi, charge, puis s'essouffle un instant) · Timide (se cache en devenant presque
    invisible et change de place ; un tir la débusque) · Grégaire (appelle 2 alliés au début et à mi-vie). */
 const PERS={calme:{n:'Calme',c:'#b3a6c6',d:'se promène tranquillement'},fuyarde:{n:'Fuyarde',c:'#9be7ff',d:'garde ses distances et file quand tu approches'},
  agressive:{n:'Agressive',c:'#ff8a6a',d:'fonce sur toi, puis s\'essouffle'},timide:{n:'Timide',c:'#c8a8ff',d:'se cache et change de place'},gregaire:{n:'Grégaire',c:'#7ad15a',d:'appelle des alliés à l\'aide'}};
-const DAZE_T=5,DAZE_TRIES=3;
+const DAZE_TRIES=3;
 function rollPers(d){const R0=Math.random();if(isMythe(d))return R0<.5?'agressive':'calme';return R0<.24?'calme':R0<.43?'fuyarde':R0<.62?'agressive':R0<.81?'timide':'gregaire'}
 function persOf(w){return PERS[w&&w.pers]||PERS.calme}
 
@@ -20,14 +21,17 @@ function persOf(w){return PERS[w&&w.pers]||PERS.calme}
 {const oS=spawnWild;spawnWild=function(r,fid){oS(r,fid);const w=r.wild;if(w&&!w.pers){w.pers=(r.type==='capture'&&r.wpers)||rollPers(sp(w.id));w.allyN=0}}}
 
 /* ---------- étourdissement ---------- */
-{const oF=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&!w.dazed){w.dazed=true;w.daze={t:DAZE_T,tries:0};w.hp=1;w.dash=0;w.flash=.25;w.hide=0;burst(w.x,w.y,'#fff3a0',18,140);txt(w.x,w.y-46,'Étourdie !','#ffe066');G.shake=.15;
-  msg(`${sp(w.id).name} est étourdie : lance vite une Cupule (3 essais, 5 s) !`);try{atkSnd('blip',w.x,w.y)}catch(_){}return}
+{const oF=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&!w.dazed){w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.25;w.hide=0;burst(w.x,w.y,'#fff3a0',18,140);txt(w.x,w.y-46,'Étourdie !','#ffe066');G.shake=.15;
+  msg(`${sp(w.id).name} est étourdie : 3 essais de Cupule, prends ton temps`);try{atkSnd('blip',w.x,w.y)}catch(_){}return}
  if(w)w.daze=null;return oF()}}
-function dazeEnd(r,w,why){w.daze=null;msg(why==='tries'?`${sp(w.id).name} s'est libérée 3 fois et s'évanouit : capture ratée`:`${sp(w.id).name} s'évanouit avant d'être capturée…`);
+function dazeEnd(r,w,why){w.daze=null;msg(why==='tries'?`${sp(w.id).name} s'est libérée 3 fois et s'évanouit : capture ratée`:why==='left'?`${sp(w.id).name} s'évanouit derrière toi…`:`${sp(w.id).name} s'évanouit avant d'être capturée…`);
  /* oF : on passe par la version d'origine en marquant qu'elle a déjà été étourdie */w.dazed=true;wildFaint()}
-{const oH=hit;hit=function(t,b,wild){if(wild&&t.daze){if(!(t.sht>0)){txt(t.x,t.y-40,'Étourdie','#ffe066');t.sht=.4}return}return oH(t,b,wild)}}
+{const oH=hit;hit=function(t,b,wild){if(wild&&t.daze){if(!(t.sht>0)){txt(t.x,t.y-40,'Étourdie','#ffe066');t.sht=1.2}return}return oH(t,b,wild)}}
 {const oC=chance;chance=function(w,k){let c=oC(w,k);if(w.daze)c*=1.5;else if(w.hp/w.max<.25)c*=1.2;return Math.min(1,c)}}
-function wildDazeUpd(r,w,dt){w.flash=Math.max(0,w.flash-dt);w.daze.t-=dt;if(w.daze.t<=0)dazeEnd(r,w,'time')}
+function wildDazeUpd(r,w,dt){w.flash=Math.max(0,w.flash-dt)}
+/* étourdie et plus d'ennemi : on peut sortir (pas face à un légendaire ni à Croo) */
+function dazeOut(r,look){const w=r&&r.wild;if(!w||!w.daze||w.leg||w.lup||w.croo||r.cleared||(r.enemies||[]).some(e=>e.hp>0)||(!look&&(r.cap||(G.proj&&G.proj.length))))return false;if(!G.dzO||G.dzO.r!==r)G.dzO={r,t:performance.now()};return true}
+{const o=enter;enter=function(k,d){const r=G.rooms&&G.cur!==k&&G.rooms[G.cur];if(r&&dazeOut(r,true)){r.cap=null;dazeEnd(r,r.wild,'left')}o(k,d)}}
 /* une Cupule ratée pendant l'étourdissement : elle reste étourdie, un essai de moins */
 function dazeBreak(r,w,c){w.daze.tries++;burst(c.x,c.y,'#fff',14);const left=DAZE_TRIES-w.daze.tries;if(left<=0){dazeEnd(r,w,'tries');return}
  txt(w.x,w.y-46,`Encore ${left} essai${left>1?'s':''}`,'#ffe066');msg(`Elle s'est libérée après ${c.sh} secousse${c.sh>1?'s':''}, mais reste étourdie`)}
@@ -52,8 +56,8 @@ function wildPersonality(r,w,dt,f){const pe=w.pers||'calme',dP=dist(w.x,w.y,P.x,
 
 /* ---------- dessin : sueur, étoiles, essais, discrétion ---------- */
 function wildFx(w,t){if(w.daze){const D=w.daze,n=5;for(let k=0;k<n;k++){const a=t*3.2+k*Math.PI*2/n,x=w.x+Math.cos(a)*24,y=w.y-36+Math.sin(a)*7,fr=Math.sin(a)>0;ctx.fillStyle=fr?'#ffe066':'#c8a040';ctx.fillRect(Math.round(x/3)*3-3,Math.round(y/3)*3,9,3);ctx.fillRect(Math.round(x/3)*3,Math.round(y/3)*3-3,3,9)}
-  /* compte à rebours (anneau en pixels) et essais restants */
-  const fr2=Math.max(0,D.t/DAZE_T),cx=w.x,cy=w.y+40;for(let k=0;k<24;k++){const a=-Math.PI/2+k/24*Math.PI*2;ctx.fillStyle=k/24<fr2?(D.t<1.5?'#ff5040':'#ffe066'):'rgba(0,0,0,.45)';ctx.fillRect(Math.round((cx+Math.cos(a)*14)/3)*3,Math.round((cy+Math.sin(a)*14)/3)*3,3,3)}
+  /* essais restants */
+  const cx=w.x,cy=w.y+18;
   for(let k=0;k<DAZE_TRIES;k++){const on=k>=D.tries,x=cx-15+k*15;ctx.fillStyle='#0b0810';ctx.fillRect(x-6,cy+18,12,9);ctx.fillStyle=on?'#e94444':'#3a3048';ctx.fillRect(x-3,cy+21,6,3)}
   ctx.font=F(11,700);ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#0b0810';ctx.strokeText('ÉTOURDIE',w.x,w.y-54);ctx.fillStyle='#ffe066';ctx.fillText('ÉTOURDIE',w.x,w.y-54);return}
  if(w.hp/w.max<.25){for(let k=0;k<2;k++){const ph=(t*1.4+k*.5)%1,x=w.x+(k?16:-16)+(k?1:-1)*ph*6,y=w.y-24+ph*14;ctx.globalAlpha=1-ph;ctx.fillStyle='#9be7ff';ctx.fillRect(Math.round(x/3)*3,Math.round(y/3)*3,3,6);ctx.fillStyle='#e8f8ff';ctx.fillRect(Math.round(x/3)*3,Math.round(y/3)*3,3,3)}ctx.globalAlpha=1}

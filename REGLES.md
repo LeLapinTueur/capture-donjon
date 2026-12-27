@@ -7,6 +7,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Évolution à un niveau fixé, déclenchée **à la fin d'une salle**, annulable avec Échap (reproposée au niveau suivant).
 - **Chaque évolution se sent** : par rapport au stade d'avant, au moins **+20 % de Force** (et de dégâts par seconde si la cadence change avec le type) et **+2 PV de base** (+3 PV réels, l'évolution donnant déjà 1 PV en plus). Une espèce qui gagne déjà davantage garde ses stats. Les points déjà dépensés sont conservés. L'écran d'évolution affiche les gains.
 - **Sans évolution** (légendaires et fabuleux compris) : 1 point de stats **en plus** tous les 3 niveaux (niveaux 3, 6, 9…), déjà compté pour une créature capturée à un niveau plus haut.
+- **Une créature qui rejoint l'équipe** (capture, prison, œuf, échange) arrive avec tous ses points **déjà répartis au hasard** entre Vitesse, Force, Cadence et Portée (tirés une fois, gardés dans la sauvegarde, affichés à l'arrivée et sur l'écran « qui relâcher »). Les points gagnés ensuite se placent à la main. Le starter et les créatures de fusion placent tous leurs points.
 - Sprites ×1,5 en combat. Zone de touche du joueur **fixe (16 px)** quel que soit le stade, montrée en combat.
 - Vol : survole eau, trous et rochers. Les doubles types cumulent les avantages des deux types.
 
@@ -24,7 +25,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Couche 1 : une salle de capture garantie avec une créature **commune non évoluée**.
 - Une **prison** remplace la salle de capture (jamais les deux sur la même couche).
 - Après un boss : 1 chance sur 4 de capturer un garde libéré (1 sur 2 avec l'Encens d'appel).
-- Une salle cachée par couche ; les murs fissurés ne cèdent qu'à une **Baie Boum** ou à **5 tirs avec le Tir éboulis** (amélioration Roche) ; rochers cadeaux **extrêmement rares**.
+- Une salle cachée par couche ; les murs fissurés ne cèdent qu'à une **Baie Boum** ou à **5 tirs avec le Tir éboulis** (amélioration Roche) ; rochers cadeaux **extrêmement rares**. Les rochers ordinaires ne contiennent rien.
 - Les salles spéciales sont **toujours en impasse** : le chemin vers le boss et toutes les salles de combat ne passe que par des salles normales.
 - La salle du boss n'est collée **qu'à des salles normales**. Aucune salle spéciale n'est collée au boss **ni à une autre salle spéciale**.
 - Verrouillés au passe-partout : trésor (dès la couche 2), machine de fusion, autel. **Pas** la prison, la capture, la boutique, l'arène ni la salle cachée. Un passe-partout garanti par couche.
@@ -80,6 +81,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Options
 - Accueil → Options, ou Pause → Options en pleine partie : volume général, musique, effets sonores, sons d'interface (← → par pas de 10 %), tremblements d'écran on/off. Gardées sur l'appareil. La touche M coupe ou remet la musique seule.
+- **Musiques longues** (jeu/musiques.js) : boucles de 30 à 45 s en trois parties (thème, deuxième mélodie, passage calme) dont l'ordre change à chaque tour, pour les couches, la boutique, les combats, les boss, les légendaires et Croo. Les ambiances reprennent où elles en étaient après un combat ou une boutique.
 
 ## Sauvegardes (jeu/sauvegarde.js)
 - Trois copies : la page, le navigateur, le compte Claude. Elles sont **réunies**, jamais remplacées : tout ce qui est gagné quelque part est gardé (bestiaire, succès, encyclopédie), les compteurs prennent le plus grand, la partie en cours est la plus récente.
@@ -93,7 +95,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - Un **tir modifié ramassé** va dans le sac comme une CT : on choisit qui l'apprend, et quand.
 
 ## Soins en boutique (Mélisse)
-- Potion 8 (4 PV à toute l'équipe), Rappel 10 (créature K.O. **au choix**, moitié des PV), **Nectar** 18 (créature debout au choix, tous ses PV), **Grand festin** 50 (toute l'équipe debout, tous les PV). Un de chaque par couche. Échap pendant le choix annule sans payer.
+- Potion 8 (4 PV à toute l'équipe), Rappel 10 (créature K.O. **au choix**, moitié des PV), **Nectar** 18 (créature debout au choix, tous ses PV), **Grand festin** 50 (toute l'équipe debout, tous les PV). Un de chaque par couche, sauf le Grand festin : **un seul achat par partie**. Échap pendant le choix annule sans payer.
 - La fenêtre d'un marchand s'ouvre au comptoir, bien en face ; longer l'étal n'ouvre rien.
 
 ## Résistances
@@ -192,7 +194,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Capture : épuisement, étourdissement, caractères (jeu/capture2.js)
 - **Épuisée** : sous 25 % de PV, la créature halète (gouttes de sueur), va 25 % moins vite, attaque 30 % moins souvent ; chance de capture ×1,2.
-- **Étourdie** : le coup qui devrait la mettre K.O. la laisse à **1 PV, étourdie 5 s** (étoiles, elle ne bouge plus, les tirs ne lui font plus rien, le chrono de fuite s'arrête). **3 essais** de Cupule au plus, chance ×1,5 ; pendant chaque essai, le compte à rebours des 5 s est **en pause**. Si elle se libère, elle reste étourdie (pas d'enragement). Au bout des 5 s ou après 3 essais ratés : elle s'évanouit, capture ratée. Une seule fois par créature.
+- **Étourdie** : le coup qui devrait la mettre K.O. la laisse à **1 PV, étourdie, sans limite de temps** (étoiles, elle ne bouge plus, les tirs ne lui font plus rien, le chrono de fuite s'arrête). **3 essais** de Cupule au plus, chance ×1,5. Si elle se libère, elle reste étourdie (pas d'enragement). Après 3 essais ratés, ou s'il ne reste plus aucune Cupule : elle s'évanouit, capture ratée. Dès qu'il n'y a plus d'ennemi, les portes s'ouvrent : quitter la salle, c'est renoncer. Une seule fois par créature.
 - **Caractères** (fixés à la création de la couche pour la salle de capture, tirés à l'apparition sinon ; légendaires : Calme ou Agressive) :
   - Calme : comportement de base.
   - Fuyarde : va vers le point le plus loin de toi, file (petit bond) quand tu approches à moins de 120 px, attaque 35 % moins.
@@ -497,7 +499,7 @@ Deux flammes par tir : la force de chaque flamme est de 0,88 (avant 1,3). Le sta
 Capacités, tirs (ceux de fusion d'abord, en turquoise), passifs, breloque et bonus chromatique, avec l'effet écrit en entier ; ↑ ↓ ou molette pour défiler. Dans Fiche, un bouton « 5 tirs · 6 passifs » y mène.
 
 ## Pause
-Bestiaire et Encyclopédie s'ouvrent depuis la pause, en consultation seulement (pas de modification du dessin, pas d'import ni d'export) ; Échap revient à la pause.
+Succès : le même écran que dans le menu de sauvegarde ; Échap ou un clic ramène à la pause, la partie ne bouge pas. Bestiaire et Encyclopédie s'ouvrent depuis la pause, en consultation seulement (pas de modification du dessin, pas d'import ni d'export) ; Échap revient à la pause.
 
 ## D'où vient la puissance : chaque source a son rôle
 Un tir était proposé à chaque niveau, offert par chaque boss et présent dans une CT sur cinq : ils s'empilaient et le jeu devenait facile. **Pas de limite du nombre de tirs** (décision de l'auteur) : ils sont devenus rares.

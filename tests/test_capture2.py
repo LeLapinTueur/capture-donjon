@@ -1,4 +1,4 @@
-# Capture : épuisement, étourdissement (5 s, 3 essais, chrono en pause), caractères des créatures
+# Capture : épuisement, étourdissement (3 essais, sans limite de temps, sortie possible), caractères des créatures
 import sys
 from playwright.sync_api import sync_playwright
 ok=True
@@ -18,11 +18,16 @@ with sync_playwright() as p:
     t1=pg.evaluate("R().timer");pg.wait_for_timeout(600);check(abs(pg.evaluate("R().timer")-t1)<.01,'chrono de fuite en pause')
     pg.evaluate("hit(R().wild,{dmg:999,type:'feu'},true)");check(pg.evaluate("R().wild.hp===1"),'étourdie : les tirs ne la blessent plus')
     check(pg.evaluate("chance(R().wild,'basic')")>c1,'étourdie : chance encore plus haute')
+    check(pg.evaluate("R().wild.daze.t===Infinity"),'étourdie : sans limite de temps')
     for k in range(3):
-        pg.evaluate("const r=R(),w=r.wild;if(w&&!r.cap){startCap(r,w,'basic');r.cap.p=0}");dt=pg.evaluate("R().wild?R().wild.daze.t:0");pg.wait_for_timeout(500)
-        if k==0:check(abs(pg.evaluate("R().wild?R().wild.daze.t:0")-dt)<.01,'pendant un essai, les 5 s sont en pause')
+        pg.evaluate("const r=R(),w=r.wild;if(w&&!r.cap){startCap(r,w,'basic');r.cap.p=0}");pg.wait_for_timeout(500)
         pg.wait_for_timeout(900)
     check(not pg.evaluate("!!R().wild"),'3 essais ratés : elle s\'évanouit')
+    DZ="hit(R().wild,{dmg:999,type:'feu'},true);update(.016)"
+    pg.evaluate(SETUP%'calme');pg.evaluate("R().enemies=[]");check(not pg.evaluate("!!dazeOut(R())"),'pas encore étourdie : portes fermées')
+    pg.evaluate(DZ);check(pg.evaluate("!!dazeOut(R())"),'étourdie, plus d\'ennemi : on peut sortir')
+    r=pg.evaluate("(()=>{const o=R(),k=o.gx+','+o.gy,h=Object.keys(G.rooms).find(q=>q!==k&&G.rooms[q].cleared);enter(h,null);return[o.wild,o.cleared,G.team.length]})()");check(r==[None,True,1],f'quitter la salle : capture perdue, salle nettoyée {r}')
+    pg.evaluate(SETUP%'calme');pg.evaluate("for(const k in G.balls)G.balls[k]=0");pg.evaluate(DZ);r=pg.evaluate("(()=>{const o=R();o.pick=[];for(let i=0;i<200;i++)update(.016);return[o.wild,o.cleared]})()");check(r==[None,True],f'plus de Cupule : elle s\'évanouit {r}')
     pg.evaluate(SETUP%'gregaire');pg.wait_for_timeout(500)
     check(pg.evaluate("R().enemies.filter(e=>e.ally).length")==2,'grégaire : 2 alliés')
     pg.evaluate(SETUP%'agressive');pg.wait_for_timeout(200);pg.evaluate("const w=R().wild;w.x=P.x+150;w.y=P.y;w.pt=0");pg.wait_for_timeout(900)

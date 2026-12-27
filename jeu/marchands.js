@@ -42,7 +42,7 @@ function sayTrade(s){const T=G.trade;if(!T)return;T.line=s;T.t0=performance.now(
 function itemDesc(it){const E=typeof ENCY_ITEMS!=='undefined'?ENCY_ITEMS.find(e=>e[0]===it.k):null;
  if(it.k==='charm')return BRE[it.id][1];if(it.k==='ct'){const A=cardGet(it.id);return`${TD[A.ty].n} · ${A.pas?'passif':'capacité'} — ${A.desc}`}
  if(it.k==='vit')return(G.vitKnown||[]).includes(it.v)?VIT[it.v].d:'+1 ou −1 sur une stat : surprise à l\'avalement';
- if(it.k==='potion')return'Rend 4 PV à toute l\'équipe';if(it.k==='rappel')return'Ranime une créature au choix (moitié des PV)';if(it.k==='nectar')return'Tous ses PV à une créature debout, au choix';if(it.k==='festin')return'Toute l\'équipe debout, avec tous ses PV';
+ if(it.k==='potion')return'Rend 4 PV à toute l\'équipe';if(it.k==='rappel')return'Ranime une créature au choix (moitié des PV)';if(it.k==='nectar')return'Tous ses PV à une créature debout, au choix';if(it.k==='festin')return'Toute l\'équipe debout, avec tous ses PV. Un seul par partie';
  return E?E[2]:''}
 function itemName(it){return it.k==='charm'?BRE[it.id][0]:it.k==='ct'?'CT : '+cardGet(it.id).n:it.k==='vit'?vitName(it.v):ITEMN[it.k]}
 function drawItemIcon(it,x,y,s){if(it.k==='charm')drawCharm(it.id,x,y,1.3*s);else if(it.k==='ct')drawCT(it.id,x,y,1.3*s);else if(it.k==='vit')drawVit(x,y,2*s,it.v);else if(BALLS[it.k])drawBall(x,y,12*s,it.k);else{ctx.save();ctx.translate(x,y);ctx.scale(s,s);itemIcon(it.k,0,0);ctx.restore()}}
