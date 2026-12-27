@@ -11,6 +11,9 @@
   - soin complet d'**une** créature au choix, plus cher que la Potion (proposé : « Nectar », 18 pièces ; créature debout seulement) ;
   - **50 pièces** : toute l'équipe debout et tous les PV rendus (nom proposé : « Grand festin »).
   - À prévoir : un seul de chaque par couche (proposé) ; étal de Mélisse à 6 lignes, donc à resserrer ; dessins, encyclopédie, REGLES.md. La Carte de membre (−20 %) s'applique. Un K.O. ranimé compte toujours comme un K.O. pour « Roc inébranlable ».
+- **BUG, créature capturée perdue quand l'œuf éclot juste après** (équipe de 4). Cause trouvée : la capture met la créature dans `G.pending` et ouvre le choix, puis `joinTeam` (éclosion, 1,4 s plus tard, `jeu/salles-speciales.js`) écrase `G.pending` : la première disparaît sans choix. Attendu : choisir pour l'une, **puis** pour l'autre.
+  - Correction : file d'attente des arrivées ; l'éclosion attend la fin du choix (et de tout autre écran ouvert : évolution, talent, menu). Passer aussi la prison par cette file.
+  - À vérifier : rechargement pendant l'éclosion ou pendant un choix (ne rien perdre), départ de couche. Écrire un test capture + éclosion avec équipe pleine.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
