@@ -29,7 +29,7 @@
     - **Les boss de la route, décidé par l'auteur** : pas des dresseurs mais de **grands monstres**, avec plus de vie et des **attaques inédites** ; **10 boss**, tirés au hasard.
       - Proposé : jamais deux fois le même dans une partie, tirage fait au départ et sauvegardé ; 7 rencontrés par partie (la dernière couche est au dresseur perdu) ; environ 3 fois la taille normale ; vie et dégâts selon la couche ; 2 attaques, une 3e à mi-vie ; chaque attaque annoncée ; vaincu = apaisé.
       - **Décidé par l'auteur : ce sont des versions géantes de créatures qu'on peut capturer.** Les 10 boss font donc partie du bestiaire de la génération 2.
-      - Proposé : le boss est la dernière évolution de sa famille ; les 10 familles (environ 25 créatures) forment la première vague de créatures à dessiner ; une version réduite de l'attaque du boss devient le pouvoir de l'espèce ; une fois le géant battu, sa famille a plus de chances d'apparaître dans les vagues bonus suivantes ; le géant lui-même ne se capture pas.
+      - Proposé : le boss est la dernière évolution de sa famille ; les 10 familles (environ 25 créatures) forment la première vague de créatures à dessiner ; une fois le géant battu, sa famille a plus de chances d'apparaître dans les vagues bonus suivantes ; le géant lui-même ne se capture pas.
       - Dix idées (noms provisoires, rien de validé) :
         1. **Gloutombre** (Ténèbres) : avale les tirs, puis les recrache en une grosse boule ; s'ouvre quand il est gavé.
         2. **Enclumor** (Acier) : aimant ; dévie les tirs, puis attire ou repousse le joueur.
@@ -41,6 +41,8 @@
         8. **Carillonde** (Électrik / Acier) : anneaux de son au rythme de la musique, avec un trou où passer.
         9. **Racinoire** (Plante / Spectre) : s'enterre ; ses racines jaillissent là où le joueur se tenait une seconde plus tôt.
         10. **Sablombre** (Sol / Dragon) : tourbillon de sable qui attire toute la salle vers sa gueule.
+      - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
+      - Proposé : 10 CT, une par boss ; battre un géant pour la première fois débloque sa CT, qui peut ensuite se trouver dans les salles à CT de la route. Idées : avaler les tirs puis les renvoyer (Ténèbres), aimant qui dévie les tirs (Acier), anneau de roche qui se resserre sur les ennemis (Dragon), bougies qui brûlent autour de soi (Spectre), reflets qui attirent les tirs (Fée), charge qui laisse un mur de glace (Glace), fils qui ralentissent (Insecte), anneaux de son (Électrik), racines sous les ennemis (Plante), tourbillon de sable qui les regroupe (Sol).
     - **Deux salles de récompense par couche, décidé par l'auteur** : une **breloque**, salle ouverte ; une **CT**, salle verrouillée qui demande un **Passe-partout**.
       - Proposé : les deux accessibles dès l'arrivée, avant les vagues ; Passe-partout toujours en vente à la boutique de la couche (7 pièces) et parfois lâché par une vague ; CT visible à travers la grille, tirée d'avance ; ces salles remplacent la salle au trésor.
     - Déjà dans le jeu et réutilisable : le gong et les vagues de l'arène, les 6 vagues de la couche 9, les grandes salles.
