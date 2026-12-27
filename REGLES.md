@@ -566,7 +566,7 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 ## Succès de victoire (jeu/victoires.js)
 76 succès en cinq rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (22), Légendaires (20).
 
-- **Carnet des types** : 14 cases (Spectre, Dragon, Acier et Ténèbres exclus, faute d'espèces). Gagner avec quatre créatures d'un même type allume la case, **même plusieurs fois la même espèce** ; un double type compte pour ses deux types. 1 case → Foulard de clan ; 5 → Totem ; 14 → **Bigarou**, le caméléon jouable.
+- **Carnet des types** : 17 cases (tous les types sauf Ténèbres, qui n'a aucune créature). Gagner avec quatre créatures d'un même type allume la case, **même plusieurs fois la même espèce** ; un double type compte pour ses deux types. 1 case → Foulard de clan ; 5 → Totem ; 17 → **Bigarou**, le caméléon jouable.
 - Toutes les couleurs (8 types dans l'équipe) → Ruban multicolore ; Petits mais costauds (aucune évolution) → Caillou têtu ; Les trois amis (familles des 3 starters) → CT Triade ; Main de fer (aucun tir modifié) → Gant de fer ; Poches vides (aucun achat, bénédiction comprise) → Bon d'achat ; Contre-la-montre (moins de 45 min de jeu) → Sandales du vent ; Tous champions (une victoire avec chacun des 10 premiers personnages) → **Partie de légende** (les légendaires capturés rejoignent l'écran de choix).
 - L'équipe est vérifiée devant la grande porte **et** à la victoire.
 - **Maître du bestiaire** (151 créatures, fusions non comptées) → chromatiques deux fois plus fréquents, pour toujours, légendaires compris.
