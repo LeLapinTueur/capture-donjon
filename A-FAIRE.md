@@ -21,6 +21,9 @@
 - **Dame Brume** : ✅ elle vient à chaque partie. Reste proposé : montrer dans l'onglet « Indices » les victoires des trois starters (✔ ou ✘).
 - **RISQUE DE PERTE DE PROGRESSION, sauvegarde** (`initStore`, `jeu/bestiaire.js`) : au chargement, la sauvegarde du compte remplace toujours celle du navigateur, même si elle est plus ancienne. Si le compte est injoignable pendant une session (plus de 10 s, ou écriture ratée sans message), tout ce qui y a été gagné, victoires comprises, est effacé au chargement suivant. Même risque avec deux onglets ou deux appareils ouverts.
   - Correction : dater chaque sauvegarde, garder la plus récente, et fusionner ce qui ne se perd jamais (bestiaire, succès, compteurs de victoires au maximum) ; réessayer une écriture ratée et prévenir. Attention à « Effacer un emplacement », qui ne doit pas être annulé par la fusion. Test à écrire.
+- **Vitesse des tirs : la retirer des améliorations** (décidé) : plus de point à y mettre en montée de niveau (`UPK`, `jeu/etat.js` ; onglet Progression, touches 1 à 5). La stat reste et ne monte plus que par les **pilules** (vitamines).
+  - Points déjà dépensés dans une partie en cours : les rendre pour les remettre ailleurs (proposé). `UPK` sert aussi à la Fiche, aux Statistiques et à l'apprentissage auto : la garder visible, mais non améliorable.
+  - À confirmer : objets qui la modifient en plus d'autre chose (Lunette, Couronne étoilée, bonus chromatique) et objets de boss Ressort rouillé et Enclume de poche. Proposé : les laisser.
 
 À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
@@ -50,6 +53,13 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - Montrer le dessin du caméléon à l'auteur avant de l'intégrer.
 - Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
 - Total visé : 53 succès, 11 personnages jouables.
+
+## Succès du bestiaire complet (décidé par l'auteur)
+
+- Capturer les **151 premières créatures** (n° 1 à 151, légendaires et Croo compris, fusions non comptées) → **plus de chances de croiser des chromatiques**, pour toujours, sur cette sauvegarde.
+- Proposé : chances doublées, 1/64 → 1/32 (1/16 avec le Prisme), légendaires chromatiques compris. Nom proposé : « Maître du bestiaire ». Les chromatiques des starters restent bloqués.
+- Progression affichée (ex. « Espèces : 87 / 151 »). Nouveau type de récompense : un bonus permanent, à montrer dans l'écran des succès. À donner tout de suite si le bestiaire est déjà complet.
+- À compter dans le total des succès.
 
 ## Deux succès par starter (règles décidées par l'auteur, à construire quand il dit « go »)
 
