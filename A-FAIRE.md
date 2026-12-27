@@ -13,6 +13,9 @@
 - **Des générations** (idée de l'auteur, **gardée pour plus tard**) : ajouter du monde par générations, en s'inspirant de l'organisation d'un grand bestiaire, avec des créatures originales. Souci relevé : pas assez de Ténèbres, Acier, Dragon, etc.
   - Compté sur les 151 (type 1 + type 2) : Ténèbres 0, Acier 2, Spectre 3, Dragon 3, Fée 5, Glace 5, Combat 8, Électrik 9, Roche 11, Feu 12, Insecte 12, Plante 14, Sol 14, Psy 14, Vol 19, Normal 22, Eau 32, Poison 33.
   - Proposé (rien de décidé) : reprendre le principe des générations, pas la liste espèce par espèce ; fixer nos propres quotas. Génération 2 = 60 créatures en deux vagues de 30, surtout à deux types : Ténèbres 14, Acier 12, Dragon 10, Spectre 10, Fée 10, Glace 8, Combat 7, Électrik 5, le reste ailleurs ; presque pas d'Eau, de Poison ni de Normal. Trois starters, un ou deux légendaires, nouveaux décors (nuit, forge, nid de dragons). Débloquée par une victoire. Ténèbres devient la 18e case du Carnet des types.
+  - **Accès, décidé par l'auteur** : pas de choix au menu. Après le boss de la couche 1, deux sorties : l'escalier habituel (génération 1) ou un **chemin alternatif**, la route vers la génération 2. Remplace l'idée « un monde par génération choisi au départ ».
+  - Proposé, à trancher : la route est un donjon complet (couches 2 à 9 à elle, ses boss, ses clés, sa grande porte, son boss final) ; choix définitif pour la partie ; l'équipe et les objets suivent ; passage fermé (éboulis visible) tant qu'on n'a pas gagné une fois ; l'autre sortie s'écroule quand on choisit ; choix gardé dans la sauvegarde.
+  - À prévoir : Dame Brume vient dans cette même salle (elle passe d'abord, les deux sorties s'ouvrent ensuite) ; les quêtes de Pétaix (couche 6), Oumoark (couche 5) et Quazuix (couche 8) restent sur l'ancienne route ; la nouvelle a ses propres légendaires ; succès de victoire à compter pour les deux routes ou séparément.
 
 ## Idées pas encore commencées
 
