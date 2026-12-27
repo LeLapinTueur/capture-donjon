@@ -46,7 +46,7 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 **1. Victoire en Aguerrie avec lui** (un succès par starter)
 - Décidé : gagner en difficulté maximale en ayant **gardé le starter dans l'équipe** jusqu'à la victoire. Récompense : un pouvoir, **tir modifié ou CT, jamais une breloque**.
 - Détails proposés : évolué ou K.O. accepté ; c'est l'original qui compte ; prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
-- Pouvoirs proposés (5 CT, 5 tirs), à valider :
+- Pouvoirs validés (5 CT, 5 tirs) :
 
 | Starter | Récompense | Effet |
 |---|---|---|
@@ -64,7 +64,8 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 **2. Victoire en solo avec lui** (un succès par starter)
 - Décidé : finir la partie avec le starter **seul, sans aucune capture**. Récompense : commencer avec sa version **chromatique**.
 - Même règle que « Seuls contre tous » (`G.solo`, `soloHolds()`, jeu/lupior.js) : ni capture, ni échange, ni œuf, ni prisonnier. Ce succès reste et donne toujours le Lien d'âme à la première fois.
-- À confirmer : toutes difficultés (proposé) ; vrai chromatique avec son bonus (proposé, l'exploit le mérite). Ne compte ni pour « Éclat rare » ni pour le ✦ du bestiaire (proposé).
+- **Décidé : on choisit à chaque partie** entre la version normale et la chromatique, sur l'écran de choix (bouton ✦ sur la carte du starter, dernier choix gardé en mémoire : proposé).
+- Validé : toutes difficultés ; vrai chromatique avec son bonus. Ne compte ni pour « Éclat rare » ni pour le ✦ du bestiaire (proposé).
 
 - Les victoires passées ne disent ni la difficulté ni le solo par starter : elles ne peuvent pas compter. Prévoir `winh:<id>` et `wins:<id>`.
 - « Légende du donjon » (Fua) et « Tous champions » restent.
