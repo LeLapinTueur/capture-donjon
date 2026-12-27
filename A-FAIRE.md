@@ -3,6 +3,11 @@
 ## Retours de jeu (à modifier plus tard)
 
 - **Dame Brume** : ✅ elle vient à chaque partie. Reste proposé : montrer dans l'onglet « Indices » les victoires des trois starters (✔ ou ✘).
+- **Points de stats des créatures capturées : répartis au hasard** (décidé). Les points liés à leur niveau (niveau − 1, plus les points bonus) sont distribués au hasard dès l'entrée dans l'équipe ; on ne les choisit plus. Aujourd'hui : `makeMon` (`jeu/etat.js`) les laisse à placer (`pts`).
+  - Compris ainsi, à confirmer : les points gagnés **ensuite**, en montant de niveau dans l'équipe, restent au choix. Vaut aussi pour les arrivées autres que la capture : échange, œuf, prisonnier (proposé). Pas la créature de départ, ni les créatures de fusion (proposé).
+  - À prévoir : répartition entre Vitesse, Force, Cadence et Portée (pas la vitesse des tirs, réservée aux pilules ; pas de Portée au-delà du maximum utile) ; tirage fait une seule fois et sauvegardé ; répartition affichée à l'arrivée et sur l'écran de choix quand l'équipe est pleine.
+- **Rochers ordinaires : plus rien dedans** (décidé), ni pièces ni autre objet. Seuls les rochers spéciaux (cadeaux) en donnent.
+- **Grand festin : un seul achat par partie** (décidé), au lieu d'un par couche. À garder dans la sauvegarde ; une fois acheté, il ne revient plus à l'étal.
 
 À surveiller en jouant : la durée de « Contre-la-montre » (45 min, à régler sur une vraie partie gagnée), la force des nouveaux pouvoirs, le prix du Nectar (18), la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
