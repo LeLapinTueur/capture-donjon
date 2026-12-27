@@ -41,13 +41,34 @@ Tous demandent de vaincre le boss final. Les conditions sont validées ; les ré
 - Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
 - Total visé : 53 succès, 11 personnages jouables.
 
-## Succès du mode Aguerrie, un par starter (demandé par l'auteur, règle à confirmer)
+## Deux succès par starter (règles décidées par l'auteur, à construire quand il dit « go »)
 
-- Un succès par personnage de départ : gagner une partie en **Aguerrie** en ayant commencé avec lui (10 aujourd'hui, 11 avec le caméléon).
-- **À trancher par l'auteur** : le starter doit-il être encore dans l'équipe à la victoire ? Proposé : oui, évolué ou K.O. accepté, mais c'est l'original qui compte (pas une autre créature de la même espèce capturée en route). Prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
-- Récompense proposée : pouvoir commencer avec sa version **chromatique**, et une couronne dorée sur sa carte à l'écran de choix. Couleurs seulement (proposé) : pas le bonus chromatique (+25 % ou +1 projectile), et ça ne compte ni pour « Éclat rare » ni pour le ✦ du bestiaire.
-- « Légende du donjon » (Fua) reste : la première victoire en Aguerrie donne les deux. « Tous champions » reste valable dans toutes les difficultés.
-- Les victoires passées en Aguerrie ne sont pas enregistrées par starter (`win:<id>` ne garde pas la difficulté) : prévoir `winh:<id>`.
+**1. Victoire en Aguerrie avec lui** (un succès par starter)
+- Décidé : gagner en difficulté maximale en ayant **gardé le starter dans l'équipe** jusqu'à la victoire. Récompense : un pouvoir, **tir modifié ou CT, jamais une breloque**.
+- Détails proposés : évolué ou K.O. accepté ; c'est l'original qui compte ; prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
+- Pouvoirs proposés (5 CT, 5 tirs), à valider :
+
+| Starter | Récompense | Effet |
+|---|---|---|
+| Feuillon | CT Ronces | un cercle de ronces bloque les ennemis autour de soi |
+| Braisou | CT Mur de feu | une ligne de flammes brûle ceux qui la traversent |
+| Goutto | Tir bulle | un tir sur 6 enferme l'ennemi dans une bulle |
+| Moa | Tir changeant | chaque tir a un type différent |
+| Briloi | CT Carapace de roc | encaisse 2 coups puis explose en éclats |
+| Spectrel | CT Possession | un ennemi (pas un boss) se bat pour toi quelques secondes |
+| Zapik | Tir relais | les tirs laissent des balises reliées par un arc électrique |
+| Tépius | CT Contre parfait | encaissé au bon moment, le coup est renvoyé ×3 |
+| Kabayne | Tir verglas | les tirs laissent une traînée de glace qui ralentit |
+| Fua | Tir du dragon | tous les 10 tirs, un dragon traverse la salle |
+
+**2. Victoire en solo avec lui** (un succès par starter)
+- Décidé : finir la partie avec le starter **seul, sans aucune capture**. Récompense : commencer avec sa version **chromatique**.
+- Même règle que « Seuls contre tous » (`G.solo`, `soloHolds()`, jeu/lupior.js) : ni capture, ni échange, ni œuf, ni prisonnier. Ce succès reste et donne toujours le Lien d'âme à la première fois.
+- À confirmer : toutes difficultés (proposé) ; vrai chromatique avec son bonus (proposé, l'exploit le mérite). Ne compte ni pour « Éclat rare » ni pour le ✦ du bestiaire (proposé).
+
+- Les victoires passées ne disent ni la difficulté ni le solo par starter : elles ne peuvent pas compter. Prévoir `winh:<id>` et `wins:<id>`.
+- « Légende du donjon » (Fua) et « Tous champions » restent.
+- Écran : un onglet « Starters », une carte par personnage avec ses deux succès, plutôt que 20 cases séparées (proposé). Total visé : 73 succès (75 avec le caméléon).
 
 ## Pouvoirs irisés des légendaires chromatiques (validés par l'auteur, à construire quand il dit « go »)
 
@@ -56,7 +77,7 @@ Capturer un légendaire chromatique débloque son **second pouvoir spécial** : 
 | Légendaire | Pouvoir normal | Pouvoir irisé (validé) |
 |---|---|---|
 | Pétaix | Cerf-volant d'orage (attaque) | **Œil du cyclone** : cercle de vent qui repousse les ennemis et dévie les tirs |
-| Oumoark | Renaissance (survie) | **Pluie de braises** : des flammes tombent sur toute la salle |
+| Oumoark | Renaissance (survie) | **Pluie de braises** : des flammes tombent sur toute la salle (à distinguer de la CT Pluie de météores, qui existe déjà : par exemple des braises qui restent au sol) |
 | Quazuix | Miroir de givre (défense) | **Grand gel** : fige tous les ennemis quelques secondes |
 | Lupior | Double psychique (attaque) | **Permutation** : échange sa place avec un ennemi et l'étourdit |
 | Croo | Caprice (hasard) | **Farce** : change les tirs ennemis en étoiles inoffensives |
