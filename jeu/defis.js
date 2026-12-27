@@ -14,10 +14,10 @@ const ACH_OLD={couche2:['starter:25'],couche5:['starter:74'],final:['starter:147
  Store.ach=Store.achSlots[slot]}}
 {const o=achSlotData;achSlotData=function(){const d=o();for(const n of[1,2,3])d.ach[n].push('v2');return d}}/* repère écrit seulement dans la sauvegarde : en mémoire, un emplacement vide reste vide */
 /* ---- suivi pendant la partie ---- */
-const defiNew=()=>({secret:0,clean:0,ko:false,old:false});
-{const o=newGame;newGame=function(id,snap){const d=snap&&snap.defi,D=!snap?defiNew():d?{...defiNew(),...d}:{secret:0,clean:0,ko:true,old:true};o(id,snap);G.defi=D;saveRun()}}
+const defiNew=()=>({secret:0,clean:0,ko:false,old:false,v3:true,evo:false,buy:false,tir:false,door:null});
+{const o=newGame;newGame=function(id,snap){const d=snap&&snap.defi,D=!snap?defiNew():d?{...defiNew(),v3:false,...d}:{secret:0,clean:0,ko:true,old:true};o(id,snap);G.defi=D;saveRun()}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team||!G.defi)return;s.defi={...G.defi};Store.saveProgress()}}
-{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x),d=x&&x.defi;if(r&&d&&typeof d==='object')r.defi={secret:clamp(Math.round(+d.secret)||0,0,20),clean:clamp(Math.round(+d.clean)||0,0,20),ko:!!d.ko,old:!!d.old};return r}}
+{const o=sanitizeRun;sanitizeRun=function(x){const r=o(x),d=x&&x.defi;if(r&&d&&typeof d==='object')r.defi={secret:clamp(Math.round(+d.secret)||0,0,20),clean:clamp(Math.round(+d.clean)||0,0,20),ko:!!d.ko,old:!!d.old,v3:!!d.v3,evo:!!d.evo,buy:!!d.buy,tir:!!d.tir,door:Array.isArray(d.door)?d.door.filter(i=>Number.isInteger(i)&&i>=1&&i<=DEXN).slice(0,4):null};return r}}
 function defiRec(k,v){if(G.test||v<=(Store.stat[k]||0))return;Store.stat[k]=v;Store.saveProgress()}
 function defiClean(){const D=G.defi;if(!D)return;D.clean++;defiRec('bCln',D.clean);if(D.clean>=3)ach('eclair3')}
 {const o=statAdd;statAdd=function(k,n){o(k,n);if(k!=='secret'||!G.defi)return;G.defi.secret++;defiRec('bSec',G.defi.secret);if(G.defi.secret>=6)ach('muraille')}}
@@ -35,11 +35,12 @@ function achProg(id){const S=Store.stat||{},c=Store.caught||{},q=(l,n,m)=>`${l} 
  case'champ10':return q('Champions',S.champ||0,10);case'secret3':return q('Salles secrètes',S.secret||0,3);
  case'fus6':return q('Créatures de fusion',fusNb(c),6);case'legend':return q('Légendaires',[144,145,146,150].filter(i=>c[i]).length,4)}return''}
 /* ---- rubriques de l'écran des succès ---- */
-const ACH_TABS=[['perso','Personnages'],['donjon','Donjon'],['leg','Légendaires']];
-const ACH_BASE=new Set(['couche5','couche8','dex40','champ10','secret3','nohit','prison','arene','oeuf','shiny','fus1','fus6','tal3','esprit5','legend','mains']);
-const achCat=a=>a.u.k==='starter'?'perso':ACH_BASE.has(a.id)?'donjon':'leg';
+const ACH_TABS=[['perso','Personnages'],['donjon','Donjon'],['vict','Victoires'],['start','Starters'],['leg','Légendaires']];
+const ACH_BASE=new Set(['couche5','couche8','dex40','champ10','secret3','nohit','prison','arene','oeuf','shiny','fus1','fus6','tal3','esprit5','legend']);
+/* a.cat : rubrique imposée (victoires.js) */
+const achCat=a=>a.cat||(a.id==='mains'?'vict':null)||(a.u.k==='starter'?'perso':ACH_BASE.has(a.id)?'donjon':'leg');
 const achTabList=c=>{const k=c||ACH_TABS[G.achTab||0][0];return ACH.map((a,i)=>i).filter(i=>achCat(ACH[i])===k)};
-const ATB=k=>({x:SCX-321+k*216,y:104,w:210,h:30});
+const ATB=k=>({x:SCX-438+k*176,y:104,w:170,h:30});
 function achSetTab(k){G.achTab=k;G.achSel=achTabList()[0];G.achZoom=null;try{uiSnd('move')}catch(_){}}
 function achStep(i,d){const L=achTabList();return L[(Math.max(0,L.indexOf(i))+d+L.length)%L.length]}
 function achDrawTabs(t){ACH_TABS.forEach(([k,n],i)=>{const c=ATB(i),on=i===(G.achTab||0),hv=inR(mouse,c),L=achTabList(k),g=L.filter(j=>Store.ach[ACH[j].id]).length;woodBtn(c.x,c.y,c.w,c.h,on||hv,false,t,8,620+i*13);ctx.textAlign='center';ctx.font=FF(14);ctx.fillStyle=on?'#ffe9a0':'#ecd9b8';ctx.fillText(`${n} · ${g} / ${L.length}`,c.x+c.w/2,c.y+20)})}

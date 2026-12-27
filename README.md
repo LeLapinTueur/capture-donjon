@@ -23,6 +23,9 @@ La Team Croquette a corrompu la grotte : 8 couches, 8 lieutenants, 8 clés, et l
 | `jeu/menus.js` | menu d'accueil, emplacements, options |
 | `jeu/fiche-pouvoirs.js` | onglet Pouvoirs de la fiche |
 | `jeu/talents.js` | talents, objets de boss, salle au trésor, rareté des tirs |
+| `jeu/pouvoirs-starters.js` | pouvoirs gagnés avec les starters, pouvoirs irisés des légendaires |
+| `jeu/bigarou.js` | le caméléon jouable, qui change de type à chaque couche |
+| `jeu/victoires.js` | succès de victoire, Carnet des types, starters chromatiques, partie de légende |
 | `jeu/arrivees.js` | file d'attente des arrivées dans l'équipe (œuf, capture, prison) |
 | `jeu/sauvegarde.js` | sauvegardes réunies (page, navigateur, compte Claude) |
 | `jeu/defis.js` | défis des succès, progression, onglets, anciens déblocages |

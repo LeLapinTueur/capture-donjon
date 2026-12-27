@@ -562,3 +562,35 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 - **Tirs gagnés en succès** : ils sortent aussi en salle au trésor.
 - **Déjà acquis** : personnages et récompenses obtenus avec les anciennes conditions restent débloqués (`x:…` dans la sauvegarde, repère `v2`). Une partie commencée avant la mise à jour ne valide ni « sans K.O. » ni « sans objet ».
 - Suivi d'une partie : `G.defi` (salles secrètes, boss sans coup, K.O.), gardé au rechargement. Test : tests/test_defis.py.
+
+## Succès de victoire (jeu/victoires.js)
+76 succès en cinq rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (22), Légendaires (20).
+
+- **Carnet des types** : 14 cases (Spectre, Dragon, Acier et Ténèbres exclus, faute d'espèces). Gagner avec quatre **espèces différentes** d'un même type allume la case ; un double type compte pour ses deux types. 1 case → Foulard de clan ; 5 → Totem ; 14 → **Bigarou**, le caméléon jouable.
+- Toutes les couleurs (8 types dans l'équipe) → Ruban multicolore ; Petits mais costauds (aucune évolution) → Caillou têtu ; Les trois amis (familles des 3 starters) → CT Triade ; Main de fer (aucun tir modifié) → Gant de fer ; Poches vides (aucun achat, bénédiction comprise) → Bon d'achat ; Contre-la-montre (moins de 45 min de jeu) → Sandales du vent ; Tous champions (une victoire avec chacun des 10 premiers personnages) → **Partie de légende** (les légendaires capturés rejoignent l'écran de choix).
+- L'équipe est vérifiée devant la grande porte **et** à la victoire.
+- **Maître du bestiaire** (151 créatures, fusions non comptées) → chromatiques deux fois plus fréquents, pour toujours, légendaires compris.
+- **Deux succès par starter, en Aguerrie** : le garder dans l'équipe jusqu'au bout → un pouvoir ; gagner avec lui seul (règle de « Seuls contre tous ») → sa version **chromatique**, au choix à chaque partie (bouton ✦ ou touche C). Seul le starter d'origine compte ; le jeu prévient avant de le relâcher, l'échanger ou le fusionner.
+- **Les chromatiques des starters (et de leurs évolutions) sont introuvables en jeu** : rencontres, prisons, échanges, cuves.
+
+| Starter | Pouvoir gagné en Aguerrie |
+|---|---|
+| Feuillon | CT Ronces : cercle qui repousse et pique, 5 s |
+| Braisou | CT Mur de feu : ligne de flammes, 5 s |
+| Goutto | Tir bulle : un tir sur 6 enferme l'ennemi |
+| Moa | Tir changeant : un type au hasard à chaque tir |
+| Briloi | CT Carapace de roc : annule 2 coups, puis explose |
+| Spectrel | CT Possession : une créature ennemie se bat pour soi, 7 s |
+| Zapik | Tir relais : balises reliées par la foudre |
+| Tépius | CT Contre parfait : annule et renvoie le coup, fenêtre de 0,6 s |
+| Kabayne | Tir verglas : traînée de glace qui ralentit |
+| Fua | Tir du dragon : tous les 10 tirs, un dragon traverse la salle |
+| Bigarou | Tir caméléon : prend le meilleur type contre la cible, −25 % de dégâts |
+
+## Pouvoirs irisés (jeu/pouvoirs-starters.js)
+Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus de la breloque ; le chromatique capturé connaît les deux. Une créature peut porter les deux.
+- Pétaix : Œil du cyclone · Oumoark : Pluie de braises · Quazuix : Grand gel · Lupior : Permutation · Croo : Farce (secret).
+- Les boss et leurs dresseurs ne sont ni figés, ni échangés, ni repoussés, ni possédés : dégâts ou ralentissement seulement.
+
+## Bigarou (jeu/bigarou.js, dessin outils/lot16.py)
+- Espèce n° 158, unique : jamais rencontrée, hors des 151 et des fusions. À chaque couche, il change de type : couleurs, façon de tirer, faiblesses et pouvoirs proposés. L'ordre est tiré au début de la partie et sauvegardé.

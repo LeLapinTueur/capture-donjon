@@ -64,7 +64,12 @@ def couronne():
 L=[(griffe,"Griffe d'obsidienne",'Force +20 %','Vitesse −12 %'),(sablier,'Sablier renversé','Cadence +20 %','Force −12 %'),(plume,'Plume de martinet','Vitesse +15 %','PV max −2'),(coeur,'Cœur de pierre','PV max +4','Vitesse −10 %'),
 (longuevue,'Longue-vue fêlée','Portée +30 %','Cadence −12 %'),(ressort,'Ressort rouillé','Vitesse des tirs +35 %','Portée −10 %'),(enclume,'Enclume de poche','Force +15 %','Vitesse des tirs −20 %'),(masque,'Masque de Croquette','Coups critiques +12 %','PV max −3'),
 (bougie,'Bougie noire','Dégâts des capacités +30 %','Cadence −12 %'),(montre,'Montre trop pressée','Capacités : recharge +25 %','PV max −3'),(trefle,'Trèfle fané','Esquive +12 %','Force −12 %'),(aimant,'Aimant tordu','Chances de capture +20 %','Vitesse −10 %')]
-X=[(gourde,'Gourde percée','PV max +8','Force −25 %'),(metronome,'Métronome fou','Cadence +35 %','Portée −30 %'),(lentille,'Lentille noire','Portée +50 %','Vitesse −20 %'),(de,'Dé pipé','Coups critiques +25 %','Force −20 %'),(ailes,'Ailes de papier','Vitesse +30 %','PV max −4'),(couronne,'Couronne fêlée','Force +45 %','PV max divisés par 2')]
+def totem():
+    s=S();s.rows(4,1,['.RRRRRR.','RrrrrrrR','RwkrrwkR','RrrYYrrR','.RRRRRR.','.GGGGGG.','GggggggG','GwkggwkG','GgyyyygG','.GGGGGG.','.BBBBBB.','BbwkwkbB','BbbbbbbB','.BBBBBB.'],{'R':'#b8433a','r':'#ff7a5a','G':'#2f8a44','g':'#7ad15a','B':'#2a5aa8','b':'#5aa9ff','w':'#ffffff','k':'#1a0f08','Y':'#f2c14e','y':'#ffe9a0'})
+    s.p(8,5,'#1a0f08');return s.out()
+def gant():
+    s=S();s.rows(3,1,['..SS.SS...','.SsSsSsSS.','.SsSsSsSsS','.SsSsSsSsS','SSsssssssS','SssssssssS','SsLLssssDS','SsLssssDDS','.SsssssDS.','..SssssS..','.YYYYYYYY.','.YyYYYYyY.','..CCCCCC..','.CCCCCCCC.'],{'S':'#5a6478','s':'#aab4c8','L':'#eef4ff','D':'#7a8498','Y':'#f2c14e','y':'#8a5a1a','C':'#7a2f2a'});return s.out()
+X=[(totem,'Totem','Force +25 % avec un type commun','Force −15 % sinon'),(gant,'Gant de fer','Force +35 %','Plus aucun nouveau tir modifié'),(gourde,'Gourde percée','PV max +8','Force −25 %'),(metronome,'Métronome fou','Cadence +35 %','Portée −30 %'),(lentille,'Lentille noire','Portée +50 %','Vitesse −20 %'),(de,'Dé pipé','Coups critiques +25 %','Force −20 %'),(ailes,'Ailes de papier','Vitesse +30 %','PV max −4'),(couronne,'Couronne fêlée','Force +45 %','PV max divisés par 2')]
 def planche(out,L=None):
     L=L or globals()['L']
     import glob
@@ -87,7 +92,7 @@ def planche(out,L=None):
             while d.textlength(t,font=f(z))>cw-142:z-=.5
             d.text((x+126,y+yy),t,font=f(z),fill=c,anchor='lm')
     im.save(out)
-KEYS=['griffe','sablierR','plume','coeurP','longue','ressort','enclume','masque','bougie','montre','trefle','aimantR','gourde','metronome','lentille','de','ailes','couronne']
+KEYS=['griffe','sablierR','plume','coeurP','longue','ressort','enclume','masque','bougie','montre','trefle','aimantR','totem','gant','gourde','metronome','lentille','de','ailes','couronne']
 def export(path):
     out=[]
     for k,(fn,*_) in zip(KEYS,L+X):

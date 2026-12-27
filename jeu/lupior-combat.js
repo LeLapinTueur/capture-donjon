@@ -19,7 +19,7 @@ const lupTy=()=>{const d=sp(act().id);return['psy','normal','combat','vol'].find
 /* dégâts par seconde de la créature (tir de base, tous les tirs touchent) : sert à régler ses PV */
 function lupDps(){const m=act(),ps=PS(m),s=mst(m),n=(s.shot==='spread'?3:1)*(s.shot==='duo'||s.shot==='twin'?2:1);return monDmg(m)*(n*(ps.tm.twin?1.4:1)+ps.extra*.5)*(1+ps.crit)*effOn(sp(m.id).type,sp(LUPID))/s.rate}
 const LUP_HP=215;function lupHp(){return Math.round(LUP_HP*Math.pow(Math.max(2,lupDps()),.75)*({easy:.85,facile:.85,hard:1.1,difficile:1.1}[G.diff]||1))}
-function lupShinyP(){const L=G.lab,f=clamp((L.clean||0)/4,0,1),pr=G.team.some(m=>m.held==='prisme')?2:1;return Math.min(1,(1/16+(1/4-1/16)*f)*pr)}
+function lupShinyP(){const L=G.lab,f=clamp((L.clean||0)/4,0,1),pr=G.team.some(m=>m.held==='prisme')?2*dexMul():dexMul();return Math.min(1,(1/16+(1/4-1/16)*f)*pr)}
 /* ---- démarrage ---- */
 function lupRoom(r,dt){let F=G.lupF;if(r.cleared&&!F)return;if(!F||F.r!==r){F=G.lupF={r,ph:'intro',t:0,neon:0,crack:0,cd:1.4,last:'',hx:CX,hy:CY-30,al:1,orbs:[],fx:[],rifts:[],T:0};r.wild=null;r.cap=null;if(G.lab)G.lab.fight='on';saveRun();G.noFire=true}lupUpd(F,r,dt)}
 function lupSpawn(F){const r=F.r;r.wsh=!!Store.caught[LUPID]&&(G.lab.roll||0)<lupShinyP();G.hint=false;spawnWild(r,LUPID);const w=r.wild;Object.assign(w,{lup:true,x:F.hx,y:F.hy,r:28,cd:99});w.pers=null;w.max=w.hp=lupHp();r.timer=1e9;F.ph='fight';F.mus=1;G.noFire=false;G.lupHits0=G.bossHits||0;r.encSeen=false;openEncounter(r,'capture')}

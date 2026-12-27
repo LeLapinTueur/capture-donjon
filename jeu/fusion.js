@@ -39,7 +39,7 @@ function fuse(r,i,j){const F=fusRoll(r),a=G.team[i],b=G.team[j];if(F.used||!a||!
   /* elle garde la première capacité et les passifs de ses deux parents, plus son tir de fusion */
   const ab=[...new Set([a.ab[0],b.ab[0],a.ab[1],b.ab[1],...nm.ab])].filter(Boolean).slice(0,2),pas=[...new Set([...a.pas,...b.pas,rec.s])];
   nm.max=nm.hp=sp(rec.id).st.hp+Math.floor((lv-1)/2);nm.ab=[];nm.pas=[];ab.forEach(x=>learnCard(nm,x));pas.forEach(x=>learnCard(nm,x));
-  const np=(a.shiny?1:0)+(b.shiny?1:0);if(np?F.e<np*.5:F.e<SHINY_P*(ownedCharms().includes('prisme')?2:1)){nm.shiny=true;nm.chroma=(a.shiny&&a.chroma)||(b.shiny&&b.chroma)||rollChroma()}
+  const np=(a.shiny?1:0)+(b.shiny?1:0);if(np?F.e<np*.5:F.e<SHINY_P*(ownedCharms().includes('prisme')?2*dexMul():dexMul())){nm.shiny=true;nm.chroma=(a.shiny&&a.chroma)||(b.shiny&&b.chroma)||rollChroma()}
   nm.fx=P.x;nm.fy=P.y;const k=Math.min(i,j);G.team=G.team.filter(m=>m!==a&&m!==b);G.team.splice(k,0,nm);out=nm;res.ok=true;res.isNew=!Store.caught[rec.id];res.shot=rec.s;
   if(!G.test){Store.caught[rec.id]=true;if(nm.shiny&&Store.shiny)Store.shiny[rec.id]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(rec.id);updCount()}}
   G.act=active===a||active===b?G.team.indexOf(nm):G.team.indexOf(active);onTeamJoin(nm)}

@@ -31,7 +31,7 @@ function genLab(){const K=(x,y)=>x+','+y,seq=[['combat'],['combat','wide'],['com
  /* les carnets, dans l'ordre où l'on avance */
  const cb=Object.values(rs).filter(r=>r.type==='combat'),by=t=>Object.values(rs).find(r=>r.type===t);[st,...cb,by('cuves'),by('soin')].forEach((r,i)=>r.note=i===5?3:i===6?6:i<3?i:i+1);
  /* la créature de la cuve, tirée maintenant (pas de nouveau tirage en rechargeant) */
- {const v=by('cuves'),rare=Math.random()<1/3,pool=DEX.filter(d=>rare?d.tier==='rare':!isMythe(d));v.wid=pick(pool.length?pool:DEX.filter(d=>!isMythe(d))).id;const pr=(G.team||[]).some(m=>m.held==='prisme')?2:1;v.wsh=rare?rollShiny():(!!G.forceShiny||Math.random()<pr/16);v.vat={n:0,st:'shut'}}
+ {const v=by('cuves'),rare=Math.random()<1/3,pool=DEX.filter(d=>rare?d.tier==='rare':!isMythe(d));v.wid=pick(pool.length?pool:DEX.filter(d=>!isMythe(d))).id;const pr=(G.team||[]).some(m=>m.held==='prisme')?2*dexMul():dexMul();v.wsh=rare?rollShiny():(!!G.forceShiny||Math.random()<pr/16);v.vat={n:0,st:'shut'}}
  G.rooms=rs;G.roomsFloor=G.floor;G.trap=null;G.rumor=false}
 /* ---- arrivée (fin de la descente en ascenseur) ---- */
 function enterLab(){G.lab={st:'lab',cap:false,roll:Math.random(),clean:0,nC:4};G.desc=null;G.mode='play';G.floor=LABF;G.won=true;G.trap=null;

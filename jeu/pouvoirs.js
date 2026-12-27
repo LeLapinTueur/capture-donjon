@@ -136,6 +136,7 @@ function unequipCharm(m){if(!m||!m.held)return;G.charms.push(m.held);msg(`${BRE[
 function rollCT(){const all=[];for(const t in AB)AB[t].forEach((a,i)=>all.push(t+':'+i));for(const t in PAS)PAS[t].forEach((a,i)=>all.push('P:'+t+':'+i));for(const t in TIR)all.push('T:'+t+':0');if(typeof TIRX!=='undefined')for(const k in TIRX)all.push(k);const free=all.filter(id=>!(typeof lockedId==='function'&&lockedId(id)));const l=free.filter(id=>!(G.cts||[]).includes(id)&&!(G.ctSeen||[]).includes(id));const k=pick(l.length?l:free);(G.ctSeen=G.ctSeen||[]).push(k);return k}
 function gainCT(id,x,y){know('c:'+id);const A=cardGet(id);if(!A)return;(G.cts=G.cts||[]).push(id);burst(x,y,TD[A.ty].c,24,180);jingle('level');txt(x,y-26,(A.tir?'':'CT : ')+A.n,A.tir?'#ff9f68':'#9be7ff');msg(`${A.tir?'Tir obtenu':'CT obtenue'} : ${A.n} (${TD[A.ty].n}, ${A.tir?'tir modifié':A.pas?'passif':'capacité'}) — F → Sac pour l'apprendre`)}
 function teachCT(i){const m=G.team[G.menuSel],id=(G.cts||[])[i];if(!m||!id)return;const A=cardGet(id);if(m.ab.includes(id)||m.pas.includes(id)){msg(`${sp(m.id).name} connaît déjà ${A.n}`);return}
+ if(A.tir&&noTir()){msg('Le Gant de fer refuse tout nouveau tir modifié');return}
  if(A.pas){learnCard(m,id);G.cts.splice(i,1);G.pendCT=null;burst(P.x,P.y,'#f2c14e',14);pickSnd('buy');msg(`${sp(m.id).name} apprend ${A.n} !`);return}
  if(m.ab.length<2){m.ab.push(id);G.cts.splice(i,1);G.pendCT=null;burst(P.x,P.y,'#9be7ff',14);pickSnd('buy');msg(`${sp(m.id).name} apprend ${A.n} !`)}else G.pendCT=i}
 function placeCT(k){const m=G.team[G.menuSel],i=G.pendCT;if(!m||i==null||!G.cts[i])return;const id=G.cts[i],old=abGet(m.ab[k]);m.ab[k]=id;m.cds[k]=0;if(m.rcd)m.rcd[k]=0;G.cts.splice(i,1);G.pendCT=null;burst(P.x,P.y,'#9be7ff',14);pickSnd('buy');msg(`${sp(m.id).name} oublie ${old?old.n:'…'} et apprend ${abGet(id).n} !`)}
@@ -199,7 +200,7 @@ function rollCharm(){const l=breList();if(!l.length)return null;const k=pick(l);
 function gainCharm(k,x,y){know('b:'+k);if(!k||!BRE[k])return;if(ownedCharms().includes(k)){G.coins+=5;txt(x,y,'+5','#ffd84a');return}const B=BRE[k],a=act();burst(x,y,B[3],24,180);burst(x,y,'#f2c14e',14,120);jingle('level');txt(x,y-26,B[0]+' !','#f2c14e');
  if(!a.held){a.held=k;msg(`${sp(a.id).name} s'équipe : ${B[0]} — ${B[1]}`)}else{(G.charms=G.charms||[]).push(k);msg(`${B[0]} rangée dans le sac (F → Sac pour l'équiper)`)}
  if(k==='aimant'){} }
-const price=it=>Math.max(1,Math.round(it.p*PS().disc));
+const price=it=>Math.max(1,Math.round(it.p*PS().disc*(bonOn()?.5:1)));
 const isPas=id=>id.startsWith('P:')||id.startsWith('T:'),isTir=id=>id.startsWith('T:');
 function pasGet(id){const[k,t,i]=id.split(':');if(k==='T'&&+i>=1){const x=typeof TIRX!=='undefined'&&TIRX[id];return x?{id,ty:t,tt:t,n:x[0],desc:x[1],e:{tm:x[2]},pas:true,tir:true}:null}if(k==='T'){const a=+i===0&&TIR[t];return a?{id,ty:t,tt:t,n:a[0],desc:a[1],e:{tm:a[2]},pas:true,tir:true}:null}const a=PAS[t]&&PAS[t][+i];return a?{id,ty:t,n:a[0],desc:a[1],e:a[2],pas:true}:null}
 const cardGet=id=>typeof isTal==='function'&&isTal(id)?talGet(id):isPas(id)?pasGet(id):abGet(id);

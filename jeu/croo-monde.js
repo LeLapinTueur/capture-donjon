@@ -72,7 +72,7 @@ const crwShade=(F,a)=>F.bl.some(b=>b.al>.5&&Math.abs(adif(b.a,a))<.225);
 {const o=hurt;hurt=function(...q){const x=o(...q);if(G.mode==='over'&&crwOn())crwOut('ko');return x}}
 {const o=jingle;jingle=function(k){if(k==='over'&&crwOn())return;o(k)}}
 /* ---- la capture ---- */
-function crwShinyP(n){const pr=G.team.some(m=>m.held==='prisme')?2:1;return Math.min(1,(1/16+(1/4-1/16)*clamp(n/3,0,1))*pr)}
+function crwShinyP(n){const pr=G.team.some(m=>m.held==='prisme')?2*dexMul():dexMul();return Math.min(1,(1/16+(1/4-1/16)*clamp(n/3,0,1))*pr)}
 function crwSpawn(F){const r=F.r;r.wsh=!!Store.caught[CROO_ID]&&(G.lab.roll||0)<crwShinyP(F.pure);G.hint=false;spawnWild(r,CROO_ID);const w=r.wild;Object.assign(w,{croo:true,x:F.c.x,y:F.c.y,r:26,cd:99,hp:1,dazed:true,daze:{t:Infinity,tries:0}});w.pers=null;r.timer=1e9;F.ph='cap';F.t=0;G.lab.fight='cap';G.balls.hyper++;r.encSeen=false;saveRun();openEncounter(r,'capture');
  setTimeout(()=>{if(G.crF===F)msg('Croo t\'offre une Hyper Cupule : tu as 3 essais, prends ton temps')},300)}
 {const o=chance;chance=function(w,k){const c=o(w,k);return w&&w.croo&&G.crF?Math.min(1,c*(1+.35*G.crF.pure)):c}}

@@ -21,7 +21,7 @@ const LEG_PRE=3.6,LEG_INTRO=4.4,POST_R=16;
 {const o=clearRoom;clearRoom=function(r){const was=r.cleared;o(r);if(skyOn()&&!was&&r.type==='combat'&&(G.bossHits||0)===G.leg.hits0)G.leg.clean=(G.leg.clean||0)+1}}
 {const o=packLeg;packLeg=function(){const p=o();if(p&&G.leg){p.roll=G.leg.roll;p.clean=G.leg.clean||0;p.nC=G.leg.nC||5;p.fight=G.leg.fight||null;p.how=G.leg.how||null;p.keyGot=!!G.leg.keyGot}return p}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&r.leg&&x&&x.leg){const n=v=>Number.isFinite(+v)?+v:0;r.leg.roll=clamp(n(x.leg.roll),0,1);r.leg.clean=Math.round(clamp(n(x.leg.clean),0,9));r.leg.nC=Math.round(clamp(n(x.leg.nC)||5,1,9));r.leg.fight=['on','cap','done'].includes(x.leg.fight)?x.leg.fight:null;r.leg.how=['capture','fuite'].includes(x.leg.how)?x.leg.how:null;r.leg.keyGot=!!x.leg.keyGot}return r}}
-function legShinyP(){const L=G.leg,base=1/16,top=1/4,f=clamp((L.clean||0)/Math.max(1,L.nC||5),0,1),pr=(G.team||[]).some(m=>m.held==='prisme')?2:1;return Math.min(1,(base+(top-base)*f)*pr)}
+function legShinyP(){const L=G.leg,base=1/16,top=1/4,f=clamp((L.clean||0)/Math.max(1,L.nC||5),0,1),pr=(G.team||[]).some(m=>m.held==='prisme')?2*dexMul():dexMul();return Math.min(1,(base+(top-base)*f)*pr)}
 /* ---- démarrage ---- */
 function legStart(r){r.wild=null;r.cap=null;G.leg.fight='on';saveRun();G.legF={r,ph:'intro',t0:performance.now(),posts:[],dive:null,cd:2,bolt:3,snap:[]};G.noFire=true;atkSnd('rumble',null,null,1.6)}
 function legendRoom(r){/* appelé par ciel.js à chaque image dans la salle */}

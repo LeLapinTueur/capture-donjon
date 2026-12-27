@@ -37,10 +37,10 @@ function talPool(m){const d=sp(m.id),mates=G.team&&G.team.includes(m)?G.team:[m]
 /* trois cartes par niveau : un pouvoir de son type, un talent, puis l'un ou l'autre (un tir, une fois sur 8 environ) */
 makeOffer=function(m){const d=sp(m.id),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),own=mix([...abList(d).filter(id=>!m.ab.includes(id)),...pasList(d).filter(id=>!m.pas.includes(id))]),tal=mix(talPool(m)),tir=tirList().filter(id=>!m.pas.includes(id)),out=[];
  if(own.length)out.push(own.shift());if(tal.length)out.push(tal.shift());
- if(tir.length&&Math.random()<NIV_TIR)out.push(pick(tir));else{const l=Math.random()<.5&&own.length?own:tal.length?tal:own;if(l.length)out.push(l.shift())}
+ if(tir.length&&!noTir()&&Math.random()<NIV_TIR)out.push(pick(tir));else{const l=Math.random()<.5&&own.length?own:tal.length?tal:own;if(l.length)out.push(l.shift())}
  while(out.length<3&&(own.length||tal.length))out.push((tal.length?tal:own).shift());return mix(out)};
 /* CT : un tir reste possible, mais très rare */
-{const o=rollCT;rollCT=function(){for(let k=0;k<30;k++){const id=o();if(!isTir(id)||Math.random()<CT_TIR)return id;G.ctSeen=(G.ctSeen||[]).filter(x=>x!==id)}return o()}}
+{const o=rollCT;rollCT=function(){for(let k=0;k<30;k++){const id=o();if(!isTir(id)||(!noTir()&&Math.random()<CT_TIR))return id;G.ctSeen=(G.ctSeen||[]).filter(x=>x!==id)}const id=o();return noTir()&&isTir(id)?pick(abList({type:pick(TK)})):id}}
 function learnTal(m,id){const A=talGet(id);if(!A)return;know('k:'+A.k);const nm=sp(m.id).name;
  if(A.k==='ent'){m.up[A.s]=(m.up[A.s]||0)+2;msg(`${nm} : ${talDesc(id,1)}`)}
  else{m.tal=m.tal||{};const r=m.tal[talK(id)]=Math.min(TAL_MAX,talRank(m,talK(id))+1);if(A.k==='peau'){m.max+=2;m.hp+=m.ko?0:2}if(A.k==='prot')for(const x of G.team)if(x!==m){x.max++;if(!x.ko)x.hp++}msg(`${nm} : ${A.n} ${ROM[r]} (${A.team?'équipe':'individuel'})`)}
@@ -78,9 +78,12 @@ const RELS={
  lentille:{n:'Lentille noire',u:'Portée +50 %',v:'Vitesse −20 %',e:{rg:1.5,spd:.8}},
  de:{n:'Dé pipé',u:'Coups critiques +25 %',v:'Force −20 %',e:{crit:.25,dmg:.8}},
  ailes:{n:'Ailes de papier',u:'Vitesse +30 %',v:'PV max −4',e:{spd:1.3,hp:-4}},
+ totem:{n:'Totem',u:'Force +25 % avec un type commun',v:'Force −15 % sinon',e:{clan:1}},
+ gant:{n:'Gant de fer',u:'Force +35 %',v:'Plus aucun nouveau tir modifié',e:{dmg:1.35,noTir:1}},
  couronne:{n:'Couronne fêlée',u:'Force +45 %',v:'PV max divisés par 2',e:{dmg:1.45,hpK:.5}}};
 /* les objets s'additionnent entre eux (+20 % et +15 % = +35 %) ; une stat ne descend jamais sous 40 % */
-const relSum=q=>Math.max(.4,(G.rel||[]).reduce((t,k)=>t+(RELS[k]&&RELS[k].e[q]?RELS[k].e[q]-1:0),1));
+const relSum=q=>Math.max(.4,(G.rel||[]).reduce((t,k)=>t+(q==='dmg'&&k==='totem'?(clanOn()?.25:-.15):RELS[k]&&RELS[k].e[q]?RELS[k].e[q]-1:0),1));
+const noTir=()=>(G.rel||[]).includes('gant');
 const relOk=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(RELS,k);
 function relRoll(){const l=Object.keys(RELS).filter(k=>!(G.rel||[]).includes(k)&&!isLockedU('rel',k)).map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]);return l.slice(0,3).map(x=>x[1])}
 /* PV max des objets (jamais sous 3) : appliqués une fois à chacun, y compris aux nouveaux venus */
@@ -90,7 +93,7 @@ function relTake(r,p){if(!p.arm)return;const E=RELS[p.id];p.dead=true;(G.rel=G.r
 {const o=genFloor;genFloor=function(...a){const x=o.apply(this,a);for(const r of Object.values(G.rooms||{}))if(r.type==='boss'&&!r.rel3)r.rel3=relRoll();return x}}
 {const o=update;update=function(dt){o(dt);if(!G.team||!G.rooms)return;relSync();const r=R();/* on ne prend un objet qu'après s'en être écarté : pas de choix par accident à la fin du combat */if(r&&r.pick)for(const p of r.pick)if(p.k==='rel'&&!p.arm&&dist(p.x,p.y,P.x,P.y)>P.r+24)p.arm=1}}
 /* salle au trésor : un tir (4 fois sur 10), une breloque (3) ou une CT (3) */
-function treasureDrop(r){const x=Math.random(),tir=[...tirList(),...Object.keys(TIRX).filter(k=>k.endsWith(':1')&&!lockedId(k))];/* tirs gagnés en succès compris */if(x<.4&&tir.length){const a=act(),l=tir.filter(id=>(!a||!a.pas.includes(id))&&!(G.cts||[]).includes(id));r.pick.push({x:CX,y:CY,k:'tir',id:pick(l.length?l:tir),ped:true});msg('Salle au trésor : un tir ! Ramasse-le, puis choisis dans le Sac qui l\'apprend');return}
+function treasureDrop(r){const x=Math.random(),tir=[...tirList(),...Object.keys(TIRX).filter(k=>UNLOCK['tir:'+k]&&!lockedId(k))];/* tirs gagnés en succès compris */if(x<.4&&tir.length&&!noTir()){const a=act(),l=tir.filter(id=>(!a||!a.pas.includes(id))&&!(G.cts||[]).includes(id));r.pick.push({x:CX,y:CY,k:'tir',id:pick(l.length?l:tir),ped:true});msg('Salle au trésor : un tir ! Ramasse-le, puis choisis dans le Sac qui l\'apprend');return}
  const c=x<.7?rollCharm():null;if(c){r.pick.push({x:CX,y:CY,k:'charm',id:c,ped:true});msg('Salle au trésor : une breloque repose sur un piédestal');return}r.pick.push({x:CX,y:CY,k:'ct',id:rollCT(),ped:true});msg('Salle au trésor : une CT repose sur un piédestal')}
 /* ---- sauvegarde ---- */
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team||!s.team)return;s.rel=[...(G.rel||[])];s.team.forEach((t,i)=>{const m=G.team[i];if(m){t.tal={...(m.tal||{})};t.relHp=m.relHp||0}});Store.saveProgress()}}

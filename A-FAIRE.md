@@ -4,93 +4,7 @@
 
 - **Dame Brume** : ✅ elle vient à chaque partie. Reste proposé : montrer dans l'onglet « Indices » les victoires des trois starters (✔ ou ✘).
 
-À surveiller en jouant : la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
-
-## Dix nouveaux succès (idées validées par l'auteur, à construire quand il dit « go »)
-
-Tous demandent de vaincre le boss final. Les conditions sont validées ; les récompenses sont des propositions.
-
-**Carnet des types** : une page de 14 cases, une par type, gardée d'une partie à l'autre. Gagner avec quatre créatures d'un même type allume sa case ; un double type compte pour ses deux types. Exclus faute d'espèces : Spectre (3), Dragon (3), Acier (2), Ténèbres (0). Espèces différentes ou doublons : à confirmer (proposé : différentes).
-
-| Succès | Condition | Récompense proposée |
-|---|---|---|
-| Esprit de clan | 1 case du carnet | Breloque Foulard de clan : Force +10 % si toute l'équipe partage un type |
-| Maître des clans | 5 cases | Objet de boss Totem : Force +25 % si toute l'équipe partage un type, sinon Force −15 % |
-| Carnet complet | les 14 cases | Nouveau personnage jouable : un caméléon original qui change de type à chaque couche (à dessiner) |
-| Toutes les couleurs | équipe réunissant 8 types différents | Breloque Ruban multicolore : Force +3 % par type différent dans l'équipe |
-| Petits mais costauds | aucune évolution pendant la partie | Breloque Caillou têtu : Force et PV en plus pour une créature qui peut encore évoluer |
-| Les trois amis | familles de Feuillon, Braisou et Goutto dans l'équipe | CT Triade : Plante, Feu et Eau à la fois |
-| Main de fer | aucun tir modifié | Objet de boss Gant de fer : Force +35 %, mais plus aucun nouveau tir modifié |
-| Poches vides | aucun achat | Breloque Bon d'achat : premier article de chaque couche à moitié prix |
-| Contre-la-montre | moins de 45 minutes de jeu (durée à régler, `G.time`) | Breloque Sandales du vent : Vitesse +15 % |
-| Tous champions | une victoire avec chacun des dix personnages | Partie de légende : commencer avec un légendaire capturé |
-
-- L'équipe est vérifiée à l'entrée de la grande porte **et** à la victoire.
-- Suivi par partie dans `G.defi` ; une partie commencée avant la mise à jour ne valide pas les défis « sans ».
-- Progression affichée comme pour les autres succès (ex. « Types : 3 / 14 »).
-- « Petits mais costauds » : l'évolution s'arrête déjà avec Échap pendant l'animation.
-- Montrer le dessin du caméléon à l'auteur avant de l'intégrer.
-- Durée de « Contre-la-montre » : à régler sur le temps d'une vraie partie gagnée (affiché à l'écran de fin).
-- Total visé : 53 succès, 11 personnages jouables.
-
-## Succès du bestiaire complet (décidé par l'auteur)
-
-- Capturer les **151 premières créatures** (n° 1 à 151, légendaires et Croo compris, fusions non comptées) → **plus de chances de croiser des chromatiques**, pour toujours, sur cette sauvegarde.
-- Proposé : chances doublées, 1/64 → 1/32 (1/16 avec le Prisme), légendaires chromatiques compris. Nom proposé : « Maître du bestiaire ». Les chromatiques des starters restent bloqués.
-- Progression affichée (ex. « Espèces : 87 / 151 »). Nouveau type de récompense : un bonus permanent, à montrer dans l'écran des succès. À donner tout de suite si le bestiaire est déjà complet.
-- À compter dans le total des succès.
-
-## Deux succès par starter (règles décidées par l'auteur, à construire quand il dit « go »)
-
-**1. Victoire en Aguerrie avec lui** (un succès par starter)
-- Décidé : gagner en difficulté maximale en ayant **gardé le starter dans l'équipe** jusqu'à la victoire. Récompense : un pouvoir, **tir modifié ou CT, jamais une breloque**.
-- Détails proposés : évolué ou K.O. accepté ; c'est l'original qui compte ; prévenir avant de le relâcher, l'échanger, le sacrifier ou le fusionner.
-- Pouvoirs validés (5 CT, 5 tirs) :
-
-| Starter | Récompense | Effet |
-|---|---|---|
-| Feuillon | CT Ronces | un cercle de ronces bloque les ennemis autour de soi |
-| Braisou | CT Mur de feu | une ligne de flammes brûle ceux qui la traversent |
-| Goutto | Tir bulle | un tir sur 6 enferme l'ennemi dans une bulle |
-| Moa | Tir changeant | chaque tir a un type différent |
-| Briloi | CT Carapace de roc | encaisse 2 coups puis explose en éclats |
-| Spectrel | CT Possession | un ennemi (pas un boss) se bat pour toi quelques secondes |
-| Zapik | Tir relais | les tirs laissent des balises reliées par un arc électrique |
-| Tépius | CT Contre parfait | encaissé au bon moment, le coup est renvoyé ×3 |
-| Kabayne | Tir verglas | les tirs laissent une traînée de glace qui ralentit |
-| Fua | Tir du dragon | tous les 10 tirs, un dragon traverse la salle |
-
-**2. Victoire en solo avec lui, en Aguerrie** (un succès par starter)
-- Décidé : finir la partie **en Aguerrie** avec le starter **seul, sans aucune capture**. Récompense : commencer avec sa version **chromatique**.
-- Même règle que « Seuls contre tous » (`G.solo`, `soloHolds()`, jeu/lupior.js) : ni capture, ni échange, ni œuf, ni prisonnier. Ce succès reste et donne toujours le Lien d'âme à la première fois.
-- **Décidé : on choisit à chaque partie** entre la version normale et la chromatique, sur l'écran de choix (bouton ✦ sur la carte du starter, dernier choix gardé en mémoire : proposé).
-- **Décidé : en difficulté Aguerrie uniquement.** Vrai chromatique avec son bonus (validé).
-- Gagner en solo en Aguerrie valide donc aussi le premier succès du même starter (il est resté dans l'équipe) : les deux récompenses d'un coup.
-- **Décidé : les chromatiques des starters sont bloqués pendant les parties.** Impossible d'en croiser un ; le solo est le seul moyen. S'applique partout où un chromatique peut sortir : rencontres, prison, œuf, échange de Barnabé, etc., et à toute la famille (évolutions comprises, validé). Le tirage chromatique est simplement ignoré : la créature apparaît en couleurs normales.
-- Du coup, le ✦ du bestiaire se gagne pour eux par ce succès (validé) ; toujours pas « Éclat rare ». Un chromatique de starter déjà capturé avant la mise à jour garde son ✦, mais ne débloque pas la version au départ (validé).
-
-- Les victoires passées ne disent ni la difficulté ni le solo par starter : elles ne peuvent pas compter. Prévoir `winh:<id>` et `wins:<id>`.
-- « Légende du donjon » (Fua) et « Tous champions » restent.
-- Écran : un onglet « Starters », une carte par personnage avec ses deux succès, plutôt que 20 cases séparées (proposé). Total visé : 73 succès (75 avec le caméléon).
-
-## Pouvoirs irisés des légendaires chromatiques (validés par l'auteur, à construire quand il dit « go »)
-
-Capturer un légendaire chromatique débloque son **second pouvoir spécial** : même thème, rôle différent. Deux pouvoirs par légendaire, pas plus (règle pour les futurs légendaires aussi).
-
-| Légendaire | Pouvoir normal | Pouvoir irisé (validé) |
-|---|---|---|
-| Pétaix | Cerf-volant d'orage (attaque) | **Œil du cyclone** : cercle de vent qui repousse les ennemis et dévie les tirs |
-| Oumoark | Renaissance (survie) | **Pluie de braises** : des flammes tombent sur toute la salle (à distinguer de la CT Pluie de météores, qui existe déjà : par exemple des braises qui restent au sol) |
-| Quazuix | Miroir de givre (défense) | **Grand gel** : fige tous les ennemis quelques secondes |
-| Lupior | Double psychique (attaque) | **Permutation** : échange sa place avec un ennemi et l'étourdit |
-| Croo | Caprice (hasard) | **Farce** : change les tirs ennemis en étoiles inoffensives |
-
-- **Décidé** : l'irisé est un pouvoir différent, qui s'ajoute au normal. Une créature peut trouver et porter les deux (touches A et E).
-- Le succès du chromatique débloque la CT irisée, à trouver comme les autres CT (offres de niveau, boutiques). Le chromatique capturé connaît les deux (proposé).
-- Recharge propre à chaque pouvoir, plus longue pour l'irisé, environ 18 s (proposé). Prévoir l'effet sur les boss : Grand gel, Permutation et le recul de l'Œil du cyclone réduits ou sans effet sur eux.
-- Nom, icône et couleurs irisées distincts.
-- Breloques actuelles (Plume irisée, Plume solaire, Plume boréale, Troisième œil, Couronne étoilée) gardées en plus (proposé). Un succès déjà obtenu donne le pouvoir irisé tout de suite.
-- Les pouvoirs irisés de Croo restent secrets (« ??? ») tant qu'on ne les a pas, comme ses succès.
+À surveiller en jouant : la durée de « Contre-la-montre » (45 min, à régler sur une vraie partie gagnée), la force des nouveaux pouvoirs, le prix du Nectar (18), la puissance avec les talents et les objets de boss (tirs devenus rares), l'or et les Cupules très réduits (les potions sont-elles encore achetables ?), le starter Feu après sa baisse.
 
 ## Futures créatures (vision de l'auteur)
 
@@ -101,7 +15,6 @@ Capturer un légendaire chromatique débloque son **second pouvoir spécial** : 
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
 - **Équilibrage** : robot sur une partie entière, couches 1 à 9 (proposé).
-- **Partie de légende** : commencer avec un légendaire capturé (proposé, maintenant récompense de « Tous champions »).
 
 ## Tirs et fusions (✅ fait : tout est dans REGLES.md, « Machine de fusion »)
 

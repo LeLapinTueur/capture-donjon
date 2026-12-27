@@ -30,9 +30,9 @@ const ACH=[
  {id:'legend',n:'Mythe vivant',d:'Capturer les quatre légendaires',u:{k:'bre',id:'etoile'}},
  {id:'mains',n:'Les mains vides',d:'Vaincre le boss final sans prendre aucun objet de boss',u:{k:'rel',id:'couronne'}}];
 const UNLOCK={};ACH.forEach(a=>{UNLOCK[a.u.k+':'+a.u.id]=a.id});
-const achOf=(k,id)=>ACH.find(a=>a.u.k===k&&a.u.id===id);
+const achOf=(k,id)=>ACH.find(a=>(a.u.k===k&&a.u.id===id)||(a.u2&&a.u2.k===k&&a.u2.id===id));/* u2 : seconde récompense */
 const isLockedU=(k,id)=>{const a=achOf(k,id);return!!a&&!(Store.ach||{})[a.id]&&!(Store.ach||{})['x:'+k+':'+id]};/* « x: » : récompense acquise avec les anciennes conditions (defis.js) */
-function unlockName(u){if(u.k==='rel')return`Objet : ${RELS[u.id].n}`;if(u.k==='starter')return`Starter : ${sp(u.id).name}`;if(u.k==='bre')return`Breloque : ${BRE[u.id][0]}`;if(u.k==='ct')return`CT : ${abGet(u.id).n}`;if(u.k==='tir'){const t=pasGet(u.id);return`Tir : ${t?t.n:'?'}`}return''}
+function unlockName(u){if(u.k==='perm'||u.k==='mode'||u.k==='chro')return winName(u);if(u.k==='rel')return`Objet : ${RELS[u.id].n}`;if(u.k==='starter')return`Starter : ${sp(u.id).name}`;if(u.k==='bre')return`Breloque : ${BRE[u.id][0]}`;if(u.k==='ct')return`CT : ${abGet(u.id).n}`;if(u.k==='tir'){const t=pasGet(u.id);return`Tir : ${t?t.n:'?'}`}return''}
 /* contenu ajouté (verrouillé tant que le succès n'est pas obtenu) */
 AB.feu.push(['Pluie de météores','blast',{dist:190,r:90,m:3.5,delay:.6},11,'Des météores enflammés s\'écrasent devant toi']);
 AB.glace.push(['Tempête de grêle','zone',{at:'self',r:135,dur:4,m:.7,fx:'slow'},11,'Grêle glacée autour de toi pendant 4 s, qui ralentit']);
@@ -51,7 +51,7 @@ function achSlotData(){return{ach:{1:Object.keys(Store.achSlots[1]),2:Object.key
 const ACH_Q=[];
 function ach(id){if(typeof G==='undefined'||G.test)return;const a=ACH.find(x=>x.id===id);if(!a||Store.ach[id])return;Store.ach[id]=true;ACH_Q.push({a,t0:0});try{jingle('level')}catch(_){}setTimeout(()=>{Store.saveProgress();try{encyRender()}catch(_){}},300)}
 function statAdd(k,n=1){if(G.test)return;Store.stat[k]=(Store.stat[k]||0)+n;if(k==='champ'&&Store.stat.champ>=10)ach('champ10');if(k==='secret'&&Store.stat.secret>=3)ach('secret3');clearTimeout(statAdd.t);statAdd.t=setTimeout(()=>Store.saveProgress(),800)}
-function achDex(){const n=dexNb(Store.caught);if(n>=100)ach('dex100');if(n>=40)ach('dex40')}
+function achDex(){const n=dexNb(Store.caught);if(n>=100)ach('dex100');if(n>=40)ach('dex40');if(n>=151)ach('dex151')}
 function achCapture(id,sh){achDex();if([144,145,146,150].every(i=>i===id||Store.caught[i]))ach('legend');if(sh)ach('shiny')}
 function achFloor(f){if(f>=5)ach('couche5');if(f>=8)ach('couche8')}
 /* bannière */

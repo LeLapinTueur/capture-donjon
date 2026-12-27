@@ -15,7 +15,7 @@ with sync_playwright() as p:
      window.step=(n,on)=>{for(let i=0;i<n;i++){keys.ArrowRight=!!on;G.mode='play';G.eb=[];for(const e of R().enemies){e.para=1e9;if(e.px==null){e.px=e.x;e.py=e.y}e.x=e.px;e.y=e.py}update(1/60)}};
      window.duo=(a,b,F,la=20,lb=10)=>{const r=go([]);G.team=[makeMon(a,la),makeMon(b,lb),makeMon(25,5)];G.act=0;r.fus={a:.9,b:.9,c:.1,d:.2,e:.9,used:false,...F};return r}})();0""")
     # espèces
-    check(ev("DEX.length===157&&FUSD.every(([id])=>sp(id).id===id&&sp(id).pix&&sp(id).st.hp>0&&EVO[id].len===1&&FSTY[MFAM[id]])"),'six espèces de plus, 152 à 157')
+    check(ev("DEX.length===158&&FUSD.every(([id])=>sp(id).id===id&&sp(id).pix&&sp(id).st.hp>0&&EVO[id].len===1&&FSTY[MFAM[id]])"),'six espèces de plus, 152 à 157')
     r=ev("(()=>{const n=[];for(let k=0;k<4000;k++){n.push(pickSpecies(),enemySpecies(),eggSpecies())}return n.filter(i=>i>151).length})()");check(r==0,'jamais dans les rencontres, les ennemis ni les œufs')
     check(ev("(()=>{const keep=Store.caught;Store.caught={1:true,152:true};const r=[dexNb(Store.caught),fusNb(Store.caught)];updCount();const t=document.getElementById('dexCount').textContent;Store.caught=keep;return r.join()==='1,1'&&t.includes('1/151')&&t.includes('1/6 fusions')})()"),'elles comptent à part des 151')
     # tirs de fusion : jamais autrement

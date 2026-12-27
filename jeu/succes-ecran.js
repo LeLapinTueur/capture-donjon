@@ -40,7 +40,7 @@ const ACHV_ART={
  petaix:(x,y,t)=>drawMon(ctx,sp(145),x,y+26,1.3*SPR_K,{lx:Math.cos(t),ly:.3}),
  petaixnohit:(x,y,t)=>{achvMap('shield',x,y,86,{g:'#7af0ff'});achvMap('bolt',x+2,y-4,36)},
  petaixch:(x,y,t)=>{drawMon(ctx,sp(145),x,y+26,1.3*SPR_K,{sh:true,lx:Math.cos(t),ly:.3});const h=(t*90)%360;for(let k=0;k<4;k++){const a=t*2.4+k*1.57;ctx.fillStyle=`hsl(${(h+k*90)%360},90%,70%)`;ctx.fillRect(Math.round(x+Math.cos(a)*46),Math.round(y+Math.sin(a)*40),4,4)}}};
-function achvRewardIcon(u,x,y){if(u.k==='starter')drawMon(ctx,sp(u.id),x,y+14,.8*SPR_K,{still:true});else if(u.k==='bre')drawCharm(u.id,x,y,1.7);else if(u.k==='rel')relIcon(u.id,x,y,2);else if(u.k==='ct'||u.k==='tir')drawCT(u.id,x,y,1.7)}
+function achvRewardIcon(u,x,y){if(u.k==='perm'||u.k==='mode'||u.k==='chro'){winIcon(u,x,y);return}if(u.k==='starter')drawMon(ctx,sp(u.id),x,y+14,.8*SPR_K,{still:true});else if(u.k==='bre')drawCharm(u.id,x,y,1.7);else if(u.k==='rel')relIcon(u.id,x,y,2);else if(u.k==='ct'||u.k==='tir')drawCT(u.id,x,y,1.7)}
 /* ouverture, suite, fermeture */
 function achvOpen(){const q=ACH_Q.shift();if(!q)return;G.achvPrev='play';G.mode='achv';G.achv={a:q.a,t0:performance.now(),parts:Array.from({length:70},()=>({x:SCX+rnd(-40,40),y:ACHV_Y+140,vx:rnd(-260,260),vy:rnd(-420,-120),c:pick(['#f2c14e','#fff6dc','#7af0ff','#ff7ad8','#7ad15a']),r:pick([3,3,4,6])}))};
  for(const k in keys)keys[k]=false;mouse.down=false;try{jingle('level');setTimeout(()=>{try{atkSnd('ring')}catch(_){}},250)}catch(_){}}
@@ -117,7 +117,7 @@ const ACH_TIP={couche5:'Survis jusqu\'au bout de la couche 4 : vaincs son boss e
  petaix:'Pétaix, l\'oiseau de l\'orage, vit au-dessus des nuages. Remplis sa condition, traverse sa couche, puis assomme-le avant de lancer tes Cupules.',
  petaixnohit:'Pendant le combat contre Pétaix, de son apparition jusqu\'à ce qu\'il soit assommé, ne prends aucun coup.',
  petaixch:'Une fois Pétaix capturé, il peut revenir chromatique : vide les salles de sa couche sans être touché pour augmenter tes chances.'};
-function achRewardInfo(u){try{if(u.k==='starter'){const d=sp(u.id);return{t:`Nouveau starter : ${d.name}`,d:`Type ${TD[d.type].n}${d.type2?' / '+TD[d.type2].n:''}. Tu pourras le choisir comme créature de départ au début d'une partie.`}}
+function achRewardInfo(u){try{if(u.k==='perm'||u.k==='mode'||u.k==='chro')return winInfo(u);if(u.k==='starter'){const d=sp(u.id);return{t:`Nouveau starter : ${d.name}`,d:`Type ${TD[d.type].n}${d.type2?' / '+TD[d.type2].n:''}. Tu pourras le choisir comme créature de départ au début d'une partie.`}}
  if(u.k==='bre')return{t:`Breloque : ${BRE[u.id][0]}`,d:`${BRE[u.id][1]}. Elle pourra apparaître dans les récompenses et les boutiques de tes prochaines parties.`};
  if(u.k==='ct'){const A=abGet(u.id);return{t:`CT : ${A.n}`,d:`${A.desc}. Capacité de type ${TD[A.ty].n}, recharge ${A.cd} s. Elle pourra être proposée à tes créatures de ce type, en montée de niveau et en boutique.`}}
  if(u.k==='rel'){const E=RELS[u.id];return{t:`Objet de boss : ${E.n}`,d:`${E.u}, mais ${E.v}. Il pourra apparaître parmi les trois objets proposés après un boss.`}}
@@ -145,8 +145,8 @@ function drawAchZoom(){const i=G.achZoom,a=ACH[i];if(!a)return;const ok=!!Store.
  let yy=ty+100+achWrap(a.d,rw).length*20+14;ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.fillText('COMMENT L\'OBTENIR',rx,yy);yy+=20;ctx.font=F(13);ctx.fillStyle='#d8cde8';for(const l of achWrap(ACH_TIP[a.id]||a.d,rw)){ctx.fillText(l,rx,yy);yy+=18}{const pg=!ok&&achProg(a.id);if(pg){ctx.fillStyle='#f2c14e';ctx.font=F(13,700);ctx.fillText(pg,rx,yy+4)}}
  /* récompense */
  const by=ty+AZ.h-158;ctx.fillStyle='#5a3e18';for(let xx=tx+30;xx<tx+AZ.w-30;xx+=8)ctx.fillRect(xx,by-14,4,3);
- const R=achRewardInfo(a.u),ix=tx+70,iy=by+46;ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(ix,iy,36,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(ix,iy,34,0,7);ctx.clip();
+ const R=achRewardInfo(a.u),R2=a.u2&&achRewardInfo(a.u2),ix=tx+70,iy=by+46;ctx.save();ctx.fillStyle='#120d1a';ctx.beginPath();ctx.arc(ix,iy,36,0,7);ctx.fill();ctx.strokeStyle=ok?'#f2c14e':'#4a3d60';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(ix,iy,34,0,7);ctx.clip();
   ctx.translate(ix,iy);ctx.scale(1.55,1.55);if(!ok){try{ctx.filter='grayscale(1) brightness(.7)'}catch(_){}}try{achvRewardIcon(a.u,0,0)}catch(_){}ctx.restore();
  ctx.font=F(11,700);ctx.fillStyle='#9be7ff';ctx.textAlign='left';ctx.fillText(ok?'CE QU\'IL A DÉBLOQUÉ':'CE QU\'IL DÉBLOQUE',tx+124,by+12);goldTxt(R.t,tx+124,by+36,19,'left',ok?null:'#c8bcd8');
- ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';achWrap(R.d,AZ.w-160).slice(0,4).forEach((l,k)=>ctx.fillText(l,tx+124,by+58+k*17));
+ ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';if(R2){achWrap(R.d.split('. ')[0]+'.',AZ.w-160).slice(0,1).forEach(l=>ctx.fillText(l,tx+124,by+54));goldTxt(R2.t,tx+124,by+78,19,'left',ok?null:'#c8bcd8');ctx.font=F(12.5);ctx.fillStyle='#c8bcd8';ctx.textAlign='left';achWrap(R2.d.split('. ')[0]+'.',AZ.w-160).slice(0,2).forEach((l,k)=>ctx.fillText(l,tx+124,by+96+k*16))}else achWrap(R.d,AZ.w-160).slice(0,4).forEach((l,k)=>ctx.fillText(l,tx+124,by+58+k*17));if(CLANS[a.id])drawCarnet(tx+290,ty+232,376,!0);
  ctx.font=F(12);ctx.fillStyle='#6d6380';ctx.textAlign='center';ctx.fillText('← → : succès voisin     Échap / clic à côté : fermer',SCX,ty+AZ.h-16);ctx.restore()}
