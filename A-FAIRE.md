@@ -24,6 +24,8 @@
     - Vague bonus, proposé : on voit la silhouette et le type de la créature avant de choisir ; **un seul K.O. suffit à la rater (décidé)**, ou le chrono qui finit : pas de capture, mais le chemin s'ouvre quand même. Capture avec les règles habituelles (3 essais, sans délai). Créature tirée d'avance (anti-rechargement).
     - **La salle d'arène, décidé par l'auteur** : une grande salle, où l'on circule facilement.
       - Proposé : 2 écrans sur 2 (taille « big » déjà dans le jeu), la caméra suit le joueur ; pas de trous ni d'eau, peu de rochers, isolés et loin des portes, aucun couloir étroit ; cristal noir au centre ; arrivées annoncées au sol environ 1 s avant, jamais sur le joueur ; flèches au bord de l'écran vers les ennemis hors champ ; décor propre à la couche.
+    - **Passage, décidé par l'auteur** : le boss vaincu, la porte s'ouvre vers la couche suivante. Descendre ou avancer vers une nouvelle zone : à trancher.
+      - Proposé : **avancer** (grande porte dans le mur, même décor) entre les deux couches d'un décor ; **descendre** (gouffre, escalier) quand on change de décor. La porte s'ouvre avant la vague bonus, qui reste facultative ; pendant la vague bonus elle se referme, puis se rouvre, réussie ou ratée.
     - **Décors, proposés (rien de validé)** : 4 décors de 2 couches chacun, du moins au plus corrompu.
       1. **Forêt de nuit** (couches 2-3) : arbres morts, champignons pâles, lucioles ; bleu nuit et vert pâle ; ennemis Ténèbres, Insecte, Plante ; camp du dresseur presque intact.
       2. **Forge abandonnée** (4-5) : enclumes, chaînes, fours presque éteints ; gris acier et orange braise ; Acier, Électrik, Combat ; Cupules noircies.
