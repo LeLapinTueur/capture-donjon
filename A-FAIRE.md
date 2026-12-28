@@ -28,6 +28,7 @@
       - Proposé : **avancer** (grande porte dans le mur, même décor) entre les deux couches d'un décor ; **descendre** (gouffre, escalier) quand on change de décor. La porte s'ouvre avant la vague bonus, qui reste facultative ; pendant la vague bonus elle se referme, et ne se rouvre que si la vague est réussie.
     - **Décors, proposés (rien de validé)** : 4 décors de 2 couches chacun, du moins au plus corrompu.
       1. **Forêt de nuit** (couches 2-3) : arbres morts, champignons pâles, lucioles ; bleu nuit et vert pâle ; ennemis Ténèbres, Insecte, Plante ; camp du dresseur presque intact.
+         - Image d'essai faite (`outils/maquettes/foret.js`, rendue par `rendu.py`), hors du jeu, en attente d'avis.
       2. **Forge abandonnée** (4-5) : enclumes, chaînes, fours presque éteints ; gris acier et orange braise ; Acier, Électrik, Combat ; Cupules noircies.
       3. **Cimetière des dragons** (6-7) : os géants, œufs brisés, sable ; ivoire et rouge sombre ; Dragon, Sol, Glace ; ses créatures abandonnées.
       4. **Seuil de la source** (8-9) : cristaux noirs, pierres qui flottent, couleurs qui s'effacent ; noir et violet ; Spectre, Ténèbres, Fée ; dernière salle presque nue pour le dresseur perdu.
