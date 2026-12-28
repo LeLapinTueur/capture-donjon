@@ -28,7 +28,7 @@
       - Proposé : **avancer** (grande porte dans le mur, même décor) entre les deux couches d'un décor ; **descendre** (gouffre, escalier) quand on change de décor. La porte s'ouvre avant la vague bonus, qui reste facultative ; pendant la vague bonus elle se referme, et ne se rouvre que si la vague est réussie.
     - **Décors, proposés (rien de validé)** : 4 décors de 2 couches chacun, du moins au plus corrompu.
       1. **Forêt de nuit** (couches 2-3) : arbres morts, champignons pâles, lucioles ; bleu nuit et vert pâle ; ennemis Ténèbres, Insecte, Plante ; camp du dresseur presque intact.
-         - Image d'essai faite (`outils/maquettes/foret.js`, rendue par `rendu.py`), hors du jeu, en attente d'avis.
+         - Image d'essai faite (`outils/maquettes/foret.js`, rendue par `rendu.py`), hors du jeu. **Ambiance validée par l'auteur** (« j'adore »). À faire : contour plus clair autour des ennemis dans ce décor.
       2. **Forge abandonnée** (4-5) : enclumes, chaînes, fours presque éteints ; gris acier et orange braise ; Acier, Électrik, Combat ; Cupules noircies.
       3. **Cimetière des dragons** (6-7) : os géants, œufs brisés, sable ; ivoire et rouge sombre ; Dragon, Sol, Glace ; ses créatures abandonnées.
       4. **Seuil de la source** (8-9) : cristaux noirs, pierres qui flottent, couleurs qui s'effacent ; noir et violet ; Spectre, Ténèbres, Fée ; dernière salle presque nue pour le dresseur perdu.
@@ -52,6 +52,7 @@
         10. **Sablombre** (Sol / Dragon) : tourbillon de sable qui attire toute la salle vers sa gueule.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
       - Proposé : 10 CT, une par boss. **Comment les obtenir : à décider plus tard ; seulement battre le boss ne suffit pas (décidé par l'auteur)**, il faudra une condition plus exigeante. Idées d'effets : avaler les tirs puis les renvoyer (Ténèbres), aimant qui dévie les tirs (Acier), anneau de roche qui se resserre sur les ennemis (Dragon), bougies qui brûlent autour de soi (Spectre), reflets qui attirent les tirs (Fée), charge qui laisse un mur de glace (Glace), fils qui ralentissent (Insecte), anneaux de son (Électrik), racines sous les ennemis (Plante), tourbillon de sable qui les regroupe (Sol).
+      - **Nombre d'ennemis à revoir** : en voyant l'image, l'auteur trouve 4 ennemis peut-être trop légers pour une si grande salle. Proposé : 6 / 7 / 8 / 10 par vague selon la couche (au lieu de 4 / 5 / 6 / 7), 16 au plus en même temps, arrivée en deux groupes. À régler en jouant.
     - **Deux salles de récompense par couche, décidé par l'auteur** : une **breloque**, salle ouverte ; une **CT**, salle verrouillée qui demande un **Passe-partout**.
       - Proposé : les deux accessibles dès l'arrivée, avant les vagues ; Passe-partout toujours en vente à la boutique de la couche (7 pièces) et parfois lâché par une vague ; CT visible à travers la grille, tirée d'avance ; ces salles remplacent la salle au trésor.
     - Déjà dans le jeu et réutilisable : le gong et les vagues de l'arène, les 6 vagues de la couche 9, les grandes salles.
