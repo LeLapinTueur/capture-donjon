@@ -59,6 +59,18 @@
   - Proposé, à trancher (la fin à part est maintenant décidée) : la route est un donjon complet (couches 2 à 9 à elle, ses boss, ses clés, sa grande porte, son boss final) ; choix définitif pour la partie ; l'équipe et les objets suivent ; passage fermé (éboulis visible) tant qu'on n'a pas gagné une fois ; l'autre sortie s'écroule quand on choisit ; choix gardé dans la sauvegarde.
   - À prévoir : Dame Brume vient dans cette même salle (elle passe d'abord, les deux sorties s'ouvrent ensuite) ; les quêtes de Pétaix (couche 6), Oumoark (couche 5) et Quazuix (couche 8) restent sur l'ancienne route ; la nouvelle a ses propres légendaires ; succès de victoire à compter pour les deux routes ou séparément.
 
+## Version mobile : téléphone et tablette (demandé par l'auteur)
+
+- **Décidé** : créer une version jouable sur téléphone et tablette. Aujourd'hui, aucune commande tactile (clavier et souris seulement).
+- Proposé (rien de validé) :
+  - **Même jeu, même lien, même sauvegarde** : les commandes tactiles apparaissent quand on touche l'écran, pas de jeu séparé.
+  - **Paysage** seulement ; message « tourne ton téléphone » en portrait ; plein écran quand le navigateur le permet (à prévoir : l'iPhone le limite).
+  - **Commandes** : manche gauche pour bouger, manche droit pour viser et tirer ; boutons pour les 2 capacités, la Cupule, la Baie Boum, la pause ; toucher un portrait pour changer de créature. Image 960×640 (3:2) : sur un téléphone large, il reste environ 130 px libres de chaque côté pour les manches ; sur tablette, ils passent par-dessus l'image, transparents.
+  - **Lisibilité** : l'image est réduite d'environ 40 % sur téléphone, les textes de 11 à 13 px deviennent illisibles. Grossir les textes et les zones à toucher, d'abord dans les menus, la boutique et le sac.
+  - **Infos au survol** (breloques, CT, objets) : un premier appui montre, un second valide.
+  - **Fluidité** : à mesurer sur un vrai téléphone (lumière, particules) ; réglage « effets réduits ». Pause automatique si l'on quitte l'appli.
+  - **Ordre** : 1) commandes et combat, 2) menus et textes, 3) tablette et finitions. À faire avant la nouvelle route, pour la concevoir directement pour les deux.
+
 ## Idées pas encore commencées
 
 - **Point bonus tous les 3 niveaux** : en exclure les légendaires et le fabuleux (proposé).
