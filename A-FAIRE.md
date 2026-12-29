@@ -65,7 +65,7 @@
           - **Validé par l'auteur** : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
       - **Starters validés par l'auteur, un débloqué par oiseau capturé**, jouables sur les deux routes. Proposé : Pétaix → Clapet (même type Électrik), Oumoark → Fossette, Quazuix → Pandouce. L'Acier bat la Fée, la Fée bat les Ténèbres.
-        - **Fossette → Fossombre → Nocturossa** (Ténèbres) : fossa, félin souple de Madagascar ; rapide et fragile.
+        - **Fossette → Fossombre → Nocturossa** (Ténèbres) : fossa, félin souple de Madagascar ; rapide et fragile. Dessins faits (`outils/lot17.py`), pas encore dans le jeu, en attente d'avis.
         - **Clapet → Ornifer → Platinorynque** (Acier / Électrik) : ornithorynque de fer-blanc puis de platine ; lent et solide.
         - **Pandouce → Pandélice → Pandaurore** (Fée / Combat) : panda roux danseur ; équilibré.
       - **Animaux déjà pris par les 151** (ne pas les reprendre) : voir `jeu/anim-px.js`. Six idées corrigées pour ça (tatou, bouquetin, araignée, méduse, raie, bernard-l'ermite). Gloutombre (crapaud) reste proche de la grenouille 23-24 : à bien différencier au dessin.
