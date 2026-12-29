@@ -84,7 +84,10 @@ function startEvo(){const m=G.evoQ.shift();if(!m)return;const to=evoNext(m.id,m)
 function finishEvo(cancel){const E2=G.evo;if(!E2)return;const m=E2.m;if(cancel){m.evoHold=true;E2.ph='cancel';E2.t1=performance.now();return}
  const s0=sp(E2.from).st,s1=sp(E2.to).st,dh=s1.hp-s0.hp+1;E2.gain=[['Force',s1.dmg/s0.dmg-1,1],['PV max',dh,0],['Cadence',s0.rate/s1.rate-1,1],['Vitesse',s1.spd/s0.spd-1,1]].filter(x=>Math.abs(x[1])>=.01);m.id=E2.to;m.max=Math.max(1,m.max+dh);m.hp=Math.min(m.max,m.hp+Math.max(1,dh));refreshOffer(m);
  if(!Store.caught[E2.to]){Store.caught[E2.to]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(E2.to);updCount()}}
+ shinyLog();
  E2.ph='done';E2.t1=performance.now();jingle('capture');burst(P.x,P.y,'#ffffff',30,200)}
+/* inscrit au bestiaire les chromatiques de l'équipe (évolution, échange, œuf, parties d'avant) */
+function shinyLog(){if(!G||!G.team||G.test||!Store.shiny)return;let n=0;for(const m of G.team)if(m.shiny&&!Store.shiny[m.id]){Store.shiny[m.id]=true;Store.caught[m.id]=true;n++;if(typeof updateCard==='function'){updateCard(m.id);updCount()}}if(n)Store.saveProgress()}
 function endEvo(){G.evo=null;resumePlay();if(G.evoQ&&G.evoQ.length)startEvo()}
 const siloCache=new Map();function silo(d){let c=siloCache.get(d.id);if(c)return c;c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');drawMon(g,d,100,140,4,{still:true,dir:'front',noShadow:true});g.globalCompositeOperation='source-atop';g.fillStyle='#ffffff';g.fillRect(0,0,200,200);siloCache.set(d.id,c);return c}
 function drawEvolve(){const E2=G.evo;if(!E2)return;const t=(performance.now()-E2.t0)/1000,A=sp(E2.from),Bn=sp(E2.to),cx=SCX,cy=SCY+30;

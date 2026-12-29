@@ -22,7 +22,7 @@ function persOf(w){return PERS[w&&w.pers]||PERS.calme}
 
 /* ---------- étourdissement ---------- */
 {const oF=wildFaint;wildFaint=function(){const r=R(),w=r&&r.wild;if(w&&!w.dazed){w.dazed=true;w.daze={t:Infinity,tries:0};w.hp=1;w.dash=0;w.flash=.25;w.hide=0;burst(w.x,w.y,'#fff3a0',18,140);txt(w.x,w.y-46,'Étourdie !','#ffe066');G.shake=.15;
-  msg(`${sp(w.id).name} est étourdie : 3 essais de Cupule, prends ton temps`);try{atkSnd('blip',w.x,w.y)}catch(_){}return}
+  msg(`${sp(w.id).name} est étourdie : 3 essais de Cupule, prends ton temps`);if(dazeOut(r,true))txt(P.x,P.y-40,'Portes ouvertes','#7af0e0');if(!w.leg&&!w.lup&&!w.croo)setTimeout(()=>{if(G.team&&R()===r&&r.wild===w&&w.daze)msg((r.enemies||[]).some(e=>e.hp>0)?'Tu n\'en veux pas ? Bats ses alliés, puis pars par une porte':'Tu n\'en veux pas ? Les portes sont ouvertes, tu peux partir')},1200);try{atkSnd('blip',w.x,w.y)}catch(_){}return}
  if(w)w.daze=null;return oF()}}
 function dazeEnd(r,w,why){w.daze=null;msg(why==='tries'?`${sp(w.id).name} s'est libérée 3 fois et s'évanouit : capture ratée`:why==='left'?`${sp(w.id).name} s'évanouit derrière toi…`:`${sp(w.id).name} s'évanouit avant d'être capturée…`);
  /* oF : on passe par la version d'origine en marquant qu'elle a déjà été étourdie */w.dazed=true;wildFaint()}

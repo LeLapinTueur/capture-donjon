@@ -36,7 +36,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
   if(G.menuTab==='inv'){invDown(p);return}
   if(G.menuTab==='stats'&&G.team[G.menuSel]&&pouvN(G.team[G.menuSel])&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
-  G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null}});
+  G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null;teamGrab(p,i)}});
   if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPS.length;i++)if(inR(p,UR(i)))spend(i)}return}
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}
  if(G.mode==='over'||G.mode==='win'){if(G.mode==='win'&&performance.now()-(G.endT||0)<1500)return;G={mode:'home',msel:0};return}
@@ -55,7 +55,7 @@ window.addEventListener('keydown',e=>{
   if(G.mode==='barna'){e.preventDefault();barnKey(e);return}
   if(G.mode==='achv'){e.preventDefault();if(['Enter','NumpadEnter','Space','Escape'].includes(e.code))achvNext();return}
   if(G.mode==='fusion'){e.preventDefault();fusKey(e);return}
-  if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight')introNext();return}
+  if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(!e.repeat&&!/^(Shift|Control|Alt|Meta|F\d)/.test(e.code)){e.preventDefault();introNext()}return}
  if(e.code==='Backquote'||e.code==='F9'||e.key==='²'){e.preventDefault();if(G.mode==='play')openTest();else if(G.mode==='test')closeTest();return}
  if(G.mode==='test'){if(e.code==='Escape')closeTest();return}
  if(G.mode==='geant'){e.preventDefault();gtKey(e);return}
@@ -79,6 +79,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(G.mode==='menu'){e.preventDefault();const clr=()=>{G.pendCard=null;G.pendCT=null;G.pendCTm=null;G.invSel=null;G.drag=null};
   if(e.code==='Escape'&&G.pendCT!=null){G.pendCT=null;G.pendCTm=null}else if(e.code==='Escape'&&G.pendCard!=null)G.pendCard=null;else if(e.code==='Escape'&&G.invSel)G.invSel=null;else if(e.code==='KeyF'||e.code==='Escape')closeMenu();
   else if(e.code==='Tab'){const i=MTABS.findIndex(t=>t[0]===G.menuTab);G.menuTab=MTABS[(i+1)%MTABS.length][0];clr()}
+  else if(teamKey(e)){}
   else if(e.code==='ArrowLeft'){G.menuSel=(G.menuSel+G.team.length-1)%G.team.length;G.pendCard=null}else if(e.code==='ArrowRight'){G.menuSel=(G.menuSel+1)%G.team.length;G.pendCard=null}
   else if(G.menuTab==='pouv'&&(e.code==='ArrowUp'||e.code==='ArrowDown'))pouvScroll(e.code==='ArrowUp'?-70:70);
   else if(G.menuTab==='inv')invKey(e.code);

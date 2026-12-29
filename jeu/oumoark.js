@@ -1,7 +1,7 @@
 /* Capture Donjon — jeu/oumoark.js */
 /* ================= légendaires : la quête d'Oumoark (étape 2 : l'orbe de feu et la porte de lave) =================
    Voir LEGENDAIRES.md. G.leg = {k:'oumoark', st, tk, dx, dy} :
-   · Couche 2 : si l'équipe n'a compté QUE des créatures de type Feu pendant toute la couche (G.fireOK) et que le boss
+   · Couche 2 : si l'équipe n'a que des créatures de type Feu en entrant dans la salle du boss (G.fireOK) et que le boss
      est vaincu, l'Orbe de feu se fixe sur la créature qui a porté le dernier coup (de n'importe quel type d'attaque).
    · 'orbe'  : l'orbe s'éteint si sa créature est K.O. ou si une créature non Feu entre dans l'équipe, par n'importe
                quel moyen (capture, œuf, échange, retour de pension…). Tant qu'il brille, une rencontre sur deux est Feu.
@@ -12,18 +12,19 @@
    La première épreuve réussie fixe le légendaire de la partie : réussir celle d'Oumoark ferme celle de Pétaix. */
 const LAVA_T={fly:1,melt:2.8,open:3.4};
 const allFire=()=>!!(G.team&&G.team.length&&G.team.every(m=>hasT(sp(m.id),'feu')));
-/* ---- couche 2 : suivre l'équipe tout du long ---- */
-{const o=nextFloor;nextFloor=function(){o();G.fireOK=G.floor===LEGQ.oumoark.orbF&&allFire()}}
+/* ---- couche 2 : l'équipe devant le boss ---- */
+{const o=nextFloor;nextFloor=function(){o();G.fireOK=false}}
 {const o=newGame;newGame=function(id,snap){o(id,snap);G.fireOK=snap?!!snap.fireOK:false;G.lavaFx=null}}
 {const o=saveRun;saveRun=function(){o();const s=Store.runs&&Store.runs[Store.slot];if(!s||!G.team)return;s.fireOK=!!G.fireOK;Store.saveProgress()}}
 {const o=sanitizeRun;sanitizeRun=function(x){const r=o(x);if(r&&x&&typeof x==='object')r.fireOK=!!x.fireOK;return r}}
-function fireUpd(){if(G.fireOK&&(G.floor!==LEGQ.oumoark.orbF||!allFire()))G.fireOK=false;const L=G.leg;
+/* seule compte l'équipe présente devant le boss : suivie dans sa salle, tant qu'il n'est pas vaincu */
+function fireUpd(){const r0=G.rooms&&R();if(G.team)G.fireOK=!!(G.floor===LEGQ.oumoark.orbF&&!G.leg&&r0&&r0.type==='boss'&&!r0.cleared&&allFire());const L=G.leg;
  if(L&&L.k==='oumoark'&&L.st==='orbe'&&G.team&&!allFire()){const c=orbCarrier();breakOrb(c,'Un cœur d\'une autre couleur a rejoint l\'équipe… L\'Orbe de feu s\'éteint')}
  if(L&&L.k==='oumoark'&&L.st==='porte'&&G.cur===L.tk&&G.mode==='play'&&performance.now()-(L.t0||0)>LAVA_T.open*1000){const[x,y]=lavaDoorPt();if(dist(P.x,P.y,x,y)<P.r+20)startVolcano()}}
 {const o=update;update=function(dt){o(dt);try{fireUpd()}catch(e){logErr('feu',e)}}}
 /* ---- les boss des couches 2 et 4 ---- */
 {const o=legBossWon;legBossWon=function(r,lh,tx,ty){const Q=LEGQ.oumoark,now=performance.now(),L=G.leg;
- if(G.floor===Q.orbF&&!L&&G.fireOK&&allFire()){const i=lh&&now-lh.t<400&&G.team[lh.i]&&!G.team[lh.i].ko?lh.i:G.act,m=G.team[i];if(!m||m.ko)return;
+ if(G.floor===Q.orbF&&!L&&allFire()){const i=lh&&now-lh.t<400&&G.team[lh.i]&&!G.team[lh.i].ko?lh.i:G.act,m=G.team[i];if(!m||m.ko)return;
   G.leg={k:'oumoark',st:'orbe'};m.orb='feu';G.fireOK=false;G.legFx={k:'pose',t0:now,x:tx,y:ty,i};
   setTimeout(()=>{if(G.leg&&G.leg.st==='orbe'){msg('Une chaleur étrange monte du sol…');atkSnd('rumble',null,null,1)}},900);
   setTimeout(()=>{if(G.leg&&G.leg.st==='orbe')msg(`${Q.orb} se fixe sur ${sp(m.id).name} : seules des flammes doivent l'accompagner`)},2400);saveRun();return}

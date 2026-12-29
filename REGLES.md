@@ -100,6 +100,11 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Résistances
 - Un coup d'un type auquel la créature résiste enlève toujours des PV, mais **la moitié** (0,5 / 1 / 1,5 selon la couche en difficulté normale). Une double résistance donne aussi la moitié ; une immunité, zéro.
+- Dans l'autre sens, **nos attaques ne sont jamais nulles** : contre un ennemi ou une créature sauvage insensible, elles passent à **×0,25** (INSENS, jeu/couches.js), pour ne jamais rester bloqué avec une seule créature.
+- **Ordre de l'équipe** (jeu/equipe-ordre.js) : dans la fiche, glisser la carte d'une créature sur la place voulue, ou Maj + ← / →. La créature en jeu ne change pas.
+- **Intro** : aucune scène n'avance seule. Une touche affiche tout le texte, la suivante passe à la scène d'après, Échap passe tout.
+- **Bestiaire** : une créature chromatique qui évolue inscrit aussi son évolution en chromatique (shinyLog, jeu/regles.js), sauf en mode test.
+- **Créature étourdie** : un message rappelle que les portes sont ouvertes et qu'on peut partir sans lancer de Cupule.
 - Les PV peuvent donc finir en « ,5 ». Un coup résisté compte comme un coup reçu (Intouchable, Zapik, Tépius…).
 
 ## Difficulté
@@ -266,7 +271,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 - La breloque tenue revient dans le sac. Les échanges faits et la boutique déjà utilisée sont gardés dans la sauvegarde.
 
 ## Oumoark, étape 2 (jeu/oumoark.js) : l'orbe de feu et la porte de lave
-- **Épreuve** : passer toute la couche 2 avec une équipe composée uniquement de créatures de type Feu (G.fireOK, vérifié à chaque image), puis vaincre le boss. Le dernier coup peut être de n'importe quel type : l'**Orbe de feu** se fixe sur la créature qui l'a porté.
+- **Épreuve** : arriver devant le boss de la couche 2 avec une équipe composée uniquement de créatures de type Feu (G.fireOK, suivi dans la salle du boss), puis le vaincre. Peu importe l'équipe pendant le reste de la couche. Le dernier coup peut être de n'importe quel type : l'**Orbe de feu** se fixe sur la créature qui l'a porté.
 - **Perte** : l'orbe s'éteint si sa créature est K.O., ou dès qu'une créature non Feu est dans l'équipe, par n'importe quel moyen (capture, œuf ou échange chez Barnabé).
 - **Effet** : tant que l'orbe brille, une rencontre sur deux est Feu (salles de capture, prisons, créatures surprises ; même rareté), sans inconvénient.
 - **Couche 4** : boss vaincu avec l'orbe intact → l'orbe vole jusqu'au mur opposé à l'entrée (ou un autre mur libre, jamais celui de l'entrée), s'incruste dans la roche à la clé de voûte ; la roche rougit et fond à partir de lui en une arche de lave (montants et cintre sur le mur), qui s'ouvre en passage. L'escalier normal reste au centre : le prendre referme le passage.

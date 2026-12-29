@@ -165,7 +165,7 @@ Sans l'aide, l'épreuve reste possible avec un peu de chance.
 - ✅ **Terminé.**
 
 ### Oumoark — Feu / Vol (n° 146) — ✅ codé en entier (étapes 1 à 5 : Barnabé, orbe de feu et porte de lave, chemin de cendre et couche du volcan, combat, comptines, aide, Renaissance et succès)
-- Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **pendant toute la couche 2**, de l'arrivée à la mort du boss.
+- Épreuve, étape 1 : ✅ en **couche 2**, vaincre le boss avec **uniquement des créatures Feu dans l'équipe**. Le coup final **n'a pas besoin** d'être une attaque Feu. ✅ Équipe 100 % Feu **seulement devant le boss** (changé le 30/12/2026 ; avant : toute la couche 2).
 - Récompense : ✅ un **Orbe de feu**, fixé sur **la créature qui porte le coup final** (comme pour Pétaix).
 - Perte de l'orbe : ✅ si la créature qui le porte **meurt**, ou si une créature **d'un autre type que Feu rejoint l'équipe**, de n'importe quelle façon (capture, œuf, pension, cadeau…).
 - Effet de l'orbe : ✅ tant qu'on le tient, **une rencontre sur deux** (salles de capture, prisons, apparitions surprises) est une **créature Feu**, sans toucher aux raretés. ✅ **Aucun défaut.**

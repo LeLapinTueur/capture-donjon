@@ -337,7 +337,7 @@ function drawMenu(){const t=performance.now()/1000;ficheBg(t);
  const m=mm;if(!m)return;
  if(G.menuTab==='inv')drawInv();else if(G.menuTab==='up')drawProg(m);else if(G.menuTab==='carac')drawCarac(m);else if(G.menuTab==='pouv')drawPouv(m);else drawFiche(m);
  drawVitFx();
- ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.textAlign='center';ctx.fillText(G.menuTab==='inv'?'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature choisie   ·   Entrée : donner l\'objet sélectionné':'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature   ·   '+(G.menuTab==='pouv'&&G.pvMax>0?'↑ ↓ ou molette : défiler':'jeu en pause'),SCX,H-10)}
+ ctx.fillStyle='#6d6380';ctx.font=F(13);ctx.textAlign='center';ctx.fillText(G.menuTab==='inv'?'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature choisie   ·   Entrée : donner l\'objet sélectionné':'F / Échap : fermer   ·   Tab : onglet suivant   ·   ← → : créature   ·   '+(G.team.length>1?'glisse une carte (ou Maj + ← →) : ordre   ·   ':'')+(G.menuTab==='pouv'&&G.pvMax>0?'↑ ↓ ou molette : défiler':'jeu en pause'),SCX,H-10)}
 const CB=[{x:SCX-190,y:350,w:170,h:52,t:'Oui, recommencer',k:'Entrée'},{x:SCX+20,y:350,w:170,h:52,t:'Non, continuer',k:'Échap'}];
 function askNew(){if(!G.team||G.mode==='confirm')return;if(G.mode==='over'||G.mode==='win'){nextIntro='restart';G={mode:'title'};return}if(G.mode!=='play')return;G.prevMode=G.mode;G.mode='confirm';for(const k in keys)keys[k]=false;mouse.down=false}
 function confirmNew(yes){if(G.mode!=='confirm')return;if(yes){clearRun();nextIntro='restart';G={mode:'title'}}else G.mode=G.prevMode}

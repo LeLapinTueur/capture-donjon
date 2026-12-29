@@ -15,13 +15,13 @@ with sync_playwright() as p:
     check(pg.evaluate("G.fireOK")==False,'Feuillon : pas d’épreuve du feu')
     pg.evaluate(BOSS);pg.evaluate("legBossWon(R(),{ty:'plante',i:0,t:performance.now()},CX,CY)")
     check(pg.evaluate("G.leg")is None,'pas d’orbe sans équipe 100 % Feu')
-    # une créature non Feu de passage pendant la couche 2 suffit à rater
+    # une créature non Feu de passage pendant la couche 2 ne fait plus rater
     pg.evaluate("T.newGame(4);G.mode='play';nextFloor();G.mode='play';G.team.push(makeMon(1,5));update(0.016);G.team.pop()")
     pg.evaluate(BOSS);pg.evaluate("legBossWon(R(),null,CX,CY)")
-    check(pg.evaluate("G.leg")is None,'un non-Feu pendant la couche 2 fait rater l’épreuve')
+    check(pg.evaluate("G.leg&&G.leg.k")=='oumoark','un non-Feu de passage pendant la couche 2 ne gêne plus : seule compte l’équipe devant le boss')
     # réussite : l'orbe va au dernier frappeur
     pg.evaluate("T.newGame(4);G.mode='play';nextFloor();G.mode='play';G.team.push(makeMon(37,6))")
-    check(pg.evaluate("G.fireOK")==True,'Braisou : l’épreuve commence à la couche 2')
+    check(pg.evaluate("allFire()")==True,'Braisou : équipe toute Feu')
     pg.evaluate(BOSS);pg.evaluate("legBossWon(R(),{ty:'normal',i:1,t:performance.now()},CX,CY)")
     check(pg.evaluate("[G.leg&&G.leg.k,G.leg&&G.leg.st,G.team[1].orb,G.team[0].orb||null]")==['oumoark','orbe','feu',None],'orbe de feu sur le dernier frappeur, même sans attaque Feu')
     s=pg.evaluate("(()=>{saveRun();const s=sanitizeRun(JSON.parse(JSON.stringify(Store.runs[Store.slot])));newGame(s.team[0].id,s);return[G.leg.k,G.leg.st,G.team[1].orb]})()")

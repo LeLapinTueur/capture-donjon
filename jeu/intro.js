@@ -1,21 +1,23 @@
 /* Capture Donjon — jeu/intro.js */
 /* ================= intro (nouvelle partie) & reprise ================= */
 const INTRO_SL=[
- {d:4.2,txt:'Sous la montagne s\'étend une grotte immense, où vivaient en paix des créatures de toutes sortes.'},
- {d:4.4,txt:'Puis la Team Croquette est arrivée. Ses huit lieutenants ont corrompu les créatures, couche après couche…'},
- {d:4.2,txt:'Tout au fond, leur chef, le Grand Croquetteur, garde une porte scellée par huit clés.'},
- {d:4.2,txt:'Une seule créature a échappé à la corruption. Avec toi, elle est le dernier espoir de la grotte.'}];
+ {txt:'Sous la montagne s\'étend une grotte immense, où vivaient en paix des créatures de toutes sortes.'},
+ {txt:'Puis la Team Croquette est arrivée. Ses huit lieutenants ont corrompu les créatures, couche après couche…'},
+ {txt:'Tout au fond, leur chef, le Grand Croquetteur, garde une porte scellée par huit clés.'},
+ {txt:'Une seule créature a échappé à la corruption. Avec toi, elle est le dernier espoir de la grotte.'}];
 let nextIntro=null;
 function startIntro(kind){G.intro={kind,t0:performance.now(),sl:0,s0:performance.now()};G.mode='intro';for(const k in keys)keys[k]=false;mouse.down=false;audioUnlock();setTimeout(()=>jingle(kind==='new'?'intro':kind==='restart'?'restart':'resume'),80)}
-function introNext(all){const I=G.intro;if(!I)return;if(I.kind!=='new'||all||I.sl>=INTRO_SL.length-1){endIntro();return}I.sl++;I.s0=performance.now()}
+/* une touche : d'abord le texte entier, puis la scène suivante. Rien n'avance tout seul. */
+const introTyped=I=>I.full||((performance.now()-I.s0)/1000-.35)*42>=INTRO_SL[I.sl].txt.length;
+function introNext(all){const I=G.intro;if(!I)return;if(I.kind==='new'&&!all&&!introTyped(I)){I.full=true;return}I.full=false;if(I.kind!=='new'||all||I.sl>=INTRO_SL.length-1){endIntro();return}I.sl++;I.s0=performance.now()}
 function endIntro(){const I=G.intro;G.intro=null;G.mode='play';G.fadeIn={t0:performance.now(),d:I&&I.kind==='new'?1.4:.9}}
-function introUpd(){const I=G.intro;if(!I)return;const st=(performance.now()-I.s0)/1000;if(I.kind!=='new'){if(st>3.4)endIntro();return}if(st>INTRO_SL[I.sl].d)introNext()}
+function introUpd(){const I=G.intro;if(!I)return;const st=(performance.now()-I.s0)/1000;if(I.kind!=='new'){if(st>3.4)endIntro();}}
 function drawFadeIn(){const f=G.fadeIn;if(!f)return;const q=(performance.now()-f.t0)/1000/f.d;if(q>=1){G.fadeIn=null;return}ctx.fillStyle=`rgba(0,0,0,${1-q*q})`;ctx.fillRect(0,0,W,H)}
 function introText(s,y,a,size){ctx.globalAlpha=a;ctx.fillStyle='#efe9f7';ctx.font=F(size||20,600);ctx.textAlign='center';const words=s.split(' ');let line='',ys=y;const lines=[];for(const w of words){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>W-200){lines.push(line);line=w}else line=tt}lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,SCX,ys+i*30));ctx.globalAlpha=1}
 function drawIntro(){const I=G.intro;if(!I)return;introUpd();if(!G.intro)return;const now=performance.now(),t=now/1000,st=(now-I.s0)/1000;
  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(I.kind!=='new'){drawResume(st,t,I.kind==='restart');return}
- const S=INTRO_SL[I.sl],fa=Math.min(1,st/.7,(S.d-st)/.6),cam=st*6;
+ const S=INTRO_SL[I.sl],fa=Math.min(1,st/.7),cam=Math.min(60,st*6);
  ctx.save();ctx.globalAlpha=Math.max(0,fa);
  if(I.sl===0){homeBg(t);const ids=[1,4,7,25,35,52].filter(i=>DEX[i-1]);ids.forEach((id,i)=>{const x=150+i*130-cam,y=470+Math.sin(t*2+i)*4;drawMon(ctx,sp(id),x,y,1.5,{dir:'side',walk:true,flip:i%2})})}
  else if(I.sl===1){const g=ctx.createRadialGradient(SCX,300,20,SCX,300,420);g.addColorStop(0,'#3a1440');g.addColorStop(1,'#07050a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);for(let k=0;k<30;k++){const x=(k*97+t*20)%W,y=(k*53)%H;ctx.fillStyle='rgba(176,90,216,.25)';ctx.beginPath();ctx.arc(x,y,2+k%3,0,7);ctx.fill()}
@@ -25,10 +27,11 @@ function drawIntro(){const I=G.intro;if(!I)return;introUpd();if(!G.intro)return;
  ctx.restore();
  // bandes cinéma + texte
  ctx.fillStyle='#000';ctx.fillRect(0,0,W,56);ctx.fillRect(0,H-118,W,118);
- const n=Math.floor(Math.max(0,st-.35)*42);introText(S.txt.slice(0,n),H-76,Math.max(0,Math.min(1,fa*1.5)),20);
+ const typed=introTyped(I),n=typed?S.txt.length:Math.floor(Math.max(0,st-.35)*42);introText(S.txt.slice(0,n),H-76,typed?1:Math.max(0,Math.min(1,fa*1.5)),20);
  if(I.sl===3&&st>2.6){const q=Math.min(1,(st-2.6)/.8);ctx.globalAlpha=q;ctx.fillStyle='#f2c14e';ctx.font=F(56,700);ctx.textAlign='center';ctx.fillText('CAPTURE DONJON',SCX,140);ctx.globalAlpha=1}
  for(let i=0;i<INTRO_SL.length;i++){ctx.fillStyle=i===I.sl?'#f2c14e':'#3a3048';ctx.beginPath();ctx.arc(SCX-30+i*20,H-22,4,0,7);ctx.fill()}
- ctx.fillStyle='#6d6380';ctx.font=F(12,600);ctx.textAlign='right';ctx.fillText('Espace : suivant   ·   Échap : passer',W-20,H-18)}
+ if(typed){const k=.6+.4*Math.sin(t*4);ctx.fillStyle=`rgba(242,193,78,${k})`;ctx.font=F(14,700);ctx.textAlign='right';ctx.fillText(I.sl===INTRO_SL.length-1?'Appuie sur une touche pour commencer':'Appuie sur une touche pour continuer',W-20,H-18)}
+ ctx.fillStyle='#6d6380';ctx.font=F(12,600);ctx.textAlign='left';ctx.fillText('Échap : passer l\'intro',20,H-18)}
 function drawResume(st,t,rs){const B=BIO(),fa=Math.min(1,st/.5,(3.4-st)/.6);ctx.save();ctx.globalAlpha=Math.max(0,fa);
  ctx.fillStyle=B.floor;ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(SCX,H/2,60,SCX,H/2,560);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  for(let k=0;k<24;k++){const x=(k*131)%W,y=(k*83+st*30*(1+k%3))%H;ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.arc(x,y,1.5+k%3,0,7);ctx.fill()}

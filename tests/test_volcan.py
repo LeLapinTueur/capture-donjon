@@ -62,7 +62,7 @@ with sync_playwright() as p:
     pg.evaluate("G.mode='play';openTest();G.tstOum='cendre';closeTest()");check(pg.evaluate("!!(G.desc&&G.desc.ash)"),'mode test : chemin de cendre')
     pg.wait_for_timeout(2000);pg.keyboard.press('Space');pg.wait_for_timeout(900)
     pg.evaluate("T.newGame(1);G.mode='play';G.floor=2;openTest();TST_OUM.find(b=>b[0]==='Équipe tout Feu')[1]();closeTest()")
-    check(pg.evaluate("allFire()&&G.fireOK"),'mode test : équipe tout Feu')
+    check(pg.evaluate("allFire()"),'mode test : équipe tout Feu')
     pg.evaluate("G.mode='play';openTest();G.tstOum='orbe';closeTest()");check(pg.evaluate("[G.leg.k,G.leg.st,act().orb]")==['oumoark','orbe','feu'],'mode test : orbe de feu')
     check(not errs,f'aucune erreur JS {errs[:2]}')
     b.close()
