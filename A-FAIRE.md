@@ -60,7 +60,9 @@
         - En trois vagues : 1) 13 familles + starters (41), suffisant pour ouvrir la route ; 2) 17 familles (40) ; 3) évolutions et créatures seules (24).
         - **Répartition entre les deux routes : question ouverte de l'auteur** (tout séparer laisse la route 1 sans Ténèbres, Acier, etc. ; tout mélanger enlève l'intérêt de la route 2).
           - Proposé : **chaque route a ses créatures, plus un groupe commun**. Route 1 : les 151 + 40 communes (les 17 autres familles, choisies dans les types qui manquent). Route 2 : les mêmes 40 + 65 exclusives (13 familles, dont les boss ; starters ; évolutions liées à la route ; créatures seules) + ses légendaires. Les 151 ne viennent pas sur la route 2, sauf l'équipe de départ.
-          - Les 40 communes arrivent sur la route 1 après la première victoire, quand la brèche s'ouvre : elles en sortent. Un nouveau joueur découvre donc d'abord les 151.
+          - **Principe accepté par l'auteur** (« bonne idée »).
+          - **Ouverture de la route 2, décidé par l'auteur : après avoir capturé les trois oiseaux légendaires** (Pétaix, Oumoark, Quazuix), et non plus après une première victoire. Compris : captures cumulées sur la sauvegarde, pas dans une même partie ; ceux qui les ont déjà l'ont tout de suite.
+          - Proposé : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
       - Types apportés par les 10 premières : Dragon 6, Ténèbres 5, Spectre 5, Acier 4, Glace 3, Combat 3, Plante 3, Roche 3, Sol 3, Fée 2, Psy 2, Électrik 2, Insecte 2, Feu 2.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
@@ -69,7 +71,7 @@
       - Proposé : les deux accessibles dès l'arrivée, avant les vagues ; Passe-partout toujours en vente à la boutique de la couche (7 pièces) et parfois lâché par une vague ; CT visible à travers la grille, tirée d'avance ; ces salles remplacent la salle au trésor.
     - Déjà dans le jeu et réutilisable : le gong et les vagues de l'arène, les 6 vagues de la couche 9, les grandes salles.
   - Règle proposée pour la branche : pas de clés ni de Team Croquette ; chaque boss est une grande créature corrompue, qu'on **apaise** au lieu de la battre ; lumière réduite autour du joueur ; musique plus lente et grave.
-  - Proposé, à trancher (la fin à part est maintenant décidée) : la route est un donjon complet (couches 2 à 9 à elle, ses boss, ses clés, sa grande porte, son boss final) ; choix définitif pour la partie ; l'équipe et les objets suivent ; passage fermé (éboulis visible) tant qu'on n'a pas gagné une fois ; l'autre sortie s'écroule quand on choisit ; choix gardé dans la sauvegarde.
+  - Proposé, à trancher (la fin à part est maintenant décidée) : la route est un donjon complet (couches 2 à 9 à elle, ses boss, ses clés, sa grande porte, son boss final) ; choix définitif pour la partie ; l'équipe et les objets suivent ; passage fermé (éboulis visible) tant qu'on n'a pas capturé les trois oiseaux légendaires ; l'autre sortie s'écroule quand on choisit ; choix gardé dans la sauvegarde.
   - À prévoir : Dame Brume vient dans cette même salle (elle passe d'abord, les deux sorties s'ouvrent ensuite) ; les quêtes de Pétaix (couche 6), Oumoark (couche 5) et Quazuix (couche 8) restent sur l'ancienne route ; la nouvelle a ses propres légendaires ; succès de victoire à compter pour les deux routes ou séparément.
 
 ## Version mobile : téléphone et tablette (demandé par l'auteur)
