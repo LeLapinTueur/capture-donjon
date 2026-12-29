@@ -1,0 +1,32 @@
+/* Capture Donjon — jeu/geant-follaigrette.js */
+/* Follaigrette, la flamme qui veille (moteur : jeu/geant-combat.js) :
+   · Quatre feux follets la protègent : tant qu'il en brûle un, les tirs la traversent. Éteins-les tous : ÉTEINTE (affaiblie),
+     puis elle les rallume. Moins il reste de feux, moins ils tirent.
+   · Feux : chaque feu allumé lance sa volée. · Souffle : un cône annoncé, puis un jet de flammes qui balaie.
+   · Piqué : un couloir s'allume, elle le traverse et laisse des flammes au sol.
+   · En colère : cinq feux, qui tournent autour de la salle. */
+GTD.follaigrette={id:'follaigrette',n:'Follaigrette',sub:'La flamme qui veille',ty:'spectre',fem:true,acc:'#3ac8e8',eb:'#4ad8f0',rows:{repos:0,feux:1,souffle:2,eteint:3},poses:{pique:'feux'},roar:'feux',weak:'eteint',weakT:6,weakMsg:'Éteinte ! Frappe !',count:'Éteinte',hpK:35,intro:'vol',hover:15,fast:['feux','pique'],noRage:['pique'],port:[18,0,44,34],
+ win:'La dernière flamme s\'envole, tout doucement.',lose:'Follaigrette veille sur toi, maintenant…',
+ init(F,e){F.flam=[];F.a0=0;this.relight(F,e)},clear(F){F.flam=[]},onRage(F,e){F.flam=[];for(const o of gtObjs('feu'))gtDel(o);this.relight(F,e)},wake(F,e){this.relight(F,e);gtSay(e,'Elle rallume ses feux','#c8fbff')},
+ pos(F,i,n){const a=F.a0+Math.PI/4+i*2*Math.PI/n,rx=Math.min(430,(IX1-IX0)*.38),ry=(IY1-IY0)*.36;return[clamp(CX+Math.cos(a)*rx*(F.rage?.92:1.15),IX0+60,IX1-60),clamp(CY+Math.sin(a)*ry*(F.rage?.95:1.15),IY0+60,IY1-60)]},
+ relight(F,e){const n=F.rage?5:4;for(let i=0;i<n;i++){const[x,y]=this.pos(F,i,n);gtObj('feu',e.x,e.y,27,{i,n,q:F.dps*(F.rage?.85:1),q0:F.dps*(F.rage?.85:1),x1:x,y1:y})}e.under=true;atkSnd('whoosh',e.x,e.y)},
+ ghost:F=>F.ph==='fight'&&gtObjs('feu').length>0,
+ objHit(F,o,b){o.q-=b.dmg||1;atkSnd('blip',o.x,o.y,.12);if(o.q>0)return;gtDel(o);burst(o.x,o.y,'#3ac8e8',24,200);burst(o.x,o.y,'#54586e',14,110);atkSnd('whoosh',o.x,o.y);const n=gtObjs('feu').length;if(n)txt(o.x,o.y-36,n>1?`Encore ${n}`:'Encore un !','#c8fbff');else{F.e.under=false;F.flam=[];gtStun(F,F.e)}},
+ note:F=>gtObjs('feu').length?'éteins ses feux follets !':'',bar(F){const L=gtObjs('feu');return L.length?{l:'Feux follets',q:L.reduce((s,o)=>s+Math.max(0,o.q/o.q0),0)/L[0].n}:null},
+ camK:.45,edge:F=>gtObjs('feu').map(o=>[o.x,o.y]),
+ lights:F=>[...gtObjs('feu').map(o=>[o.x/3,o.y/3,42,.95]),...F.flam.map(q=>[q.x/3,q.y/3,20,.6*Math.min(1,q.t)])],
+ step(F,e,dt){if(F.rage)F.a0+=dt*.22;for(const o of gtObjs('feu')){if(F.rage)[o.x1,o.y1]=this.pos(F,o.i,o.n);o.x+=(o.x1-o.x)*Math.min(1,dt*3.2);o.y+=(o.y1-o.y)*Math.min(1,dt*3.2);if(dist(o.x,o.y,P.x,P.y)<o.r+P.r-10&&dist(o.x,o.y,o.x1,o.y1)<30){hurt('feu',e.lvl,e);if(F.ph!=='fight')return}}
+  for(const q of F.flam){q.t-=dt;if(q.t<2.1&&dist(q.x,q.y,P.x,P.y)<17+P.r-6){hurt('feu',e.lvl,e);if(F.ph!=='fight')return}}F.flam=F.flam.filter(q=>q.t>0)},
+ next(F){return pick(['feux','souffle','pique'].filter(k=>k!==F.last))},
+ ai:{
+  repos(F,e,dt){F.pose='repos';F.cd-=dt;const t=performance.now()/1000,tx=clamp(P.x+Math.cos(t*.7)*240,IX0+130,IX1-130),ty=clamp(P.y-170+Math.sin(t*.9)*60,IY0+110,IY1-190);e.x+=clamp((tx-e.x)/60,-1,1)*95*dt;e.y+=clamp((ty-e.y)/60,-1,1)*75*dt;if(F.cd<=0)gtNext()},
+  feux(F,e){const N=F.rage?4:3,g=.62;if(F.s<.55)return;if(F.k<N&&F.s-.55>F.k*g){const n=F.k++;atkSnd('whoosh',e.x,e.y,.5);for(const o of gtObjs('feu')){const a=gtAim(o.x,o.y);if((n+o.i)%2)for(let i=-1;i<2;i++)gtShotAt(o.x,o.y,a+i*.24,190,8,5);else for(let i=0;i<6;i++)gtShotAt(o.x,o.y,a+.52+i*Math.PI/3,150,8,5)}}if(F.s>.7+N*g)gtRest(F,.8)},
+  souffle(F,e,dt){const T=.75,D=F.rage?1.25:1.5;if(!F.k){F.k=1;F.a=gtAim(e.x,e.y-20);F.sd=pick([-1,1]);atkSnd('warble')}if(F.s<T){F.pose='repos';if(F.s<T-.25){const a=gtAim(e.x,e.y-20);F.a=a}return}F.pose='souffle';const u=(F.s-T)/D;if(u<1){F.bt=(F.bt||0)-dt;while(F.bt<=0){F.bt+=.04;const a=F.a+F.sd*(u*1.5-.75)+rnd(-.05,.05);gtShotAt(e.x,e.y-20,a,rnd(300,350),10,1.7,Math.random()<.4?'#ff8a4a':'#3ac8e8')}if(Math.random()<dt*6)atkSnd('whoosh',e.x,e.y,.2)}else if(u>1.25){if(F.rage&&!F.two){F.two=1;F.s=T-.45;F.sd*=-1;return}F.two=0;gtRest(F,.8)}},
+  pique(F,e,dt){const T=F.rage?.6:.8;if(!F.k){F.k=1;F.nb=F.rage?2:1;F.lx=e.x;F.ly=e.y;atkSnd('warble')}if(F.k===1){if(F.s<T-.3){const a=Math.atan2(P.y-e.y-16,P.x-e.x),L=gtRay(e.x,e.y+16,a,0)[1];F.x0=e.x;F.y0=e.y;const d=dist(e.x,e.y+16,...L)-85;F.tx=clamp(e.x+Math.cos(a)*d,IX0+100,IX1-100);F.ty=clamp(e.y+Math.sin(a)*d,IY0+60,IY1-80)}if(F.s>=T){F.k=2;F.fl=0;atkSnd('whoosh',e.x,e.y)}return}
+   const d=dist(e.x,e.y,F.tx,F.ty),v=760*dt;if(d<=v||F.s>T+2){e.x=F.tx;e.y=F.ty;if(--F.nb>0){F.k=1;F.s=0;return}gtRest(F,.9);return}e.x+=(F.tx-e.x)/d*v;e.y+=(F.ty-e.y)/d*v;F.fl+=v;if(F.fl>46){F.fl=0;F.flam.push({x:e.x+rnd(-8,8),y:e.y+50+rnd(-6,6),t:2.6,s:Math.random()*6})}}},
+ objDraw(o,t){gtFlame(o.x,o.y-Math.sin(t*3+o.i)*4,4+2.4*clamp(o.q/o.q0,0,1),t+o.i,o.flash>0,true)},
+ under(F,e,t){for(const q of F.flam)gtFlame(q.x,q.y,Math.min(3.4,q.t*3),t+q.s,false,false);
+  if(F.st==='pique'&&F.k===1){const a=.18+.3*F.s;ctx.save();ctx.strokeStyle=`rgba(58,200,232,${a})`;ctx.lineWidth=120;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(e.x,e.y+16);ctx.lineTo(F.tx,F.ty+16);ctx.stroke();ctx.strokeStyle=`rgba(200,251,255,${.5+.4*Math.sin(t*26)})`;ctx.lineWidth=3;ctx.setLineDash([12,9]);ctx.lineDashOffset=-t*160;const h=Math.atan2(F.ty-e.y,F.tx-e.x),nx=-Math.sin(h)*60,ny=Math.cos(h)*60;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(e.x+nx*s,e.y+16+ny*s);ctx.lineTo(F.tx+nx*s,F.ty+16+ny*s);ctx.stroke()}ctx.restore()}
+  if(F.st==='souffle'&&F.s<.75){const y=e.y-20;ctx.fillStyle=`rgba(255,138,74,${.1+.18*F.s})`;ctx.beginPath();ctx.moveTo(e.x,y);ctx.arc(e.x,y,470,F.a-.8,F.a+.8);ctx.fill();const w=F.a-F.sd*.75;ctx.strokeStyle=Math.sin(t*26)>0?'#ffb07a':'#ff7a4a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e.x,y);ctx.lineTo(e.x+Math.cos(w)*470,y+Math.sin(w)*470);ctx.stroke()}}};
+/* feu follet sur la grille de 3 px : trois couches de bleu, cœur orange */
+function gtFlame(x,y,r,t,wh,big){const X=GR(x),Y=GR(y);if(big){ctx.fillStyle='rgba(3,4,14,.35)';ctx.fillRect(X-18,Y+27,39,6)}const L=[['#0e1a3a',r+1.2],['#1e6ab8',r],['#3ac8e8',r*.68],['#c8fbff',r*.38]];for(const[c,q]of L){ctx.fillStyle=wh?'#ffffff':c;const h=Math.round(q*2.4);for(let j=-h;j<=Math.round(q);j++){const u=j<0?Math.max(0,1+j/h)**.75:Math.sqrt(Math.max(0,1-(j/(q+.5))**2)),w=Math.round(q*u),s=j<0?Math.round(Math.sin(t*7+j*.55)*(-j/h)*q*.42):0;ctx.fillRect(X+(s-w)*3,Y+j*3,(2*w+1)*3,3)}}ctx.fillStyle='#ff8a4a';if(r>2.5)ctx.fillRect(X-3,Y-3,9,9)}

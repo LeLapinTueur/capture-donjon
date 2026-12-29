@@ -12,7 +12,7 @@ with sync_playwright() as p:
     ev("window.ACHV_OFF=true;T.newGame(4);G.mode='play';G.intro=null;saveRun()");w(200)
     s0=ev("JSON.stringify(Store.runs[Store.slot])");ev("window.K0=[G.floor,G.cur,P.x,P.y,act().hp]")
     ev("openTest();tstTab=TST_TABS.indexOf('Boss')");w(150);shot('menu')
-    ev("(b=>tstClick({x:b.x+5,y:b.y+5}))(tstFind('Gloutombre'))");s1=ev("JSON.stringify(Store.runs[Store.slot])")
+    ev("tstTab=TST_TABS.indexOf('Boss');(b=>tstClick({x:b.x+5,y:b.y+5}))(tstFind('Gloutombre'))");s1=ev("JSON.stringify(Store.runs[Store.slot])")
     ev("closeTest()");w(150)
     check(ev("gtOn()&&R().type==='geant'&&G.geant.ph==='intro'&&R().sz==='big'"),'entrer dans l’arène');check(ev("coucheNom(G.floor)")=='Forêt de nuit','nom de la couche')
     w(2700);shot('intro');w(1900);check(ev("G.geant.ph")=='fight','le combat commence après l’arrivée')
@@ -43,11 +43,42 @@ with sync_playwright() as p:
     bad=[]
     for i in (1,4,7,25,56,74,92):
         ev(f"T.newGame({i});G.mode='play';G.intro=null;gtEnter('gloutombre');G.god=true");w(80)
-        ev("Object.assign(G.geant,{ph:'fight',z:0,fill:0});R().enemies[0].under=false;G.noFire=false;gtGo('avale');G.geant.deb=99");w(500)
+        ev("GTD.gloutombre.init(G.geant);Object.assign(G.geant,{ph:'fight',z:0,fill:0});R().enemies[0].under=false;G.noFire=false;gtGo('avale');G.geant.deb=99");w(500)
         ev("mouse.x=R().enemies[0].x-CAM.x;mouse.y=R().enemies[0].y-CAM.y;mouse.down=true");w(3400)
         st=ev("[G.geant.st,G.geant.gav,G.geant.fill/G.geant.need]");ev("mouse.down=false")
         if st[1]<1:bad.append((i,st))
     check(not bad,f'tout starter peut le gaver en un souffle {bad}')
+    # ---- les autres boss ----
+
+    def start(i,sid=4):
+        ev(f"T.newGame({sid});G.mode='play';G.intro=null;gtEnter('{i}');G.god=true");w(2700);shot(i+'_intro');w(1900)
+        check(ev("G.geant.ph")=='fight',f'{i} : entrée');ev("window.EE=G.geant.e;window.GG=G.geant;window.HT=(o,d)=>hit(o,{dmg:d,type:'normal',vx:0,vy:0,hit:new Set()},false);0")
+    check(ev("Object.keys(GTD).every(k=>TD[GTD[k].ty]&&GTI[k]&&Object.values(GTD[k].rows).length===4)"),'fiches complètes')
+    # Enclumor
+    start('enclumor');ev("G.eb=[];gtGo('forge')");w(900);shot('enc_forge');w(1000);n=ev("gtObjs('tas').length");check(n>=3,f'forge : {n} tas de ferraille')
+    ev("gtGo('repos');GG.cd=99;window.h0=EE.hp;HT(gtObjs('tas')[0],1e6);HT(gtObjs('tas')[1],1e6)");w(250);check(ev("gtObjs('tas').filter(o=>o.hot>0).length")==2 and ev("EE.hp===h0"),'tirer sur la ferraille la rend brûlante');shot('enc_hot')
+    ev("gtGo('attire')");w(1300);shot('enc_attire');w(2300);check(ev("GG.st")=='sonne' and ev("EE.hp<h0"),'deux tas brûlants : sonné ('+ev("GG.st")+')');shot('enc_sonne')
+    ev("for(let i=0;i<3;i++)gtObj('tas',CX-250+i*250,CY+150,25,{q:0,hot:0,v:i});gtGo('attire');GG.boom=0");w(3300);check(ev("GG.gav")==1 and ev("G.eb.length>0||GG.rings.length>0"),'tas froids : il les renvoie');shot('enc_lance')
+    ev("G.eb=[];GG.rings=[];gtGo('onde')");w(1500);check(ev("GG.rings.length")>=1,'ondes de choc');shot('enc_onde')
+    r=ev("(()=>{const o=hurt;let n=0;hurt=()=>n++;GG.rings=[{x:P.x-200,y:P.y,r:190,v:200,g:[0,3.14],w:.4}];GG.st='repos';GG.cd=9;for(let i=0;i<20;i++)GTD.enclumor.step(GG,EE,.016);const a=n;GG.rings=[{x:P.x-200,y:P.y,r:190,v:200,g:[1.57,4.71],w:.4}];for(let i=0;i<20;i++)GTD.enclumor.step(GG,EE,.016);hurt=o;GG.rings=[];return[a,n-a]})()");check(r==[0,1],f'onde : on passe par l’ouverture, on est touché ailleurs {r}')
+    ev("gtGo('groin')");w(1000);check(ev("G.strikes.length")>=6,'coup de groin : fissures');shot('enc_groin')
+    # Miroitelle
+    start('miroitelle');ev("G.eb=[];gtGo('plumes')");w(1700);check(ev("G.eb.length")>=20,'plumes');shot('mir_plumes')
+    ev("G.eb=[];gtGo('rayon')");w(700);shot('mir_vise');w(600);check(ev("GG.beams.some(b=>b.on&&b.p.length===3)"),'rayon avec rebond');shot('mir_rayon');w(2600)
+    ev("G.eb=[];GG.beams=[];gtGo('renvoi');GG.s=.6;GG.k=4;window.h0=EE.hp;HT(EE,5)");w(30);check(ev("EE.hp===h0&&G.eb.length>=1"),'renvoi : le tir repart');shot('mir_renvoi')
+    ev("G.eb=[];gtGo('cache')");w(1500);check(ev("GG.st")=='reflets' and ev("gtObjs('reflet').length")==2,'deux copies');shot('mir_reflets')
+    ev("G.eb=[];HT(gtObjs('reflet')[0],1e6)");w(30);check(ev("gtObjs('reflet').length===1&&G.eb.length>=12"),'une copie frappée éclate')
+    ev("HT(EE,GG.dps*1.2)");w(60);check(ev("GG.st")=='fele' and ev("gtObjs('reflet').length")==0,'la vraie touchée : fêlée');w(300);shot('mir_fele')
+    ev("gtGo('cache')");w(1000);ev("GG.s=6.9");w(1400);check(ev("GG.st")in('eclat','repos'),'trop tard : tous les rayons');w(1500);check(ev("gtObjs('reflet').length")==0,'les copies s’en vont')
+    # Follaigrette
+    start('follaigrette');check(ev("gtObjs('feu').length===4&&EE.under"),'quatre feux, elle est intouchable');shot('fol_feux')
+    ev("G.eb=[];gtGo('feux')");w(1000);check(ev("G.eb.length")>=8,'chaque feu tire');shot('fol_volee')
+    ev("G.eb=[];gtGo('souffle')");w(600);shot('fol_cone');w(1100);check(ev("G.eb.length")>=12,'souffle');shot('fol_souffle')
+    ev("G.eb=[];gtGo('pique')");w(650);shot('fol_vise');w(900);check(ev("GG.flam.length")>=2,'piqué : flammes au sol');shot('fol_pique')
+    ev("GG.flam=[];gtGo('repos');GG.cd=99;gtObjs('feu').forEach(o=>HT(o,1e6))");w(80);check(ev("GG.st==='eteint'&&!EE.under"),'tous éteints : vulnérable');w(300);shot('fol_eteint')
+    ev("GG.s=6.1");w(150);check(ev("gtObjs('feu').length===4&&EE.under"),'elle rallume')
+    ev("GG.st='repos';EE.hp=EE.max*.4");w(200);check(ev("gtObjs('feu').length")==5,'colère : cinq feux')
+    ev("gtDown(EE)");w(4900);check(ev("G.mode==='geant'&&GG.win&&gtObjs().length===0"),'victoire');shot('fol_win');ev("gtPick(1)");w(100);check(ev("!G.geant&&G.mode==='play'"),'sortie')
     check(not errs,'aucune erreur '+str(errs[:2]))
     b.close()
 print('TOUT EST BON' if ok else 'DES ÉCHECS');sys.exit(0 if ok else 1)
