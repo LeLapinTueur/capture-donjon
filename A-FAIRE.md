@@ -58,6 +58,9 @@
         - Proposé, 105 : 13 familles déjà listées (32), 3 familles de starters (9), 17 autres familles (40), 12 évolutions nouvelles de créatures actuelles, 12 créatures seules ; plus 2 à 4 légendaires. Pas de bébés. Normal, Eau et Poison seulement en second type, rarement.
         - Totaux visés, types 1 et 2, avec les 151 : Ténèbres 18, Spectre 17, Combat 17, Électrik 17, Acier 16, Fée 15, Dragon 14, Glace 14 ; le reste réparti entre Feu, Vol, Plante, Insecte, Roche, Sol et Psy.
         - En trois vagues : 1) 13 familles + starters (41), suffisant pour ouvrir la route ; 2) 17 familles (40) ; 3) évolutions et créatures seules (24).
+        - **Répartition entre les deux routes : question ouverte de l'auteur** (tout séparer laisse la route 1 sans Ténèbres, Acier, etc. ; tout mélanger enlève l'intérêt de la route 2).
+          - Proposé : **chaque route a ses créatures, plus un groupe commun**. Route 1 : les 151 + 40 communes (les 17 autres familles, choisies dans les types qui manquent). Route 2 : les mêmes 40 + 65 exclusives (13 familles, dont les boss ; starters ; évolutions liées à la route ; créatures seules) + ses légendaires. Les 151 ne viennent pas sur la route 2, sauf l'équipe de départ.
+          - Les 40 communes arrivent sur la route 1 après la première victoire, quand la brèche s'ouvre : elles en sortent. Un nouveau joueur découvre donc d'abord les 151.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
       - Types apportés par les 10 premières : Dragon 6, Ténèbres 5, Spectre 5, Acier 4, Glace 3, Combat 3, Plante 3, Roche 3, Sol 3, Fée 2, Psy 2, Électrik 2, Insecte 2, Feu 2.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
