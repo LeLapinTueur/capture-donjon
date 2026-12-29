@@ -30,7 +30,7 @@ function drawDiffPick(){ctx.textAlign='center';ctx.fillStyle='#d8cde8';ctx.font=
 /* ---------- champions : monstres corrompus renforcés, avec une aura et un comportement ---------- */
 const CHAMP={rapide:{n:'rapide',c:'#ffd23f'},colosse:{n:'colosse',c:'#ff5a5a'},diviseur:{n:'diviseur',c:'#7dff8a'},explosif:{n:'explosif',c:'#ff9f43'},regen:{n:'régénérant',c:'#ff9ad5'}};
 function rollChampions(r){if(r.type!=='combat')return;const p=G.floor>=2?.09:.04,cand=r.enemies.filter(e=>e.kind==='mon'&&!e.boss&&!e.elite);if(!cand.length||Math.random()>p*Math.min(4,cand.length))return;
- makeChampion(pick(cand),pick(Object.keys(CHAMP)))}
+ makeChampion(pick(cand),pick(Object.keys(CHAMP).filter(k=>G.floor>1||k!=='diviseur')))}
 function makeChampion(e,k){e.champ=k;e.hp=e.max=e.max*1.3;if(k==='rapide')e.sf*=1.6;if(k==='colosse'){e.hp=e.max=e.max*1.8;e.r*=1.3}}
 function champUpd(e,dt){if(e.champ==='regen'&&e.hp>0){e.rgT=(e.rgT||0)+dt;if(e.flash>0)e.rgT=0;if(e.rgT>1.5&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.04*dt);if(Math.random()<dt*3)txt(e.x,e.y-e.r-10,'+','#ff9ad5')}}}
 function champDeath(r,e){if(!e.champ)return;const c=CHAMP[e.champ].c;burst(e.x,e.y,c,24,200);

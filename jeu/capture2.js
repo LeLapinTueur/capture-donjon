@@ -48,7 +48,7 @@ function wildPersonality(r,w,dt,f){const pe=w.pers||'calme',dP=dist(w.x,w.y,P.x,
  if(pe==='timide'){if(w.hide>0){w.hide-=dt;if(w.hide<=0)txt(w.x,w.y-40,'…','#c8a8ff')}
   else if(w.pt<=0){w.pt=rnd(4,6);w.hide=2.5;burst(w.x,w.y,'#c8a8ff',10,80);const c=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>150);w.x=c[0];w.y=c[1];w.tx=w.x;w.ty=w.y}
   return{spd:w.hide>0?.5:1,atk:w.hide>0?.3:1}}
- if(pe==='gregaire'){if(!w.allyN||(w.allyN===1&&w.hp/w.max<.5)){w.allyN=(w.allyN||0)+1;for(let k=0;k<2;k++){const c=freeCell(r,(x,y)=>dist(x,y,w.x,w.y)<160&&dist(x,y,P.x,P.y)>120),m=mkMonEnemy(enemySpecies(),c[0],c[1],Math.max(1,w.lvl-2),false);m.ally=true;r.enemies.push(m);burst(c[0],c[1],'#7ad15a',12,90)}
+ if(pe==='gregaire'){if(!w.allyN||(w.allyN===1&&w.hp/w.max<.5)){w.allyN=(w.allyN||0)+1;for(let k=0;k<2&&(G.floor>1||r.enemies.filter(e=>e.hp>0).length<2);k++){const c=freeCell(r,(x,y)=>dist(x,y,w.x,w.y)<160&&dist(x,y,P.x,P.y)>120),m=mkMonEnemy(enemySpecies(),c[0],c[1],Math.max(1,w.lvl-2),false);m.ally=true;r.enemies.push(m);burst(c[0],c[1],'#7ad15a',12,90)}
    txt(w.x,w.y-44,'Appelle à l\'aide !','#7ad15a');msg(`${sp(w.id).name} appelle des alliés à l'aide !`)}return{spd:1,atk:1}}
  return{spd:1,atk:1}}
 /* un tir débusque une créature timide */

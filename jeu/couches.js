@@ -66,15 +66,18 @@ const TELE={normal:1,plante:.55,feu:.45,elec:1,eau:.01,glace:.4,combat:.6,poison
 function enemySpecies(){const f=G.floor,x=Math.random(),ms=f<=1?1:f<=3?(x<.3?2:1):f<=5?(x<.25?3:2):(x<.45?3:2);const pool=DEX.filter(d=>!isMythe(d)&&SIX.includes(d.type)&&d.stage<=ms);return pick(pool.length?pool:DEX.filter(d=>SIX.includes(d.type))).id}
 function mkMonEnemy(id,x,y,lv,elite){const d=sp(id),st=d.stage||1,mt=d.type2||d.type;lv=lv||1;const hp=(4+2*(st-1))*1.15*(1+.18*(lv-1))*powK(lv)*hpGap(lv)*(1+.08*(G.floor-1))*(elite?1.6:1)*(hasT(d,'roche')?1.5:hasT(d,'acier')?1.3:1)*DF().ehp;
  return{kind:'mon',id,t1:d.type,mt,st,x,y,r:(12+2*st)*(elite?1.2:1),fly:FLYT.includes(mt),under:mt==='sol',mask:mt==='eau'?M_ROCK|M_PIT:M_GROUND,lvl:lv,elite:!!elite,sf:1+Math.min(.4,.02*(lv-1)),hp,max:hp,cd:rnd(1.2,2.4),burn:0,slow:0,para:0,flash:0,tx:x,ty:y,tt:0,t:rnd(0,6),atk:null,at:0,aim:0,side:1}}
+/* couche 1 adoucie : 2 ou 3 ennemis par petite salle (3 au plus), 4 ou 5 dans une grande (5 au plus), essaims compris ;
+   presque pas de trous ni d'eau. Moins d'ennemis, donc plus d'expérience et de butin chacun : on arrive en couche 2 aussi fort qu'avant. */
+const F1={max:r=>r.sz?5:3,xp:1.9,coin:.8,ball:.13,liq:.3};
 function initRoom(r){
  r.init=true;r.enemies=[];r.pick=[];r.items=[];genGrid(r,r.type==='combat'?(Math.random()<.12?'empty':'normal'):r.type==='capture'?'light':'empty');
  if(r.type==='shop'){const SY=r.shopY=nb(r,0,-1)?[CY-106,CY-8,CY+86]:[CY-165,CY-62,CY+42];[['basic',5],['basic',5],['super',12],Math.random()<.25?['hyper',30]:['super',12]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-150+i*115,y:SY[0],row:0}));[['potion',8],['rappel',10],['nectar',18],...(G.feast?[]:[['festin',50]]),['bomb',5],['pkey',7]].forEach(([k,p],i)=>r.items.push({k,p,x:CX-195+i*150,y:SY[1],row:1}));
   for(let i=0;i<3;i++){const ct=Math.random()<.5;let id=ct?rollCT():rollCharm();let kk=ct?'ct':'charm';if(!id){id=rollCT();kk='ct'}r.items.push({k:kk,id,p:(kk==='ct'?14:18)+2*G.floor,x:CX-170+i*210,y:SY[2],row:2})};if(Math.random()<.45){const it=r.items.find(i=>i.row===2&&i.x===CX-170+2*210);if(it){it.k='vit';delete it.id;it.v=rollVit();it.p=6}}else if(Math.random()<.2){const it=r.items.find(i=>i.row===2&&i.x===CX-170+210);if(it){it.k='candy';delete it.id;it.p=10+G.floor}}
   msg('Boutique : va parler aux marchands')}
  if(r.type==='combat'){
-  const n=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?2.5:r.sz?1.75:1)),r.sz==='big'?19:r.sz?14:8);let nests=0;
-  for(let i=0;i<n;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();
-   if(G.floor>=2&&q<.12)r.enemies.push(mkEnemy('turret',x,y,L.l,L.elite));else if(G.floor>=3&&q<.2&&!nests++)r.enemies.push(mkEnemy('nest',x,y,L.l,L.elite));else{const id=enemySpecies(),dd=sp(id);r.enemies.push(mkMonEnemy(id,x+rnd(-8,8),y+rnd(-8,8),L.l,L.elite));if(dd.type==='insecte'&&dd.stage===1)for(let k=0;k<2;k++){const[sx,sy]=snapWalk(r,x+rnd(-40,40),y+rnd(-40,40));r.enemies.push(mkMonEnemy(id,sx,sy,Math.max(1,L.l-1)))}}}}
+  const n0=Math.min(Math.round((3+G.floor+ri(0,1))*(r.sz==='big'?2.5:r.sz?1.75:1)),r.sz==='big'?19:r.sz?14:8),cap=G.floor===1?F1.max(r):99,n=cap<99?cap-(Math.random()<.4?1:0):n0;let nests=0;
+  for(let i=0;i<n&&r.enemies.length<cap;i++){const[x,y]=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>200),L=rollLvl(),q=Math.random();
+   if(G.floor>=2&&q<.12)r.enemies.push(mkEnemy('turret',x,y,L.l,L.elite));else if(G.floor>=3&&q<.2&&!nests++)r.enemies.push(mkEnemy('nest',x,y,L.l,L.elite));else{const id=enemySpecies(),dd=sp(id);r.enemies.push(mkMonEnemy(id,x+rnd(-8,8),y+rnd(-8,8),L.l,L.elite));if(dd.type==='insecte'&&dd.stage===1)for(let k=0;k<2&&r.enemies.length<cap;k++){const[sx,sy]=snapWalk(r,x+rnd(-40,40),y+rnd(-40,40));r.enemies.push(mkMonEnemy(id,sx,sy,Math.max(1,L.l-1)))}}}}
  rollChampions(r);
  if(r.type==='capture')spawnWild(r);
  if(r.type==='boss')initBoss(r);
@@ -108,9 +111,9 @@ function genGrid(r,style){const N=COLS*ROWS,g=new Array(N).fill(0);r.grid=g;r.re
  const mc=(COLS-1)/2,mr=(ROWS-1)/2,prot=new Set(),addP=(c,w)=>prot.add(w*COLS+c);
  for(let k=0;k<2;k++){addP(k,mr);addP(COLS-1-k,mr);addP(mc,k);addP(mc,ROWS-1-k)}addP(mc,mr);for(const[a,b]of DIRS)addP(mc+a,mr+b);
  const set=(c,w,t)=>{for(const[a,b]of[[c,w],[COLS-1-c,w],[c,ROWS-1-w],[COLS-1-c,ROWS-1-w]]){const i=b*COLS+a;if(!prot.has(i))g[i]=t}};
- for(let tries=0;tries<40;tries++){g.fill(0);
+ const f1=G.floor===1;for(let tries=0;tries<40;tries++){g.fill(0);let liq=f1?(Math.random()<F1.liq?1:0):99;/* couche 1 : au plus une petite mare ou un petit trou, dans 3 salles sur 10 */
   const dens=style==='light'?ri(2,3):ri(3,4)+Math.min(G.floor,3),kinds=style==='light'?[3,3,2,1]:pick([[1,1,1,2],[1,2,2,3],[3,3,1,2],[1,1,3,3],[2,2,1],[1,1,1,1,3]]);
-  for(let n=0;n<dens;n++){const t=pick(kinds);let c=ri(0,mc),w=ri(0,mr);const len=t===1?ri(1,3):ri(2,4);for(let j=0;j<len;j++){set(c,w,t);if(Math.random()<.5)c=clamp(c+pick([-1,1]),0,mc);else w=clamp(w+pick([-1,1]),0,mr)}}
+  for(let n=0;n<dens;n++){const t=pick(kinds);let c=ri(0,mc),w=ri(0,mr);if(t>1&&liq--<=0)continue;const len=t===1?ri(1,3):f1?ri(1,2):ri(2,4);for(let j=0;j<len;j++){set(c,w,t);if(Math.random()<.5)c=clamp(c+pick([-1,1]),0,mc);else w=clamp(w+pick([-1,1]),0,mr)}}
   if(connected(r)){if(r.islands.length&&r.pick&&Math.random()<.8){const i=pick(r.islands);r.pick.push({x:IX0+(i%COLS+.5)*TS,y:IY0+((i/COLS|0)+.5)*TS,k:pick(['coin','coin','heart','bomb','ball'])})}return}}
  g.fill(0);connected(r)}
 function doorOK(n){if(!n)return false;if(n.locked&&!tryUnlock(n))return false;if(n.type!=='arene'||(n.ar&&n.ar.ph==='done'))return true;const a=act();if(a.hp>=a.max)return true;if(G.hintCd<=0){msg('L\'arène n\'accepte que les créatures en pleine forme (PV au maximum)');G.hintCd=3}return false}
@@ -164,7 +167,7 @@ function hit(t,b,wild){if(t.shield){if(!(t.sht>0)){txt(t.x,t.y-40,'Protégé','#
 
 const ECOL={chaser:'#e0524a',shooter:'#b06bff',bat:'#8a6bd8',slime:'#7dd87d',slimelet:'#7dd87d',charger:'#b07a4a',turret:'#9aa4b0',nest:'#8a5a3c',fly:'#555',spore:'#e94444'};
 function koAdd(o){(G.kos=G.kos||[]).push({...o,room:G.cur,t0:performance.now()})}
-function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;if(e.kind==='mon'){const a=Math.atan2(P.y-e.y,P.x-e.x);koAdd({id:e.id,x:e.x,y:e.y+(e.fly?-10:0),s:e.r/14*SPR_K,lx:Math.cos(a),ly:Math.sin(a),corrupt:true})}sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1),e.lvl,e.x,e.y);if(e.champ){champDeath(r,e);statAdd('champ');return}
+function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);return}e.dead=true;if(e.kind==='mon'){const a=Math.atan2(P.y-e.y,P.x-e.x);koAdd({id:e.id,x:e.x,y:e.y+(e.fly?-10:0),s:e.r/14*SPR_K,lx:Math.cos(a),ly:Math.sin(a),corrupt:true})}sfx('kill');const r=R();e.hp=0;G.kills++;G.roomKills=(G.roomKills||0)+1;{const ps=PS();if(ps.killHeal&&G.kills%ps.killHeal===0)healAct(1);if(ps.killHealPc&&Math.random()<ps.killHealPc)healAct(1,'#ff5e7e')}if(famHas('plante')&&Math.random()<.1){addPick(r,e.x,e.y,'miniheart');burst(e.x,e.y,'#7dff8a',8,70)}burst(e.x,e.y,e.kind==='mon'?TD[e.t1].c:ECOL[e.kind],12);if(e.kind==='mon')burst(e.x,e.y,'#7a2a9a',10,90);gainXp((e.kind==='mon'?3+2*(e.st-1):EXP[e.kind])*(e.elite?3:1)*(G.floor===1&&r.type==='combat'?F1.xp:1),e.lvl,e.x,e.y);if(e.champ){champDeath(r,e);statAdd('champ');return}
  if(e.elite&&Math.random()<.08){const k=rollCharm();if(k){r.pick.push({x:e.x,y:e.y,k:'charm',id:k});msg('Un élite a lâché une breloque !')}}
  if(e.kind==='slime')for(const o of[-1,1]){const s=mkEnemy('slimelet',e.x+o*14,e.y,e.lvl);s.cd=0;r.enemies.push(s)}
  if(e.kind==='fly'&&Math.random()<.8)return;const p=Math.random();
@@ -174,7 +177,7 @@ function killEnemy(e){if(e.dead)return;if(e.kind==='trainer'){bossEnd(R(),true);
  if(p<.03)addPick(r,e.x,e.y,'bomb');else if(p<.045)addPick(r,e.x,e.y,'pkey');else if(p<.058)addPick(r,e.x,e.y,'vit');else if(p<.064)addPick(r,e.x,e.y,'candy');else if(p<.134)addPick(r,e.x,e.y,'heart');
  else{const q=Math.random(),cb=L.ball*(1+df*.12);if(q<cb)addPick(r,e.x,e.y,df>=3&&Math.random()<.35?'superball':'ball');else if(q<cb+L.coin)addPick(r,e.x,e.y,'coin')}}
 /* chances par ennemi : elles baissent avec les couches, car il y a de plus en plus d'ennemis */
-const lootP=f=>({coin:.48/(1+.2*(f-1)),ball:.07/(1+.6*(f-1)),elite:.14});
+const lootP=f=>({coin:f===1?F1.coin:.48/(1+.2*(f-1)),ball:f===1?F1.ball:.07/(1+.6*(f-1)),elite:.14});
 function wildFaint(){const r=R(),w=r.wild;koAdd({id:w.id,x:w.x,y:w.y,s:1.45*SPR_K,sh:w.sh});gainXp(10,w.lvl,w.x,w.y);burst(w.x,w.y,TYPES[sp(w.id).type].c,26,180);msg(`Le ${sp(w.id).name} sauvage est K.O. : capture ratée`);
  addPick(r,w.x,w.y+20,'coin');r.wild=null;clearRoom(r)}
 function clearRoom(r){if(!r.cleared&&G.team&&['combat','boss','prison','arene'].includes(r.type)){if(G.egg)eggTick();if(G.pension){const pm=G.pension;addXp(pm,Math.round(xpNeed(pm.lvl)*.4))}}r.cleared=true;r.openT=performance.now();if(G.team&&R()===r)for(const[dx,dy]of DIRS)if(nb(r,dx,dy)){const x=dx?(dx<0?IX0-WT/2:IX1+WT/2):CX,y=dy?(dy<0?IY0-WT/2:IY1+WT/2):CY;burst(x+dx*-20,y+dy*-20,'#b8a88a',14,120)}if(G.team&&PS().hydra){const a=act();if(Math.random()<(offType(a,'eau')?.25:1/3)&&a.hp<a.max){a.hp=Math.min(a.max,a.hp+2);txt(P.x,P.y-30,'+2 PV (Hydratation)','#5ce1e6');burst(P.x,P.y,'#5ce1e6',10)}}setTimeout(()=>{if(G.mode==='play'&&R()===r)evoQueue()},900);if(G.team)G.team.forEach(m=>{if(m.rcd)m.rcd=m.rcd.map(v=>Math.max(0,v-1))});if(G.team&&PS().roomHeal)healAct(1);if(G.team&&famHas('fee')){const a=act();if(a.hp<a.max){a.hp=Math.min(a.max,a.hp+1);txt(P.x,P.y-26,'+1 PV','#ffa8e0')}}if(!G.trap&&r.type==='boss')openStairs(r,G.cur);if(G.team&&R()===r)setTimeout(()=>{if(G.team&&R()===r&&G.mode!=='over')saveRun()},1200)}

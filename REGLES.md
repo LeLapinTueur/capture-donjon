@@ -23,6 +23,7 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
 
 ## Couches et salles
 - Couche 1 : une salle de capture garantie avec une créature **commune non évoluée**.
+- **Couche 1 adoucie** (`F1`, jeu/couches.js ; tests/test_couche1.py) : 2 ou 3 ennemis par petite salle (3 au plus), 4 ou 5 dans une grande (5 au plus), essaims compris ; pas de champion diviseur ; une créature sauvage grégaire appelle 2 alliés au plus. Trous et eau : au plus une petite mare ou un petit trou répété en symétrie, dans environ 2 salles sur 10. Comme il y a presque deux fois moins d'ennemis, chacun donne ×1,9 d'expérience et plus de butin : on arrive en couche 2 au même niveau qu'avant. Les autres couches ne changent pas.
 - Une **prison** remplace la salle de capture (jamais les deux sur la même couche).
 - Après un boss : 1 chance sur 4 de capturer un garde libéré (1 sur 2 avec l'Encens d'appel).
 - Une salle cachée par couche ; les murs fissurés ne cèdent qu'à une **Baie Boum** ou à **5 tirs avec le Tir éboulis** (amélioration Roche) ; rochers cadeaux **extrêmement rares**. Les rochers ordinaires ne contiennent rien.
@@ -492,7 +493,7 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 
 ## Économie : or et Cupules
 Règle : de quoi s'offrir **à peine une breloque par couche** (18 + 2 × couche pièces), et 2 ou 3 Cupules. Les prix de la boutique n'ont pas bougé.
-- Ennemi (`lootP`, jeu/couches.js) : une pièce 48 % du temps en couche 1, 20 % en couche 8 ; Cupule 7 % puis 1 %. Les chances baissent car il y a de plus en plus d'ennemis. Élite ou champion : 2 pièces, Cupule 14 % ou 12 %. Garde de prison ou créature sauvage vaincue : 1.
+- Ennemi (`lootP`, jeu/couches.js) : une pièce 80 % du temps et une Cupule 13 % en couche 1 (peu d'ennemis) ; ensuite 40 % et 4 % en couche 2, jusqu'à 20 % et 1 % en couche 8. Les chances baissent car il y a de plus en plus d'ennemis. Élite ou champion : 2 pièces, Cupule 14 % ou 12 %. Garde de prison ou créature sauvage vaincue : 1.
 - Boss vaincu : 1 grosse pièce (5) et 1 Super Cupule ; boss en fuite : 2 pièces. Rocher cadeau : 5. Salle secrète : 10. Breloque en double : 5.
 - Mesuré (salles de combat + boss, hors coffres et salles spéciales) : environ 14 pièces en couche 1, 27 en couche 5, 25 en couche 8 (avant : 35, 121, 140) ; 2 à 3,5 Cupules (avant : 4 à 19).
 - tests/test_equilibre.py surveille ces chiffres.
