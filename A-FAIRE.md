@@ -41,17 +41,17 @@
       - Proposé : le boss est la dernière évolution de sa famille ; les 10 familles (environ 25 créatures) forment la première vague de créatures à dessiner ; une fois le géant battu, sa famille a plus de chances d'apparaître dans les vagues bonus suivantes ; le géant lui-même ne se capture pas.
       - **Liste proposée : 10 familles, 25 créatures (rien de validé, aucun dessin).** Le dernier de chaque famille est aussi le boss géant.
         1. **Têtombre → Gobombre → Gloutombre** (Ténèbres) : têtard d'encre, crapaud, énorme crapaud au ventre rempli de nuit. Boss : avale les tirs puis les recrache ; s'ouvre quand il est gavé.
-        2. **Boulonou → Enclumor** (Acier) : tatou en plaques de métal, dos en enclume. Boss : aimant qui dévie les tirs, attire ou repousse.
+        2. **Boulonou → Enclumor** (Acier) : sanglier de ferraille, groin en enclume et défenses aimantées. Boss : aimant qui dévie les tirs, attire ou repousse.
         3. **Vertébrin → Ossillon → Anneloss** (Dragon / Roche) : petit serpent d'os fossiles qui s'allonge. Boss : encercle et resserre ; seule la tête prend des dégâts.
         4. **Échassin → Follaigrette** (Spectre / Feu) : aigrette de marais suivie de feux follets. Boss : intouchable tant que ses feux follets brûlent autour de la salle. (Remplace Cirelune : un fantôme-bougie Spectre / Feu existe déjà ailleurs.)
         5. **Éclatine → Miroitelle** (Fée / Psy) : petit paon aux plumes miroirs. Boss : trois reflets, seule la vraie a une ombre.
-        6. **Cabrimas → Boucgel → Givrecorne** (Glace / Combat) : cabri, puis bouquetin aux cornes de glace. Boss : ses charges laissent des murs de glace ; l'attirer dedans l'assomme.
-        7. **Filandine → Tisseruine** (Insecte / Ténèbres) : araignée qui porte des morceaux de ruines dans sa toile. Boss : fils tendus qui ralentissent, à couper en tirant.
-        8. **Grelotin → Carillonde** (Électrik / Acier) : méduse volante en forme de cloche de bronze. Boss : anneaux de son au rythme de la musique, avec un trou où passer.
+        6. **Laineret → Rhinogel → Givrecorne** (Glace / Combat) : petit rhinocéros laineux, puis géant à la corne de glace. Boss : ses charges laissent des murs de glace ; l'attirer dedans l'assomme.
+        7. **Filandine → Tisseruine** (Insecte / Ténèbres) : perce-oreille couturier, pinces en ciseaux, vêtu de fils et de ruines. Boss : fils tendus qui ralentissent, à couper en tirant.
+        8. **Grelotin → Carillonde** (Électrik / Acier) : cigale dont le ventre est une cloche de bronze. Boss : anneaux de son au rythme de la musique, avec un trou où passer.
         9. **Radicelle → Blairacine → Racinoire** (Plante / Spectre) : blaireau fossoyeur au pelage de racines (pas une souche hantée : existe déjà ailleurs). Boss : s'enterre, racines là où le joueur se tenait.
-        10. **Raielin → Dunaraie → Sablombre** (Sol / Dragon) : raie qui nage sous le sable (pas un fourmilion : existe déjà ailleurs). Boss : tourbillon de sable qui attire vers sa gueule.
+        10. **Scinquet → Dunaris → Sablombre** (Sol / Dragon) : scinque, le lézard qui nage dans le sable, devenu dragon (pas un fourmilion : existe déjà ailleurs). Boss : tourbillon de sable qui attire vers sa gueule.
         - **Demandé par l'auteur : une famille Acier de plus (à la place d'une Normal) et deux familles Spectre de plus (à la place des types les plus nombreux, Eau et Poison).** Compris : dans la génération 2 ; les 151 actuelles ne changent pas (sauvegardes, bestiaire). Proposées, sans boss :
-        11. **Cliquetin → Verrouard** (Acier) : crabe qui vit dans un vieux cadenas, puis dans une serrure de coffre.
+        11. **Cliquetin → Verrouard** (Acier) : cloporte qui se referme comme un cadenas, puis comme une serrure de coffre.
         12. **Brumelin → Brumouton → Nébélier** (Spectre / Fée) : agneau de brume, puis bélier dont la laine cache des lueurs.
         13. **Paginou → Grimoth** (Spectre / Insecte) : papillon de nuit né d'un livre ; ses ailes sont des pages (lien possible avec le carnet du dresseur perdu).
       - **Taille voulue par l'auteur : 100 à 110 créatures, sans compter les légendaires** (remplace « environ 60 »).
@@ -64,6 +64,7 @@
           - **Ouverture de la route 2, décidé par l'auteur : après avoir capturé les trois oiseaux légendaires** (Pétaix, Oumoark, Quazuix), et non plus après une première victoire. Compris : captures cumulées sur la sauvegarde, pas dans une même partie ; ceux qui les ont déjà l'ont tout de suite.
           - Proposé : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
+      - **Animaux déjà pris par les 151** (ne pas les reprendre) : voir `jeu/anim-px.js`. Six idées corrigées pour ça (tatou, bouquetin, araignée, méduse, raie, bernard-l'ermite). Gloutombre (crapaud) reste proche de la grenouille 23-24 : à bien différencier au dessin.
       - Types apportés par les 10 premières : Dragon 6, Ténèbres 5, Spectre 5, Acier 4, Glace 3, Combat 3, Plante 3, Roche 3, Sol 3, Fée 2, Psy 2, Électrik 2, Insecte 2, Feu 2.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
       - Proposé : 10 CT, une par boss. **Comment les obtenir : à décider plus tard ; seulement battre le boss ne suffit pas (décidé par l'auteur)**, il faudra une condition plus exigeante. Idées d'effets : avaler les tirs puis les renvoyer (Ténèbres), aimant qui dévie les tirs (Acier), anneau de roche qui se resserre sur les ennemis (Dragon), bougies qui brûlent autour de soi (Spectre), reflets qui attirent les tirs (Fée), charge qui laisse un mur de glace (Glace), fils qui ralentissent (Insecte), anneaux de son (Électrik), racines sous les ennemis (Plante), tourbillon de sable qui les regroupe (Sol).
