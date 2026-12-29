@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800});ev=pg.evaluate
     pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1200);ev("window.requestAnimationFrame=()=>0;0");pg.add_script_tag(content=open('/home/claude/capture-donjon/outils/maquettes/foret.js').read());pg.wait_for_timeout(300)
-    d=ev("()=>{G.msgs=[];G.mode='play';drawMinimap=()=>{};R().enemies=[];G.zoom=null;P.x=CX+10;P.y=CY+190;G.pb=[];G.eb=[];updCam(true);P.y+=84;draw();return [cv.toDataURL(),P.x-CAM.x,P.y-CAM.y]}");open('/tmp/base.png','wb').write(base64.b64decode(d[0].split(',')[1]));b.close()
+    d=ev("()=>{G.msgs=[];G.mode='play';drawMinimap=()=>{};R().enemies=[];R().wild=null;G.txts=[];if(G.texts)G.texts=[];txt=()=>{};G.zoom=null;P.x=CX+10;P.y=CY+190;G.pb=[];G.eb=[];updCam(true);P.y+=84;draw();return [cv.toDataURL(),P.x-CAM.x,P.y-CAM.y]}");open('/tmp/base.png','wb').write(base64.b64decode(d[0].split(',')[1]));b.close()
 B=Image.open('/tmp/base.png').convert('RGB');PX,PY=d[1],d[2];X0,Y0=480,265
 def orb(D,x,y,r,c,c2='#ffffff'):
     for i,(R,k) in enumerate(((r+3,'#0e0b1c'),(r,c),(r-4,c2))):
