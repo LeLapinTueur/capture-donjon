@@ -27,6 +27,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='ach'){achClick(p);return}
  if(G.mode==='encounter'){encClick(p);return}
  if(G.mode==='test'){tstClick(p);return}
+ if(G.mode==='geant'){gtClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
  if(G.mode==='rules'){guideClick(p);return}if(G.mode==='erase'){eraseClick(p);return}if(G.mode==='stats'){statBack();return}if(G.mode==='saves'){savClick(p);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
@@ -57,6 +58,7 @@ window.addEventListener('keydown',e=>{
   if(G.mode==='intro'){if(e.code==='Escape')introNext(true);else if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight')introNext();return}
  if(e.code==='Backquote'||e.code==='F9'||e.key==='²'){e.preventDefault();if(G.mode==='play')openTest();else if(G.mode==='test')closeTest();return}
  if(G.mode==='test'){if(e.code==='Escape')closeTest();return}
+ if(G.mode==='geant'){e.preventDefault();gtKey(e);return}
  if(e.key==='m'||e.key==='M'){toggleMusic();return}
  if(MENUS[G.mode]){const it=MENUS[G.mode](),mv=d=>{for(let k=0;k<it.length;k++){G.msel=((G.msel||0)+d+it.length)%it.length;if(!it[G.msel].dis)break}};
   if(e.code==='ArrowUp'||e.code==='KeyW')mv(-1);else if(e.code==='ArrowDown'||e.code==='KeyS')mv(1);else if((e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='KeyA'||e.code==='KeyD')&&it[G.msel||0]&&it[G.msel||0].adj)it[G.msel||0].adj(e.code==='ArrowLeft'||e.code==='KeyA'?-1:1);else if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){const o=it[G.msel||0];if(o&&!o.dis)o.a()}else if(e.code==='Escape'&&BACK[G.mode])BACK[G.mode]();return}

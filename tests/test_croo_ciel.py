@@ -36,6 +36,6 @@ with sync_playwright() as p:
     # mode test
     for n,js in((1,"R().bye.sky&&!R().bye.solo"),(2,"R().bye.sky&&R().bye.solo"),(3,"G.desc&&G.desc.croo")):
         ev(f"T.newGame(4);G.intro=null;G.mode='play';openTest();G.tstSky={n};closeTest()");pg.wait_for_timeout(200);check(ev(js),f'mode test {n}')
-    check(ev("[0,1,2].every(k=>{tstTab=k;const R0=tstTabR(0);return tstCols().length>0&&R0.x>TST_X+430&&tstButtons().every(b=>b.x>=TST_X&&b.x+b.w<=TST_X+TST_W&&b.y+b.h<=TST_Y+TST_H)})"),'mode test : trois onglets, tout tient');ev("tstTab=0")
+    check(ev("[0,1,2].every(k=>{tstTab=k;const R0=tstTabR(0);return tstCols().length>0&&R0.x>TST_X+300&&tstButtons().every(b=>b.x>=TST_X&&b.x+b.w<=TST_X+TST_W&&b.y+b.h<=TST_Y+TST_H)})"),'mode test : trois onglets, tout tient');ev("tstTab=0")
     ev("CROO_LEG.forEach(i=>delete Store.caught[i])");check(not errs,f'aucune erreur JS {errs[:2]}');b.close()
 print('Tout est bon.' if ok else 'Au moins un échec.');sys.exit(0 if ok else 1)

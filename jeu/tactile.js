@@ -120,7 +120,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&TC.on){tcF
 for(const t of['resize','orientationchange'])window.addEventListener(t,()=>{tcFree();tcLayout()});
 for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{tcFree();tcLayout()});
 /* ---- à chaque image : boutons utiles, nombres, visée de la Cupule ---- */
-const TC_NOBACK=['home','play','release','talk','descend','cine','intro','over','win','quit','confirm'];
+const TC_NOBACK=['geant','home','play','release','talk','descend','cine','intro','over','win','quit','confirm'];
 function tcTick(){if(G.mode!==TC.mode){TC.mode=G.mode;TC.modeAt=performance.now();TC.arm=null;if(TC.on)mouse.x=mouse.y=-999;if(G.mode!=='play'){keys.Tab=false;if(TC.L||TC.A)tcFree()}}
  if(!TC.on||!TC.g)return;const ov=overlayOpen(),pl=G.mode==='play'&&!ov,vis=(k,v)=>TC.b[k].classList.toggle('v',!!v);TC.n++;
  const mp=!!keys.Tab;for(const k of['pause','carte'])vis(k,pl);for(const k of['a','e','cup','bomb','sac'])vis(k,pl&&!mp);vis('swap',pl&&!mp&&G.team.filter(m=>!m.ko).length>1);vis('type',pl&&!mp&&BK.filter(k=>G.balls[k]>0).length>1);
