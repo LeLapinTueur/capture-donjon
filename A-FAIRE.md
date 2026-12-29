@@ -61,15 +61,9 @@
 
 ## Version mobile : téléphone et tablette (demandé par l'auteur)
 
-- **Décidé** : créer une version jouable sur téléphone et tablette. Aujourd'hui, aucune commande tactile (clavier et souris seulement).
-- Proposé (rien de validé) :
-  - **Même jeu, même lien, même sauvegarde** : les commandes tactiles apparaissent quand on touche l'écran, pas de jeu séparé.
-  - **Paysage** seulement ; message « tourne ton téléphone » en portrait ; plein écran quand le navigateur le permet (à prévoir : l'iPhone le limite).
-  - **Commandes** : manche gauche pour bouger, manche droit pour viser et tirer ; boutons pour les 2 capacités, la Cupule, la Baie Boum, la pause ; toucher un portrait pour changer de créature. Image 960×640 (3:2) : sur un téléphone large, il reste environ 130 px libres de chaque côté pour les manches ; sur tablette, ils passent par-dessus l'image, transparents.
-  - **Lisibilité** : l'image est réduite d'environ 40 % sur téléphone, les textes de 11 à 13 px deviennent illisibles. Grossir les textes et les zones à toucher, d'abord dans les menus, la boutique et le sac.
-  - **Infos au survol** (breloques, CT, objets) : un premier appui montre, un second valide.
-  - **Fluidité** : à mesurer sur un vrai téléphone (lumière, particules) ; réglage « effets réduits ». Pause automatique si l'on quitte l'appli.
-  - **Ordre** : 1) commandes et combat, 2) menus et textes, 3) tablette et finitions. À faire avant la nouvelle route, pour la concevoir directement pour les deux.
+- ✅ **Étape 1 faite** : commandes tactiles, portrait et paysage, plein écran (REGLES.md, « Téléphone et tablette »). Reste à essayer sur un vrai iPhone et un vrai Android : confort des manches, fluidité, plein écran, son.
+- **Étape 2, à faire** : lire et toucher facilement. Textes et zones plus grands sur téléphone (menus, boutique, sac, fiche, dialogues), infos des breloques en jeu (aujourd'hui au survol de la souris).
+- **Étape 3, à faire** : tablette, fluidité (réglage « effets réduits » si besoin), finitions d'après les essais.
 
 ## Idées pas encore commencées
 

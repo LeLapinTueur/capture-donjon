@@ -597,3 +597,15 @@ Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus 
 ## Bigarou (jeu/bigarou.js, dessin outils/lot16.py)
 - Espèce n° 158, unique : jamais rencontrée, hors des 151 et des fusions. À chaque couche, il change de type : couleurs, façon de tirer, faiblesses et pouvoirs proposés. L'ordre est tiré au début de la partie et sauvegardé.
 - **Mode test**, onglet « Nouveaux » : chaque pouvoir et tir des starters, les pouvoirs irisés, et « Jouer Bigarou ».
+
+## Téléphone et tablette (jeu/tactile.js)
+
+- Même jeu, même lien, même sauvegarde. Les commandes tactiles sont là dès le chargement sur un écran tactile, ou au premier toucher ; une vraie souris ou un vrai clavier les retire.
+- **Paysage** : image au centre, commandes dans les marges (transparentes par-dessus l'image sur tablette). **Portrait** : image en haut, commandes dessous. Si l'écran du téléphone ne tourne pas, le bouton ↻ des menus fait pivoter l'image.
+- **Pouce gauche** : bouger. **Pouce droit** : viser et tirer. Les manches se placent sous le pouce et le suivent.
+- **Cupule** : le bouton la prend en main, le pouce droit vise (pointillés), relâcher la lance. Bouton « Sorte » s'il y a plusieurs sortes.
+- Boutons : capacités A et E (avec leur recharge), Baie Boum, Équipe (fiche), Carte, Changer, Pause. Toucher un portrait change de créature. Menus : flèche de retour en haut à gauche.
+- **Sac** : glisser défile, toucher choisit, appui long porte l'objet sur une créature. Guide et pouvoirs : glisser défile.
+- Rien ne se valide pendant 0,35 s après un changement d'écran. Quitter la page met la partie en pause.
+- **Plein écran** : Options, et bouton en haut à droite des menus (aussi sur ordinateur). Sur Android, l'écran passe en paysage. L'iPhone ne le permet pas aux sites : une aide explique l'icône sur l'écran d'accueil.
+- Les textes qui citent des touches sont remplacés à l'affichage (`TCT`) ; la page « Commandes » du Guide a sa version tactile (`GTOUCH`).

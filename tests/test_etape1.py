@@ -22,7 +22,7 @@ with sync_playwright() as p:
     r=ev("(async()=>{const F=fake(D({s:[1]}));await savStart('u2',F,snap(F.st.v));const a=Object.keys(Store.caught).join();const G2=fake(null);await savStart('u3',G2,snap(null));return[a,Object.keys(Store.caught).length,SAV.uid]})()");check(r==['1',0,'u3'],f'jamais mélangée au compte d’une autre personne {r}')
     r=ev("(async()=>{const F=fake(D({s:[1],uid:'u3'}));await savStart('u3',F,snap(F.st.v));F.st.v=D({s:[1,2,3],stat:{win:9},at:Date.now(),uid:'u3'});SAV.sync=0;Store.caught[8]=true;await Store.saveProgress();return[Object.keys(Store.caught).join(),Store.stat.win,F.st.v.s[1].length]})()");check(r==['1,2,3,8',9,4],f'autre appareil : relu et réuni avant d’écrire {r}')
     ev("(async()=>{await eraseSlot(1)})()");r=ev("(async()=>{const F=Store.col;SAV.sync=0;await Store.saveProgress();return[Object.keys(Store.caught).length,Store.stat.win||0]})()");check(r==[0,0],f'effacer reste effacer {r}')
-    p2=cx.new_page();p2.goto('file:///tmp/cdt/test.html');p2.wait_for_timeout(700);p2.evaluate("Store.uid=0;SAV.uid='u3';Store.caught[44]=true;Store.saveProgress();0");p2.close()
+    p2=cx.new_page();p2.goto('file:///tmp/cdt/test.html');p2.wait_for_timeout(700);p2.evaluate("Store.uid=0;SAV.uid='u3';Store.caught[44]=true;Store.saveProgress();0");p2.wait_for_timeout(250);p2.close();pg.wait_for_timeout(150)
     check(ev("(()=>{SAV.uid='u3';Store.caught[45]=true;Store.saveLocal();const f=JSON.parse(localStorage.getItem('cd.slots'));return f.s[1].includes(44)&&f.s[1].includes(45)})()"),'deux onglets : rien ne s’écrase')
     ev("Store.col=null;clearTimeout(SAV.retry)")
     # œuf et capture

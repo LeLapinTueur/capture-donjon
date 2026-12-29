@@ -11,7 +11,7 @@ function ctxReset(){try{for(let i=0;i<24;i++)ctx.restore();ctx.setTransform(1,0,
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.033,(now-last)/1000);last=now;
  try{SND.want=musicWant();if(G.mode==='play'&&!overlayOpen())update(dt);else if(G.mode==='cine')updCine(dt);else if(G.mode==='descend'&&!overlayOpen())updDescend(dt);updFx(dt)}catch(e){logErr('update',e)}
  try{draw()}catch(e){ctxReset();logErr('draw',e)}}
-const pos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}};
+const pos=e=>{if(TC.g)return tcPos(e);const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}};
 const inR=(p,c)=>p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h;
 cv.addEventListener('mousemove',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;mouse.moved=true;if(G.mode==='menu'&&G.drag)invMove(p);if(G.mode==='trade')tradeHover(p);if(G.mode==='brume')brumeHover(p);if(G.mode==='barna')barnHover(p)});
 cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.focus();if(!['play','intro','cine','descend'].includes(G.mode))uiSnd('tap');
@@ -21,7 +21,8 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='barna'){barnClick(p);return}
  if(G.mode==='achv'){achvNext();return}
  if(G.mode==='fusion'){fusClick(p);return}
- if(MENUS[G.mode]){const it=MENUS[G.mode]();it.forEach((o,i)=>{const c=LI(i,G.mode);if(inR(p,c)&&!o.dis){if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a()}});return}
+ /* une seule ligne par clic : l'action peut changer d'écran, et les lignes du nouvel écran ne doivent pas répondre au même clic */
+ if(MENUS[G.mode]){const it=MENUS[G.mode](),md=G.mode;it.some((o,i)=>{const c=LI(i,md);if(inR(p,c)){if(o.dis)return true;if(o.bar!=null&&o.adj)o.adj(p.x<c.x+c.w/2?-1:1);else o.a();return true}});return}
  if(G.mode==='slots'){for(let i=0;i<3;i++)if(inR(p,SC(i)))pickSlot(i+1);return}
  if(G.mode==='ach'){achClick(p);return}
  if(G.mode==='encounter'){encClick(p);return}
@@ -39,7 +40,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='confirm'){CB.forEach((b,i)=>{if(inR(p,b))confirmNew(i===0)});return}
  if(G.mode==='over'||G.mode==='win'){if(G.mode==='win'&&performance.now()-(G.endT||0)<1500)return;G={mode:'home',msel:0};return}
  if(e.button===2)throwBall(p.x+CAM.x-P.x,p.y+CAM.y-P.y);else if(e.button===0)mouse.down=true});
-window.addEventListener('mouseup',e=>{mouse.down=false;if(G.mode==='menu'&&G.drag){const b=cv.getBoundingClientRect();invUp({x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height})}});
+window.addEventListener('mouseup',e=>{mouse.down=false;if(G.mode==='menu'&&G.drag)invUp(pos(e))});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;mouse.down=false});
 const ARROW={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};

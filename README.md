@@ -20,6 +20,7 @@ La Team Croquette a corrompu la grotte : 8 couches, 8 lieutenants, 8 clés, et l
 | `jeu/dessin.js` | dessin des salles, portes, tirs, HUD, carte, menus de jeu |
 | `jeu/pouvoirs.js` | capacités actives, passifs, tirs modifiés, breloques, CT |
 | `jeu/audio.js` | musique 8 bits, jingles, cris des créatures |
+| `jeu/tactile.js` | téléphone, tablette, plein écran : manches, boutons, mise en page, textes |
 | `jeu/musiques.js` | deuxième partie et passage calme de chaque musique |
 | `jeu/menus.js` | menu d'accueil, emplacements, options |
 | `jeu/fiche-pouvoirs.js` | onglet Pouvoirs de la fiche |
