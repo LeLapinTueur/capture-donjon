@@ -23,6 +23,7 @@ with sync_playwright() as p:
     ev("Store.shiny={};Store.shinySlots[Store.slot]=Store.shiny");neuf();ev("G.test=false;{const m=act();m.shiny=true;m.chroma='tir';m.lvl=20;G.evo={m,from:m.id,to:5,t0:0,ph:'anim'};G.mode='evolve';finishEvo(false)}");w(50)
     check(ev("act().id===5&&!!Store.shiny[5]&&!!Store.caught[5]"),'l’évolution chromatique est inscrite');ev("endEvo()")
     neuf();ev("Store.shiny[5]&&delete Store.shiny[5];G.test=true;{const m=act();m.shiny=true;G.evo={m,from:4,to:5,t0:0,ph:'anim'};finishEvo(false)}");check(ev("!Store.shiny[5]"),'rien en mode test');ev("G.test=false;endEvo()")
+    neuf();ev("Store.shiny={};Store.shinySlots[Store.slot]=Store.shiny;G.test=false;{const m=makeMon(6,20);m.shiny=true;m.chroma='tir';G.team.push(m)}saveRun()");check(ev("!!Store.shiny[6]"),'un chromatique déjà évolué est rattrapé à la sauvegarde')
     # coups au quart
     neuf();r=ev("""(()=>{const g=DEX.find(d=>d.type==='spectre'&&!d.type2)||DEX.find(d=>effOn('normal',d)===0),e=mkMonEnemy(g.id,CX,CY,5,false);e.hp=e.max=50;R().enemies=[e];hit(e,{dmg:4,type:'normal',vx:0,vy:0,hit:new Set()},false);const w={...mkMonEnemy(g.id,CX,CY,5,false),hp:50,max:50};hit(w,{dmg:4,type:'normal',vx:0,vy:0,hit:new Set()},true);
       R().enemies=[];const h0=act().hp;act().id=g.id;G.god=false;P.inv=0;hurt('normal',5);const same=act().hp===h0;return[g.name,effOn('normal',g),50-e.hp,50-w.hp,same]})()""")
