@@ -39,17 +39,18 @@
       - Proposé : jamais deux fois le même dans une partie, tirage fait au départ et sauvegardé ; 7 rencontrés par partie (la dernière couche est au dresseur perdu) ; environ 3 fois la taille normale ; vie et dégâts selon la couche ; 2 attaques, une 3e à mi-vie ; chaque attaque annoncée ; vaincu = apaisé.
       - **Décidé par l'auteur : ce sont des versions géantes de créatures qu'on peut capturer.** Les 10 boss font donc partie du bestiaire de la génération 2.
       - Proposé : le boss est la dernière évolution de sa famille ; les 10 familles (environ 25 créatures) forment la première vague de créatures à dessiner ; une fois le géant battu, sa famille a plus de chances d'apparaître dans les vagues bonus suivantes ; le géant lui-même ne se capture pas.
-      - Dix idées (noms provisoires, rien de validé) :
-        1. **Gloutombre** (Ténèbres) : avale les tirs, puis les recrache en une grosse boule ; s'ouvre quand il est gavé.
-        2. **Enclumor** (Acier) : aimant ; dévie les tirs, puis attire ou repousse le joueur.
-        3. **Anneloss** (Dragon / Roche) : long serpent dont le corps encercle le joueur et resserre l'espace ; seule la tête prend des dégâts.
-        4. **Cirelune** (Spectre / Feu) : intouchable tant que ses bougies brûlent autour de la salle ; il faut les éteindre.
-        5. **Miroitelle** (Fée / Psy) : trois reflets d'elle-même ; seule la vraie a une ombre.
-        6. **Givrecorne** (Glace / Combat) : ses charges laissent des murs de glace ; l'attirer dedans l'assomme.
-        7. **Tisseruine** (Insecte / Ténèbres) : tend des fils entre les murs, qui ralentissent ; on les coupe en tirant.
-        8. **Carillonde** (Électrik / Acier) : anneaux de son au rythme de la musique, avec un trou où passer.
-        9. **Racinoire** (Plante / Spectre) : s'enterre ; ses racines jaillissent là où le joueur se tenait une seconde plus tôt.
-        10. **Sablombre** (Sol / Dragon) : tourbillon de sable qui attire toute la salle vers sa gueule.
+      - **Liste proposée : 10 familles, 25 créatures (rien de validé, aucun dessin).** Le dernier de chaque famille est aussi le boss géant.
+        1. **Têtombre → Gobombre → Gloutombre** (Ténèbres) : têtard d'encre, crapaud, énorme crapaud au ventre rempli de nuit. Boss : avale les tirs puis les recrache ; s'ouvre quand il est gavé.
+        2. **Boulonou → Enclumor** (Acier) : tatou en plaques de métal, dos en enclume. Boss : aimant qui dévie les tirs, attire ou repousse.
+        3. **Vertébrin → Ossillon → Anneloss** (Dragon / Roche) : petit serpent d'os fossiles qui s'allonge. Boss : encercle et resserre ; seule la tête prend des dégâts.
+        4. **Échassin → Follaigrette** (Spectre / Feu) : aigrette de marais suivie de feux follets. Boss : intouchable tant que ses feux follets brûlent autour de la salle. (Remplace Cirelune : un fantôme-bougie Spectre / Feu existe déjà ailleurs.)
+        5. **Éclatine → Miroitelle** (Fée / Psy) : petit paon aux plumes miroirs. Boss : trois reflets, seule la vraie a une ombre.
+        6. **Cabrimas → Boucgel → Givrecorne** (Glace / Combat) : cabri, puis bouquetin aux cornes de glace. Boss : ses charges laissent des murs de glace ; l'attirer dedans l'assomme.
+        7. **Filandine → Tisseruine** (Insecte / Ténèbres) : araignée qui porte des morceaux de ruines dans sa toile. Boss : fils tendus qui ralentissent, à couper en tirant.
+        8. **Grelotin → Carillonde** (Électrik / Acier) : méduse volante en forme de cloche de bronze. Boss : anneaux de son au rythme de la musique, avec un trou où passer.
+        9. **Radicelle → Blairacine → Racinoire** (Plante / Spectre) : blaireau fossoyeur au pelage de racines (pas une souche hantée : existe déjà ailleurs). Boss : s'enterre, racines là où le joueur se tenait.
+        10. **Raielin → Dunaraie → Sablombre** (Sol / Dragon) : raie qui nage sous le sable (pas un fourmilion : existe déjà ailleurs). Boss : tourbillon de sable qui attire vers sa gueule.
+      - Types apportés : Dragon 6, Ténèbres 5, Spectre 5, Acier 4, Glace 3, Combat 3, Plante 3, Roche 3, Sol 3, Fée 2, Psy 2, Électrik 2, Insecte 2, Feu 2.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
       - Proposé : 10 CT, une par boss. **Comment les obtenir : à décider plus tard ; seulement battre le boss ne suffit pas (décidé par l'auteur)**, il faudra une condition plus exigeante. Idées d'effets : avaler les tirs puis les renvoyer (Ténèbres), aimant qui dévie les tirs (Acier), anneau de roche qui se resserre sur les ennemis (Dragon), bougies qui brûlent autour de soi (Spectre), reflets qui attirent les tirs (Fée), charge qui laisse un mur de glace (Glace), fils qui ralentissent (Insecte), anneaux de son (Électrik), racines sous les ennemis (Plante), tourbillon de sable qui les regroupe (Sol).
     - **Deux salles de récompense par couche, décidé par l'auteur** : une **breloque**, salle ouverte ; une **CT**, salle verrouillée qui demande un **Passe-partout**.
