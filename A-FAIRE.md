@@ -62,8 +62,12 @@
           - Proposé : **chaque route a ses créatures, plus un groupe commun**. Route 1 : les 151 + 40 communes (les 17 autres familles, choisies dans les types qui manquent). Route 2 : les mêmes 40 + 65 exclusives (13 familles, dont les boss ; starters ; évolutions liées à la route ; créatures seules) + ses légendaires. Les 151 ne viennent pas sur la route 2, sauf l'équipe de départ.
           - **Principe accepté par l'auteur** (« bonne idée »).
           - **Ouverture de la route 2, décidé par l'auteur : après avoir capturé les trois oiseaux légendaires** (Pétaix, Oumoark, Quazuix), et non plus après une première victoire. Compris : captures cumulées sur la sauvegarde, pas dans une même partie ; ceux qui les ont déjà l'ont tout de suite.
-          - Proposé : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
+          - **Validé par l'auteur** : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
+      - **Starters proposés (rien de validé)**, disponibles à l'ouverture de la route 2, jouables sur les deux routes. L'Acier bat la Fée, la Fée bat les Ténèbres.
+        - **Fossette → Fossombre → Nocturossa** (Ténèbres) : fossa, félin souple de Madagascar ; rapide et fragile.
+        - **Clapet → Ornifer → Platinorynque** (Acier / Électrik) : ornithorynque de fer-blanc puis de platine ; lent et solide.
+        - **Pandouce → Pandélice → Pandaurore** (Fée / Combat) : panda roux danseur ; équilibré.
       - **Animaux déjà pris par les 151** (ne pas les reprendre) : voir `jeu/anim-px.js`. Six idées corrigées pour ça (tatou, bouquetin, araignée, méduse, raie, bernard-l'ermite). Gloutombre (crapaud) reste proche de la grenouille 23-24 : à bien différencier au dessin.
       - Types apportés par les 10 premières : Dragon 6, Ténèbres 5, Spectre 5, Acier 4, Glace 3, Combat 3, Plante 3, Roche 3, Sol 3, Fée 2, Psy 2, Électrik 2, Insecte 2, Feu 2.
       - **Décidé par l'auteur : les créatures capturées gardent la même dynamique qu'aujourd'hui**, sans attaque spéciale tirée du boss. Les attaques des boss deviennent de **nouvelles CT**.
