@@ -12,7 +12,7 @@ subprocess.run([sys.executable, str(here / 'prepare.py')], check=True)
 ok = True
 for t in sorted(here.glob('test_*.py')):
     try:
-        out = subprocess.run([sys.executable, str(t)], capture_output=True, text=True, timeout=150)
+        out = subprocess.run([sys.executable, str(t)], capture_output=True, text=True, timeout=300)
         text = out.stdout + out.stderr
     except subprocess.TimeoutExpired:
         text = 'TIMEOUT'

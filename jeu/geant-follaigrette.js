@@ -13,7 +13,7 @@ GTD.follaigrette={id:'follaigrette',n:'Follaigrette',sub:'La flamme qui veille',
  ghost:F=>F.ph==='fight'&&gtObjs('feu').length>0,
  objHit(F,o,b){o.q-=b.dmg||1;atkSnd('blip',o.x,o.y,.12);if(o.q>0)return;gtDel(o);burst(o.x,o.y,'#3ac8e8',24,200);burst(o.x,o.y,'#54586e',14,110);atkSnd('whoosh',o.x,o.y);const n=gtObjs('feu').length;if(n)txt(o.x,o.y-36,n>1?`Encore ${n}`:'Encore un !','#c8fbff');else{F.e.under=false;F.flam=[];gtStun(F,F.e)}},
  note:F=>gtObjs('feu').length?'éteins ses feux follets !':'',bar(F){const L=gtObjs('feu');return L.length?{l:'Feux follets',q:L.reduce((s,o)=>s+Math.max(0,o.q/o.q0),0)/L[0].n}:null},
- camK:.45,edge:F=>gtObjs('feu').map(o=>[o.x,o.y]),
+ camK:.75,edge:F=>gtObjs('feu').map(o=>[o.x,o.y]),
  lights:F=>[...gtObjs('feu').map(o=>[o.x/3,o.y/3,42,.95]),...F.flam.map(q=>[q.x/3,q.y/3,20,.6*Math.min(1,q.t)])],
  step(F,e,dt){if(F.rage)F.a0+=dt*.22;for(const o of gtObjs('feu')){if(F.rage)[o.x1,o.y1]=this.pos(F,o.i,o.n);o.x+=(o.x1-o.x)*Math.min(1,dt*3.2);o.y+=(o.y1-o.y)*Math.min(1,dt*3.2);if(dist(o.x,o.y,P.x,P.y)<o.r+P.r-10&&dist(o.x,o.y,o.x1,o.y1)<30){hurt('feu',e.lvl,e);if(F.ph!=='fight')return}}
   for(const q of F.flam){q.t-=dt;if(q.t<2.1&&dist(q.x,q.y,P.x,P.y)<17+P.r-6){hurt('feu',e.lvl,e);if(F.ph!=='fight')return}}F.flam=F.flam.filter(q=>q.t>0)},
