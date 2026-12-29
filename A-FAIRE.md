@@ -64,7 +64,7 @@
           - **Ouverture de la route 2, décidé par l'auteur : après avoir capturé les trois oiseaux légendaires** (Pétaix, Oumoark, Quazuix), et non plus après une première victoire. Compris : captures cumulées sur la sauvegarde, pas dans une même partie ; ceux qui les ont déjà l'ont tout de suite.
           - **Validé par l'auteur** : l'éboulis se fissure un peu plus à chaque oiseau ; à chaque fois, environ 13 des 40 communes arrivent sur la route 1 ; au troisième, la route s'ouvre.
         - À prévoir : une seule capture possible par couche, donc un bestiaire long à remplir ; les vagues bonus proposent plus souvent une espèce pas encore capturée.
-      - **Starters proposés (rien de validé)**, disponibles à l'ouverture de la route 2, jouables sur les deux routes. L'Acier bat la Fée, la Fée bat les Ténèbres.
+      - **Starters validés par l'auteur, un débloqué par oiseau capturé**, jouables sur les deux routes. Proposé : Pétaix → Clapet (même type Électrik), Oumoark → Fossette, Quazuix → Pandouce. L'Acier bat la Fée, la Fée bat les Ténèbres.
         - **Fossette → Fossombre → Nocturossa** (Ténèbres) : fossa, félin souple de Madagascar ; rapide et fragile.
         - **Clapet → Ornifer → Platinorynque** (Acier / Électrik) : ornithorynque de fer-blanc puis de platine ; lent et solide.
         - **Pandouce → Pandélice → Pandaurore** (Fée / Combat) : panda roux danseur ; équilibré.
