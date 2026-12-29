@@ -23,24 +23,25 @@ def wool(s, x0, x1, y, b, n):
 def r1(v, f):
     s = Spr(PR); b = bob(f); q = swing(f)
     if v == 'side':
-        for x, d in ((10, -q), (18, q)):
-            s.rect(x + d, 24, x + 1 + d, 28, 'k')
-        s.ell(13, 19.6 + b, 8, 6.4, 'b', ('bd', 'bl')); wool(s, 6, 20, 24, b, 5)
-        for x, d in ((7, q), (16, -q)):
-            s.rect(x + d, 25, x + 2 + d, 29, 'k', (None, 'kl'))
-        s.poly([(14, 12 + b), (13.6, 7 + b), (17.6, 10 + b)], 'b', ('bd', 'bl')); s.ell(20.4, 15.4 + b, 7, 6.2, 'b', ('bd', 'bl')); s.ell(25.6, 18 + b, 3.8, 3, 'bl', ('b', None))
-        horn(s, 27, 16 + b, 7.4, 2.2, 1.4); eye2(s, 21, 13 + b, 'y', 2, 3, 1); s.px([(28, 18 + b)], 'k'); s.line([(16, 10 + b), (19, 8 + b), (22, 9 + b)], 'bl')
+        for x, d in ((9, -q), (17, q)):
+            s.rect(x + d, 24, x + 2 + d, 28, 'k')
+        s.ell(12, 18.6 + b, 9, 7.4, 'b', ('bd', 'bl')); wool(s, 3.6, 20, 24, b, 6)
+        for x, d in ((6, q), (15, -q)):
+            s.rect(x + d, 25, x + 3 + d, 29, 'k', (None, 'kl'))
+        # tête longue et basse de rhinocéros, petite oreille en cornet
+        s.ell(19, 17.4 + b, 6, 5.4, 'b', ('bd', 'bl')); s.poly([(20, 14.6 + b), (29.4, 18 + b), (30, 23 + b), (20, 23.4 + b)], 'bl', ('b', None)); s.poly([(16.4, 13 + b), (15.4, 8.6 + b), (18.8, 11.6 + b)], 'b', ('bd', 'bl'))
+        horn(s, 28, 18 + b, 8, 2.2, 1.4); eye2(s, 20, 15 + b, 'y', 2, 3, 1); s.px([(29, 20 + b)], 'k'); s.line([(26, 22 + b), (29, 22 + b)], 'bd')
     else:
-        feet(s, ((9, -1), (20, 1)), 25, 2, f, 'k', (None, 'kl'))
-        s.ell(16, 21.6 + b, 8, 5.6, 'b', ('bd', 'bl')); wool(s, 9, 23, 25, b, 5)
+        feet(s, ((8, -1), (20, 1)), 25, 3, f, 'k', (None, 'kl'))
+        s.ell(16, 19 + b, 10, 7.6, 'b', ('bd', 'bl')); wool(s, 7, 25, 24, b, 6)
         for sd in (-1, 1):
-            s.poly([(16 + sd * 4.6, 9 + b), (16 + sd * 9.6, 5 + b), (16 + sd * 8.6, 12 + b)], 'b', ('bd', 'bl'))
-        s.ell(16, 13.6 + b, 8.4, 6.8, 'b', ('bd', 'bl'))
+            s.poly([(16 + sd * 4, 10 + b), (16 + sd * 7.4, 5.4 + b), (16 + sd * 7.4, 11 + b)], 'b', ('bd', 'bl'))
+        s.ell(16, 14 + b, 7.2, 6, 'b', ('bd', 'bl'))
         if v == 'front':
-            s.ell(16, 18 + b, 5, 3, 'bl', ('b', None)); s.px([(14, 18 + b), (17, 18 + b)], 'k'); horn(s, 16, 17 + b, 7.6, 2.4)
-            eye2(s, 10, 12 + b, 'y', 2, 3, 1); eye2(s, 20, 12 + b, 'y', 2, 3, -1); s.poly([(12, 8.6 + b), (14, 4 + b), (16, 7 + b), (18, 4 + b), (20, 8.6 + b)], 'b', ('bd', 'bl'), ol=False)
+            s.poly([(10, 16 + b), (22, 16 + b), (23, 21 + b), (20, 23.4 + b), (12, 23.4 + b), (9, 21 + b)], 'bl', ('b', None)); s.px([(11, 20 + b), (20, 20 + b), (11, 21 + b), (20, 21 + b)], 'k'); s.line([(14, 22 + b), (17, 22 + b)], 'bd'); horn(s, 16, 20 + b, 9.6, 2.4)
+            eye2(s, 10, 12 + b, 'y', 2, 3, 1); eye2(s, 20, 12 + b, 'y', 2, 3, -1)
         else:
-            wool(s, 9, 23, 17, b, 5); s.line([(16, 22 + b), (17 + q, 25 + b)], 'k', ol=True)
+            wool(s, 9, 23, 17, b, 5); s.line([(16, 21 + b), (17 + q, 25 + b)], 'k', ol=True)
     return s.outline()
 
 
@@ -122,21 +123,21 @@ def o1(v, f):
             s.line([(x, 23 + b), (x - 1 + q * (1 if x != 16 else -1), 28.6)], 'bd', ol=True)
         for i, (x, y, r) in enumerate(((6, 19, 2.8), (9, 21.4, 3.3), (13, 22, 3.8))):
             s.ell(x, y + b, r, r * .9, 'b' if i % 2 else 'bd', (None, 'bl'))
-        shears(s, 4.4, 17, .9, op, b=b)
+        shears(s, 5, 17, 1.35, op, b=b)
         s.ell(17.4, 21 + b, 4.6, 4, 'b', ('bd', 'bl')); s.ell(21.6, 15.6 + b, 6.2, 5.8, 'b', ('bd', 'bl')); s.line([(23, 10 + b), (26, 5 + b), (29, 6 + b)], 'bl', ol=True)
         s.ell(23.6, 15 + b, 2.2, 2.4, 'y', None, ol=False); s.px([(24, 15 + b), (24, 16 + b)], 'e'); s.px([(23, 14 + b)], 'w'); s.line([(25, 20 + b), (29, 22 + b), (28, 26 + b)], 'f')
     else:
         if v == 'front':
-            shears(s, 16, 9, .95, op, b=b)
+            shears(s, 16, 10.4, 1.15, op + .3, b=0)
         for sd in (-1, 1):
             for i, y in enumerate((20, 23)):
                 s.line([(16 + sd * 5, y + b), (16 + sd * 9, y + 1 + b), (16 + sd * (9.4 + .5 * i), 28 - lift(f, sd * (1 if i else -1)))], 'bd', ol=True)
         s.ell(16, 22.6 + b, 5.6, 5, 'b', ('bd', 'bl')); s.line([(12, 22 + b), (19, 22 + b)], 'bd'); s.line([(12, 25 + b), (19, 25 + b)], 'bd')
-        if v == 'back':
-            shears(s, 16, 17, .9, op, b=b)
         s.ell(16, 14.6 + b, 7.6, 6.4, 'b', ('bd', 'bl')) if v == 'front' else s.ell(16, 13 + b, 7.4, 5.8, 'b', ('bd', 'bl'))
         for sd in (-1, 1):
-            s.line([(16 + sd * 4, 9 + b), (16 + sd * 8, 5 + b), (16 + sd * 10.6, 7 + b)], 'bl', ol=True)
+            s.line([(16 + sd * 5, 10 + b), (16 + sd * 9.6, 7 + b), (16 + sd * 12, 10 + b)], 'bl', ol=True)
+        if v == 'back':
+            shears(s, 16, 23, 1.3, op, b=b)
         if v == 'front':
             for sd in (-1, 1):
                 s.ell(16 + sd * 3.8, 14.4 + b, 2.3, 2.7, 'y', None, ol=False); X = int(16 + sd * 3.4) - (sd > 0); s.px([(X, 14 + b), (X, 15 + b), (X, 16 + b)], 'e'); s.px([(X - 1, 13 + b)], 'w')
@@ -154,7 +155,7 @@ def o2(v, f):
             s.line([(x, 23 + b), (x - 1 + d, 28.6)], 'bd', ol=True, w=2)
         s.ell(16.4, 18.6 + b, 5.2, 6, 'b', ('bd', 'bl'))
         # manteau cousu : pierres prises dans les fils
-        s.poly([(12, 13 + b), (20, 12 + b), (19, 21 + b + q * .4), (15, 19.6 + b), (12, 23 + b), (9, 19 + b)], 'qd', (None, 'q')); s.rect(11, 15 + b, 13, 17 + b, 'q', None); s.rect(15, 15 + b, 17, 16 + b, 'q', None); s.line([(10, 18 + b), (19, 14 + b)], 'f'); s.line([(12, 20 + b), (19, 18 + b)], 'f')
+        s.poly([(12, 13 + b), (20, 12 + b), (19, 21 + b + q * .4), (15, 19.6 + b), (12, 23 + b), (9, 19 + b)], 'qd', (None, 'q')); s.rect(12, 14 + b, 16, 17 + b, 'q', None); s.px([(18, 15 + b), (18, 17 + b), (18, 19 + b), (10, 19 + b), (12, 21 + b)], 'f')
         s.ell(21, 9.6 + b, 5.6, 5, 'b', ('bd', 'bl')); s.line([(22, 5 + b), (26, 1.4 + b), (30, 3 + b)], 'bl', ol=True); s.ell(23, 9 + b, 1.9, 2.2, 'y', None, ol=False); s.px([(23, 9 + b), (23, 10 + b)], 'e'); s.px([(22, 8 + b)], 'w')
         s.line([(19, 16 + b), (24, 18 + b), (27, 14 + b - q)], 'b', ol=True, w=2); s.line([(28, 17 + b - q), (28, 7 + b - q)], 's', ol=True); s.line([(28, 7 + b - q), (31, 12 + b), (28, 20 + b), (30, 26 + b)], 'f')
     else:
@@ -164,9 +165,11 @@ def o2(v, f):
             s.line([(16 + sd * 4, 22 + b), (16 + sd * 8, 24 + b), (16 + sd * 8.6, 28.4 - lift(f, sd))], 'bd', ol=True, w=2)
         s.ell(16, 20.4 + b, 6, 7, 'b', ('bd', 'bl')); s.line([(12, 24 + b), (19, 24 + b)], 'bd')
         s.poly([(9, 13 + b), (23, 13 + b), (25, 23 + b + q * .4), (21.6, 21 + b), (19, 17.6 + b), (13, 17.6 + b), (10.4, 21 + b), (7, 23 + b - q * .4)] if v == 'front' else [(9, 12 + b), (23, 12 + b), (25, 23 + b + q * .4), (21, 24.6 + b), (16, 22.6 + b), (11, 24.6 + b), (7, 23 + b - q * .4)], 'qd', (None, 'q'))
-        s.rect(9, 17 + b, 10, 19 + b, 'q', None); s.rect(21, 16 + b, 23, 18 + b, 'q', None); s.line([(9, 15 + b), (13, 17 + b)], 'f'); s.line([(23, 14 + b), (19, 17 + b)], 'f')
+        for sd in (-1, 1):
+            s.ell(16 + sd * 7, 14.6 + b, 3.4, 2.8, 'q', ('qd', None)); s.px([(int(16 + sd * 8.4) - (sd > 0), yy + b) for yy in (18, 20, 22)], 'f')
+        s.rect(15, 16 + b, 16, 17 + b, 'c', None)
         if v == 'back':
-            s.rect(14, 15 + b, 17, 17 + b, 'q', None); s.line([(9, 20 + b), (22, 15 + b)], 'f'); s.line([(10, 14 + b), (22, 21 + b)], 'f')
+            s.px([(12, 21 + b), (15, 20 + b), (18, 21 + b)], 'f')
         s.ell(16, 10.6 + b, 6.8, 5.4, 'b', ('bd', 'bl')) if v == 'front' else s.ell(16, 8 + b, 6.2, 5, 'b', ('bd', 'bl'))
         for sd in (-1, 1):
             s.line([(16 + sd * 4, 6 + b), (16 + sd * 9, 3 + b), (16 + sd * 12, 6 + b)], 'bl', ol=True)
@@ -189,29 +192,28 @@ def wing(s, P, f):
 
 
 def g1(v, f):
-    s = Spr(PG); b = bob(f); q = swing(f); fl = [0, 1.6, 0, -1.2][f]
+    s = Spr(PG); b = bob(f); q = swing(f); fl = [0, 1, 0, -.8][f]
+    # cigale : tête large et plate, yeux écartés, ailes repliées en toit le long du grelot
+    s.ell(16, 28.8, 6, 1, 'kd', None, ol=False)
     if v == 'side':
-        s.ell(16, 28.8, 6, 1, 'kd', None, ol=False)
-        wing(s, [(14, 12 + b), (3, 6 + b + fl), (1, 13 + b + fl), (11, 17 + b)], f)
-        s.ell(13, 19 + b, 6.6, 6.4, 'b', ('bd', 'bl')); s.line([(7, 20 + b), (18, 20 + b)], 'bd'); s.line([(12, 22 + b), (12, 25 + b)], 'o'); s.ell(12.4, 22 + b, 1.2, 1.2, 'o', None, ol=False)
-        s.ell(20.4, 14 + b, 5.6, 5.2, 'k', ('kd', 'kl')); s.ell(22.6, 13 + b, 2.6, 2.8, 'r', None); s.px([(22, 12 + b)], 'w'); s.px([(23, 13 + b), (23, 14 + b)], 'e'); s.line([(20, 9 + b), (23, 5 + b)], 'k', ol=True); s.px([(23, 4 + b), (24, 4 + b)], 'y')
-        s.line([(18, 19 + b), (20, 23 + b)], 'k', ol=True); s.line([(15, 24 + b), (16 + q, 27 + b)], 'k', ol=True)
+        s.ell(13, 19.6 + b, 7, 6.6, 'b', ('bd', 'bl')); s.line([(7, 22 + b), (19, 22 + b)], 'bd'); s.line([(16, 23 + b), (16, 25 + b)], 'o')
+        wing(s, [(18, 12 + b), (9, 11 + b - fl), (1, 20 + b - fl), (1.4, 24 + b - fl), (9, 20 + b)], f); s.line([(4, 21 + b - fl), (15, 14 + b)], 'vd')
+        s.poly([(16, 10 + b), (24, 9 + b), (27, 13 + b), (25, 18 + b), (17, 18.6 + b)], 'k', ('kd', 'kl')); s.ell(24.4, 11.6 + b, 2.4, 2.4, 'r', None); s.px([(24, 10 + b)], 'w'); s.px([(25, 12 + b)], 'e'); s.line([(21, 9 + b), (23, 5 + b)], 'k', ol=True); s.px([(23, 4 + b), (24, 4 + b)], 'y'); s.line([(19, 13 + b), (21, 15 + b)], 'bl')
+        s.line([(20, 19 + b), (22, 23 + b)], 'k', ol=True); s.line([(17, 24 + b), (18 + q, 27 + b)], 'k', ol=True)
     else:
-        s.ell(16, 28.8, 6, 1, 'kd', None, ol=False)
-        for sd in (-1, 1):
-            wing(s, [(16 + sd * 4, 15 + b), (16 + sd * 13, 9 + b + fl), (16 + sd * 15, 16 + b + fl), (16 + sd * 8, 20 + b)], f)
-        s.ell(16, 20.4 + b, 7, 6.4, 'b', ('bd', 'bl')); s.line([(10, 21 + b), (21, 21 + b)], 'bd')
+        s.ell(16, 20 + b, 7.4, 6.6, 'b', ('bd', 'bl')); s.line([(10, 22 + b), (21, 22 + b)], 'bd')
         if v == 'front':
-            s.line([(16, 23 + b), (16, 26 + b)], 'o'); s.ell(16, 23 + b, 1.4, 1.4, 'o', None, ol=False)
-        s.ell(16, 12.4 + b, 7, 5.6, 'k', ('kd', 'kl'))
+            s.line([(16, 23 + b), (16, 26 + b)], 'o'); s.line([(15, 23 + b), (15, 26 + b)], 'o')
         for sd in (-1, 1):
-            s.line([(16 + sd * 2, 7 + b), (16 + sd * 5, 3 + b)], 'k', ol=True); s.px([(16 + sd * 5 - (sd < 0), 2 + b), (16 + sd * 5, 2 + b)], 'y')
+            W = [(16 + sd * 5, 13 + b), (16 + sd * 10, 14 + b - fl), (16 + sd * 13.6, 24 + b - fl), (16 + sd * 9, 23 + b), (16 + sd * 6, 18 + b)] if v == 'front' else [(16 + sd * .8, 13 + b), (16 + sd * 7, 13 + b), (16 + sd * (11 + fl), 25 + b), (16 + sd * 6, 25.6 + b), (16 + sd * 1.4, 19 + b)]
+            wing(s, W, f)
+        s.poly([(8, 9 + b), (12, 6.6 + b), (20, 6.6 + b), (24, 9 + b), (23, 13.6 + b), (19, 16.6 + b), (13, 16.6 + b), (9, 13.6 + b)], 'k', ('kd', 'kl'))
+        for sd in (-1, 1):
+            s.line([(16 + sd * 2, 6 + b), (16 + sd * 4, 2 + b)], 'k', ol=True); s.px([(16 + sd * 4 - (sd < 0), 1 + b), (16 + sd * 4, 1 + b)], 'y'); s.ell(16 + sd * 7.6, 9.6 + b, 2.5, 2.6, 'r', None)
             if v == 'front':
-                s.ell(16 + sd * 5, 12 + b, 2.9, 3.2, 'r', None); X = int(16 + sd * 4.6) - (sd > 0); s.px([(X, 12 + b), (X, 13 + b)], 'e'); s.px([(X - 1, 11 + b)], 'w')
+                X = int(16 + sd * 7.4) - (sd > 0); s.px([(X, 9 + b), (X, 10 + b)], 'e'); s.px([(X - 1, 8 + b)], 'w')
         if v == 'front':
-            s.line([(15, 15 + b), (16, 15 + b)], 'kl')
-        else:
-            s.line([(16, 14 + b), (16, 25 + b)], 'bd')
+            s.line([(13, 10 + b), (18, 10 + b)], 'bl'); s.px([(15, 9 + b), (16, 9 + b)], 'bl'); s.line([(14, 14 + b), (17, 14 + b)], 'kl')
     return s.outline()
 
 
