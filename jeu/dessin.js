@@ -318,9 +318,9 @@ function drawPlay(){const r=R(),t=performance.now()/1000;setGeo(r);ctx.fillStyle
  drawAbilityFx(t);
  if(!bannerOn(r))drawKeysHud(t);drawEggHud(t);
  {const h=act().held,cs=G.charms||[];let tip=null;const y=IY1+WT/2+1;
-  if(h){const x=IX0+16;ctx.fillStyle='rgba(242,193,78,.18)';ctx.beginPath();ctx.arc(x,y+1,15,0,7);ctx.fill();drawCharm(h,x,y+2,1.05);if(Math.abs(mouse.x-x)<14&&Math.abs(mouse.y-y)<15)tip=[h,x,y]}
+  if(h){const x=IX0+16;ctx.fillStyle='rgba(242,193,78,.18)';ctx.beginPath();ctx.arc(x,y+1,15,0,7);ctx.fill();drawCharm(h,x,y+2,1.05);if(Math.abs(mouse.x+CAM.x-x)<14&&Math.abs(mouse.y+CAM.y-y)<(TC.on?28:15))tip=[h,x-CAM.x,y-CAM.y]}
   if(h||cs.length){ctx.font=F(11,600);ctx.textAlign='right';ctx.fillStyle=h?'#f2c14e':'#5d5470';ctx.fillText(h?'Tenue':'Aucune',IX0-2,y+5)}
-  ctx.globalAlpha=bannerOn(r)?0:.55;if(!bannerOn(r))cs.forEach((k,i)=>{const j=i<8?i:i+6,x=IX0+66+j*24;drawCharm(k,x,y+2,.75);if(Math.abs(mouse.x-x)<11&&Math.abs(mouse.y-y)<13)tip=[k,x,y]});ctx.globalAlpha=1;
+  ctx.globalAlpha=bannerOn(r)?0:.55;if(!bannerOn(r))cs.forEach((k,i)=>{const j=i<8?i:i+6,x=IX0+66+j*24;drawCharm(k,x,y+2,.75);if(Math.abs(mouse.x+CAM.x-x)<=12&&Math.abs(mouse.y+CAM.y-y)<(TC.on?28:13))tip=[k,x-CAM.x,y-CAM.y]});ctx.globalAlpha=1;
   if(cs.length){ctx.font=F(10,600);ctx.textAlign='left';ctx.fillStyle='#7d7290';ctx.fillText('sac',IX0+34,y+4)}
   G.tip=tip}
  drawKeyFx();drawHatch();drawBombs(t);

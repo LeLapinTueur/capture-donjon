@@ -609,3 +609,6 @@ Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus 
 - Rien ne se valide pendant 0,35 s après un changement d'écran. Quitter la page met la partie en pause.
 - **Plein écran** : Options, et bouton en haut à droite des menus (aussi sur ordinateur). Sur Android, l'écran passe en paysage. L'iPhone ne le permet pas aux sites : une aide explique l'icône sur l'écran d'accueil.
 - Les textes qui citent des touches sont remplacés à l'affichage (`TCT`) ; la page « Commandes » du Guide a sa version tactile (`GTOUCH`).
+- **Textes** : sur téléphone (image de moins de 800 px de large), les textes de moins de 20 px grossissent (`TZK`, `TZ` dans jeu/regles.js). Ceux qui déborderaient de leur cadre sont réduits juste ce qu'il faut (`tcFit`, `TCW`, `TCR`). Tablette et ordinateur : tailles d'origine.
+- **Deux touchers** pour acheter chez un marchand et pour relâcher une créature : le premier choisit, le second confirme.
+- Toucher une breloque en bas de l'écran pendant le jeu affiche son effet 4 s.

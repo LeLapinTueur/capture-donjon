@@ -59,11 +59,11 @@ function fsHelp(){tcBuild();const d=TC.pop.firstChild;d.textContent='';const b=d
 /* ---- mise en page ---- */
 const tcFull=()=>TC.on||FS.is();
 function tcLayout(){tcBuild();const full=tcFull(),H0=document.documentElement;H0.classList.toggle('tcfull',full);H0.classList.toggle('tcon',TC.on);const st=tcCab.style,cs=cv.style;
- if(!full){TC.g=null;for(const k of['width','height','transform'])st[k]='';for(const k of['left','top','width','height'])cs[k]='';return}
+ if(!full){TC.g=null;TZK=0;for(const k of['width','height','transform'])st[k]='';for(const k of['left','top','width','height'])cs[k]='';return}
  const vw=innerWidth,vh=innerHeight,rot=TC.on&&TC.rot&&vh>vw,SW=rot?vh:vw,SH=rot?vw:vh,port=TC.on&&SH>SW;
  st.width=SW+'px';st.height=SH+'px';st.transform=rot?`translate(${vw}px,0) rotate(90deg)`:'';
  const gw=port?SW:Math.min(SW,SH*W/H),gh=gw*H/W,x=(SW-gw)/2,y=port?Math.min(56,Math.max(0,(SH-gh)*.12)):(SH-gh)*(TC.on?.3:.5);
- TC.g={x,y,w:gw,h:gh,SW,SH,rot,port,vw};cs.left=x+'px';cs.top=y+'px';cs.width=gw+'px';cs.height=gh+'px';if(!TC.on)return;
+ TC.g={x,y,w:gw,h:gh,SW,SH,rot,port,vw};TZK=TC.on&&gw<800?.42:0;cs.left=x+'px';cs.top=y+'px';cs.width=gw+'px';cs.height=gh+'px';if(!TC.on)return;
  const s=Math.round(clamp((port?SW:SH)*.145,46,68)),r=Math.round(clamp((port?SW:SH)*.13,44,70)),gap=8,lb=14;TC.r=r;
  const put=(k,x,y,z=s)=>{const e=TC.b[k].style;e.left=Math.round(x)+'px';e.top=Math.round(y)+'px';e.width=e.height=z+'px'};
  const m=8,cy=SH-r-(port?Math.max(24,SH*.05):18),lx=Math.max(r+m,x/2),row=s+gap+lb,y0=port?Math.max(y+gh+10,cy-r-20-2*row):Math.max(50,cy-r-10-2*row),xr=SW-m-s;
@@ -86,24 +86,29 @@ function tcOn(v){if(TC.on===v)return;TC.on=v;tcFree();if(!v)keys.Tab=false;tcLay
 const tcScroll=()=>G.mode==='rules'||(G.mode==='menu'&&G.menuTab==='pouv');
 /* liste du sac : glisser défile, un appui bref choisit l'objet, un appui long (0,26 s) l'attrape pour le porter sur une créature */
 const tcList=c=>G.mode==='menu'&&G.menuTab==='inv'&&c.x>INV_BAG.x&&c.x<INV_BAG.x+INV_BAG.w&&c.y>INV_LY&&c.y<INV_LY+INV_LH;
+/* au doigt, acheter et relâcher demandent deux touchers : le premier choisit, le second confirme */
+function tcArm(c){let k=-1;if(G.mode==='trade'&&G.trade&&!G.trade.pick){const n=stallItems(G.trade.r,G.trade.i);k=n.findIndex((it,i)=>!it.dead&&inR(c,TL(i)));if(k>=0)G.trade.sel=k}else if(G.mode==='release')for(let i=0;i<=G.team.length;i++)if(inR(c,RC(i)))k=i;
+ if(k<0){TC.arm=null;return false}if(TC.arm===k){TC.arm=null;return false}TC.arm=k;try{uiSnd('move')}catch(_){}return true}
 let tcTap=null;
 tcCab.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){if(TC.on&&e.isTrusted)tcOn(false);return}tcOn(true);e.preventDefault();const p=tcLoc(e),bt=e.target.closest&&e.target.closest('.tcb');
  if(bt){bt.classList.add('p');setTimeout(()=>bt.classList.remove('p'),130);try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}TCB[bt.dataset.k].a();return}
  if(G.mode==='play'&&!overlayOpen()){const c=tcPos(e);if(keys.Tab){keys.Tab=false;return}
   if(c.y>0&&c.y<TOP&&c.x>0&&c.x<340){const i=Math.floor((c.x-8)/81);if(i>=0&&i<G.team.length){swapTo(i);return}}
-  const k=p.x<TC.g.SW/2?'L':'A';if(TC[k])return;const h=TC.home[k],S={id:e.pointerId,x:p.x,y:p.y,d:[0,0]};
+  const k=p.x<TC.g.SW/2?'L':'A';if(TC[k])return;const h=TC.home[k],S={id:e.pointerId,x:p.x,y:p.y,d:[0,0],t0:performance.now()};
   /* près du manche dessiné, on garde son centre : pas de saut */if(Math.hypot(p.x-h[0],p.y-h[1])<TC.r*1.1){S.x=h[0];S.y=h[1]}TC[k]=S;tcMove(S,p);tcSticks();return}
  /* juste après un changement d'écran, un pouce encore en mouvement ne doit rien valider */
  if(performance.now()-TC.modeAt<350)return;
  if(G.mode==='descend'){tcKey('Space',' ');return}
+ if(tcArm(tcPos(e)))return;
  tcTap={id:e.pointerId,x:p.x,y:p.y,ly:p.y,acc:0,mv:false,wait:tcScroll()||tcList(tcPos(e))};tcMouse('mousemove',e);if(!tcTap.wait)tcMouse('mousedown',e);else if(G.mode==='menu'&&G.menuTab==='inv'){const T=tcTap,q={clientX:e.clientX,clientY:e.clientY};setTimeout(()=>{if(tcTap!==T||T.mv||G.mode!=='menu')return;T.wait=false;tcMouse('mousedown',q);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}},260)}});
 window.addEventListener('pointermove',e=>{if(!TC.on||!TC.g)return;if(e.pointerType==='mouse')return;const p=tcLoc(e);
  for(const S of[TC.L,TC.A])if(S&&S.id===e.pointerId){tcMove(S,p);tcSticks();return}
  if(!tcTap||tcTap.id!==e.pointerId)return;if(Math.hypot(p.x-tcTap.x,p.y-tcTap.y)>9)tcTap.mv=true;if(G.mode==='menu'&&G.drag){tcMouse('mousemove',e);return}
  if(tcTap.mv){tcTap.acc+=tcTap.ly-p.y;const st=G.mode==='rules'?50*TC.g.h/H:26;while(Math.abs(tcTap.acc)>st){const s=Math.sign(tcTap.acc);tcTap.acc-=s*st;cv.dispatchEvent(new WheelEvent('wheel',{deltaY:s*50,bubbles:true,cancelable:true}))}}tcTap.ly=p.y});
 function tcEnd(e){if(FS.pend)FS.go();if(e.type==='pointerup')try{audioUnlock()}catch(_){}
- for(const k of['L','A']){const S=TC[k];if(!S||S.id!==e.pointerId)continue;if(k==='A'&&S.thr&&G.hold&&G.mode==='play'&&e.type==='pointerup'){throwBall(S.d[0],S.d[1]);G.noFire=true}TC[k]=null;TC[k==='L'?'mv':'am']=[0,0];tcSticks()}
- if(tcTap&&tcTap.id===e.pointerId){const T=tcTap;tcTap=null;if(e.type==='pointerup'){if(T.wait&&!T.mv){tcMouse('mousemove',e);tcMouse('mousedown',e)}tcMouse('mouseup',e)}else{G.drag=null;mouse.down=false}if(G.mode!=='rules')mouse.x=mouse.y=-999}}
+ for(const k of['L','A']){const S=TC[k];if(!S||S.id!==e.pointerId)continue;if(k==='A'&&S.thr&&G.hold&&G.mode==='play'&&e.type==='pointerup'){throwBall(S.d[0],S.d[1]);G.noFire=true}/* appui bref sur une breloque du bas de l'écran : son effet s'affiche 4 s */if(e.type==='pointerup'&&performance.now()-S.t0<260&&!S.d.some(v=>Math.abs(v)>.25)){const c=tcPos(e);if(c.y>H-64&&c.x>0&&c.x<W){mouse.x=c.x;mouse.y=c.y;clearTimeout(TC.tipT);TC.tipT=setTimeout(()=>{if(G.mode==='play')mouse.x=mouse.y=-999},4000)}}
+  TC[k]=null;TC[k==='L'?'mv':'am']=[0,0];tcSticks()}
+ if(tcTap&&tcTap.id===e.pointerId){const T=tcTap;tcTap=null;if(e.type==='pointerup'){if(T.wait&&!T.mv){tcMouse('mousemove',e);tcMouse('mousedown',e)}tcMouse('mouseup',e)}else{G.drag=null;mouse.down=false}}}
 window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')tcEnd(e)});window.addEventListener('pointercancel',e=>{if(e.pointerType!=='mouse')tcEnd(e)});
 window.addEventListener('touchend',()=>{if(FS.pend)FS.go();try{audioUnlock()}catch(_){}});
 /* pas de souris simulée par le navigateur, pas de zoom ni de défilement de la page */
@@ -115,12 +120,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&TC.on){tcF
 for(const t of['resize','orientationchange'])window.addEventListener(t,()=>{tcFree();tcLayout()});
 for(const t of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{tcFree();tcLayout()});
 /* ---- à chaque image : boutons utiles, nombres, visée de la Cupule ---- */
-const TC_NOBACK=['home','play','release','talk','evolve','descend','cine','intro','over','win','quit','confirm'];
-function tcTick(){if(G.mode!==TC.mode){TC.mode=G.mode;TC.modeAt=performance.now();if(G.mode!=='play'){keys.Tab=false;if(TC.L||TC.A)tcFree()}}
+const TC_NOBACK=['home','play','release','talk','descend','cine','intro','over','win','quit','confirm'];
+function tcTick(){if(G.mode!==TC.mode){TC.mode=G.mode;TC.modeAt=performance.now();TC.arm=null;if(TC.on)mouse.x=mouse.y=-999;if(G.mode!=='play'){keys.Tab=false;if(TC.L||TC.A)tcFree()}}
  if(!TC.on||!TC.g)return;const ov=overlayOpen(),pl=G.mode==='play'&&!ov,vis=(k,v)=>TC.b[k].classList.toggle('v',!!v);TC.n++;
  const mp=!!keys.Tab;for(const k of['pause','carte'])vis(k,pl);for(const k of['a','e','cup','bomb','sac'])vis(k,pl&&!mp);vis('swap',pl&&!mp&&G.team.filter(m=>!m.ko).length>1);vis('type',pl&&!mp&&BK.filter(k=>G.balls[k]>0).length>1);
  vis('back',!pl&&!ov&&!TC_NOBACK.includes(G.mode));const mn=!pl&&!ov&&(!!MENUS[G.mode]||G.mode==='title');vis('full',mn);vis('rot',mn&&innerHeight>innerWidth);
  TC.sL.classList.toggle('v',pl&&!mp);TC.sA.classList.toggle('v',pl&&!mp);TC.hint.classList.toggle('v',TC.g.port&&!pl&&!ov);if(TC.g.port&&!pl)TC.hint.textContent='Tourne ton téléphone pour voir plus grand. S\'il ne tourne pas, touche ↻ en haut.';
+ if(G.mode==='release'&&TC.arm!=null){const c=RC(TC.arm);ctx.save();ctx.strokeStyle='#ff5040';ctx.lineWidth=4;ctx.strokeRect(c.x-3,c.y-3,c.w+6,c.h+6);ctx.restore()}
  if(!pl)return;const r=R(),w=r&&r.wild;
  if(G.hold&&TC.A&&TC.A.thr){/* pointillés de visée */const x=P.x-CAM.x,y=P.y-CAM.y;for(let i=2;i<9;i++){ctx.fillStyle=i%2?'#fff':'#ff7a5a';ctx.fillRect(Math.round((x+P.ax*i*24)/3)*3-3,Math.round((y+P.ay*i*24)/3)*3-3,6,6)}}
  TC.b.cup.classList.toggle('hot',!!w);TC.b.cup.classList.toggle('d',!w);TC.b.bomb.classList.toggle('d',!(G.bombs>0));TC.sA.classList.toggle('thr',!!G.hold);
@@ -134,9 +140,17 @@ const TCT=[[/^ZQSD : bouger.*/,'Pouce gauche : bouger    Pouce droit : viser et 
  [/Puis Espace pour prendre une cupule, et une flèche pour la lancer/,'Puis touche Cupule, vise avec le pouce droit et relâche'],[/Ball en main : une flèche pour la lancer, Espace pour la ranger/,'Cupule en main : vise avec le pouce droit et relâche'],
  [/^F \/ Échap : fermer.*/,'Touche un onglet pour changer   ·   Flèche en haut à gauche : fermer   ·   jeu en pause'],[/^[↑←] [↓→] : choisir .*Échap.*/,'Touche pour choisir   ·   Flèche en haut à gauche : partir'],
  [/^Espace : suivant.*/,'Touche l\'écran : suivant'],[/Espace : jouer/,'Touche l\'écran : jouer'],[/Espace : passer/,'Touche l\'écran : passer'],[/Clic ou (Espace|Entrée)/,'Touche l\'écran'],[/Une touche ou un clic pour/,'Touche l\'écran pour'],
- [/Appuie sur une touche ou clique pour/,'Touche l\'écran pour'],[/appuyer sur une touche/,'toucher l\'écran'],[/← → pour régler/,'Touche à gauche ou à droite pour régler'],[/Touche M : couper ou remettre/,'Ambiance et combats'],[/relâche Tab pour fermer/,'touche l\'écran pour fermer'],[/^Glisse un objet sur une créature,.*/,'Touche un objet, puis la créature. Appui long : le porter. Glisse la liste pour défiler.'],[/ dans la fiche \(F\)/,' dans la fiche (bouton Équipe)'],[/survole pour le détail/,'touche pour le détail'],[/ \(touche A\)/,''],[/sur la touche A\b/,'sur le premier bouton']];
-const tcTxt=s=>{if(!TC.on||typeof s!=='string')return s;if(s==='Tab')return'';if(s.length<6)return s;for(const[a,b]of TCT)if(a.test(s))return s.replace(a,b);return s};
-{const o=ctx.fillText;ctx.fillText=function(s,...a){return o.call(ctx,TC.on?tcTxt(s):s,...a)}}
+ [/Appuie sur une touche ou clique pour/,'Touche l\'écran pour'],[/appuyer sur une touche/,'toucher l\'écran'],[/← → pour régler/,'À gauche : moins · à droite : plus'],[/Touche M : couper ou remettre/,'Ambiance et combats'],[/relâche Tab pour fermer/,'touche l\'écran pour fermer'],[/^Glisse un objet sur une créature,.*/,'Touche un objet, puis la créature. Appui long : le porter. Glisse la liste pour défiler.'],[/ dans la fiche \(F\)/,' dans la fiche'],[/\(touches A et E\)/,'(A et E)'],[/^(Entrée|Échap)$/,''],[/^★ connue dès le départ.*/,''],[/^Touche 1 à \d ou clic\./,'Touche une carte, puis encore une fois pour confirmer.'],[/clique une carte ou touches.*/,'touche une carte'],[/^Sélectionnée · clique sur une créature.*/,'Sélectionnée · touche la créature qui la reçoit'],[/^Flèches ou souris : parcourir.*/,'Touche un succès pour l\'agrandir   ·   Flèche en haut à gauche : retour'],
+ [/^Échap pendant l'animation pour/,'Pendant l\'animation : flèche en haut à gauche pour'],[/^Survole un élément/,'Touche un élément'],[/Pose-la avec B : elle/,'Posée, elle'],[/survole pour le détail/,'touche pour le détail'],[/ \(touche A\)/,''],[/sur la touche A\b/,'sur le premier bouton']];
+const tcTxt=s=>{if(!TC.on||typeof s!=='string')return s;if(G.mode==='trade'&&/Entrée \/ clic : acheter/.test(s))return'Touche un article, puis encore une fois pour l\'acheter   ·   Flèche : partir';if(s==='Tab')return'';if(s.length<5)return s;for(const[a,b]of TCT)if(a.test(s))return s.replace(a,b);return s};
+/* ---- textes grossis (TZK, jeu/regles.js) : ceux qui déborderaient de leur cadre sont réduits juste ce qu'il faut ----
+   d'abord quelques textes précis (largeur permise), puis le bord droit du panneau de chaque écran */
+const TCW=[[/œuf scellé attend/,214],[/^À gauche : moins/,205],[/^La partie reprendra à/,262],[/^Vitesse des tirs$/,()=>G.mode==='title'?114:96],[/choix entre \d pouvoir/,282],[/^\d+\s?\/\s?\d+ xp$/,56],[/^La partie en cours, le bestiaire/,566],[/ · \d+ \/ \d+$/,()=>G.mode==='ach'&&ctx.textAlign==='center'?ATB(0).w-14:999],[/^\S{3}$/,()=>G.mode==='rules'&&G.gtab===2&&ctx.textAlign==='center'?22:999]];
+const TCR={title:872,menu:916,rules:908,trade:868,barna:868,brume:868};
+function tcFit(s,x,y){if(!TZK||typeof s!=='string'||s.length<3)return null;let max=1e9;for(const[a,b]of TCW)if(a.test(s)){max=typeof b==='function'?b():b;break}
+ if(ctx.textAlign==='left'){if(TCR[G.mode])max=Math.min(max,Math.max(40,TCR[G.mode]-x));else if(G.mode==='ach'&&y<570&&ACH.some(a=>a.n===s)){/* nom d'un succès : bord droit de sa carte (4 colonnes) */const w=(W-2*ACG.x-3*ACG.gap)/4+ACG.gap;max=Math.min(max,ACG.x+Math.ceil((x-ACG.x)/w)*w-ACG.gap-8-x)}}
+ if(max>=1e9)return null;const w=ctx.measureText(s).width;if(w<=max)return null;const f=ctx.font;ctx.font=f.replace(/([\d.]+)px/,(_,n)=>Math.max(8,Math.floor(n*max/w*2)/2)+'px');return f}
+for(const k of['fillText','strokeText']){const o=ctx[k];ctx[k]=function(s,x,...a){if(!TC.on)return o.call(ctx,s,x,...a);s=tcTxt(s);const f=tcFit(s,x,a[0]),r=o.call(ctx,s,x,...a);if(f)ctx.font=f;return r}}
 {const o=keyHints;keyHints=function(y,L){if(!TC.on)o(y,L)}}
 {const o=msg;msg=function(s,...a){return o(tcTxt(s),...a)}}
 /* ---- option « Plein écran » ---- */

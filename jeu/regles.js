@@ -11,9 +11,11 @@ function setGeo(r){const d=(r&&RSZ[r.sz])||[15,9];if(COLS===d[0]&&ROWS===d[1])re
 const worldW=()=>IX1+IX0,worldH=()=>IY1+(H-SIY1);
 function updCam(snap){const tx=clamp(P.x-W/2,0,Math.max(0,worldW()-W)),ty=clamp(P.y-(TOP+(H-TOP)/2),0,Math.max(0,worldH()-H));if(snap){CAM.x=tx;CAM.y=ty}else{CAM.x+=(tx-CAM.x)*.18;CAM.y+=(ty-CAM.y)*.18}}
 /* charte : une seule police, Pixelify Sans (pixel), partout ; Rubik ne sert que de secours */
-const F=(s,w=400)=>`${w>=600?(w>=700?700:600):400} ${s}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
+/* petit écran (jeu/tactile.js) : les petits textes grossissent, les grands ne bougent pas */
+let TZK=0;const TZ=s=>TZK&&s<20?Math.round((s+(20-s)*TZK)*2)/2:s;
+const F=(s,w=400)=>`${w>=600?(w>=700?700:600):400} ${TZ(s)}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
 /* police « grimoire » pour les titres, chiffres et étiquettes de la fiche (repli : serif) */
-const FF=(s,w=700)=>`${w>=600?600:400} ${s}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
+const FF=(s,w=700)=>`${w>=600?600:400} ${TZ(s)}px "Pixelify Sans",Rubik,system-ui,sans-serif`;
 try{if(document.fonts)for(const w of[400,600,700])document.fonts.load(`${w} 16px "Pixelify Sans"`).catch(()=>{})}catch(_){}
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
 const dist=(a,b,c,d)=>Math.hypot(a-c,b-d),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

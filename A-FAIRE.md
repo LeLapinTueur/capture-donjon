@@ -62,7 +62,7 @@
 ## Version mobile : téléphone et tablette (demandé par l'auteur)
 
 - ✅ **Étape 1 faite** : commandes tactiles, portrait et paysage, plein écran (REGLES.md, « Téléphone et tablette »). Reste à essayer sur un vrai iPhone et un vrai Android : confort des manches, fluidité, plein écran, son.
-- **Étape 2, à faire** : lire et toucher facilement. Textes et zones plus grands sur téléphone (menus, boutique, sac, fiche, dialogues), infos des breloques en jeu (aujourd'hui au survol de la souris).
+- ✅ **Étape 2 faite** : textes grossis sur téléphone, écrans revus un par un, deux touchers pour acheter et relâcher, effet des breloques au toucher. À juger sur un vrai téléphone ; si c'est encore trop petit : zoom à deux doigts dans les menus.
 - **Étape 3, à faire** : tablette, fluidité (réglage « effets réduits » si besoin), finitions d'après les essais.
 
 ## Idées pas encore commencées
