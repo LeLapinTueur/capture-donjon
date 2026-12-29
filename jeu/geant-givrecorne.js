@@ -1,0 +1,35 @@
+/* Capture Donjon — jeu/geant-givrecorne.js */
+/* Givrecorne, l'hiver qui charge (moteur : jeu/geant-combat.js) :
+   · Givre : des stalactites tombent (cercles) et laissent des BLOCS DE GLACE, qui arrêtent les tirs et le passage.
+   · Charge : il gratte le sol, un couloir s'allume vers toi, il fonce. S'il percute un bloc de glace, sa corne se brise :
+     SONNÉ (affaibli). S'il ne touche que le bord, des éclats jaillissent. À toi de placer un bloc entre vous.
+   · Avalanche : des boules de neige dévalent la salle, colonnes annoncées. · Souffle : éventails de givre.
+   · En colère : deux ou trois charges de suite, boules plus nombreuses. */
+GTD.givrecorne={id:'givrecorne',n:'Givrecorne',sub:'L\'hiver qui charge',ty:'glace',acc:'#6ec4f0',eb:'#aeeaff',rows:{repos:0,gratte:1,charge:2,sonne:3},poses:{givre:'gratte',avalanche:'gratte',souffle:'gratte'},roar:'gratte',weak:'sonne',weakT:5,weakMsg:'Corne brisée ! Frappe !',count:'Corne brisée',hpK:66,intro:'chute',fast:['charge'],noRage:['charge'],port:[16,2,48,38],
+ win:'La neige fond. Une première fleur perce le sol.',lose:'Givrecorne t\'a figé sur place…',
+ init(F){F.fall=[];F.boul=[];F.miss=0},clear(F){F.fall=[];F.boul=[]},onRage(F){F.boul=[]},
+ next(F){const n=gtObjs('glace').length;if(n<2&&F.last!=='givre')return'givre';const L=['avalanche','souffle'].filter(k=>k!==F.last);if(F.last!=='charge'&&n>0){F.nb=F.rage?3:2;return'charge'}return pick(L)},
+ objHit(F,o,b){o.q-=b.dmg||1;atkSnd('tink',o.x,o.y,.2);if(o.q<=0){burst(o.x,o.y,'#aeeaff',22,200);atkSnd('chime',o.x,o.y);gtDel(o)}},
+ note:F=>F.st==='charge'?(F.k<2?'il va charger !':''):'',
+ lights:F=>gtObjs('glace').map(o=>[o.x/3,o.y/3,26,.6]),
+ strike(s,p){if(s.kind!=='glace')return;gtIce(s.x,s.y-(1-p)*(1-p)*560,0,0,1)},
+ step(F,e,dt){for(const f of F.fall){f.t-=dt;if(f.t<=0&&!f.ok){f.ok=1;if(gtObjs('glace').length<6){gtObj('glace',f.x,f.y,30,{q:F.dps*3.2,q0:F.dps*3.2,v:f.v});if(dist(P.x,P.y,f.x,f.y)<30+P.r)P.y=clamp(f.y+34+P.r,IY0+P.r,IY1-P.r)}burst(f.x,f.y,'#ecfcff',16,170);atkSnd('chime',f.x,f.y,.3)}}F.fall=F.fall.filter(f=>!f.ok);
+  for(const o of gtObjs('glace')){const d=dist(o.x,o.y,P.x,P.y)||1,m=o.r+P.r-6-d;if(m>0)moveP((P.x-o.x)/d*Math.min(m,400*dt),(P.y-o.y)/d*Math.min(m,400*dt))}
+  for(const b of F.boul){b.t-=dt;if(b.t>0)continue;b.y+=b.v*dt;b.r=Math.min(32,b.r+dt*9);b.a+=dt*6;for(const o of gtObjs('glace'))if(dist(o.x,o.y,b.x,b.y)<o.r+b.r-8){b.end=1;o.q-=F.dps*.8;burst(b.x,b.y,'#ffffff',18,180);if(o.q<=0)gtDel(o)}if(!b.end&&dist(b.x,b.y,P.x,P.y)<b.r+P.r-7){b.end=1;burst(b.x,b.y,'#ffffff',18,180);hurt('glace',e.lvl,e);if(F.ph!=='fight')return}if(b.y>IY1+10){b.end=1;burst(b.x,IY1,'#ffffff',10,120)}}F.boul=F.boul.filter(b=>!b.end)},
+ ai:{
+  givre(F,e){if(F.s<.5){F.sq=.18;return}if(!F.k){F.k=1;F.sq=.28;G.shake=.3;atkSnd('rumble',e.x,e.y,.9);const L=gtObjs('glace').map(o=>[o.x,o.y]),n=F.rage?5:4;for(let i=0;i<n;i++){let x,y,k=0;do{if(!i){x=P.x;y=P.y}else{x=rnd(IX0+90,IX1-90);y=rnd(IY0+80,IY1-80)}}while(++k<60&&i&&(dist(x,y,e.x,e.y)<150||L.some(q=>dist(x,y,...q)<130)||isRock(R(),x,y)));L.push([x,y]);const T=1+i*.17;strike(x,y,44,T,'glace',e.lvl,'glace');F.fall.push({x,y,t:T,v:i%2})}}if(F.s>2)gtRest(F,.5)},
+  avalanche(F,e){if(!F.k){F.k=1;atkSnd('rumble',null,null,1);G.shake=.3;const n=F.rage?9:7,C=Array.from({length:n},(_,i)=>IX0+50+(IX1-IX0-100)*i/(n-1)),free=Math.floor(Math.random()*n);for(let w=0;w<(F.rage?3:2);w++)C.forEach((x,i)=>{if((i+w)%2||i===free)return;F.boul.push({x:x+rnd(-14,14),y:IY0-10,r:17,v:F.rage?330:275,a:rnd(0,6),t:.95+w*.95+rnd(0,.15),w:.95+w*.95})});F.boul.push({x:clamp(P.x,IX0+40,IX1-40),y:IY0-10,r:17,v:F.rage?330:275,a:0,t:1.3})}if(F.s>(F.rage?3.4:2.7))gtRest(F,.7)},
+  souffle(F,e){const N=F.rage?5:3,g=F.rage?.38:.5;if(F.s<.4)return;if(F.k<N&&F.s-.4>F.k*g){const n=F.k++,a=gtAim(e.x,e.y+4);F.gulp=.14;atkSnd('breath',e.x,e.y,.5);for(let i=0;i<6;i++)gtShot(e,a+(i-2.5)*.21+(n%2?.1:-.1),170+(i%2)*55,8)}if(F.s>.6+N*g)gtRest(F,.8)},
+  charge(F,e,dt){const T=F.rage?.7:.95;if(!F.k){F.k=1;F.pose='gratte';F.lk=0;atkSnd('breath',e.x,e.y,.7)}
+   if(F.k===1){F.pose='gratte';if(F.s<T-.28){const a=Math.atan2(P.y-e.y-16,P.x-e.x);F.a=a;const L=gtRay(e.x,e.y+16,a,0)[1];F.x1=L[0];F.y1=L[1]}if(Math.random()<dt*20)F.fx.push({x:e.x+rnd(-60,60),y:e.y+90,vx:-Math.cos(F.a)*rnd(60,160),vy:rnd(-80,-20),t:.5,c:'#ecfcff'});if(F.s>=T){F.k=2;F.pose='charge';atkSnd('whoosh',e.x,e.y);F.tr=0}return}
+   const v=(F.rage?690:600)*dt;e.x+=Math.cos(F.a)*v;e.y+=Math.sin(F.a)*v;F.tr+=v;if(F.tr>30){F.tr=0;F.fx.push({x:e.x+rnd(-50,50),y:e.y+92,vx:rnd(-30,30),vy:rnd(-60,-20),t:.6,c:pick(['#ecfcff','#aeeaff']),w:9})}G.shake=Math.max(G.shake,.08);
+   for(const o of gtObjs('glace'))if(dist(o.x,o.y,e.x,e.y+20)<o.r+58){gtDel(o);burst(o.x,o.y,'#aeeaff',40,320);burst(o.x,o.y,'#ffffff',20,220);atkSnd('chime',o.x,o.y);atkSnd('rumble',o.x,o.y,1);gtStun(F,e);return}
+   if(e.x<=IX0+101||e.x>=IX1-101||e.y<=IY0+61||e.y>=IY1-81){G.shake=.35;F.sq=.28;atkSnd('thud',e.x,e.y);const a=Math.atan2(CY-e.y,CX-e.x);for(let i=0;i<9;i++)gtShot(e,a+(i-4)*.27,190,8);if(--F.nb>0){F.k=0;F.s=0;return}gtRest(F,1)}}},
+ objDraw(o,t){gtIce(o.x,o.y,o.flash,1-o.q/o.q0,o.v)},
+ under(F,e,t){if(F.st==='charge'&&F.k===1&&F.x1!=null){ctx.save();ctx.strokeStyle=`rgba(110,196,240,${.12+.3*Math.min(1,F.s)})`;ctx.lineWidth=130;ctx.beginPath();ctx.moveTo(e.x,e.y+16);ctx.lineTo(F.x1,F.y1);ctx.stroke();ctx.strokeStyle=Math.sin(t*24)>0?'#ff5040':'#ecfcff';ctx.lineWidth=3;ctx.setLineDash([12,9]);const nx=-Math.sin(F.a)*65,ny=Math.cos(F.a)*65;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(e.x+nx*s,e.y+16+ny*s);ctx.lineTo(F.x1+nx*s,F.y1+ny*s);ctx.stroke()}ctx.restore()}
+  for(const b of F.boul)if(b.t>0&&b.t<.95){const a=.12+.22*(1-b.t/.95);ctx.fillStyle=`rgba(174,234,255,${a})`;ctx.fillRect(GR(b.x)-24,IY0,51,IY1-IY0);ctx.fillStyle='#ecfcff';for(let k=0;k<4;k++)ctx.fillRect(GR(b.x)-(3-k)*3,IY0+12+k*3+(Math.floor(t*6)%2)*3,(3-k)*6+3,3)}},
+ over(F,e,t){for(const b of F.boul)if(b.t<=0){ctx.fillStyle='rgba(3,4,14,.35)';ctx.fillRect(GR(b.x-b.r*.8),GR(b.y+b.r),GR(b.r*1.6),6);gtDisc(b.x,b.y,b.r+2,'#1e3a5c');gtDisc(b.x,b.y,b.r-1,'#aeeaff');gtDisc(b.x-3,b.y-3,b.r-6,'#ffffff');for(let i=0;i<4;i++){const a=b.a+i*1.57,s=Math.sin(a);if(s<0)continue;ctx.fillStyle='#8ac8e8';ctx.fillRect(GR(b.x+Math.cos(i*2.1)*b.r*.5),GR(b.y+Math.cos(a)*b.r*.7),9,3)}}}};
+/* bloc de glace : trois cristaux, qui se fendent */
+function gtIce(x,y,fl,q,v){const X=GR(x),Y=GR(y),C=fl>0?['#ffffff','#ffffff','#ffffff','#ffffff']:['#1e5a9c','#3a8cd0','#6ec4f0','#ecfcff'],cr=(cx,w,h,s)=>{for(let j=0;j<h;j++){const k=j<w?Math.floor(j/1.3):Math.floor(w/1.3),x0=X+cx*3-k*3,Y1=Y+21-(h-j)*3;ctx.fillStyle='#0e2240';ctx.fillRect(x0-3,Y1,(2*k+3)*3,3);ctx.fillStyle=C[1];ctx.fillRect(x0,Y1,(2*k+1)*3,3);ctx.fillStyle=C[2];ctx.fillRect(x0,Y1,(k+1)*3,3);if(k){ctx.fillStyle=C[3];ctx.fillRect(x0,Y1,3,3)}ctx.fillStyle=C[0];if(j>h-3)ctx.fillRect(x0,Y1,(2*k+1)*3,3)}};
+ ctx.fillStyle='rgba(3,4,14,.4)';ctx.fillRect(X-36,Y+18,75,9);if(v){cr(-6,5,12);cr(6,6,16);cr(0,6,22)}else{cr(6,5,13);cr(-6,6,17);cr(1,6,21)}
+ if(q>.15){ctx.fillStyle='#0e2240';const n=Math.round(q*8);for(let k=0;k<n;k++)ctx.fillRect(X-12+(k*7%5)*6,Y-24+k*6,k%2?3:6,3)}}

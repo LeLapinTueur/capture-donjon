@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from PIL import Image
 from geants import GEANTS
 from geants2 import GEANTS2
-JEU = ('Gloutombre', 'Enclumor', 'Miroitelle', 'Follaigrette')
+JEU = ('Gloutombre', 'Enclumor', 'Miroitelle', 'Follaigrette', 'Anneloss', 'Givrecorne', 'Racinoire', 'Tisseruine', 'Carillonde', 'Sablombre')
 out = []
 for nom in JEU:
     fn, P = (GEANTS | GEANTS2)[nom]; o = Image.new('RGBA', (320, 288))

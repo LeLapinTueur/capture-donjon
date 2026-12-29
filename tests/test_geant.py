@@ -79,6 +79,38 @@ with sync_playwright() as p:
     ev("GG.s=6.1");w(150);check(ev("gtObjs('feu').length===4&&EE.under"),'elle rallume')
     ev("GG.st='repos';EE.hp=EE.max*.4");w(200);check(ev("gtObjs('feu').length")==5,'colère : cinq feux')
     ev("gtDown(EE)");w(4900);check(ev("G.mode==='geant'&&GG.win&&gtObjs().length===0"),'victoire');shot('fol_win');ev("gtPick(1)");w(100);check(ev("!G.geant&&G.mode==='play'"),'sortie')
+    # Anneloss
+    start('anneloss');ev("G.eb=[];gtGo('os')");w(1000);n=ev("G.eb.length");check(n>=7,'os revenants');shot('ann_os');w(3300);check(ev("G.eb.filter(b=>b.os).length")==0,'les os reviennent et disparaissent')
+    ev("G.eb=[];GG.files=[];gtGo('files')");w(700);shot('ann_vise');w(1100);check(ev("GG.files.length")>=2 and ev("GG.files.some(q=>gtFile(q).length>4)"),'files de vertèbres');shot('ann_files');w(2500)
+    ev("GG.files=[];gtGo('queue')");w(900);check(ev("G.strikes.length")>=10,'coup de queue');shot('ann_queue');w(1200)
+    ev("G.eb=[];G.strikes=[];P.x=CX;P.y=CY+60;gtGo('serre')");w(1700);check(ev("gtObjs('vert').length===15&&gtObjs('vert').filter(v=>v.fe).length===1"),'étreinte : une vertèbre fêlée');shot('ann_serre')
+    ev("HT(gtObjs('vert').find(v=>!v.fe),1e6)");w(30);check(ev("gtObjs('vert').length")==15,'les autres ne cassent pas');ev("HT(gtObjs('vert').find(v=>v.fe),1e6)");w(100);check(ev("GG.st")=='brise' and ev("gtObjs('vert').length")==0,'vertèbre cassée : brisé');shot('ann_brise')
+    ev("gtGo('serre')");w(6300);check(ev("GG.an===null&&gtObjs('vert').length===0&&GG.gav===1"),'trop tard : l’anneau éclate')
+    # Givrecorne
+    start('givrecorne');ev("G.eb=[];gtGo('givre')");w(1000);shot('giv_givre');w(1300);n=ev("gtObjs('glace').length");check(n>=3,f'{n} blocs de glace')
+    ev("[...gtObjs('glace')].forEach(gtDel);G.eb=[];EE.x=CX-250;EE.y=CY-40;P.x=CX+200;P.y=CY-20;gtObj('glace',CX+60,CY-20,30,{q:99,q0:99,v:0});GG.nb=1;gtGo('charge')");w(600);shot('giv_vise');w(1000);check(ev("GG.st")=='sonne' and ev("gtObjs('glace').length")==0,'charge dans la glace : corne brisée ('+ev("GG.st")+')');shot('giv_sonne')
+    ev("EE.x=CX;EE.y=CY-40;P.x=CX+300;P.y=CY-20;GG.nb=1;gtGo('charge')");w(1900);check(ev("GG.gav===1&&G.eb.length>=5"),'charge dans le bord : éclats');shot('giv_mur')
+    ev("G.eb=[];gtGo('avalanche')");w(700);shot('giv_colonnes');w(900);check(ev("GG.boul.filter(b=>b.t<=0).length")>=2,'avalanche');shot('giv_avalanche');w(2500)
+    ev("GG.boul=[];gtGo('souffle')");w(1000);check(ev("G.eb.length")>=6,'souffle de givre')
+    # Racinoire
+    start('racinoire');ev("G.eb=[];gtGo('racines')");w(1300);check(ev("GG.pou.length")>=3,'racines sous les pas');shot('rac_racines');w(3000)
+    ev("G.strikes=[];gtGo('haie')");w(700);shot('rac_vise');w(1300);check(ev("GG.haies.some(h=>h.d>50)"),'haie en marche');shot('rac_haie');w(3600)
+    ev("G.eb=[];GG.haies=[];gtGo('feuilles')");w(1800);check(ev("G.eb.length")>=15,'feuilles en spirale');shot('rac_feuilles');w(1600)
+    ev("G.eb=[];P.x=CX;P.y=CY+150;EE.x=CX;EE.y=CY-120;gtGo('terre');window.h0=EE.hp");w(900);shot('rac_terre');ev("HT(EE,GG.need*.5)");check(ev("EE.hp===h0&&GG.fill>0&&GG.st==='terre'"),'la butte encaisse')
+    w(900);check(ev("GG.gone&&EE.under"),'il plonge plus profond');shot('rac_profond');w(700);ev("HT(EE,GG.need)");w(60);check(ev("GG.st")=='coeur','déterré : cœur à nu ('+ev("GG.st")+')');w(200);shot('rac_coeur')
+    ev("gtGo('terre');GG.s=6.3");w(500);check(ev("GG.st")=='surgit','sinon il surgit');shot('rac_surgit');w(900);check(ev("!GG.gone&&!EE.under&&G.eb.length>=10"),'sortie de terre')
+    # Tisseruine
+    start('tisseruine');ev("G.eb=[];GG.fils=[{a:CX,b:IY0,c:CX,d:IY1,t:13,on:1},{a:CX+60,b:IY0,c:CX+60,d:IY1,t:13,on:1},{a:CX-60,b:IY0,c:CX-60,d:IY1,t:13,on:1}];EE.x=CX-270;EE.y=CY-40;P.x=CX+260;P.y=CY-20;GG.nb=2;gtGo('aiguille')");w(400);shot('tis_vise');w(700);shot('tis_file');w(1300);check(ev("GG.st")=='nouee' and ev("GG.fils.length")==0,'trois fils traversés : emmêlée ('+ev("GG.st")+')');shot('tis_nouee')
+    ev("GG.wr=0;EE.x=CX;EE.y=CY-60;P.x=CX+250;P.y=CY+90;GG.nb=3;gtGo('aiguille')");w(5200);check(ev("GG.fils.length")>=1,'les fils restent tendus');shot('tis_fils')
+    ev("GG.fils=[];G.eb=[];gtGo('ciseaux')");w(850);check(ev("GG.cis.length")>=1,'ciseaux');shot('tis_ciseaux');w(2600);ev("gtGo('bobines')");w(1300);check(ev("GG.bob.length")==4,'bobines');shot('tis_bobines')
+    # Carillonde
+    start('carillonde');ev("G.eb=[];GG.res=0;gtGo('carillon')");w(700);ev("window.h0=EE.hp;HT(EE,5)");w(20);check(ev("EE.hp===h0&&GG.res===0"),'hors rythme : rien');shot('car_attend');w(400);check(ev("GG.ring>0"),'coup de cloche');ev("HT(EE,GG.need*.6)");check(ev("GG.res>0"),'dans le rythme : la résonance monte');shot('car_sonne')
+    w(1350);ev("HT(EE,GG.need*.6)");w(60);check(ev("GG.st")=='felee','résonance pleine : fêlée ('+ev("GG.st")+')');shot('car_felee')
+    ev("G.eb=[];gtGo('foudre')");w(1100);check(ev("G.strikes.length")>=20,'foudre');shot('car_foudre');w(3000);ev("G.eb=[];gtGo('chant')");w(1900);check(ev("G.eb.filter(b=>b.wv).length")>=20,'chant');shot('car_chant')
+    # Sablombre
+    start('sablombre');ev("G.eb=[];EE.x=CX;EE.y=CY-60;P.x=CX+110;P.y=CY+110;gtGo('tourbillon')");w(2000);check(ev("!!GG.bt"),'il va mordre');shot('sab_mord');ev("P.x=IX0+60;P.y=IY1-60");w(700);check(ev("GG.pl")==1,'morsure évitée');ev("P.x=EE.x+90;P.y=EE.y+150");w(950);check(ev("!!GG.bt"),'il mord encore');ev("P.x=P.x>CX?IX0+60:IX1-60;P.y=IY1-60");w(650);check(ev("GG.st")=='ensable','deux morsures ratées : ensablé ('+ev("GG.st")+')');shot('sab_ensable')
+    ev("P.x=IX0+30;P.y=IY1-30;EE.x=CX+200;EE.y=CY-100;G.eb=[];gtGo('nage')");w(450);shot('sab_vise');w(800);check(ev("G.eb.length")>=4,'nage : gerbes de sable');shot('sab_nage');w(3200)
+    ev("G.eb=[];P.x=CX;P.y=CY+80;gtGo('tempete');window.x0=P.x");w(2200);check(ev("Math.abs(P.x-x0)>30&&G.eb.length>=15"),'tempête : le vent pousse');shot('sab_tempete');w(4200);ev("G.eb=[];gtGo('geysers')");w(1100);check(ev("G.strikes.length")>=8,'geysers');shot('sab_geysers')
     check(not errs,'aucune erreur '+str(errs[:2]))
     b.close()
 print('TOUT EST BON' if ok else 'DES ÉCHECS');sys.exit(0 if ok else 1)
