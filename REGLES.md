@@ -539,7 +539,7 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.
 - Une arche de racines dans le mur du haut ; on y entre en marchant. Un message prévient en s'approchant.
-- **Fermé dans les parties normales tant que la route n'est pas finie** (`PAS_OUVERT`). Même en mode test, il n'apparaît qu'avec les trois oiseaux (rappel de l'auteur). Sans eux, l'onglet « Boss » lance la route ; sans renforts et au Nv 1, c'est la même arrivée que par le passage.
+- **« En construction » tant que la route n'est pas finie** (demandé par l'auteur ; `PAS_OUVERT`) : avec les trois oiseaux, l'arche se voit mais elle est barrée par des planches et un panneau, dans les parties normales comme en mode test. Sans les trois oiseaux, rien ne se voit. La route s'essaie par le mode test, onglet « Boss » ; sans renforts et au Nv 1, c'est la même arrivée que par le passage. Mettre `PAS_OUVERT` à true pour l'ouvrir.
 - Arrivée par le passage : difficulté de la couche 1, équipe telle quelle (souvent un starter seul au Nv 1), mêmes vagues. Mesuré par un robot, starter seul : 8 défaites sur 12 avant la fin des vagues. À juger par l'auteur.
 
 ## Confort (jeu/confort.js, tests/test_confort.py)
