@@ -90,7 +90,13 @@ function drawRtTele(t){for(const q of G.rt.q){if(!q.on)continue;const p=clamp(1-
 {const o=drawRoom;drawRoom=function(r){if(!rtOn()){o(r);return}rtMode(r);rtDoors(r);const t=performance.now()/1000;ctx.fillStyle='#070a14';ctx.fillRect(-200,0,worldW()+400,worldH()+200);foretRoom();if(r.type!=='vague')return;drawRtCrystal(t);drawRtTele(t);
  if(G.rt.exit&&r.cleared){const y=GR(IY0+34+Math.sin(t*4)*5);ctx.fillStyle='#7af0e0';for(let k=0;k<3;k++)ctx.fillRect(GR(CX)-3-k*3,y+k*3,9+k*6,3)}}}
 {const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,24,.75]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
-{const o=drawMinimap;drawMinimap=function(){if(!rtOn())o()}}
+/* carte : toutes les salles visibles dès l'arrivée, chacune avec son dessin (cristal, boutique, breloque, CT) ; flèche quand la sortie est ouverte */
+MAPC.vague='#4a3470';
+{const o=roomIcon;roomIcon=function(r,x,y,s,big){if(!rtOn()||r.type==='shop'){o(r,x,y,s,big);return}const F=G.rt;ctx.save();ctx.translate(x,y);s*=big?1.2:1.4;ctx.scale(s,s);const f=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
+ if(r.type==='vague'){if(['attente','pause','vague','bonus?'].includes(F.ph)){f('#120d20',-4,-7,8,13);f('#6a4a9c',-3,-4,6,9);f('#c9a0ff',-1,-6,2,11);f('#ffffff',-1,-4,1,3)}else if(F.ph==='boss'){f('#e8dcc8',-4,-5,8,7);f('#e8dcc8',-2,2,4,3);f('#c0303a',-3,-3,2,2);f('#c0303a',1,-3,2,2)}
+  if(F.exit){const b=Math.sin(performance.now()/250)>0?1:0;f('#7af0e0',-1,-13-b,2,5);f('#7af0e0',-3,-12-b,6,1)}}
+ else if(r.rk==='ct'){f('#120d20',-6,-6,12,12);f('#9be7ff',-5,-5,10,10);f('#2a5a7a',-2,-2,4,4);f('#eaffff',-4,-4,3,1);if(r.locked){f('#120d20',1,0,8,8);f('#f2c14e',2,3,6,4);f('#f2c14e',3,1,1,2);f('#f2c14e',6,1,1,2);f('#f2c14e',3,1,4,1)}}
+ else{f('#120d20',-5,-5,10,11);f('#ffd84a',-4,-4,8,2);f('#ffd84a',-4,-2,2,4);f('#ffd84a',2,-2,2,4);f('#ff7ad8',-2,1,4,4);f('#ffffff',-1,2,1,1)}ctx.restore()}}
 {const o=drawKeysHud;drawKeysHud=function(t){if(!rtOn())o(t)}}
 /* ---- bandeau : vague, ennemis, temps avant la suivante ; flèches vers ce qui est hors de l'écran ---- */
 {const o=drawHUD;drawHUD=function(){o();if(rtMain()&&!gtOn()&&G.mode!=='rtfin')try{rtHud()}catch(e){logErr('route 2H',e)}}}

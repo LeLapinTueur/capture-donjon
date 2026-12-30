@@ -112,13 +112,13 @@ function roomIcon(r,ix,iy,sz,big){const t=r.type;
  else if(t==='start'){ctx.fillStyle='rgba(232,222,245,.55)';ctx.beginPath();ctx.moveTo(ix,iy-3.5*sz);ctx.lineTo(ix+3.5*sz,iy);ctx.lineTo(ix,iy+3.5*sz);ctx.lineTo(ix-3.5*sz,iy);ctx.closePath();ctx.fill()}
  mapIcon(r,ix,iy,sz,big)}
 function drawRoomMap(mx,my,mw,mh,cw,chh,gp,big){const c=R(),t=performance.now()/1000;ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mh);ctx.clip();
- const cmp=PS().compass,vis=r=>(!r.hidden||cmp)&&(r.visited||DIRS.some(([a,b])=>{const n=nbRaw(r,a,b);return n&&n.visited}));
+ const cmp=PS().compass,vis=r=>(!r.hidden||cmp)&&(r.visited||rtOn()/* route 2 : tout le plan est connu */||DIRS.some(([a,b])=>{const n=nbRaw(r,a,b);return n&&n.visited}));
  const rooms=Object.values(G.rooms).filter(vis);let ox=c.gx,oy=c.gy;
  if(big&&rooms.length){const xs=rooms.map(r=>r.gx),ys=rooms.map(r=>r.gy),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);ox=(x0+x1)/2;oy=(y0+y1)/2;const k=Math.min(1,(mw-20)/((x1-x0+1)*(cw+gp)),(mh-20)/((y1-y0+1)*(chh+gp)));cw*=k;chh*=k;gp*=k}
  const sw=cw+gp,sh=chh+gp,ctr=r=>[mx+mw/2+(r.gx-ox)*sw,my+mh/2+(r.gy-oy)*sh];
  const dims=r=>{const wd=r.sz==='wide'||r.sz==='big',tl=r.sz==='tall'||r.sz==='big';return[wd?sw-gp*.25:cw*.82,tl?sh-gp*.25:chh*.8]};
  /* couloirs */
- for(const r of rooms){if(!r.visited)continue;const[x,y]=ctr(r);for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const n=nb(r,a,b);if(!n||!vis(n))continue;if(n.visited&&(a<0||b<0))continue;ctx.strokeStyle=n.visited?'rgba(138,125,160,.8)':'rgba(155,231,255,.55)';ctx.lineWidth=big?4:2.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+a*sw,y+b*sh);ctx.stroke()}}
+ for(const r of rooms){if(!r.visited&&!rtOn())continue;const[x,y]=ctr(r);for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const n=nb(r,a,b);if(!n||!vis(n))continue;if(n.visited&&(a<0||b<0))continue;ctx.strokeStyle=n.visited?'rgba(138,125,160,.8)':'rgba(155,231,255,.55)';ctx.lineWidth=big?4:2.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+a*sw,y+b*sh);ctx.stroke()}}
  for(const r of rooms){const[cx,cy]=ctr(r),[w,h]=dims(r),rx=cx-w/2,ry=cy-h/2,cur=r===c,rad=big?6:3,sz=big?2:1;
   if(r.visited){ctx.fillStyle='#07050b';rr(rx+1,ry+2,w,h,rad);ctx.fill();const col=MAPC[r.type]||MAPC.combat;const g=ctx.createLinearGradient(0,ry,0,ry+h);g.addColorStop(0,shade(col,.25));g.addColorStop(1,col);ctx.fillStyle=g;rr(rx,ry,w,h,rad);ctx.fill();
    if(r.cleared&&!['shop','start'].includes(r.type)){ctx.fillStyle='rgba(0,0,0,.22)';rr(rx,ry,w,h,rad);ctx.fill()}
@@ -139,7 +139,7 @@ function drawMinimap(){if(!G.team||!G.rooms||keys.Tab)return;const mw=244,mh=150
  ctx.save();ctx.globalAlpha=mmA;
  ctx.fillStyle='rgba(10,7,16,.52)';rr(x,y,mw,mh,10);ctx.fill();ctx.strokeStyle='rgba(201,138,43,.55)';ctx.lineWidth=1.2;rr(x,y,mw,mh,10);ctx.stroke();
  for(const[a,b,sx,sy]of[[x,y,1,1],[x+mw,y,-1,1],[x,y+mh,1,-1],[x+mw,y+mh,-1,-1]])bracket(a,b,sx,sy,'#8a6a42',10);
- drawRoomMap(x+4,y+6,mw-8,mh-30,30,20,9,false);
+ if(rtOn())drawRoomMap(x+4,y+6,mw-8,mh-30,40,29,8,false);else drawRoomMap(x+4,y+6,mw-8,mh-30,30,20,9,false);
  /* résumé des objets non ramassés sur la couche */
  const cnt={};for(const r of Object.values(G.rooms))if(r.visited&&r!==R())for(const k of leftovers(r)){const c=LCAT(k);cnt[c]=(cnt[c]||0)+1}
  const ks=Object.keys(cnt);ctx.fillStyle='rgba(0,0,0,.35)';rr(x+6,y+mh-22,mw-12,17,6);ctx.fill();
