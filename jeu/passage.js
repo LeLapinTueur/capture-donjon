@@ -3,10 +3,10 @@
    Décidé par l'auteur : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (Pétaix, Quazuix,
    Oumoark, cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : dès qu'on quitte la salle, il se referme.
    Rien à enregistrer : il est ouvert tant qu'aucune autre salle de la couche n'a été visitée.
-   PAS_OUVERT : false tant que la route n'est pas finie. En attendant, il n'existe qu'en mode test (sans avoir besoin des oiseaux). */
+   PAS_OUVERT : false tant que la route n'est pas finie. En attendant, il n'existe qu'en mode test, et toujours avec les trois oiseaux capturés. */
 const PAS_OUVERT=false,PAS_NOMS=['Pétaix','Quazuix','Oumoark'],PAS_IDS=PAS_NOMS.map(n=>(DEX.find(d=>d.name===n)||{}).id);
 const pasOiseaux=()=>PAS_IDS.every(i=>i&&Store.caught[i]);
-const pasIci=r=>!!(r&&r.type==='start'&&G.floor===1&&!(typeof rtOn==='function'&&rtOn())&&!G.geant&&!G.labo&&(G.test||PAS_OUVERT&&pasOiseaux()));
+const pasIci=r=>!!(r&&r.type==='start'&&G.floor===1&&!(typeof rtOn==='function'&&rtOn())&&!G.geant&&!G.labo&&pasOiseaux()&&(G.test||PAS_OUVERT));
 const pasLibre=r=>Object.values(G.rooms).every(q=>q===r||!q.visited);
 const pasX=()=>CX+128;/* entre la barre d'objets et la carte */
 /* arche de racines dans le mur du haut, pixels de 3 : la forêt derrière, ou des ronces une fois fermée */

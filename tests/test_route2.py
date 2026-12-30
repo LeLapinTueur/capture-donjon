@@ -23,15 +23,15 @@ with sync_playwright() as p:
     ev("G.god=true;frappe()");check(ev("G.rt.ph==='vague'&&G.rt.w===1&&!R().cleared&&G.rt.q.length===6"),'toucher le cristal : vague 1, six ennemis, portes fermées');w(900);shot('annonce')
     r=ev("()=>{pas(1.3);const a=rtAlive();pas(3.6);return[a,rtAlive()]}");check(r==[3,6],f'deux groupes de trois {r}');shot('vague1')
     r=ev("()=>{pas(8);const a=G.rt.w;pas(3);return[a,G.rt.w,G.rt.q.length+rtAlive()]}");check(r[0]==1 and r[1]==2 and 9<=r[2]<=12,f'pas finie en 15 s : la vague 2 arrive quand même {r}')
-    r=ev("()=>{let mx=0;for(let i=0;i<40;i++){pas(1);mx=Math.max(mx,rtAlive()+G.rt.q.length)}return[G.rt.w,mx]}");check(r[0]<=3 and r[1]<=16,f'jamais plus de 16 à la fois {r}');shot('foule')
+    r=ev("()=>{let mx=0;for(let i=0;i<40;i++){pas(1);mx=Math.max(mx,rtAlive()+G.rt.q.length)}return[G.rt.w,mx]}");check(r[0]<=3 and r[1]<=20,f'jamais plus de 20 à la fois {r}');shot('foule')
     r=ev("""()=>{const P0=[];let n=0;for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}P0.push(G.rt.w,G.rt.ph,R().cleared);return P0}""");check(r==[3,'pause',True],f'pause après la vague 3, portes ouvertes {r}');w(200);shot('pause')
     r=ev("""()=>{const L=[];for(let k=0;k<3;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}L.push(G.rt.w)}return L}""");check(r==[6,9,10],f'pauses après 6, 9 et 10 {r}')
-    r=ev("[G.team.map(m=>m.lvl),G.coins,G.rt.kills,R().pick.filter(p=>p.k==='coin').length]");print('     ',r);check(r[2]==60,'soixante ennemis')
+    r=ev("[G.team.map(m=>m.lvl),G.coins,G.rt.kills,R().pick.filter(p=>p.k==='coin').length]");print('     ',r);check(r[2]==82,'quatre-vingt-deux ennemis')
     # boss
     w(1100);ev("G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];frappe()");check(ev("G.rt.ph==='boss'&&gtOn()&&G.geant.id===G.rt.boss&&R().enemies.length===1&&R().enemies[0].kind==='geant'"),'le cristal se brise : un géant');w(3000);shot('boss_arrivee');w(2000);check(ev("G.geant.ph")=='fight','le combat commence');shot('boss')
     ev("killEnemy(R().enemies[0]);window.X0=act().lvl+act().xp/100");r=ev("()=>{pas(5);return[G.geant,G.rt.ph,G.rt.exit,R().cleared,rtOn()]}");check(r==[None,'bonus?',True,True,True],f'vaincu : la porte s’ouvre, vague bonus proposée {r}');w(150);shot('bonus_choix')
     # bonus
-    ev("frappe()");check(ev("G.rt.ph==='bonus?'&&G.rt.warn===1"),'premier contact : un rappel');ev("frappe()");check(ev("G.rt.ph==='bonus'&&!R().cleared&&G.rt.q.length===8"),'second contact : vague bonus')
+    ev("frappe()");check(ev("G.rt.ph==='bonus?'&&G.rt.warn===1"),'premier contact : un rappel');ev("frappe()");check(ev("G.rt.ph==='bonus'&&!R().cleared&&G.rt.q.length===12"),'second contact : vague bonus')
     r=ev("()=>{for(let i=0;i<200&&G.rt.ph==='bonus';i++){pas(.25);tue()}return[G.rt.ph,!!R().wild&&R().wild.id===G.rt.bonus,G.mode]}");check(r==['capture',True,'encounter'],f'réussie : la créature sauvage vient {r}')
     r=ev("()=>{G.enc=null;G.mode='play';const n=G.team.length;finishCap(R());pas(.2);return[G.team.length-n,G.rt.ph,R().cleared]}");check(r==[1,'fini',True],f'capture {r}')
     ev("P.x=CX;P.y=IY0+P.r;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'sortie par la porte du haut');shot('fin')
