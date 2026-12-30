@@ -1,4 +1,4 @@
-# Route 2, cinq premières couches (mode test) : salles, dix vagues, pauses, boss, vague bonus, capture, sortie, défaite, retour
+# Route 2, six premières couches (mode test) : salles, dix vagues, pauses, boss, vague bonus, capture, sortie, défaite, retour
 import sys
 from playwright.sync_api import sync_playwright
 ok=True;SH=len(sys.argv)>1
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     ev("killEnemy(R().enemies[0]);window.X0=act().lvl+act().xp/100");r=ev("()=>{pas(5);return[G.geant,G.rt.ph,G.rt.exit,R().cleared,rtOn()]}");check(r==[None,'bonus?',True,True,True],f'vaincu : la porte s’ouvre, vague bonus proposée {r}');w(150);shot('bonus_choix')
     # bonus
     ev("frappe()");check(ev("G.rt.ph==='bonus?'&&G.rt.warn===1"),'premier contact : un rappel');ev("frappe()");check(ev("G.rt.ph==='bonus'&&!R().cleared&&G.rt.q.length===12"),'second contact : vague bonus')
-    r=ev("()=>{for(let i=0;i<200&&G.rt.ph==='bonus';i++){pas(.25);tue()}return[G.rt.ph,!!R().wild&&R().wild.id===G.rt.bonus,G.mode]}");check(r==['capture',True,'encounter'],f'réussie : la créature sauvage vient {r}')
+    r=ev("()=>{for(let i=0;i<200&&G.rt.ph==='bonus';i++){if(G.mode==='evolve'){G.evo=null;G.evoQ=[];G.mode='play'}pas(.25);tue()}return[G.rt.ph,!!R().wild&&R().wild.id===G.rt.bonus,G.mode]}");check(r==['capture',True,'encounter'],f'réussie : la créature sauvage vient {r}')
     r=ev("()=>{G.enc=null;G.mode='play';const n=G.team.length;finishCap(R());pas(.2);return[G.team.length-n,G.rt.ph,R().cleared]}");check(r==[1,'fini',True],f'capture {r}')
     # deuxième couche : le Cœur de la forêt
     ev("G.ice=[{i:123,l:9,t:9}]")  # glace posée en partant : ne doit pas gêner l'arrivée
@@ -75,7 +75,14 @@ with sync_playwright() as p:
     r=ev("()=>{const o=[];for(const[k,d]of[['-1,0',[-1,0]],['0,1',[0,1]],['1,0',[1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE);enter('0,0',null)}return o}");check(r==['shop','cim:d','charm','cim:h','ct','cim:g'],f'boutique à gauche, breloque en bas, CT à droite {r}')
     r=ev("()=>{const T=new Set();for(let k=0;k<4;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);for(const e of R().enemies)if(e.id)T.add(['dragon','glace','sol'].concat(e.id<=151?rtL().inv:[]).some(t=>hasT(sp(e.id),t)));tue()}}return[G.rt.w,[...T],RTL[4].nb]}");check(r[0]==10 and r[1]==[True],f'dix vagues, types du Cimetière {r}');n=r[2];r=ev("G.rt.kills")-k0;check(r==3*(n[0]+n[1]+n[2])+n[3],f'compte des ennemis {r}')
     ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'cinquième géant');shot('c5_boss');ev("killEnemy(R().enemies[0]);pas(5)")
-    ev("G.mode='play';G.evoQ=[];P.x=CX;P.y=IY0+P.r;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'sortie du Cimetière : fin provisoire');shot('fin')
+    # sixième couche : le Grand Ossuaire
+    ev("window.B5=[...B4,G.rt.boss];G.mode='play';G.evoQ=[];G.evo=null;G.team.forEach(m=>{m.evoHold=true});P.x=CX;P.y=IY0+P.r;pas(.05)");w(2900)
+    r=ev("[rtOn(),G.mode,G.rt.i,G.rt.ph,G.rt.w,coucheNom(G.floor),FORMODE,Object.keys(G.rooms).sort().join(' '),!B5.includes(G.rt.boss),G.floor,G.leg]");check(r==[True,'play',5,'attente',0,'Grand Ossuaire','cim2:bgd','-1,0 0,0 1,0 2,0',True,7,None],f'le Grand Ossuaire, un sixième géant {r}')
+    check(ev('VU()')=='charm,ct,shop,vague','couche 6 : les quatre salles sur la carte');k0=ev("G.rt.kills")
+    r=ev("()=>{const o=[];for(const[k,d]of[['1,0',[1,0]],['2,0',[1,0]],['-1,0',[-1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE)}enter('0,0',null);return o}");check(r==['charm','cim2:gd','shop','cim2:g','ct','cim2:d'],f'breloque à droite, boutique derrière, CT à gauche {r}')
+    r=ev("()=>{const T=new Set();for(let k=0;k<4;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);for(const e of R().enemies)if(e.id)T.add(rtL().ty.concat(e.id<=151?rtL().inv:[]).some(t=>hasT(sp(e.id),t)));tue()}}return[G.rt.w,[...T],rtL().nb]}");check(r[0]==10 and r[1]==[True],f'dix vagues, types de l’Ossuaire {r}');n=r[2];r=ev("G.rt.kills")-k0;check(r==3*(n[0]+n[1]+n[2])+n[3],f'compte des ennemis {r}')
+    ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'sixième géant');shot('c6_boss');ev("killEnemy(R().enemies[0]);pas(5)")
+    ev("G.mode='play';G.evoQ=[];P.x=RTT.x;P.y=RTT.y;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'gouffre de l’Ossuaire : fin provisoire');shot('fin')
     # recommencer puis défaite
     pg.keyboard.press('Enter');w(200);check(ev("rtOn()&&G.rt.w===0&&G.team.length===3&&act().lvl===5&&G.mode==='play'"),'recommencer : équipe et niveaux du départ')
     ev("()=>{frappe();G.god=false;G.team.forEach(m=>{m.hp=.5});for(let i=0;i<60&&G.mode==='play';i++){P.inv=0;hurt(null,9)}draw()}");w(700);check(ev("G.mode==='rtfin'&&!G.rt.win"),'toute l’équipe K.O. : défaite');shot('defaite')
