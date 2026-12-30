@@ -11,7 +11,7 @@ const FORS={};let FORMODE='geant';
 /* cristaux noirs qui percent le sol, dessinés par px(x, y, couleur, largeur, hauteur) */
 function foretCryst(px,x,y,s){for(let j=-2;j<4;j++)px(x-9*s+Math.abs(j),y+1+j,'rgba(5,6,16,.6)',Math.round(18*s)-2*Math.abs(j),1);for(const[dx,q,H,le]of[[-5,2.6,11,-.22],[5,2.8,14,.2],[0,4,20,.03]].map(z=>[z[0]*s,z[1]*s,z[2]*s,z[3]]))for(let j=0;j<=H;j++){const u=j/H,w=u<.18?q*(.6+u*2.2):u>.55?q*(1-(u-.55)/.45):q,l=Math.round(x+dx+j*le-w),n=Math.round(w*2);if(n<1)continue;px(l-1,y+2-j,'#07050f',n+3,1);for(let i=0;i<=n;i++){const v=i/n;px(l+i,y+2-j,v<.26?'#6a4a9c':v<.36?'#c9a0ff':v<.7?'#241738':'#130c20')}}
  for(let k=0;k<5;k++){const a=k*1.3+.4;for(let i=0;i<5+k%3*2;i++)px(x+Math.cos(a)*(8*s+i),y+3+Math.sin(a)*(3+i*.5),i%3===1?'#a45ce0':'#4c2c6c')}}
-function foretMake(){const key=worldW()+'x'+worldH()+FORMODE;if(FORS[key])return FORS[key];if(FORMODE.startsWith('forge'))return forgeMake(key);/* forge.js */if(FORMODE.startsWith('cim'))return cimMake(key);/* cimetiere.js */const RTM=FORMODE!=='geant',V2=FORMODE.startsWith('route2'),DO=RTM?FORMODE.split(':')[1]:'hb',big=COLS>20,has=c=>DO.includes(c);
+function foretMake(){const key=worldW()+'x'+worldH()+FORMODE;if(FORS[key])return FORS[key];if(FORMODE.startsWith('forge'))return forgeMake(key);/* forge.js */if(FORMODE.startsWith('cim'))return cimMake(key);/* cimetiere.js */if(FORMODE.startsWith('seuil'))return seuMake(key);/* seuil.js */const RTM=FORMODE!=='geant',V2=FORMODE.startsWith('route2'),DO=RTM?FORMODE.split(':')[1]:'hb',big=COLS>20,has=c=>DO.includes(c);
 const ww=worldW(),wh=worldH(),LW=Math.ceil(ww/3),LH=Math.ceil(wh/3),X0=IX0/3,Y0=Math.round(IY0/3),X1=IX1/3,Y1=Math.round(IY1/3),MX=Math.round(CX/3),MY=Math.round(CY/3);
 const rn=mulberry(77),BA=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const cv0=document.createElement('canvas');cv0.width=LW;cv0.height=LH;const g=cv0.getContext('2d');
@@ -96,7 +96,7 @@ for(const m of MUSH)gl(m[0]*3,m[1]*3-18*m[2],60+m[2]*42,V2?'rgba(150,100,250,.2)
 /* obstacles : le camp et les deux souches */
 const cells=!big?[]:(V2?[[X0+56,Y0+54],[X0+72,Y0+54],[X0+110,Y1-54],[X1-72,Y0+60],[X1-88,Y1-54]]:[[X0+58,Y1-30],[X0+48,Y1-26],[X0+70,Y1-26],[X0+75,Y0+58],[X1-78,Y1-52]]).map(([x,y])=>Math.floor((y*3-IY0)/TS)*COLS+Math.floor((x*3-IX0)/TS));
 return FORS[key]={key,V2,doorAt,cv:cv0,FL,dk,dg,base,top,im,LW,LH,BA,hc,cells,t:0}}
-function foretRoom(){const f=foretMake();ctx.imageSmoothingEnabled=false;ctx.drawImage(f.cv,0,0,f.LW*3,f.LH*3)}
+function foretRoom(){const f=foretMake();ctx.imageSmoothingEnabled=false;ctx.drawImage(f.cv,0,0,f.LW*3,f.LH*3);if(f.anim)f.anim(performance.now()/1000)}
 function foretDark(ligs,t){const f=foretMake(),{LW,LH,base,top,im,BA}=f;if(!(t-f.t<.05&&t>=f.t)){f.t=t;const L=f.dyn||(f.dyn=new Float32Array(LW*LH));L.set(base);
   for(const[a,b,q,s]of ligs){const x0=Math.max(0,Math.floor(a-q)),x1=Math.min(LW,Math.ceil(a+q)),y0=Math.max(0,Math.floor(b-q)),y1=Math.min(LH,Math.ceil(b+q));for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const dx=(x-a)/q,dy=(y-b)*1.12/q,d=dx*dx+dy*dy;if(d<1)L[y*LW+x]+=s*(1-d)}}
   const D=im.data;for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){const v=top[i]*(1-Math.min(1,L[i]));D[i*4+3]=Math.max(0,Math.round((v+(BA[y&3][x&3]/16-.5)*.07)*9)/9)*255}f.dg.putImageData(im,0,0)}

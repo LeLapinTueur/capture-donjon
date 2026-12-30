@@ -1,4 +1,4 @@
-# Route 2, six premières couches (mode test) : salles, dix vagues, pauses, boss, vague bonus, capture, sortie, défaite, retour
+# Route 2, sept premières couches (mode test) : salles, dix vagues, pauses, boss, vague bonus, capture, sortie, défaite, retour
 import sys
 from playwright.sync_api import sync_playwright
 ok=True;SH=len(sys.argv)>1
@@ -7,6 +7,7 @@ def check(c,m):
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':760});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]));pg.on('console',lambda m:errs.append(m.text[:300]) if m.type in('error','warning') and 'ERR_' not in m.text and 'Failed to load' not in m.text and 'willRead' not in m.text else None);pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1200)
     ev=pg.evaluate;w=pg.wait_for_timeout
+    def pose():pg.wait_for_function("G.mode==='play'&&!G.desc",timeout=40000);w(150)  # fin de la descente, même sur une machine lente
     def shot(n):
         w(120)
         if SH:pg.locator('#game').screenshot(path=f'/tmp/r2_{n}.png')
@@ -37,7 +38,7 @@ with sync_playwright() as p:
     r=ev("()=>{G.enc=null;G.mode='play';const n=G.team.length;finishCap(R());pas(.2);return[G.team.length-n,G.rt.ph,R().cleared]}");check(r==[1,'fini',True],f'capture {r}')
     # deuxième couche : le Cœur de la forêt
     ev("G.ice=[{i:123,l:9,t:9}]")  # glace posée en partant : ne doit pas gêner l'arrivée
-    ev("window.B1=G.rt.boss;window.N1=[G.team.length,G.coins,G.rt.kills];act().hp=Math.min(act().hp,2);P.x=CX;P.y=IY0+P.r;pas(.05)");shot('c2_noir');w(1300)
+    ev("window.B1=G.rt.boss;window.N1=[G.team.length,G.coins,G.rt.kills];act().hp=Math.min(act().hp,2);G.evo=null;G.evoQ=[];G.mode='play';P.x=CX;P.y=IY0+P.r;pas(.05)");shot('c2_noir');w(1300)
     r=ev("[rtOn(),G.rt.i,G.rt.ph,G.rt.w,coucheNom(G.floor),FORMODE,Object.keys(G.rooms).sort().join(' '),G.rt.boss!==B1,G.team.length===N1[0],G.coins===N1[1],act().hp<=4,P.y>CY,G.floor]");check(r==[True,1,'attente',0,'Cœur de la forêt','route2:bgd','-1,0 -2,0 0,0 1,0',True,True,True,True,True,3],f'la porte du haut mène à la couche 2, l’équipe garde ses blessures, autre géant {r}');shot('c2_titre');w(1700);ev("G.msgs=[]");shot('c2_debut')
     check(ev('VU()')=='charm,ct,shop,vague','couche 2 : les quatre salles sur la carte')
     r=ev("()=>{const o=[];enter('1,0',[1,0]);draw();o.push(R().type,FORMODE);enter('0,0',[-1,0]);enter('-1,0',[-1,0]);draw();o.push(R().pick.map(p=>p.k).join(),FORMODE);G.pkeys=0;o.push(doorOK(G.rooms['-2,0']));G.pkeys=1;o.push(doorOK(G.rooms['-2,0']));enter('-2,0',[-1,0]);draw();o.push(R().pick.map(p=>p.k).join(),FORMODE);enter('-1,0',[1,0]);enter('0,0',[1,0]);return o}");check(r==['shop','route2:g','charm','route2:gd',False,True,'ct','route2:d'],f'boutique à droite, breloque à gauche, CT derrière {r}')
@@ -52,7 +53,7 @@ with sync_playwright() as p:
     ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'second géant');shot('c2_boss');ev("killEnemy(R().enemies[0]);pas(5)")
     # troisième couche : le gouffre, puis la Forge abandonnée
     ev("window.B2=[...new Set([B1,G.rt.boss])];G.evoQ=[];G.evo=null;G.mode='play';G.team.forEach(m=>{m.evoHold=true});P.x=CX;P.y=IY0+P.r;pas(.1)");check(ev("G.rt.i===1&&G.mode==='play'&&G.rt.exit"),'couche 2 : rien en haut, c’est le gouffre');shot('c3_gouffre')
-    ev("R().cleared=false;P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='play'"),'gouffre fermé tant que la salle n’est pas libre');ev("R().cleared=true;P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='descend'&&G.desc.rt"),'on se laisse glisser');w(2600);shot('c3_chute');w(2600)
+    ev("R().cleared=false;P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='play'"),'gouffre fermé tant que la salle n’est pas libre');ev("R().cleared=true;P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='descend'&&G.desc.rt"),'on se laisse glisser');w(2600);shot('c3_chute');pose()
     r=ev("[rtOn(),G.mode,G.rt.i,G.rt.ph,G.rt.w,coucheNom(G.floor),biomeOf(G.floor),FORMODE,Object.keys(G.rooms).sort().join(' '),!B2.includes(G.rt.boss),G.floor,G.leg]");check(r==[True,'play',2,'attente',0,'Forge abandonnée','forge','forge:hbgd','-1,0 0,0 0,1 1,0',True,4,None],f'la Forge, encore un autre géant {r}');ev("G.msgs=[]");shot('c3_debut')
     check(ev('VU()')=='charm,ct,shop,vague','couche 3 : les quatre salles sur la carte')
     r=ev("()=>{const o=[];for(const[k,d]of[['0,1',[0,1]],['1,0',[1,0]],['-1,0',[-1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE);enter('0,0',null)}return o}");check(r==['shop','forge:h','charm','forge:g','ct','forge:d'],f'boutique en bas, breloque à droite, CT à gauche {r}')
@@ -69,7 +70,7 @@ with sync_playwright() as p:
     r=ev("()=>{const T=new Set();for(let k=0;k<4;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);for(const e of R().enemies)if(e.id)T.add(['acier','tenebres','combat'].concat(e.id<=151?rtL().inv:[]).some(t=>hasT(sp(e.id),t)));tue()}}return[G.rt.w,[...T]]}");check(r[0]==10 and r[1]==[True],f'dix vagues, types de la Fonderie {r}');r=ev("G.rt.kills")-k0;check(r==94,f'quatre-vingt-quatorze ennemis {r}')
     ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'quatrième géant');shot('c4_boss');ev("killEnemy(R().enemies[0]);pas(5)")
     # cinquième couche : le Cimetière des dragons
-    ev("window.B4=[...B3,G.rt.boss];G.mode='play';G.evoQ=[];G.evo=null;G.team.forEach(m=>{m.evoHold=true});P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='descend'&&G.desc.rt"),'gouffre de la Fonderie : on descend');w(5200)
+    ev("window.B4=[...B3,G.rt.boss];G.mode='play';G.evoQ=[];G.evo=null;G.team.forEach(m=>{m.evoHold=true});P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='descend'&&G.desc.rt"),'gouffre de la Fonderie : on descend');pose()
     r=ev("[rtOn(),G.mode,G.rt.i,G.rt.ph,G.rt.w,coucheNom(G.floor),biomeOf(G.floor),FORMODE,Object.keys(G.rooms).sort().join(' '),!B4.includes(G.rt.boss),G.floor,G.leg]");check(r==[True,'play',4,'attente',0,'Cimetière des dragons','cimetiere','cim:hbgd','-1,0 0,0 0,1 1,0',True,6,None],f'le Cimetière des dragons, un cinquième géant {r}')
     check(ev('VU()')=='charm,ct,shop,vague','couche 5 : les quatre salles sur la carte');k0=ev("G.rt.kills")
     r=ev("()=>{const o=[];for(const[k,d]of[['-1,0',[-1,0]],['0,1',[0,1]],['1,0',[1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE);enter('0,0',null)}return o}");check(r==['shop','cim:d','charm','cim:h','ct','cim:g'],f'boutique à gauche, breloque en bas, CT à droite {r}')
@@ -82,7 +83,14 @@ with sync_playwright() as p:
     r=ev("()=>{const o=[];for(const[k,d]of[['1,0',[1,0]],['2,0',[1,0]],['-1,0',[-1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE)}enter('0,0',null);return o}");check(r==['charm','cim2:gd','shop','cim2:g','ct','cim2:d'],f'breloque à droite, boutique derrière, CT à gauche {r}')
     r=ev("()=>{const T=new Set();for(let k=0;k<4;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);for(const e of R().enemies)if(e.id)T.add(rtL().ty.concat(e.id<=151?rtL().inv:[]).some(t=>hasT(sp(e.id),t)));tue()}}return[G.rt.w,[...T],rtL().nb]}");check(r[0]==10 and r[1]==[True],f'dix vagues, types de l’Ossuaire {r}');n=r[2];r=ev("G.rt.kills")-k0;check(r==3*(n[0]+n[1]+n[2])+n[3],f'compte des ennemis {r}')
     ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'sixième géant');shot('c6_boss');ev("killEnemy(R().enemies[0]);pas(5)")
-    ev("G.mode='play';G.evoQ=[];P.x=RTT.x;P.y=RTT.y;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'gouffre de l’Ossuaire : fin provisoire');shot('fin')
+    # septième couche : le Seuil de la source
+    ev("window.B6=[...B5,G.rt.boss];G.mode='play';G.evoQ=[];G.evo=null;G.team.forEach(m=>{m.evoHold=true});P.x=RTT.x;P.y=RTT.y;pas(.1)");check(ev("G.mode==='descend'&&G.desc.rt"),'gouffre de l’Ossuaire : on descend');pose()
+    r=ev("[rtOn(),G.mode,G.rt.i,G.rt.ph,G.rt.w,coucheNom(G.floor),biomeOf(G.floor),FORMODE,Object.keys(G.rooms).sort().join(' '),!B6.includes(G.rt.boss),new Set(G.rt.bosses).size,G.floor,G.leg]");check(r==[True,'play',6,'attente',0,'Seuil de la source','seuil','seuil:hbgd','-1,0 0,0 0,1 1,0',True,10,8,None],f'le Seuil de la source, un septième géant {r}')
+    check(ev('VU()')=='charm,ct,shop,vague','couche 7 : les quatre salles sur la carte');k0=ev("G.rt.kills")
+    r=ev("()=>{const o=[];for(const[k,d]of[['1,0',[1,0]],['0,1',[0,1]],['-1,0',[-1,0]]]){enter(k,d);draw();o.push(R().rk||R().type,FORMODE);enter('0,0',null)}return o}");check(r==['shop','seuil:g','charm','seuil:h','ct','seuil:d'],f'boutique à droite, breloque en bas, CT à gauche {r}')
+    r=ev("()=>{const T=new Set();for(let k=0;k<4;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);for(const e of R().enemies)if(e.id)T.add(rtL().ty.concat(e.id<=151?rtL().inv:[]).some(t=>hasT(sp(e.id),t)));tue()}}return[G.rt.w,[...T],rtL().nb]}");check(r[0]==10 and r[1]==[True],f'dix vagues, types du Seuil {r}');n=r[2];r=ev("G.rt.kills")-k0;check(r==3*(n[0]+n[1]+n[2])+n[3],f'compte des ennemis {r}')
+    ev("()=>{G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];pas(1.5);frappe();pas(6)}");check(ev("gtOn()&&G.geant.id===G.rt.boss"),'septième géant');shot('c7_boss');ev("killEnemy(R().enemies[0]);pas(5)")
+    ev("G.mode='play';G.evoQ=[];P.x=CX;P.y=IY0+P.r;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'sortie du Seuil : fin provisoire');shot('fin')
     # recommencer puis défaite
     pg.keyboard.press('Enter');w(200);check(ev("rtOn()&&G.rt.w===0&&G.team.length===3&&act().lvl===5&&G.mode==='play'"),'recommencer : équipe et niveaux du départ')
     ev("()=>{frappe();G.god=false;G.team.forEach(m=>{m.hp=.5});for(let i=0;i<60&&G.mode==='play';i++){P.inv=0;hurt(null,9)}draw()}");w(700);check(ev("G.mode==='rtfin'&&!G.rt.win"),'toute l’équipe K.O. : défaite');shot('defaite')

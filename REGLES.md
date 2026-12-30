@@ -509,7 +509,7 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Vague bonus** facultative : silhouette et types visibles ; toucher l'éclat deux fois. 12 ennemis, puis la créature sauvage à capturer (règles habituelles).
 - Chaque ennemi de vague donne ×0,37 d'expérience et 29 % du butin habituel : ils sont nombreux, le total reste celui d'avant. Mesuré par un robot (équipe de 3 au Nv 5, 7 minutes au plus) : aucune défaite sur 12, 5 à 27 coups reçus, créature jouée au Nv 7 environ.
 - **Géants** : l'ordre est tiré au départ de la route, jamais deux fois le même.
-- **Génération 2 d'abord, génération 1 plus rarement** (décidé par l'auteur, « pour combler et varier ») : une vague sur deux accueille une espèce de la génération 1, une créature par groupe, soit environ un ennemi sur sept. Jamais d'Acier, de légendaire ni de forme finale. Types : Forêt de nuit Insecte, Plante, Poison ; Cœur de la forêt Spectre, Psy, Fée ; Forge Électrik, Combat, Feu ; Fonderie Feu, Combat, Spectre ; Cimetière Glace, Dragon, Fée ; Ossuaire Dragon, Spectre, Glace (`inv` et `rtInv`). La créature à capturer de la vague bonus et les géants restent de la génération 2.
+- **Génération 2 d'abord, génération 1 plus rarement** (décidé par l'auteur, « pour combler et varier ») : une vague sur deux accueille une espèce de la génération 1, une créature par groupe, soit environ un ennemi sur sept. Jamais d'Acier, de légendaire ni de forme finale. Types : Forêt de nuit Insecte, Plante, Poison ; Cœur de la forêt Spectre, Psy, Fée ; Forge Électrik, Combat, Feu ; Fonderie Feu, Combat, Spectre ; Cimetière Glace, Dragon, Fée ; Ossuaire Dragon, Spectre, Glace ; Seuil Spectre, Fée, Psy (`inv` et `rtInv`). La créature à capturer de la vague bonus et les géants restent de la génération 2.
 - **Ennemis cerclés de clair** sur toute la route, pour se détacher du sol sombre.
 
 ## Route 2, deuxième couche : le Cœur de la forêt (fiche `RTL[1]` de jeu/route2.js, décor `route2:` de jeu/foret.js) : mode test seulement
@@ -546,12 +546,19 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Mesuré par un robot, équipe de 3 en forme au Nv 14, sans boutique, 7 minutes au plus : 9 défaites sur 36.
 
 ## Route 2, sixième couche : le Grand Ossuaire (fiche `RTL[5]` de jeu/route2.js, décor `cim2:` de jeu/cimetiere.js) : mode test seulement
-- On y arrive par la porte du haut du Cimetière des dragons ; on en sort par un gouffre (vers le Seuil de la source, pas encore construit : fin provisoire).
+- On y arrive par la porte du haut du Cimetière des dragons ; on en sort par un gouffre, vers le Seuil de la source.
 - **Décor** : le même cimetière, gagné par la corruption. Le squelette entier d'un dragon est couché en travers de la salle ; le cristal noir a poussé à la place de son cœur. Sable violet, cristaux sur les os, œufs éclatés par les cristaux, longue rangée de tombes.
 - **Salles** : breloque à droite, boutique derrière elle, CT à gauche (grille, un Passe-partout).
 - **Vagues** : 8 ennemis (1 à 3), 10 ensuite, soit 94 ; types Dragon, Ténèbres ou Glace ; invités de la génération 1 Dragon, Spectre ou Glace ; formes évoluées dès la vague 3. ×0,35 d'expérience, 32 % du butin.
 - **À savoir** : Spectre a été essayé comme type principal puis retiré (23 défaites sur 36 au robot, presque toutes dues aux fantômes) ; il ne vient plus qu'en invité.
 - Mesuré par un robot, équipe de 3 en forme au Nv 16, sans boutique, 7 minutes au plus : 11 défaites sur 36.
+
+## Route 2, septième couche : le Seuil de la source (fiche `RTL[6]` de jeu/route2.js, décor jeu/seuil.js) : mode test seulement
+- On y tombe par le gouffre du Grand Ossuaire ; on en sort par la porte du haut (vers la dernière couche, le dresseur perdu, pas encore construite : fin provisoire).
+- **Décor** : une île de dalles grises qui flotte dans le vide ; la source aspire les couleurs. Des restes des couches traversées se dissolvent (champignon, enclume, os et œuf, tente du dresseur, son carnet aux pages envolées), avec un peu de leur couleur autour. Dalle gravée au centre, cristaux noirs partout. Dans le vide, des îlots montent et descendent (`anim`).
+- **Salles** : boutique à droite, breloque en bas, CT à gauche (grille, un Passe-partout).
+- **Vagues** : 8 ennemis (1 à 3), 10 ensuite, soit 94 ; types Fée, Ténèbres ou Psy ; invités de la génération 1 Spectre, Fée ou Psy ; formes évoluées dès la vague 3. ×0,35 d'expérience, 32 % du butin.
+- Mesuré par un robot, équipe de 3 en forme au Nv 18, sans boutique, 7 minutes au plus : 12 défaites sur 36.
 
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.
