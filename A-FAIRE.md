@@ -55,12 +55,16 @@
         11. **Cliquetin → Verrouard** (Acier) : cloporte qui se referme comme un cadenas, puis comme une serrure de coffre.
         12. **Brumelin → Brumouton → Nébélier** (Spectre / Fée) : agneau de brume, puis bélier dont la laine cache des lueurs.
         13. **Paginou → Grimoth** (Spectre / Insecte) : papillon de nuit né d'un livre ; ses ailes sont des pages (lien possible avec le carnet du dresseur perdu).
-      - **Les 17 familles communes (40 créatures), proposées** : 6 familles de trois, 11 de deux. Lot 1 dessiné (`outils/lot22.py`, planche `communes-1.png`), en attente d'avis ; le reste à dessiner.
+      - **Les 17 familles communes (40 créatures), proposées** : 6 familles de trois, 11 de deux. Lot 1 (`outils/lot22.py`) **validé** (« J'adore »). Lot 2 (`outils/lot23.py`) dessiné, en attente d'avis. Planches : `outils/planche_familles.py`. Restent 9 familles, 19 créatures.
         1. ✏️ **Pébruine → Ombrelune** (Ténèbres / Fée) : chauve-souris enroulée comme un parapluie fermé, puis grande ouverte.
         2. ✏️ **Girouin → Cocardinal** (Acier / Vol) : poussin puis coq de girouette, plumes de tôle et de cuivre.
         3. ✏️ **Axopin → Axolys → Dracolys** (Dragon / Fée) : axolotl qui devient dragon, branchies en crinière.
         4. ✏️ **Opossin → Oposthume** (Spectre) : opossum qui fait le mort ; son fantôme sort faire peur à sa place.
-        5. Porc-épic paratonnerre, trois formes (Électrik / Ténèbres). 6. Aye-aye qui frappe aux portes, trois formes (Ténèbres / Psy). 7. Iguane à plasma, trois formes (Dragon / Électrik). 8. Hermine des neiges, trois formes (Glace / Fée). 9. Glouton du grand froid, trois formes (Glace / Ténèbres).
+        5. ✏️ **Voltepin → Porcarc → Paratonnoir** (Électrik / Ténèbres) : porc-épic aux piquants de métal qui attirent la foudre.
+        6. ✏️ **Toquin → Tocnoir → Huissombre** (Ténèbres / Psy) : aye-aye au long doigt lumineux, un heurtoir de porte au cou.
+        7. ✏️ **Iguarc → Iguavolt → Plasmaguan** (Dragon / Électrik) : iguane à crête de plasma.
+        8. ✏️ **Hermignon → Hermigel → Reinhermine** (Glace / Fée) : hermine des neiges, puis reine en cape d'hermine.
+        9. Glouton du grand froid, trois formes (Glace / Ténèbres).
         10. Lucane à pinces d'atelier, deux formes (Insecte / Acier). 11. Diable de Tasmanie bagarreur (Ténèbres / Combat). 12. Casoar casqué (Combat / Vol). 13. Bison de basalte (Roche / Feu). 14. Tapir marchand de sable (Spectre / Psy). 15. Koala somnambule (Plante / Psy). 16. Manchot de glace taillée (Glace / Combat). 17. Scorpion à dard d'aimant (Sol / Acier).
       - **Taille voulue par l'auteur : 100 à 110 créatures, sans compter les légendaires** (remplace « environ 60 »).
         - Proposé, 105 : 13 familles déjà listées (32), 3 familles de starters (9), 17 autres familles (40), 12 évolutions nouvelles de créatures actuelles, 12 créatures seules ; plus 2 à 4 légendaires. Pas de bébés. Normal, Eau et Poison seulement en second type, rarement.
