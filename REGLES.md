@@ -527,6 +527,14 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Boucliers d'Acier** (toute la route) : une seule espèce à bouclier par vague, une créature par groupe au plus. Sans cette règle, dix boucliers avançant ensemble faisaient un mur imperçable (vu au robot).
 - Mesuré par un robot, équipe de 3 en forme au Nv 10, sans boutique, 7 minutes au plus : 8 défaites sur 36 (couche 1 au Nv 5 : 0 ; couche 2 au Nv 8 : 6 à 12 selon la série). À juger par l'auteur.
 
+## Route 2, quatrième couche : la Fonderie noire (fiche `RTL[3]` de jeu/route2.js, décor `forge2:` de jeu/forge.js) : mode test seulement
+- On y arrive par la porte du haut de la Forge abandonnée ; on en sort par un gouffre (vers le Cimetière des dragons, pas encore construit : fin provisoire).
+- **Décor** : la même forge, rongée par les cristaux. Métal violet sous des grilles (sans danger, on marche dessus), fours violets, murs éventrés, creuset renversé, engrenage tombé, tas de Cupules noircies, cendres.
+- **Salles** : boutique à gauche, breloque à droite, CT derrière la breloque (grille, un Passe-partout).
+- **Vagues** : 8 ennemis (1 à 3), 10 ensuite, soit 94 ; types Acier, Ténèbres ou Combat ; formes évoluées dès la vague 3. ×0,35 d'expérience, 30 % du butin.
+- **À savoir** : le type Feu a été essayé puis retiré. Ses deux seules petites espèces de la génération 2 sont Bisonceau (Roche) et Échassin (Spectre) ; en nombre, leurs rochers et leurs fantômes battaient le robot 33 fois sur 36. À garder en tête pour le Cimetière des dragons (type Sol, espèces Roche).
+- Mesuré par un robot, équipe de 3 en forme au Nv 12, sans boutique, 7 minutes au plus : 2 défaites sur 36, mais 23 essais pas finis à temps ; il ne sait pas contourner les boucliers d'Acier et tire de face. Durée réelle à juger par l'auteur.
+
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.
 - Une arche de racines dans le mur du haut ; on y entre en marchant. Un message prévient en s'approchant.
