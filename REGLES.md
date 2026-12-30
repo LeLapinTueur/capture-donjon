@@ -499,6 +499,15 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Dessins dans `outils/lot17.py` à `lot27.py` ; `outils/gen2_vers_jeu.py` refait data/gen2.js. Changer l'ordre des familles change les numéros : à ne plus faire une fois la route ouverte.
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
+## Route 2, première couche : la Forêt de nuit (jeu/route2.js, tests/test_route2.py) : mode test seulement
+- Mode test, onglet « Boss », « ▶ Route 2 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. Rien n'est enregistré, la partie revient telle quelle.
+- **Salles** : grande salle centrale avec un cristal noir ; boutique à gauche, breloque à droite, CT en bas derrière une grille (un Passe-partout), porte de sortie en haut.
+- **Vagues** : on frappe le cristal. 10 vagues de 6 ennemis (deux espèces, types Ténèbres, Insecte ou Plante ; formes évoluées dès la vague 5 ; un champion à la vague 10), en deux groupes à 3,5 s d'écart, annoncés au sol 1,1 s avant. Vague vidée : la suivante part. Pas finie en 15 s : la suivante arrive quand même, sans dépasser 16 ennemis.
+- **Pauses** après les vagues 3, 6, 9 et 10, salle vide : portes ouvertes, 3 pièces et un cœur ; elles comptent comme une salle nettoyée (évolutions, recharges en salles).
+- **Boss géant** au hasard : le cristal se brise. Dégâts de la couche, vraie défaite. Vaincu : grosse pièce, Super Cupule, 2 cœurs, porte ouverte.
+- **Vague bonus** facultative : silhouette et types visibles ; toucher l'éclat deux fois. 8 ennemis, puis la créature sauvage à capturer (règles habituelles).
+- Chaque ennemi de vague donne ×0,5 d'expérience et 40 % du butin habituel, car ils sont deux fois plus nombreux que dans une couche ordinaire. Mesuré par un robot (équipe de 3 au Nv 5) : 2 à 7 minutes pour les dix vagues, 0 à 18 coups reçus, créature jouée au Nv 7 ou 8 à la fin.
+
 ## Confort (jeu/confort.js, tests/test_confort.py)
 - **Récompenses au choix** (objets de boss, breloques de l'arène) : des socles vides dans un cercle de lumière. Les objets n'apparaissent qu'au bout de 1,2 s, et seulement quand la créature est loin de tous les socles (96 px) ; trop près, le cercle est rouge et dit « Écarte-toi ».
 - **Équipe pleine** : choisir une créature à relâcher ouvre une confirmation (qui part, qui prend sa place, breloque rendue au sac, avertissement si elle est chromatique). « Non » est choisi d'avance ; Échap ou un clic à côté : revenir.

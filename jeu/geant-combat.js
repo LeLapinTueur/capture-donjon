@@ -10,7 +10,7 @@
    tys = types de la famille : bon type ×1,5, mauvais type (même « sans effet ») ×0,75, jamais zéro (gtEff).
    Hors « affaibli », dégâts ×0,75 ; affaibli, ×2. Sous la moitié des PV : colère. */
 const GTD={};
-let GTB=null,gtHurt=false;const GTFL=12,gtOn=()=>!!(G&&G.geant&&(G.floor===GTFL||gtHurt));
+let GTB=null,gtHurt=false;const GTFL=12,gtOn=()=>!!(G&&G.geant&&(G.floor===GTFL||gtHurt||rtOn()));
 {const o=biomeOf;biomeOf=function(f){return f===GTFL?'foret':o(f)}}
 {const o=genFloor;genFloor=function(){if(!gtOn())return o.apply(this,arguments);G.rooms={'0,0':{gx:0,gy:0,type:'geant',cleared:false,sz:'big'}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false}}
 {const o=initRoom;initRoom=function(r){if(!gtOn())return o(r);r.init=true;r.enemies=[];r.pick=[];r.items=[];r.grass=[];r.fires=[];r.gift=null;setGeo(r);r.grid=new Array(COLS*ROWS).fill(0);for(const i of foretMake().cells)if(i>=0&&i<r.grid.length)r.grid[i]=1;connected(r)}}
@@ -24,11 +24,12 @@ for(const k in GEANT_PNG){const im=new Image();im.src=GEANT_PNG[k];GTI[k]={im,w:
 function gtWhite(k){const s=GTI[k];if(s.w)return s.w;if(!s.im.complete||!s.im.naturalWidth)return null;const c=document.createElement('canvas');c.width=s.im.naturalWidth;c.height=s.im.naturalHeight;const g=c.getContext('2d');g.drawImage(s.im,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);return s.w=c}
 /* ---- entrer, sortir ---- */
 function gtEnter(id){if(!gtOn())GTB={floor:G.floor,rooms:G.rooms,roomsFloor:G.roomsFloor,cur:G.cur,trap:G.trap,x:P.x,y:P.y,hp:G.team.map(m=>[m,m.hp,m.ko]),act:G.act,mode:'play'};
- G.test=true;for(const m of G.team){m.ko=false;m.hp=m.max}G.geant={id,ph:'intro',t:0};G.floor=GTFL;genFloor();enter('0,0',null);
- const m=act(),s=mst(m),dps=s.dmg/Math.max(.08,s.rate)*(['duo','twin'].includes(s.shot)?2:1)*(1+.18*(G.team.length-1));
+ G.test=true;for(const m of G.team){m.ko=false;m.hp=m.max}G.geant={id,ph:'intro',t:0};G.floor=GTFL;G.rt=null;FORMODE='geant';genFloor();enter('0,0',null);
+ gtFoe(id);P.x=CX;P.y=IY1-90;for(const f of G.team){f.fx=P.x;f.fy=P.y}updCam(true);resumePlay();try{closeLate()}catch(_){}}
+/* le boss lui-même : ses PV suivent la force de l'équipe */
+function gtFoe(id){const m=act(),s=mst(m),dps=s.dmg/Math.max(.08,s.rate)*(['duo','twin'].includes(s.shot)?2:1)*(1+.18*(G.team.length-1));
  const D=GTD[id],e={kind:'geant',boss:true,gid:id,x:CX,y:CY-70,r:D.r||62,hp:1,max:1,lvl:Math.max(8,m.lvl),t:0,flash:0,slow:0,para:0,under:true,t1:null};e.hp=e.max=Math.round(dps*D.hpK);
- Object.assign(G.geant,{e,z:900,dps,pose:'repos',st:'repos',s:0,k:0,cd:1.4,n:0,last:'',rage:0,sq:0,fx:[],hits0:G.bossHits||0,T:0,gav:0});R().enemies=[e];
- P.x=CX;P.y=IY1-90;for(const f of G.team){f.fx=P.x;f.fy=P.y}updCam(true);resumePlay();try{closeLate()}catch(_){}}
+ Object.assign(G.geant,{e,z:900,dps,pose:'repos',st:'repos',s:0,k:0,cd:1.4,n:0,last:'',rage:0,sq:0,fx:[],hits0:G.bossHits||0,T:0,gav:0});R().enemies=[e]}
 function closeLate(){G.msgs=[];G.texts=[]}
 function gtLeave(){const B=GTB;GTB=null;G.geant=null;if(!B){G={mode:'home',msel:0};return}G.floor=B.floor;G.rooms=B.rooms;G.roomsFloor=B.roomsFloor;G.cur=B.cur;G.trap=B.trap;for(const[m,hp,ko]of B.hp){m.hp=Math.min(m.max,hp);m.ko=ko}G.act=B.act;
  G.pb=[];G.eb=[];G.strikes=[];G.haz=[];G.fxr=[];setGeo(R());P.x=B.x;P.y=B.y;P.dash=null;for(const f of G.team){f.fx=P.x;f.fy=P.y}P.trail=[];P.inv=1.5;updCam(true);resumePlay()}
@@ -43,7 +44,7 @@ function gtEffSay(k,x,y){const F=G.geant,n=performance.now();if(k===1||(F.efK===
 {const o=hit;hit=function(t,b,w){if(!t||t.kind!=='gtobj')return o(t,b,w);if(!gtOn())return;b.l=0;b.imp=1;t.flash=.1;if(G.geant.ph==='fight')gtD().objHit(G.geant,t,b)}}
 const gtObj=(sub,x,y,rr,q)=>{const o={kind:'gtobj',sub,x,y,r:rr,hp:1,max:1,lvl:1,t:0,flash:0,slow:0,para:0,t1:null,...q};R().enemies.push(o);return o},gtObjs=sub=>R().enemies.filter(o=>o.kind==='gtobj'&&!o.gone&&(!sub||o.sub===sub)),gtDel=o=>{o.gone=true;o.hp=0;R().enemies=R().enemies.filter(q=>q!==o)};
 {const o=killEnemy;killEnemy=function(e){if(e&&e.kind==='geant'){gtDown(e);return}if(e&&e.kind==='gtobj')return;o(e)}}
-{const o=hurt;hurt=function(ty,lv,src){if(!gtOn())return o(ty,lv,src);if(G.geant.ph!=='fight'||ty==='rien')return;const f=G.floor,GE=G.geant;G.floor=4;gtHurt=true;/* dégâts de la couche 4 */try{o(ty,lv,src)}finally{G.floor=f;gtHurt=false}if(G.mode==='over'){G.mode='play';GE.ph='ko';GE.t=0;gtClear();cryGt(.9)}}}
+{const o=hurt;hurt=function(ty,lv,src){if(!gtOn())return o(ty,lv,src);if(G.geant.ph!=='fight'||ty==='rien')return;if(rtOn())return o(ty,lv,src);/* route 2 : dégâts de la couche, vraie défaite */const f=G.floor,GE=G.geant;G.floor=4;gtHurt=true;/* dégâts de la couche 4 */try{o(ty,lv,src)}finally{G.floor=f;gtHurt=false}if(G.mode==='over'){G.mode='play';GE.ph='ko';GE.t=0;gtClear();cryGt(.9)}}}
 function gtClear(){G.eb=[];G.strikes=[];G.haz=[];if(G.geant)G.geant.fx=[]}
 const cryGt=(k=1)=>{atkSnd('rumble',null,null,.9*k);atkSnd('warble')};
 function gtDown(e){const F=G.geant;e.hp=1;e.dead=false;if(F.ph!=='fight')return;F.ph='mort';F.t=0;F.pose=gtD().rows[gtD().weak]!=null?gtD().weak:'repos';F.z=0;F.air=false;e.under=true;for(const o of gtObjs())gtDel(o);if(gtD().clear)gtD().clear(F);gtClear();G.shake=.6;cryGt(1.4);burst(e.x,e.y,'#c8fbff',40,300);burst(e.x,e.y,'#8678c8',30,220)}
@@ -124,7 +125,7 @@ function gtPanel(){const F=G.geant,D=gtD(),t=performance.now()/1000,s=Math.floor
 /* ---- mode test : onglet « Boss » ---- */
 TST_TABS.push('Boss');
 let gtLv=1;const tstGt=id=>()=>{G.tstGt=[id,gtLv];tstSay('Le combat commence en fermant ce menu')};
-const TST_GT=[["Niveau de l'équipe",[1,12,20].map(l=>[l>1?`Montée au Nv ${l}`:'Comme elle est',()=>{gtLv=l;if(G.tstGt)G.tstGt[1]=l},()=>gtLv===l?'  ✔':''])],['Boss géants',[]],['Boss géants (suite)',[]]];
+const TST_GT=[["Niveau de l'équipe",[1,5,12,20].map(l=>[l>1?`Montée au Nv ${l}`:'Comme elle est',()=>{gtLv=l;if(G.tstGt)G.tstGt[1]=l},()=>gtLv===l?'  ✔':''])],['Boss géants',[]],['Boss géants (suite)',[]]];
 function gtMenu(){Object.values(GTD).forEach((D,i)=>TST_GT[i<5?1:2][1].push([D.n,tstGt(D.id),()=>G.tstGt&&G.tstGt[0]===D.id?'  ✔':'']))}
 {const o=tstCols;tstCols=function(){if(!TST_GT[1][1].length)gtMenu();return tstTab===TST_TABS.indexOf('Boss')?TST_GT:o()}}
 {const o=closeTest;closeTest=function(){const L=G.tstGt;G.tstGt=null;o();if(L){if(L[1]>1)for(const m of G.team)while(m.lvl<L[1]){levelUp(m);m.xp=0}gtEnter(L[0])}}}

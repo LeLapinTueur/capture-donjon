@@ -1,0 +1,46 @@
+# Route 2, première couche (mode test) : salles, dix vagues, pauses, boss, vague bonus, capture, sortie, défaite, retour
+import sys
+from playwright.sync_api import sync_playwright
+ok=True;SH=len(sys.argv)>1
+def check(c,m):
+    global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and bool(c)
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':760});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:300]));pg.on('console',lambda m:errs.append(m.text[:300]) if m.type in('error','warning') and 'ERR_' not in m.text and 'Failed to load' not in m.text and 'willRead' not in m.text else None);pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1200)
+    ev=pg.evaluate;w=pg.wait_for_timeout
+    def shot(n):
+        w(120)
+        if SH:pg.locator('#game').screenshot(path=f'/tmp/r2_{n}.png')
+    ev("""()=>{window.ACHV_OFF=true;window.LG=[];const o=logErr;logErr=(a,e)=>{LG.push(a+' '+(e&&e.message||e));o(a,e)};T.newGame(4);G.mode='play';G.intro=null;saveRun();window.K0=[G.floor,G.cur,act().lvl,G.team.length,act().hp];window.S0=JSON.stringify(Store.runs[Store.slot]);
+     window.pas=s=>{for(let i=0;i<s*60;i++){if(G.mode!=='play')break;update(1/60)}};window.tue=()=>{for(const e of[...R().enemies])if(!e.dead)killEnemy(e);R().enemies=R().enemies.filter(e=>!e.dead)};window.frappe=()=>{P.x=CX;P.y=CY+150;pas(1.5);P.y=CY+44;pas(.05)}}""")
+    pg.keyboard.press('F9');w(80);ev("tstTab=TST_TABS.indexOf('Boss');for(const l of['Montée au Nv 5','▶ Route 2'])(b=>tstClick({x:b.x+5,y:b.y+5}))(tstFind(l))");shot('menu');pg.keyboard.press('Escape');w(300)
+    r=ev("[rtOn(),R().type,R().sz,G.team.length,G.team.every(m=>m.lvl===5),coucheNom(G.floor),biomeOf(G.floor),R().cleared,Object.keys(G.rooms).length,G.rt.ph]");check(r==[True,'vague','big',3,True,'Forêt de nuit','foret',True,4,'attente'],f'la route commence {r}');shot('debut')
+    # petites salles
+    r=ev("""()=>{const o=[];enter('-1,0',[-1,0]);draw();o.push(R().type,R().items.length>8);enter('0,0',[1,0]);enter('1,0',[1,0]);draw();o.push(R().pick.map(p=>p.k).join());enter('0,0',[-1,0]);G.pkeys=0;o.push(doorOK(G.rooms['0,1']));G.pkeys=1;o.push(doorOK(G.rooms['0,1']));enter('0,1',[0,1]);draw();o.push(R().pick.map(p=>p.k).join());enter('0,0',[0,-1]);return o}""");check(r==['shop',True,'charm',False,True,'ct'],f'boutique, breloque libre, CT à Passe-partout {r}')
+    if SH:
+        for k,d in(('-1,0','boutique'),('1,0','breloque'),('0,1','ct')):ev(f"enter('{k}',null);G.msgs=[]");shot(d)
+        ev("enter('0,0',null);P.y=CY+160;updCam(true)")
+    # vagues
+    ev("G.god=true;frappe()");check(ev("G.rt.ph==='vague'&&G.rt.w===1&&!R().cleared&&G.rt.q.length===6"),'toucher le cristal : vague 1, six ennemis, portes fermées');w(900);shot('annonce')
+    r=ev("()=>{pas(1.3);const a=rtAlive();pas(3.6);return[a,rtAlive()]}");check(r==[3,6],f'deux groupes de trois {r}');shot('vague1')
+    r=ev("()=>{pas(8);const a=G.rt.w;pas(3);return[a,G.rt.w,G.rt.q.length+rtAlive()]}");check(r[0]==1 and r[1]==2 and 9<=r[2]<=12,f'pas finie en 15 s : la vague 2 arrive quand même {r}')
+    r=ev("()=>{let mx=0;for(let i=0;i<40;i++){pas(1);mx=Math.max(mx,rtAlive()+G.rt.q.length)}return[G.rt.w,mx]}");check(r[0]<=3 and r[1]<=16,f'jamais plus de 16 à la fois {r}');shot('foule')
+    r=ev("""()=>{const P0=[];let n=0;for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}P0.push(G.rt.w,G.rt.ph,R().cleared);return P0}""");check(r==[3,'pause',True],f'pause après la vague 3, portes ouvertes {r}');w(200);shot('pause')
+    r=ev("""()=>{const L=[];for(let k=0;k<3;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}L.push(G.rt.w)}return L}""");check(r==[6,9,10],f'pauses après 6, 9 et 10 {r}')
+    r=ev("[G.team.map(m=>m.lvl),G.coins,G.rt.kills,R().pick.filter(p=>p.k==='coin').length]");print('     ',r);check(r[2]==60,'soixante ennemis')
+    # boss
+    w(1100);ev("G.team.forEach(m=>m.evoHold=true);G.mode='play';G.evo=null;G.evoQ=[];frappe()");check(ev("G.rt.ph==='boss'&&gtOn()&&G.geant.id===G.rt.boss&&R().enemies.length===1&&R().enemies[0].kind==='geant'"),'le cristal se brise : un géant');w(3000);shot('boss_arrivee');w(2000);check(ev("G.geant.ph")=='fight','le combat commence');shot('boss')
+    ev("killEnemy(R().enemies[0]);window.X0=act().lvl+act().xp/100");r=ev("()=>{pas(5);return[G.geant,G.rt.ph,G.rt.exit,R().cleared,rtOn()]}");check(r==[None,'bonus?',True,True,True],f'vaincu : la porte s’ouvre, vague bonus proposée {r}');w(150);shot('bonus_choix')
+    # bonus
+    ev("frappe()");check(ev("G.rt.ph==='bonus?'&&G.rt.warn===1"),'premier contact : un rappel');ev("frappe()");check(ev("G.rt.ph==='bonus'&&!R().cleared&&G.rt.q.length===8"),'second contact : vague bonus')
+    r=ev("()=>{for(let i=0;i<200&&G.rt.ph==='bonus';i++){pas(.25);tue()}return[G.rt.ph,!!R().wild&&R().wild.id===G.rt.bonus,G.mode]}");check(r==['capture',True,'encounter'],f'réussie : la créature sauvage vient {r}')
+    r=ev("()=>{G.enc=null;G.mode='play';const n=G.team.length;finishCap(R());pas(.2);return[G.team.length-n,G.rt.ph,R().cleared]}");check(r==[1,'fini',True],f'capture {r}')
+    ev("P.x=CX;P.y=IY0+P.r;pas(.1)");w(700);check(ev("G.mode==='rtfin'&&G.rt.win"),'sortie par la porte du haut');shot('fin')
+    # recommencer puis défaite
+    pg.keyboard.press('Enter');w(200);check(ev("rtOn()&&G.rt.w===0&&G.team.length===3&&act().lvl===5&&G.mode==='play'"),'recommencer : équipe et niveaux du départ')
+    ev("()=>{frappe();G.god=false;G.team.forEach(m=>{m.hp=.5});for(let i=0;i<60&&G.mode==='play';i++){P.inv=0;hurt(null,9)}draw()}");w(700);check(ev("G.mode==='rtfin'&&!G.rt.win"),'toute l’équipe K.O. : défaite');shot('defaite')
+    pg.keyboard.press('Escape');w(200);r=ev("[!G.rt,G.mode,JSON.stringify([G.floor,G.cur,act().lvl,G.team.length,act().hp])===JSON.stringify(K0)]");check(r==[True,'play',True],f'retour au donjon tel quel {r}')
+    r=ev("(()=>{const a=JSON.parse(S0),b=Store.runs[Store.slot];return a.floor===b.floor&&a.team.length===b.team.length&&a.coins===b.coins})()");check(r,'la sauvegarde n’a pas bougé')
+    # chaque boss peut servir ici ; arène du mode test toujours bonne
+    r=ev("""()=>{const bad=[];for(const id in GTD){rtStart(true,5);G.rt.boss=id;G.god=true;G.rt.w=10;G.rt.ph='pause';rtBoss();pas(6);draw();if(!gtOn()||G.geant.ph!=='fight')bad.push(id);killEnemy(R().enemies[0]);pas(5);draw();if(G.rt.ph!=='bonus?')bad.push(id+' fin');rtRestore()}gtEnter('gloutombre');draw();if(FORMODE!=='geant')bad.push('arène');gtLeave();return bad}""");check(r==[],f'les dix géants marchent sur la route {r}')
+    check(ev('LG')==[] and not errs,'aucune erreur '+str(ev('LG')[:3])+str(errs[:3]));b.close()
+print('TOUT EST BON' if ok else 'DES ÉCHECS');sys.exit(0 if ok else 1)
