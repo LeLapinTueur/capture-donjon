@@ -3,6 +3,7 @@
    Actif quand G.rt existe et G.floor===G.rt.fl (la couche remplace une couche ordinaire de même difficulté).
    Une fiche RTL par couche : nom, types des ennemis, ennemis par vague (vagues 1-3, 4-6, 7-9, 10), vague des formes évoluées, plan des salles.
    out:'trou' : pas de porte en haut, le sol s'ouvre et on descend (changement de décor) ; chute:true : on arrive d'en haut.
+   inv : types des invités, des créatures de la génération 1 qui se glissent plus rarement dans les vagues (rtInv).
    On passe d'une couche à l'autre par la porte du haut ou le gouffre (rtNext) : l'équipe et ses PV suivent, tout le reste est neuf ;
    les géants sont tirés au départ (G.rt.bosses), jamais deux fois le même.
    · Grande salle centrale (25×15), un cristal noir au milieu ; petites salles : boutique, breloque,
@@ -15,10 +16,10 @@
    · Défaite seulement si toute l'équipe est K.O. Boss, créature bonus, breloque et CT sont tirés à l'arrivée dans la couche.
    Rien n'est enregistré : la partie en cours est mise de côté (RTB) et revient telle quelle à la sortie. */
 const RTL=[
- {n:'Forêt de nuit',v:'route:',bio:'foret',ty:['tenebres','insecte','plante'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
- {n:'Cœur de la forêt',v:'route2:',bio:'foret',out:'trou',ty:['tenebres','spectre','psy'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}},
- {n:'Forge abandonnée',v:'forge:',bio:'forge',chute:true,ty:['acier','elec','combat'],nb:[6,8,10,10],ev:4,xp:.4,loot:.34,plan:{'0,1':'shop','1,0':'charm','-1,0':'ct'}},
- {n:'Fonderie noire',v:'forge2:',bio:'forge',out:'trou',ty:['acier','tenebres','combat'],nb:[8,10,10,10],ev:3,xp:.35,loot:.3,plan:{'-1,0':'shop','1,0':'charm','2,0':'ct'}}];
+ {n:'Forêt de nuit',v:'route:',bio:'foret',ty:['tenebres','insecte','plante'],inv:['insecte','plante','poison'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
+ {n:'Cœur de la forêt',v:'route2:',bio:'foret',out:'trou',ty:['tenebres','spectre','psy'],inv:['spectre','psy','fee'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}},
+ {n:'Forge abandonnée',v:'forge:',bio:'forge',chute:true,ty:['acier','elec','combat'],inv:['elec','combat','feu'],nb:[6,8,10,10],ev:4,xp:.4,loot:.34,plan:{'0,1':'shop','1,0':'charm','-1,0':'ct'}},
+ {n:'Fonderie noire',v:'forge2:',bio:'forge',out:'trou',ty:['acier','tenebres','combat'],inv:['feu','combat','spectre'],nb:[8,10,10,10],ev:3,xp:.35,loot:.3,plan:{'-1,0':'shop','1,0':'charm','2,0':'ct'}}];
 const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=20,RTP=[3,6,9],RTBN=12;const rtL=()=>RTL[G.rt.i];
 let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=()=>rtOn()&&G.rooms&&R().type==='vague';
 {const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?rtL().bio:o(f)}}
@@ -72,10 +73,14 @@ function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2
 /* boucliers d'Acier : en groupe ils font un mur imperçable. Une seule espèce à bouclier par vague, en second, une créature sur trois ou quatre (rtGroup) */
 const rtAc=i=>hasT(sp(i),'acier');
 function rtMix(a,b,w){if(rtAc(a)&&rtAc(b)){const L=rtL(),l=G2N.filter(i=>i>=168&&EVO[i].len>1&&!rtAc(i)&&sp(i).stage===(w>=L.ev?2:1)&&L.ty.some(t=>hasT(sp(i),t)));a=pick(l)}return rtAc(a)?[b,a]:[a,b]}
+/* invités de la génération 1, décidé par l'auteur (« plus rarement, pour combler et varier ») : une vague sur deux, une espèce, une créature par groupe, soit environ un ennemi sur sept.
+   Jamais d'Acier (boucliers), de légendaire ni de forme finale */
+const RTINV=.5;
+function rtInv(w){if(Math.random()>=RTINV)return 0;const L=rtL(),st=w>=L.ev&&Math.random()<.6?2:1,l=DEX.filter(d=>d.id<=151&&!isMythe(d)&&d.stage===st&&!rtAc(d.id)&&L.inv.some(t=>hasT(d,t)));return l.length?pick(l).id:0}
 function rtGroup(ids,n,side,t,w){const r=R(),lx=IX1-IX0,ly=IY1-IY0,near=(x,y)=>side===0?x<IX0+lx*.34:side===1?x>IX1-lx*.34:side===2?y<IY0+ly*.36:y>IY1-ly*.36;
  for(let k=0;k<n;k++){let c=null;for(const d of[230,170,120]){c=freeCell(r,(x,y)=>near(x,y)&&dist(x,y,P.x,P.y)>d&&dist(x,y,CX,CY)>90);if(near(...c)&&dist(c[0],c[1],P.x,P.y)>110)break}const L=rollLvl();
-  G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:ids[(rtAc(ids[1])?k%3===2:k%2&&Math.random()<.8)?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0&&t===0})}}
-function rtWave(){const F=G.rt,L=RTL[F.i];F.w++;F.ph='vague';F.wt=0;F.next=0;R().cleared=false;const ids=rtSpecies(F.w),s=ri(0,3),d=pick([1,3]);/* groupes de 3 ou 4, chacun d'un autre côté */const nb=rtNb(F.w),ng=Math.ceil(nb/4);for(let g=0,left=nb;g<ng;g++){const c=Math.ceil(left/(ng-g));rtGroup(ids,c,(s+g*d)%4,g*RTG2,F.w);left-=c}
+  G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:k===1&&ids[2]?ids[2]:ids[(rtAc(ids[1])?k%3===2:k%2&&Math.random()<.8)?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0&&t===0})}}
+function rtWave(){const F=G.rt,L=RTL[F.i];F.w++;F.ph='vague';F.wt=0;F.next=0;R().cleared=false;const ids=[...rtSpecies(F.w),rtInv(F.w)],s=ri(0,3),d=pick([1,3]);/* groupes de 3 ou 4, chacun d'un autre côté */const nb=rtNb(F.w),ng=Math.ceil(nb/4);for(let g=0,left=nb;g<ng;g++){const c=Math.ceil(left/(ng-g));rtGroup(ids,c,(s+g*d)%4,g*RTG2,F.w);left-=c}
  F.ban=performance.now();atkSnd('rumble',null,null,.6);G.shake=Math.max(G.shake||0,.12)}
 const rtAlive=()=>R().enemies.filter(e=>e.hp>0&&!e.dead).length;
 function rtQueue(dt){const F=G.rt,r=R();for(const q of F.q){q.t-=dt;if(!q.on&&q.t<=0){q.on=true;q.a=RTAV;q.t0=performance.now()}else if(q.on){q.a-=dt;if(q.a<=0){q.dead=true;/* jamais sur le joueur */if(dist(q.x,q.y,P.x,P.y)<70){const c=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>150&&dist(x,y,q.x,q.y)<330);q.x=c[0];q.y=c[1]}
