@@ -7,7 +7,7 @@ L = importlib.import_module(sys.argv[1]); F = [(a.split(':')[0], a.split(':')[1]
 f = lambda z: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', z)
 K = 5; w = 32 * K; C = max(len(n) for _, n in F); im = Image.new('RGB', (190 + C * (2 * w + 34), len(F) * (w + 46) + 16), (29, 22, 40)); d = ImageDraw.Draw(im)
 for r, (t, N) in enumerate(F):
-    y = 36 + r * (w + 46); d.text((16, y + w / 2 - 8), t, font=f(15), fill=(190, 176, 214))
+    y = 36 + r * (w + 46); d.text((16, y + w / 2 - 8), t, font=f(15 if len(t) < 18 else 14), fill=(190, 176, 214))
     for i, n in enumerate(N):
         x = 190 + i * (2 * w + 34); d.text((x + w, y - 14), n, font=f(17), fill=(255, 244, 224), anchor='mm'); fn, P = L.NOMS[n]
         for j, v in enumerate(('front', 'side')):

@@ -55,7 +55,7 @@
         11. **Cliquetin → Verrouard** (Acier) : cloporte qui se referme comme un cadenas, puis comme une serrure de coffre.
         12. **Brumelin → Brumouton → Nébélier** (Spectre / Fée) : agneau de brume, puis bélier dont la laine cache des lueurs.
         13. **Paginou → Grimoth** (Spectre / Insecte) : papillon de nuit né d'un livre ; ses ailes sont des pages (lien possible avec le carnet du dresseur perdu).
-      - **Les 17 familles communes (40 créatures), proposées** : 6 familles de trois, 11 de deux. Lot 1 (`outils/lot22.py`) **validé** (« J'adore »). Lot 2 (`outils/lot23.py`) dessiné, en attente d'avis. Planches : `outils/planche_familles.py`. Restent 9 familles, 19 créatures.
+      - **Les 17 familles communes (40 créatures), proposées** : 6 familles de trois, 11 de deux. Lot 1 (`outils/lot22.py`) **validé** (« J'adore »). Lot 2 (`outils/lot23.py`) **validé** (« Continue j'adore ! »). Lot 3 (`outils/lot24.py`) dessiné, en attente d'avis. Planches : `outils/planche_familles.py`. Restent 4 familles, 8 créatures.
         1. ✏️ **Pébruine → Ombrelune** (Ténèbres / Fée) : chauve-souris enroulée comme un parapluie fermé, puis grande ouverte.
         2. ✏️ **Girouin → Cocardinal** (Acier / Vol) : poussin puis coq de girouette, plumes de tôle et de cuivre.
         3. ✏️ **Axopin → Axolys → Dracolys** (Dragon / Fée) : axolotl qui devient dragon, branchies en crinière.
@@ -64,8 +64,13 @@
         6. ✏️ **Toquin → Tocnoir → Huissombre** (Ténèbres / Psy) : aye-aye au long doigt lumineux, un heurtoir de porte au cou.
         7. ✏️ **Iguarc → Iguavolt → Plasmaguan** (Dragon / Électrik) : iguane à crête de plasma.
         8. ✏️ **Hermignon → Hermigel → Reinhermine** (Glace / Fée) : hermine des neiges, puis reine en cape d'hermine.
-        9. Glouton du grand froid, trois formes (Glace / Ténèbres).
-        10. Lucane à pinces d'atelier, deux formes (Insecte / Acier). 11. Diable de Tasmanie bagarreur (Ténèbres / Combat). 12. Casoar casqué (Combat / Vol). 13. Bison de basalte (Roche / Feu). 14. Tapir marchand de sable (Spectre / Psy). 15. Koala somnambule (Plante / Psy). 16. Manchot de glace taillée (Glace / Combat). 17. Scorpion à dard d'aimant (Sol / Acier).
+        9. ✏️ **Gloutin → Frimajou → Carcanuit** (Glace / Ténèbres) : glouton (carcajou) aux griffes de glace.
+        10. ✏️ **Lucanin → Lucétau** (Insecte / Acier) : lucane dont les pinces sont des mâchoires d'étau.
+        11. ✏️ **Tasmignon → Tasmauvais** (Ténèbres / Combat) : diable de Tasmanie boxeur, poings bandés.
+        12. ✏️ **Casquin → Casogriffe** (Combat / Vol) : casoar au casque de bronze.
+        13. ✏️ **Bisonceau → Basaltaure** (Roche / Feu) : bison aux colonnes de basalte, fissures de lave.
+        14. Tapir marchand de sable (Spectre / Psy). 15. Koala somnambule (Plante / Psy). 16. Manchot de glace taillée (Glace / Combat). 17. Scorpion à dard d'aimant (Sol / Acier).
+      - **Les 12 créatures sans évolution, proposées** (rien de validé), plus rares et un peu plus fortes qu'une première forme : 1. épouvantail vivant (Plante / Ténèbres) ; 2. gargouille de cathédrale (Roche / Ténèbres) ; 3. loup de brume solitaire (Spectre / Glace) ; 4. casse-noisette à remontoir (Acier / Fée) ; 5. dragon de papier plié (Dragon / Psy) ; 6. lézard à collerette de feu (Dragon / Feu) ; 7. cygne ballerine (Glace / Fée) ; 8. homard en armure (Acier / Combat) ; 9. autruche de foudre (Électrik / Sol) ; 10. chat des toits aux yeux de lanterne (Ténèbres / Feu) ; 11. scolopendre-train (Insecte / Électrik) ; 12. masque de théâtre hanté (Spectre / Combat).
       - **Taille voulue par l'auteur : 100 à 110 créatures, sans compter les légendaires** (remplace « environ 60 »).
         - Proposé, 105 : 13 familles déjà listées (32), 3 familles de starters (9), 17 autres familles (40), 12 évolutions nouvelles de créatures actuelles, 12 créatures seules ; plus 2 à 4 légendaires. Pas de bébés. Normal, Eau et Poison seulement en second type, rarement.
         - Totaux visés, types 1 et 2, avec les 151 : Ténèbres 18, Spectre 17, Combat 17, Électrik 17, Acier 16, Fée 15, Dragon 14, Glace 14 ; le reste réparti entre Feu, Vol, Plante, Insecte, Roche, Sol et Psy.
