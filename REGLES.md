@@ -508,6 +508,12 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Vague bonus** facultative : silhouette et types visibles ; toucher l'éclat deux fois. 8 ennemis, puis la créature sauvage à capturer (règles habituelles).
 - Chaque ennemi de vague donne ×0,5 d'expérience et 40 % du butin habituel, car ils sont deux fois plus nombreux que dans une couche ordinaire. Mesuré par un robot (équipe de 3 au Nv 5) : 2 à 7 minutes pour les dix vagues, 0 à 18 coups reçus, créature jouée au Nv 7 ou 8 à la fin.
 
+## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
+- **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.
+- Une arche de racines dans le mur du haut ; on y entre en marchant. Un message prévient en s'approchant.
+- **Fermé dans les parties normales tant que la route n'est pas finie** (`PAS_OUVERT`). En mode test, il est ouvert sans les oiseaux.
+- Arrivée par le passage : difficulté de la couche 1, équipe telle quelle (souvent un starter seul au Nv 1). Les vagues grossissent : 3 ennemis (vagues 1 à 3), 4 (4 à 6), 5 (7 à 9), 6 (vague 10), avec ×0,72 d'expérience chacun. Mesuré par un robot, starter seul : 3 défaites sur 18 essais, contre 6 sur 12 avec 6 ennemis dès le départ.
+
 ## Confort (jeu/confort.js, tests/test_confort.py)
 - **Récompenses au choix** (objets de boss, breloques de l'arène) : des socles vides dans un cercle de lumière. Les objets n'apparaissent qu'au bout de 1,2 s, et seulement quand la créature est loin de tous les socles (96 px) ; trop près, le cercle est rouge et dit « Écarte-toi ».
 - **Équipe pleine** : choisir une créature à relâcher ouvre une confirmation (qui part, qui prend sa place, breloque rendue au sac, avertissement si elle est chromatique). « Non » est choisi d'avance ; Échap ou un clic à côté : revenir.

@@ -11,16 +11,18 @@
    · Défaite seulement si toute l'équipe est K.O. Boss, créature bonus, breloque et CT sont tirés à l'arrivée dans la couche.
    Rien n'est enregistré : la partie en cours est mise de côté (RTB) et revient telle quelle à la sortie. */
 const RTL=[{n:'Forêt de nuit',fl:2,nb:6,ty:['tenebres','insecte','plante']}];
-const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=16,RTP=[3,6,9],RTXP=.5,RTLOOT=.4,RTBN=8;
+const RTXPP=.72,RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=16,RTP=[3,6,9],RTXP=.5,RTLOOT=.4,RTBN=8;
 let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=()=>rtOn()&&G.rooms&&R().type==='vague';
 {const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?'foret':o(f)}}
 /* ---- entrer, recommencer, sortir ---- */
-function rtStart(help,lv=1){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
+/* par = 'passage' : arrivée au début de la couche 1, souvent seul au Nv 1. Difficulté de la couche 1, et vagues qui grossissent : 3, 4, 5 puis 6 ennemis */
+const rtNb=w=>G.rt.par?Math.min(RTL[G.rt.i].nb,3+Math.floor((w-1)/3)):RTL[G.rt.i].nb;
+function rtStart(help,lv=1,par=null){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
  if(lv>1)for(const m of G.team)while(m.lvl<lv){levelUp(m);m.xp=0}
  if(help)while(G.team.length<3){const own=new Set(G.team.map(m=>m.id)),l=G2N.filter(i=>sp(i).stage===1&&EVO[i].len>1&&!own.has(i));G.team.push(joinMon(pick(l),act().lvl))}
  for(const m of G.team){m.ko=false;m.hp=m.max}const L=RTL[0],pool=G2N.filter(i=>EVO[i].len>1&&L.ty.some(t=>hasT(sp(i),t))&&sp(i).stage<=2&&i>=168);
- G.leg=null;G.geant=null;G.rt={help,lv,i:0,fl:L.fl,ph:'attente',w:0,t:0,q:[],T:0,kills:0,hits0:G.bossHits||0,cd:1,ck:0,boss:pick(Object.keys(GTD)),bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()};
- G.floor=L.fl;genFloor();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;
+ G.leg=null;G.geant=null;G.rt={help,lv,par,i:0,fl:par?1:L.fl,ph:'attente',w:0,t:0,q:[],T:0,kills:0,hits0:G.bossHits||0,cd:1,ck:0,boss:pick(Object.keys(GTD)),bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()};
+ G.floor=G.rt.fl;genFloor();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;
  msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg('Frappe le cristal noir pour réveiller la première vague')}
 function rtRestore(){const c=RTB;RTB=null;const s=c&&sanitizeRun(JSON.parse(c));if(!s){G={mode:'home',msel:0};return false}newGame(null,s);Store.runs[Store.slot]=JSON.parse(c);G.intro=null;resumePlay();return true}
 function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now();G.mode='rtfin';for(const k in keys)keys[k]=false;mouse.down=false;if(win)jingle('victoire')}
@@ -47,7 +49,7 @@ function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2
 function rtGroup(ids,n,side,t,w){const r=R(),lx=IX1-IX0,ly=IY1-IY0,near=(x,y)=>side===0?x<IX0+lx*.34:side===1?x>IX1-lx*.34:side===2?y<IY0+ly*.36:y>IY1-ly*.36;
  for(let k=0;k<n;k++){let c=null;for(const d of[230,170,120]){c=freeCell(r,(x,y)=>near(x,y)&&dist(x,y,P.x,P.y)>d&&dist(x,y,CX,CY)>90);if(near(...c)&&dist(c[0],c[1],P.x,P.y)>110)break}const L=rollLvl();
   G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:ids[k%2&&Math.random()<.8?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0})}}
-function rtWave(){const F=G.rt,L=RTL[F.i];F.w++;F.ph='vague';F.wt=0;F.next=0;R().cleared=false;const ids=rtSpecies(F.w),s=ri(0,3),s2=(s+pick([1,2,3]))%4,a=Math.ceil(L.nb/2);rtGroup(ids,a,s,0,F.w);rtGroup(ids,L.nb-a,s2,RTG2,F.w);
+function rtWave(){const F=G.rt,L=RTL[F.i];F.w++;F.ph='vague';F.wt=0;F.next=0;R().cleared=false;const ids=rtSpecies(F.w),s=ri(0,3),s2=(s+pick([1,2,3]))%4,nb=rtNb(F.w),a=Math.ceil(nb/2);rtGroup(ids,a,s,0,F.w);rtGroup(ids,nb-a,s2,RTG2,F.w);
  F.ban=performance.now();atkSnd('rumble',null,null,.6);G.shake=Math.max(G.shake||0,.12)}
 const rtAlive=()=>R().enemies.filter(e=>e.hp>0&&!e.dead).length;
 function rtQueue(dt){const F=G.rt,r=R();for(const q of F.q){q.t-=dt;if(!q.on&&q.t<=0){q.on=true;q.a=RTAV;q.t0=performance.now()}else if(q.on){q.a-=dt;if(q.a<=0){q.dead=true;/* jamais sur le joueur */if(dist(q.x,q.y,P.x,P.y)<70){const c=freeCell(r,(x,y)=>dist(x,y,P.x,P.y)>150&&dist(x,y,q.x,q.y)<330);q.x=c[0];q.y=c[1]}
@@ -62,14 +64,14 @@ function rtCrystal(dt){const F=G.rt,B=F.ph==='bonus?',rad=B?30:42;if(!['attente'
  if(!h||F.cd>0)return;F.cd=.6;F.off=0;if(B){if(!F.warn){F.warn=1;msg('Vague bonus : si toute l\'équipe tombe, c\'est la défaite. Écarte-toi, puis touche encore l\'éclat pour la lancer');atkSnd('chime');return}rtBonus();return}
  atkSnd('chime');burst(CX,CY-20,'#c9a0ff',24,200);G.shake=.2;if(F.w>=RTW)rtBoss();else rtWave()}
 function rtUpd(dt){const F=G.rt,r=R();if(!rtMain())return;F.T+=dt;rtQueue(dt);rtCrystal(dt);
- if(F.ph==='vague'){F.wt+=dt;const n=rtAlive(),q=F.q.length,stop=RTP.includes(F.w)||F.w>=RTW;if(!n&&!q){if(stop)rtPause();else{F.next+=dt;if(F.next>1.1)rtWave()}}else{F.next=0;if(!stop&&F.wt>=RTC&&n+q+RTL[F.i].nb<=RTMX)rtWave()}}
+ if(F.ph==='vague'){F.wt+=dt;const n=rtAlive(),q=F.q.length,stop=RTP.includes(F.w)||F.w>=RTW;if(!n&&!q){if(stop)rtPause();else{F.next+=dt;if(F.next>1.1)rtWave()}}else{F.next=0;if(!stop&&F.wt>=RTC&&n+q+rtNb(F.w+1)<=RTMX)rtWave()}}
  else if(F.ph==='bonus'){if(!rtAlive()&&!F.q.length){F.ph='capture';r.wsh=F.bonusSh;r.encSeen=false;spawnWild(r,F.bonus);if(r.wild){r.wild.x=CX;r.wild.y=CY}openEncounter(r,'wild')}}
  else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg('La porte du haut mène plus loin dans la forêt')}
  if(F.exit&&r.cleared&&Math.abs(P.x-CX)<34&&P.y<=IY0+P.r+4&&P.y<IY0+P.r+1)rtEnd(true)}
 {const o=update;update=function(dt){o(dt);if(!rtOn()||G.mode!=='play')return;try{rtUpd(dt)}catch(e){logErr('route 2',e)}}}
 /* beaucoup d'ennemis : moitié moins d'expérience et de butin chacun, pour gagner autant que dans une couche ordinaire */
 {const o=killEnemy;killEnemy=function(e){if(!rtOn()||!e||!e.wv||e.dead)return o(e);const r=R(),n=r.pick.length;rtKill=true;try{o(e)}finally{rtKill=false}G.rt.kills++;for(let i=r.pick.length-1;i>=n;i--)if(r.pick[i].k!=='charm'&&Math.random()>RTLOOT)r.pick.splice(i,1)}}
-{const o=gainXp;gainXp=function(b,l,x,y){return o(rtKill?b*RTXP:b,l,x,y)}}
+{const o=gainXp;gainXp=function(b,l,x,y){return o(rtKill?b*(G.rt.par?RTXPP:RTXP):b,l,x,y)}}
 /* le boss tombe : la route reprend la main à la place de l'écran d'essai */
 {const o=gtResult;gtResult=function(win){if(rtOn()){rtBossDone();return}o(win)}}
 /* ---- dessin ---- */
@@ -100,8 +102,8 @@ function rtHud(){const F=G.rt,r=R(),t=performance.now()/1000,L=RTL[F.i];if(r.wil
  const u=F.ban?(performance.now()-F.ban)/1000:9;if(u<1.6&&(wv||B)){const a=clamp(Math.min(u/.2,(1.6-u)/.4),0,1);ctx.save();ctx.globalAlpha=a;goldTxt(B?'Vague bonus !':F.w===RTW?'Dernière vague !':`Vague ${F.w}`,SCX,TOP+92-10*(1-a),34,'center','#fff4e0');ctx.restore()}}
 /* ---- fin ---- */
 let rtSel=0;
-function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv);return}}
-function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv)}}
+function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv,par}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par);return}}
+function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv,par}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par)}}
 function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'Plus loin dans la forêt…':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'La deuxième couche de la route n\'est pas encore construite.':F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w}.`,SCX,268);
  ctx.fillStyle='#b3a6c6';ctx.font=F_(15);ctx.fillText(`Temps : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s   ·   Ennemis vaincus : ${F.kills}   ·   Coups reçus : ${n}`,SCX,308);ctx.fillStyle='#8a7da0';ctx.font=F_(13);ctx.fillText('Partie d\'essai : rien n\'est compté, ta partie reprend où tu l\'avais laissée.',SCX,346);
  ['Recommencer','Retour au donjon'].forEach((l,i)=>{const b=GTR(i),on=inR(mouse,b)||(!TC.on&&rtSel===i&&!inR(mouse,GTR(1-i)));woodBtn(b.x,b.y,b.w,b.h,on,false,t);ctx.font=F_(18);ctx.textAlign='center';ctx.fillStyle=on?'#fff4e0':'#f0dcc0';ctx.fillText(l,b.x+b.w/2,b.y+34)})}
