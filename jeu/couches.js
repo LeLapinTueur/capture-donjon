@@ -27,7 +27,7 @@ function genFloor(){
  G.rooms=rooms;G.roomsFloor=G.floor;G.trap=null;const capT=Object.values(rooms).find(r=>r.type==='prison'||r.type==='capture');G.rumor=capT?(capT.type==='prison'?'prison':'cap'):false;
 }
 function enter(k,d){G.enterT=performance.now();
- if(G.cur&&G.rooms[G.cur]&&G.ice)for(const c of G.ice)if(G.rooms[G.cur].grid[c.i]===1)G.rooms[G.cur].grid[c.i]=0;
+ if(G.cur&&G.rooms[G.cur]&&G.rooms[G.cur].grid/* couche toute neuve : pas encore de sol */&&G.ice)for(const c of G.ice)if(G.rooms[G.cur].grid[c.i]===1)G.rooms[G.cur].grid[c.i]=0;
  G.cur=k;const r=R();setGeo(r);G.pb=[];G.eb=[];G.proj=[];G.haz=[];G.rings=[];G.lobs=[];G.ice=[];G.roomShieldUsed=false;G.roomKills=0;G.strikes=[];G.streams=[];G.orbs=[];G.azones=[];G.blasts=[];G.beams=[];G.fxr=[];G.bolts=[];G.arcs=[];P.dash=null;P.trail=[];
  if(!d){P.x=CX;P.y=CY+70}else{const[dx,dy]=d;if(dx===1){P.x=IX0+P.r+6;P.y=CY}if(dx===-1){P.x=IX1-P.r-6;P.y=CY}if(dy===1){P.x=CX;P.y=IY0+P.r+6}if(dy===-1){P.x=CX;P.y=IY1-P.r-6}}
  updCam(true);G.team.forEach(m=>{m.fx=P.x;m.fy=P.y});const first=!r.visited;r.visited=true;if(!r.init)initRoom(r);

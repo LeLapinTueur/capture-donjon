@@ -1,8 +1,11 @@
 /* Capture Donjon — jeu/route2.js */
-/* ================= la route 2, première couche : la Forêt de nuit (mode test, onglet « Boss ») =================
+/* ================= la route 2 : la Forêt de nuit, puis le Cœur de la forêt (mode test, onglet « Boss ») =================
    Actif quand G.rt existe et G.floor===G.rt.fl (la couche remplace une couche ordinaire de même difficulté).
-   · Grande salle centrale (25×15), un cristal noir au milieu ; petites salles : boutique (gauche), breloque (droite),
-     CT derrière une grille (bas, Passe-partout). En haut, la porte vers la suite, fermée jusqu'au boss.
+   Une fiche RTL par couche : nom, types des ennemis, ennemis par vague (vagues 1-3, 4-6, 7-9, 10), vague des formes évoluées, plan des salles.
+   On avance d'une couche à l'autre par la porte du haut (rtNext) : l'équipe et ses PV suivent, tout le reste est neuf ;
+   les géants sont tirés au départ (G.rt.bosses), jamais deux fois le même.
+   · Grande salle centrale (25×15), un cristal noir au milieu ; petites salles : boutique, breloque,
+     CT derrière une grille (Passe-partout) ; leur place dépend de la couche. En haut, la porte vers la suite, fermée jusqu'au boss.
    · 10 vagues de 6 à 10 ennemis, en groupes de 3 ou 4 (un toutes les RTG2 s, d'un autre côté), annoncés au sol RTAV s avant.
      Vague vidée : la suivante part aussitôt. Pas finie en RTC s : la suivante arrive quand même (RTMX en même temps au plus).
    · Pauses après les vagues 3, 6, 9 et 10, une fois la salle vide : portes ouvertes, butin ; frapper le cristal relance.
@@ -10,21 +13,29 @@
    · Vague bonus facultative : on voit la silhouette et les types avant ; réussie, la créature sauvage vient se faire capturer.
    · Défaite seulement si toute l'équipe est K.O. Boss, créature bonus, breloque et CT sont tirés à l'arrivée dans la couche.
    Rien n'est enregistré : la partie en cours est mise de côté (RTB) et revient telle quelle à la sortie. */
-const RTL=[{n:'Forêt de nuit',fl:2,nb:10,ty:['tenebres','insecte','plante']}];
-const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=20,RTP=[3,6,9],RTXP=.37,RTLOOT=.29,RTBN=12;
+const RTL=[
+ {n:'Forêt de nuit',v:'route:',ty:['tenebres','insecte','plante'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
+ {n:'Cœur de la forêt',v:'route2:',ty:['tenebres','spectre','psy'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}}];
+const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=20,RTP=[3,6,9],RTBN=12;const rtL=()=>RTL[G.rt.i];
 let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=()=>rtOn()&&G.rooms&&R().type==='vague';
 {const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?'foret':o(f)}}
 /* ---- entrer, recommencer, sortir ---- */
 /* par = 'passage' : arrivée au début de la couche 1, souvent seul au Nv 1. Difficulté de la couche 1 au lieu de la 2 */
-/* vagues qui grossissent : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite ; demandé par l'auteur après essai (3 à 6 : « bien trop peu ») */
-const rtNb=w=>Math.min(RTL[G.rt.i].nb,6+2*Math.floor((w-1)/3));
-function rtStart(help,lv=1,par=null){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
+/* vagues qui grossissent : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite à la première couche ; 7, 9 puis 10 à la deuxième ; demandé par l'auteur après essai (3 à 6 : « bien trop peu ») */
+const rtNb=w=>rtL().nb[Math.min(3,Math.floor((w-1)/3))];
+function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
  if(lv>1)for(const m of G.team)while(m.lvl<lv){levelUp(m);m.xp=0}
  if(help)while(G.team.length<3){const own=new Set(G.team.map(m=>m.id)),l=G2N.filter(i=>sp(i).stage===1&&EVO[i].len>1&&!own.has(i));G.team.push(joinMon(pick(l),act().lvl))}
- for(const m of G.team){m.ko=false;m.hp=m.max}const L=RTL[0],pool=G2N.filter(i=>EVO[i].len>1&&L.ty.some(t=>hasT(sp(i),t))&&sp(i).stage<=2&&i>=168);
- G.leg=null;G.geant=null;G.rt={help,lv,par,i:0,fl:par?1:L.fl,ph:'attente',w:0,t:0,q:[],T:0,kills:0,hits0:G.bossHits||0,cd:1,ck:0,boss:pick(Object.keys(GTD)),bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()};
- G.floor=G.rt.fl;genFloor();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;
- msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg('Frappe le cristal noir pour réveiller la première vague')}
+ for(const m of G.team){m.ko=false;m.hp=m.max}
+ const bosses=Object.keys(GTD);for(let i=bosses.length-1;i>0;i--){const j=ri(0,i);[bosses[i],bosses[j]]=[bosses[j],bosses[i]]}
+ G.leg=null;G.geant=null;G.rt={help,lv,par,de,bosses,T:0,kills:0,hits0:G.bossHits||0};rtLayer(de);G.floor=G.rt.fl;genFloor();rtArrive()}
+/* tirages de la couche i, faits à l'arrivée */
+function rtLayer(i){const L=RTL[i],F=G.rt,pool=G2N.filter(k=>EVO[k].len>1&&L.ty.some(t=>hasT(sp(k),t))&&sp(k).stage<=2&&k>=168);
+ Object.assign(F,{i,fl:(F.par?1:2)+i,ph:'attente',w:0,t:0,wt:0,next:0,q:[],cd:1,ck:0,off:0,warn:0,exit:false,ban:0,brk:0,boss:F.bosses[i],bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()})}
+function rtArrive(){const F=G.rt,L=rtL();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}G.pb=[];G.eb=[];updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;F.in=performance.now();
+ msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg(F.i?'Le chemin s\'est refermé derrière toi. Le cristal noir t\'attend':'Frappe le cristal noir pour réveiller la première vague')}
+/* avancer : même règles qu'entre deux couches ordinaires (nextFloor), l'équipe garde ses blessures */
+function rtNext(){rtLayer(G.rt.i+1);G.geant=null;nextFloor();rtArrive()}
 function rtRestore(){const c=RTB;RTB=null;const s=c&&sanitizeRun(JSON.parse(c));if(!s){G={mode:'home',msel:0};return false}newGame(null,s);Store.runs[Store.slot]=JSON.parse(c);G.intro=null;resumePlay();return true}
 function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now();G.mode='rtfin';for(const k in keys)keys[k]=false;mouse.down=false;if(win)jingle('victoire')}
 /* rien n'est enregistré ni effacé pendant la route */
@@ -32,7 +43,7 @@ function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now
 {const o=clearRun;clearRun=function(){if(rtOn())return;o()}}
 {const o=tstFloor;tstFloor=function(f){if(G.rt)G.rt=null;o(f)}}
 /* ---- plan et salles ---- */
-{const o=genFloor;genFloor=function(){if(!rtOn())return o.apply(this,arguments);G.rooms={'0,0':{gx:0,gy:0,type:'vague',sz:'big',cleared:true},'-1,0':{gx:-1,gy:0,type:'shop',cleared:true},'1,0':{gx:1,gy:0,type:'tresor',rk:'charm',cleared:true},'0,1':{gx:0,gy:1,type:'tresor',rk:'ct',cleared:true,locked:true}};G.roomsFloor=G.floor;G.trap=null;G.rumor=false}}
+{const o=genFloor;genFloor=function(){if(!rtOn())return o.apply(this,arguments);G.rooms={'0,0':{gx:0,gy:0,type:'vague',sz:'big',cleared:true}};for(const[k,t]of Object.entries(rtL().plan)){const[gx,gy]=k.split(',').map(Number);G.rooms[k]=t==='shop'?{gx,gy,type:'shop',cleared:true}:{gx,gy,type:'tresor',rk:t,cleared:true,...(t==='ct'?{locked:true}:{})}}G.roomsFloor=G.floor;G.trap=null;G.rumor=false}}
 {const o=initRoom;initRoom=function(r){if(!rtOn()||gtOn())return o(r);const F=G.rt;
  if(r.type==='shop'){o(r);r.grid=new Array(COLS*ROWS).fill(0);connected(r);return}
  r.init=true;r.enemies=[];r.pick=[];r.items=[];r.grass=[];r.fires=[];r.gift=null;r.grid=new Array(COLS*ROWS).fill(0);rtMode(r);
@@ -40,13 +51,15 @@ function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now
  if(r.rk==='charm'&&F.charm){r.pick.push({x:CX,y:CY,k:'charm',id:F.charm,ped:true});msg('Une breloque repose sur un piédestal')}
  if(r.rk==='ct'&&F.ct){r.pick.push({x:CX,y:CY,k:'ct',id:F.ct,ped:true});msg('Une CT repose sur un piédestal')}}}
 /* ouvertures de la salle affichée */
-function rtMode(r){FORMODE='route:'+(r.type==='vague'?'hbgd':r.type==='shop'?'d':r.rk==='charm'?'g':'h')}
+const RTS=[['h',0,-1],['b',0,1],['g',-1,0],['d',1,0]],rtSides=r=>RTS.map(([s,a,b])=>[s,G.rooms[(r.gx+a)+','+(r.gy+b)]]).filter(x=>x[1]);
+function rtMode(r){FORMODE=rtL().v+(r.type==='vague'?'hbgd':rtSides(r).map(x=>x[0]).join(''))}
 const RTD={h:['#7af0e0','#1c4a4c'],shop:['#6fdca0','#1c4a34'],charm:['#ffd84a','#5a3c1a'],ct:['#9be7ff','#1c3a5a'],ret:['#c8c0e8','#2c2448'],no:['#a45ce0','#2c1744']};
-function rtDoors(r){const f=foretMake(),shut=!r.cleared&&!dazeOut(r,true),L=r.type==='vague'?[['h',RTD.h,!G.rt.exit||shut?'ronces':''],['g',RTD.shop,shut?'ronces':''],['d',RTD.charm,shut?'ronces':''],['b',RTD.ct,shut?'ronces':G.rooms['0,1'].locked?'grille':'']]:[[r.type==='shop'?'d':r.rk==='charm'?'g':'h',RTD.ret,'']];
- const key=L.map(x=>x[0]+x[2]).join();if(f.dk0===key)return;f.dk0=key;for(const[s,c,k]of L)f.doorAt(s,k==='ronces'?RTD.no:c,k)}
+function rtDoors(r){const f=foretMake(),V=r.type==='vague',shut=!r.cleared&&!dazeOut(r,true),L=rtSides(r).map(([s,n])=>[s,n.type==='vague'||(n.rk==='charm'&&r.rk==='ct')?RTD.ret:RTD[n.rk||n.type],shut?'ronces':n.locked?'grille':'']);
+ if(V){L.push(['h',RTD.h,!G.rt.exit||shut?'ronces':'']);if(!L.some(x=>x[0]==='b'))L.push(['b',RTD.no,'ronces'])/* le chemin d'où l'on vient */}
+ const key=L.map(x=>x[0]+x[2]+x[1][0]).join();if(f.dk0===key)return;f.dk0=key;for(const[s,c,k]of L)f.doorAt(s,k==='ronces'?RTD.no:c,k)}
 /* ---- vagues ---- */
-/* deux espèces par vague, d'un même type ; formes évoluées à partir de la vague 5 */
-function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2N.filter(i=>i>=168&&EVO[i].len>1&&hasT(sp(i),t)),st=x=>all.filter(i=>sp(i).stage===x);const a=pick(st(1)),b=pick(w>=5?st(2):st(1));return[a,b||a]}
+/* deux espèces par vague, d'un même type ; formes évoluées à partir de la vague ev de la fiche */
+function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2N.filter(i=>i>=168&&EVO[i].len>1&&hasT(sp(i),t)),st=x=>all.filter(i=>sp(i).stage===x);const a=pick(st(1)),b=pick(w>=L.ev?st(2):st(1));return[a,b||a]}
 function rtGroup(ids,n,side,t,w){const r=R(),lx=IX1-IX0,ly=IY1-IY0,near=(x,y)=>side===0?x<IX0+lx*.34:side===1?x>IX1-lx*.34:side===2?y<IY0+ly*.36:y>IY1-ly*.36;
  for(let k=0;k<n;k++){let c=null;for(const d of[230,170,120]){c=freeCell(r,(x,y)=>near(x,y)&&dist(x,y,P.x,P.y)>d&&dist(x,y,CX,CY)>90);if(near(...c)&&dist(c[0],c[1],P.x,P.y)>110)break}const L=rollLvl();
   G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:ids[k%2&&Math.random()<.8?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0&&t===0})}}
@@ -67,12 +80,12 @@ function rtCrystal(dt){const F=G.rt,B=F.ph==='bonus?',rad=B?30:42;if(!['attente'
 function rtUpd(dt){const F=G.rt,r=R();if(!rtMain())return;F.T+=dt;rtQueue(dt);rtCrystal(dt);
  if(F.ph==='vague'){F.wt+=dt;const n=rtAlive(),q=F.q.length,stop=RTP.includes(F.w)||F.w>=RTW;if(!n&&!q){if(stop)rtPause();else{F.next+=dt;if(F.next>1.1)rtWave()}}else{F.next=0;if(!stop&&F.wt>=RTC&&n+q+rtNb(F.w+1)<=RTMX)rtWave()}}
  else if(F.ph==='bonus'){if(!rtAlive()&&!F.q.length){F.ph='capture';r.wsh=F.bonusSh;r.encSeen=false;spawnWild(r,F.bonus);if(r.wild){r.wild.x=CX;r.wild.y=CY}openEncounter(r,'wild')}}
- else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg('La porte du haut mène plus loin dans la forêt')}
- if(F.exit&&r.cleared&&Math.abs(P.x-CX)<34&&P.y<=IY0+P.r+4&&P.y<IY0+P.r+1)rtEnd(true)}
+ else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg('La porte du haut mène plus loin')}
+ if(F.exit&&r.cleared&&Math.abs(P.x-CX)<34&&P.y<=IY0+P.r+4&&P.y<IY0+P.r+1){if(F.i+1<RTL.length)rtNext();else rtEnd(true)}}
 {const o=update;update=function(dt){o(dt);if(!rtOn()||G.mode!=='play')return;try{rtUpd(dt)}catch(e){logErr('route 2',e)}}}
 /* beaucoup d'ennemis : moitié moins d'expérience et de butin chacun, pour gagner autant que dans une couche ordinaire */
-{const o=killEnemy;killEnemy=function(e){if(!rtOn()||!e||!e.wv||e.dead)return o(e);const r=R(),n=r.pick.length;rtKill=true;try{o(e)}finally{rtKill=false}G.rt.kills++;for(let i=r.pick.length-1;i>=n;i--)if(r.pick[i].k!=='charm'&&Math.random()>RTLOOT)r.pick.splice(i,1)}}
-{const o=gainXp;gainXp=function(b,l,x,y){return o(rtKill?b*RTXP:b,l,x,y)}}
+{const o=killEnemy;killEnemy=function(e){if(!rtOn()||!e||!e.wv||e.dead)return o(e);const r=R(),n=r.pick.length;rtKill=true;try{o(e)}finally{rtKill=false}G.rt.kills++;for(let i=r.pick.length-1;i>=n;i--)if(r.pick[i].k!=='charm'&&Math.random()>rtL().loot)r.pick.splice(i,1)}}
+{const o=gainXp;gainXp=function(b,l,x,y){return o(rtKill?b*rtL().xp:b,l,x,y)}}
 /* le boss tombe : la route reprend la main à la place de l'écran d'essai */
 {const o=gtResult;gtResult=function(win){if(rtOn()){rtBossDone();return}o(win)}}
 /* ---- dessin ---- */
@@ -89,7 +102,10 @@ function drawRtCrystal(t){const F=G.rt,B=F.ph==='bonus?';if(!['attente','pause',
 function drawRtTele(t){for(const q of G.rt.q){if(!q.on)continue;const p=clamp(1-q.a/RTAV,0,1);ctx.fillStyle=`rgba(164,92,224,${.12+.2*p})`;ctx.beginPath();ctx.ellipse(q.x,q.y+8,30,17,0,0,7);ctx.fill();for(let k=0;k<12;k++){const a=k/12*6.283+t*1.5,R1=34-14*p;ctx.fillStyle=k%3?'#a45ce0':'#e0b0ff';ctx.fillRect(GR(q.x+Math.cos(a)*R1)-3,GR(q.y+8+Math.sin(a)*R1*.56)-3,6,6)}}}
 {const o=drawRoom;drawRoom=function(r){if(!rtOn()){o(r);return}rtMode(r);rtDoors(r);const t=performance.now()/1000;ctx.fillStyle='#070a14';ctx.fillRect(-200,0,worldW()+400,worldH()+200);foretRoom();if(r.type!=='vague')return;drawRtCrystal(t);drawRtTele(t);
  if(G.rt.exit&&r.cleared){const y=GR(IY0+34+Math.sin(t*4)*5);ctx.fillStyle='#7af0e0';for(let k=0;k<3;k++)ctx.fillRect(GR(CX)-3-k*3,y+k*3,9+k*6,3)}}}
-{const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,24,.75]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
+{const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,28,.95]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
+/* ennemis cerclés de clair : ils se détachent du sol sombre (ombre portée nette dans quatre directions, sans flou) */
+let rtLis=false;{const o=drawEnemy;drawEnemy=function(e){rtLis=rtOn()&&e.kind==='mon'&&(e.ghost>0?1:4);try{o(e)}finally{rtLis=false}}}
+{const o=drawMon;drawMon=function(c,...a){if(rtLis&&c===ctx){const k=Math.max(1,Math.round(2*ctx.getTransform().a));ctx.save();ctx.shadowColor=G.rt.i?'#ff9ad8':'#d8c0ff';ctx.shadowBlur=0;for(const[x,y]of[[k,0],[-k,0],[0,k],[0,-k]].slice(0,rtLis)){/* fantôme insaisissable : un seul passage, il reste pâle */ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;o(c,...a)}ctx.restore()}return o(c,...a)}}
 /* carte : toutes les salles visibles dès l'arrivée, chacune avec son dessin (cristal, boutique, breloque, CT) ; flèche quand la sortie est ouverte */
 MAPC.vague='#4a3470';
 {const o=roomIcon;roomIcon=function(r,x,y,s,big){if(!rtOn()||r.type==='shop'){o(r,x,y,s,big);return}const F=G.rt;ctx.save();ctx.translate(x,y);s*=big?1.2:1.4;ctx.scale(s,s);const f=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
@@ -107,16 +123,18 @@ function rtHud(){const F=G.rt,r=R(),t=performance.now()/1000,L=RTL[F.i];if(r.wil
  const n=rtAlive()+F.q.length,rt=wv||B?`${n} ennemi${n>1?'s':''}`:F.ph==='bonus?'?'ou touche l\'éclat : vague bonus':F.ph==='fini'?'':'frappe le cristal';ctx.textAlign='right';ctx.font=FF(12.5,400);ctx.fillStyle='#cdc4fa';ctx.fillText(rt,lx+tw,y+19.5);
  const stop=RTP.includes(F.w)||F.w>=RTW;if(wv&&!stop){const q=clamp(1-F.wt/RTC,0,1);ornBar(lx,y+31,tw,11,q,q<.25?'#b03a4a':'#6a4ab8',q<.25?'#ff8a8a':'#b79cff')}else ornBar(lx,y+31,tw,11,(wv?F.w-1:F.w)/RTW,'#8a6a2a','#f2c14e');
  const u=F.ban?(performance.now()-F.ban)/1000:9;if(u<1.6&&(wv||B)){const a=clamp(Math.min(u/.2,(1.6-u)/.4),0,1);ctx.save();ctx.globalAlpha=a;goldTxt(B?'Vague bonus !':F.w===RTW?'Dernière vague !':`Vague ${F.w}`,SCX,TOP+92-10*(1-a),34,'center','#fff4e0');ctx.restore()}}
+/* arrivée dans une couche : le noir s'ouvre sur le nom du lieu */
+function rtIntro(){const F=G.rt,u=(performance.now()-F.in)/1000;if(u>2.6){F.in=0;return}const a=clamp(1-(u-.5)/.9,0,1),b=clamp(Math.min(u/.25,(2.6-u)/.6),0,1);ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#07060f';ctx.fillRect(0,0,W,H);ctx.globalAlpha=b;ctx.textAlign='center';ctx.font=F_(16);ctx.lineWidth=4;ctx.strokeStyle='#120d20';ctx.strokeText(`Route 2 · couche ${F.i+1}`,SCX,H/2-128);ctx.fillStyle='#7af0e0';ctx.fillText(`Route 2 · couche ${F.i+1}`,SCX,H/2-128);goldTxt(rtL().n,SCX,H/2-88,38,'center','#fff4e0');ctx.restore()}
 /* ---- fin ---- */
 let rtSel=0;
-function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv,par}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par);return}}
-function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv,par}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par)}}
-function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'Plus loin dans la forêt…':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'La deuxième couche de la route n\'est pas encore construite.':F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w}.`,SCX,268);
+function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de);return}}
+function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de)}}
+function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'La forêt est derrière toi':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'La troisième couche de la route n\'est pas encore construite.':F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w} · ${rtL().n}`,SCX,268);
  ctx.fillStyle='#b3a6c6';ctx.font=F_(15);ctx.fillText(`Temps : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s   ·   Ennemis vaincus : ${F.kills}   ·   Coups reçus : ${n}`,SCX,308);ctx.fillStyle='#8a7da0';ctx.font=F_(13);ctx.fillText('Partie d\'essai : rien n\'est compté, ta partie reprend où tu l\'avais laissée.',SCX,346);
  ['Recommencer','Retour au donjon'].forEach((l,i)=>{const b=GTR(i),on=inR(mouse,b)||(!TC.on&&rtSel===i&&!inR(mouse,GTR(1-i)));woodBtn(b.x,b.y,b.w,b.h,on,false,t);ctx.font=F_(18);ctx.textAlign='center';ctx.fillStyle=on?'#fff4e0':'#f0dcc0';ctx.fillText(l,b.x+b.w/2,b.y+34)})}
-{const o=draw;draw=function(){if(rtOn()&&G.mode==='over')rtEnd(false);o();if(G.mode==='rtfin'&&G.rt)rtPanel()}}
+{const o=draw;draw=function(){if(rtOn()&&G.mode==='over')rtEnd(false);o();if(rtOn()&&G.mode==='play'&&G.rt.in)rtIntro();if(G.mode==='rtfin'&&G.rt)rtPanel()}}
 {const o=musicWant;musicWant=function(){if(!G.team||!rtOn()||gtOn()||['win','quit','title'].includes(G.mode))return o();SND.bpmK=1;const F=G.rt,r=R();SND.intense=false;if(G.mode==='rtfin')return F.win?'victoire':'defaite';if(r.type==='shop')return'shop';if(r.wild)return'battle';if(F.ph==='vague'||F.ph==='bonus'){SND.bpmK=F.w>=8||F.ph==='bonus'?1.08:1;return'arene'}return'secret'}}
 /* ---- mode test : colonne de gauche de l'onglet « Boss » ---- */
 TST_GT[0][0]='Niveau de l\'équipe, et route 2';let rtHelp=true;
-TST_GT[0][1].push(['Route 2 : deux renforts Gén. 2',()=>{rtHelp=!rtHelp},()=>rtHelp?'  ✔':''],['▶ Route 2 : Forêt de nuit',()=>{G.tstRt=!G.tstRt;G.tstGt=null;tstSay(G.tstRt?'La route commence en fermant ce menu':'Annulé')},()=>G.tstRt?'  ✔':'']);
-{const o=closeTest;closeTest=function(){const go=G.tstRt&&!G.tstGt;G.tstRt=false;o();if(!go||G.mode!=='play')return;if(rtOn()||gtOn()){msg('Finis d\'abord cet essai');return}rtStart(rtHelp,gtLv,!rtHelp&&gtLv<2&&act().lvl<3?'passage':null)}}
+TST_GT[0][1].push(['Route 2 : deux renforts Gén. 2',()=>{rtHelp=!rtHelp},()=>rtHelp?'  ✔':''],...RTL.map((L,i)=>[`▶ Route 2 · ${i+1} : ${L.n}`,()=>{G.tstRt=G.tstRt===i+1?0:i+1;G.tstGt=null;tstSay(G.tstRt?'La route commence en fermant ce menu':'Annulé')},()=>G.tstRt===i+1?'  ✔':'']));
+{const o=closeTest;closeTest=function(){const go=!G.tstGt&&G.tstRt;G.tstRt=0;o();if(!go||G.mode!=='play')return;if(rtOn()||gtOn()){msg('Finis d\'abord cet essai');return}rtStart(rtHelp,gtLv,!rtHelp&&gtLv<2&&act().lvl<3?'passage':null,go-1)}}

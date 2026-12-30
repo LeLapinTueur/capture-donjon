@@ -34,7 +34,7 @@ function hudTeam(t){for(let i=0;i<4;i++){const m=G.team[i],x=8+i*81,y=6,w=75,h=7
   if(m.pts>0){const pu=.85+.15*Math.sin(t*5);ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(x+w-11,y+30,8*pu,0,7);ctx.fill();ctx.strokeStyle='#0b0810';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#1b1422';ctx.font=F(10,700);ctx.textAlign='center';ctx.fillText('+'+m.pts,x+w-11,y+33.5)}}}
 /* noms des couches (le décor suit biomeOf) */
 const COUCHES=['La Gueule de la Grotte','Les Galeries Suintantes','Le Bois Englouti','Les Racines Mortes','L\'Avant-poste Croquette','La Veine de Cristal','Les Échos Gelés','La Forge Noire','La Grande Porte'];
-const coucheNom=f=>f>11||typeof rtOn==='function'&&rtOn()&&f===G.floor?'Forêt de nuit':f>10?'Chez Croo':f>9?'Projet L':COUCHES[Math.max(1,Math.min(9,f||1))-1];
+const coucheNom=f=>typeof rtOn==='function'&&rtOn()&&f===G.floor?rtL().n:f>11?'Forêt de nuit':f>10?'Chez Croo':f>9?'Projet L':COUCHES[Math.max(1,Math.min(9,f||1))-1];
 /* capacités A / E : deux médaillons ronds qui se remplissent pendant la recharge */
 function hudAbilities(t){const m=act(),cx0=551,cy=38,R0=29;
  /* dalle sculptée qui relie les deux médaillons */
@@ -114,7 +114,7 @@ function roomIcon(r,ix,iy,sz,big){const t=r.type;
 function drawRoomMap(mx,my,mw,mh,cw,chh,gp,big){const c=R(),t=performance.now()/1000;ctx.save();ctx.beginPath();ctx.rect(mx,my,mw,mh);ctx.clip();
  const cmp=PS().compass,vis=r=>(!r.hidden||cmp)&&(r.visited||rtOn()/* route 2 : tout le plan est connu */||DIRS.some(([a,b])=>{const n=nbRaw(r,a,b);return n&&n.visited}));
  const rooms=Object.values(G.rooms).filter(vis);let ox=c.gx,oy=c.gy;
- if(big&&rooms.length){const xs=rooms.map(r=>r.gx),ys=rooms.map(r=>r.gy),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);ox=(x0+x1)/2;oy=(y0+y1)/2;const k=Math.min(1,(mw-20)/((x1-x0+1)*(cw+gp)),(mh-20)/((y1-y0+1)*(chh+gp)));cw*=k;chh*=k;gp*=k}
+ if((big||rtOn())&&rooms.length){const xs=rooms.map(r=>r.gx),ys=rooms.map(r=>r.gy),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);ox=(x0+x1)/2;oy=(y0+y1)/2;const k=Math.min(1,(mw-20)/((x1-x0+1)*(cw+gp)),(mh-20)/((y1-y0+1)*(chh+gp)));cw*=k;chh*=k;gp*=k}
  const sw=cw+gp,sh=chh+gp,ctr=r=>[mx+mw/2+(r.gx-ox)*sw,my+mh/2+(r.gy-oy)*sh];
  const dims=r=>{const wd=r.sz==='wide'||r.sz==='big',tl=r.sz==='tall'||r.sz==='big';return[wd?sw-gp*.25:cw*.82,tl?sh-gp*.25:chh*.8]};
  /* couloirs */

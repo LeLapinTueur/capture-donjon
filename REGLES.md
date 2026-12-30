@@ -500,7 +500,7 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
 ## Route 2, première couche : la Forêt de nuit (jeu/route2.js, tests/test_route2.py) : mode test seulement
-- Mode test, onglet « Boss », « ▶ Route 2 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. Rien n'est enregistré, la partie revient telle quelle.
+- Mode test, onglet « Boss », « ▶ Route 2 · 1 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. Rien n'est enregistré, la partie revient telle quelle.
 - **Salles** : grande salle centrale avec un cristal noir ; boutique à gauche, breloque à droite, CT en bas derrière une grille (un Passe-partout), porte de sortie en haut.
 - **Carte** : toutes les salles sont visibles dès l'arrivée sur la mini-carte et sur Tab, même pendant les vagues et le boss (demandé par l'auteur, vaut pour toutes les couches de la route). Un dessin par salle : cristal (crâne pendant le boss), pièce, breloque, disque de CT avec son cadenas ; une flèche en haut quand la sortie est ouverte.
 - **Vagues** : on frappe le cristal. 10 vagues : 6 ennemis (vagues 1 à 3), 8 (4 à 6), 10 ensuite, soit 82 en tout ; doublé après l'essai de l'auteur (« bien trop peu ») (deux espèces, types Ténèbres, Insecte ou Plante ; formes évoluées dès la vague 5 ; un champion à la vague 10), en groupes de 3 ou 4 toutes les 3,5 s, chacun d'un autre côté, annoncés au sol 1,1 s avant. Vague vidée : la suivante part. Pas finie en 15 s : la suivante arrive quand même, sans dépasser 20 ennemis.
@@ -508,6 +508,16 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Boss géant** au hasard : le cristal se brise. Dégâts de la couche, vraie défaite. Vaincu : grosse pièce, Super Cupule, 2 cœurs, porte ouverte.
 - **Vague bonus** facultative : silhouette et types visibles ; toucher l'éclat deux fois. 12 ennemis, puis la créature sauvage à capturer (règles habituelles).
 - Chaque ennemi de vague donne ×0,37 d'expérience et 29 % du butin habituel : ils sont nombreux, le total reste celui d'avant. Mesuré par un robot (équipe de 3 au Nv 5, 7 minutes au plus) : aucune défaite sur 12, 5 à 27 coups reçus, créature jouée au Nv 7 environ.
+- **Géants** : l'ordre est tiré au départ de la route, jamais deux fois le même.
+- **Ennemis cerclés de clair** sur toute la route, pour se détacher du sol sombre.
+
+## Route 2, deuxième couche : le Cœur de la forêt (fiche `RTL[1]` de jeu/route2.js, décor `route2:` de jeu/foret.js) : mode test seulement
+- On y arrive par la porte du haut de la Forêt de nuit (`rtNext`), même sans faire la vague bonus. L'équipe, ses blessures et le sac suivent ; mêmes effets qu'un changement de couche ordinaire. Le chemin se referme derrière. On peut aussi y aller directement : mode test, onglet « Boss », « ▶ Route 2 · 2 ».
+- **Décor** : la même forêt, plus corrompue. Terre violette, champignons mauves géants, cristaux noirs qui percent le sol, cercle de dalles autour du cristal, toiles, camp déchiré. Lucioles bleu-vert, pour ne pas les confondre avec des tirs.
+- **Salles** : boutique à droite, breloque à gauche, CT derrière la breloque (grille, un Passe-partout).
+- **Vagues** : 7 ennemis (1 à 3), 9 (4 à 6), 10 ensuite, soit 88 ; types Ténèbres, Spectre ou Psy ; formes évoluées dès la vague 4. ×0,35 d'expérience, 29 % du butin.
+- Mesuré par un robot qui n'achète rien et ne capture rien, équipe de 3 arrivée au Nv 7 ou 8 : 5 défaites sur 12 avant la fin des vagues (0 à la première couche). Starter seul : il ne tient pas. À juger par l'auteur.
+- Ajouter une couche : une fiche dans `RTL` (nom, décor, types, ennemis, plan des salles) et son décor dans foret.js.
 
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.
