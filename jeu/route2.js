@@ -1,5 +1,5 @@
 /* Capture Donjon — jeu/route2.js */
-/* ================= la route 2 : la Forêt de nuit, le Cœur de la forêt, la Forge abandonnée, puis la Fonderie noire (mode test, onglet « Boss ») =================
+/* ================= la route 2 : la Forêt de nuit, le Cœur de la forêt, la Forge abandonnée, la Fonderie noire, puis le Cimetière des dragons (mode test, onglet « Boss ») =================
    Actif quand G.rt existe et G.floor===G.rt.fl (la couche remplace une couche ordinaire de même difficulté).
    Une fiche RTL par couche : nom, types des ennemis, ennemis par vague (vagues 1-3, 4-6, 7-9, 10), vague des formes évoluées, plan des salles.
    out:'trou' : pas de porte en haut, le sol s'ouvre et on descend (changement de décor) ; chute:true : on arrive d'en haut.
@@ -19,7 +19,8 @@ const RTL=[
  {n:'Forêt de nuit',v:'route:',bio:'foret',ty:['tenebres','insecte','plante'],inv:['insecte','plante','poison'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
  {n:'Cœur de la forêt',v:'route2:',bio:'foret',out:'trou',ty:['tenebres','spectre','psy'],inv:['spectre','psy','fee'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}},
  {n:'Forge abandonnée',v:'forge:',bio:'forge',chute:true,ty:['acier','elec','combat'],inv:['elec','combat','feu'],nb:[6,8,10,10],ev:4,xp:.4,loot:.34,plan:{'0,1':'shop','1,0':'charm','-1,0':'ct'}},
- {n:'Fonderie noire',v:'forge2:',bio:'forge',out:'trou',ty:['acier','tenebres','combat'],inv:['feu','combat','spectre'],nb:[8,10,10,10],ev:3,xp:.35,loot:.3,plan:{'-1,0':'shop','1,0':'charm','2,0':'ct'}}];
+ {n:'Fonderie noire',v:'forge2:',bio:'forge',out:'trou',ty:['acier','tenebres','combat'],inv:['feu','combat','spectre'],nb:[8,10,10,10],ev:3,xp:.35,loot:.3,plan:{'-1,0':'shop','1,0':'charm','2,0':'ct'}},
+ {n:'Cimetière des dragons',v:'cim:',bio:'cimetiere',chute:true,ty:['dragon','glace','sol'],inv:['glace','dragon','fee'],nb:[6,8,10,10],ev:4,xp:.4,loot:.36,plan:{'-1,0':'shop','0,1':'charm','1,0':'ct'}}];
 const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=20,RTP=[3,6,9],RTBN=12;const rtL=()=>RTL[G.rt.i];
 let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=()=>rtOn()&&G.rooms&&R().type==='vague';
 {const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?rtL().bio:o(f)}}
@@ -37,7 +38,7 @@ function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSO
 function rtLayer(i){const L=RTL[i],F=G.rt,pool=G2N.filter(k=>EVO[k].len>1&&L.ty.some(t=>hasT(sp(k),t))&&sp(k).stage<=2&&k>=168);
  Object.assign(F,{i,fl:(F.par?1:2)+i,ph:'attente',w:0,t:0,wt:0,next:0,q:[],cd:1,ck:0,off:0,warn:0,exit:false,bord:0,ban:0,brk:0,boss:F.bosses[i],bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()})}
 function rtArrive(){const F=G.rt,L=rtL();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}G.pb=[];G.eb=[];updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;F.in=performance.now();
- msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg(L.chute?'Loin au-dessus, le gouffre se referme. Ici, les fours couvent encore':F.i?'Le chemin s\'est refermé derrière toi. Le cristal noir t\'attend':'Frappe le cristal noir pour réveiller la première vague')}
+ msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg(L.bio==='cimetiere'?'Le sable a amorti la chute. Ici dorment les dragons, et ceux qu\'on a oubliés':L.chute?'Loin au-dessus, le gouffre se referme. Ici, les fours couvent encore':F.i?'Le chemin s\'est refermé derrière toi. Le cristal noir t\'attend':'Frappe le cristal noir pour réveiller la première vague')}
 /* avancer : même règles qu'entre deux couches ordinaires (nextFloor), l'équipe garde ses blessures */
 function rtNext(){rtLayer(G.rt.i+1);G.geant=null;nextFloor();rtArrive()}
 /* descendre : le puits qui défile du jeu ordinaire (descente.js) ; la couche change pendant la chute */
@@ -70,11 +71,11 @@ function rtDoors(r){const f=foretMake(),V=r.type==='vague',shut=!r.cleared&&!daz
 /* ---- vagues ---- */
 /* deux espèces par vague, d'un même type ; formes évoluées à partir de la vague ev de la fiche */
 function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2N.filter(i=>i>=168&&EVO[i].len>1&&hasT(sp(i),t)),st=x=>all.filter(i=>sp(i).stage===x);const a=pick(st(1)),b=pick(w>=L.ev?st(2):st(1))||a;return rtMix(a,b,w)}
-/* boucliers d'Acier : en groupe ils font un mur imperçable. Une seule espèce à bouclier par vague, en second, une créature sur trois ou quatre (rtGroup) */
-const rtAc=i=>hasT(sp(i),'acier');
+/* « lourds », Acier (en groupe, un mur de boucliers) et Roche (en groupe, une pluie de rochers) : une seule de ces espèces par vague, en second, une créature sur trois ou quatre (rtGroup) */
+const rtAc=i=>hasT(sp(i),'acier')||hasT(sp(i),'roche');
 function rtMix(a,b,w){if(rtAc(a)&&rtAc(b)){const L=rtL(),l=G2N.filter(i=>i>=168&&EVO[i].len>1&&!rtAc(i)&&sp(i).stage===(w>=L.ev?2:1)&&L.ty.some(t=>hasT(sp(i),t)));a=pick(l)}return rtAc(a)?[b,a]:[a,b]}
 /* invités de la génération 1, décidé par l'auteur (« plus rarement, pour combler et varier ») : une vague sur deux, une espèce, une créature par groupe, soit environ un ennemi sur sept.
-   Jamais d'Acier (boucliers), de légendaire ni de forme finale */
+   Jamais d'Acier ni de Roche, de légendaire ni de forme finale */
 const RTINV=.5;
 function rtInv(w){if(Math.random()>=RTINV)return 0;const L=rtL(),st=w>=L.ev&&Math.random()<.6?2:1,l=DEX.filter(d=>d.id<=151&&!isMythe(d)&&d.stage===st&&!rtAc(d.id)&&L.inv.some(t=>hasT(d,t)));return l.length?pick(l).id:0}
 function rtGroup(ids,n,side,t,w){const r=R(),lx=IX1-IX0,ly=IY1-IY0,near=(x,y)=>side===0?x<IX0+lx*.34:side===1?x>IX1-lx*.34:side===2?y<IY0+ly*.36:y>IY1-ly*.36;
@@ -130,7 +131,7 @@ function drawRtTele(t){for(const q of G.rt.q){if(!q.on)continue;const p=clamp(1-
 {const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);if(F.exit&&rtL().out)L.push([RTT.x/3,RTT.y/3,40,1]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,28,.95]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
 /* ennemis cerclés de clair : ils se détachent du sol sombre (ombre portée nette dans quatre directions, sans flou) */
 let rtLis=false;{const o=drawEnemy;drawEnemy=function(e){rtLis=rtOn()&&e.kind==='mon'&&(e.ghost>0?1:4);try{o(e)}finally{rtLis=false}}}
-{const o=drawMon;drawMon=function(c,...a){if(rtLis&&c===ctx){const k=Math.max(1,Math.round(2*ctx.getTransform().a));ctx.save();ctx.shadowColor=['#d8c0ff','#ff9ad8','#ffd0a0','#ffd0a0'][G.rt.i]||'#d8c0ff';ctx.shadowBlur=0;for(const[x,y]of[[k,0],[-k,0],[0,k],[0,-k]].slice(0,rtLis)){/* fantôme insaisissable : un seul passage, il reste pâle */ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;o(c,...a)}ctx.restore()}return o(c,...a)}}
+{const o=drawMon;drawMon=function(c,...a){if(rtLis&&c===ctx){const k=Math.max(1,Math.round(2*ctx.getTransform().a));ctx.save();ctx.shadowColor=['#d8c0ff','#ff9ad8','#ffd0a0','#ffd0a0','#ffe8b8'][G.rt.i]||'#d8c0ff';ctx.shadowBlur=0;for(const[x,y]of[[k,0],[-k,0],[0,k],[0,-k]].slice(0,rtLis)){/* fantôme insaisissable : un seul passage, il reste pâle */ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;o(c,...a)}ctx.restore()}return o(c,...a)}}
 /* carte : toutes les salles visibles dès l'arrivée, chacune avec son dessin (cristal, boutique, breloque, CT) ; flèche quand la sortie est ouverte */
 MAPC.vague='#4a3470';
 {const o=roomIcon;roomIcon=function(r,x,y,s,big){if(!rtOn()||r.type==='shop'){o(r,x,y,s,big);return}const F=G.rt;ctx.save();ctx.translate(x,y);s*=big?1.2:1.4;ctx.scale(s,s);const f=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
