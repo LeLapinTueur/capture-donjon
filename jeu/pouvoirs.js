@@ -268,7 +268,7 @@ function drawFiche(m){const d=sp(m.id),t=performance.now()/1000,tc=TD[d.type].c;
  // évolution
  const rx=338,rw=W-rx-30;const L=evoLevel(m.id),nx=L!=null&&evoNext(m.id,m);mPanel(rx,132,rw,132,'Évolution',L==null?'#8a7da0':'#f2c14e');
  if(L==null){drawMon(ctx,d,rx+70,232,1.6,{still:true,sh:m.shiny});goldTxt(isSolo(m.id)?'Sans évolution':'Forme finale',rx+130,200,19,'left');ctx.textAlign='left';ctx.fillStyle='#b3a6c6';ctx.font=F(13);ctx.fillText(isSolo(m.id)?`${d.name} n'évolue pas : +1 point de stats bonus tous les 3 niveaux.`:`${d.name} n'évolue plus : chaque niveau renforce ses statistiques.`,rx+130,224)}
- else{const known=nx&&(Store.creator||Store.caught[nx]||(Store.seen&&Store.seen[nx]));drawMon(ctx,d,rx+62,236,1.5,{still:true,sh:m.shiny});
+ else{const known=nx&&(nx>DEXN||Store.creator||Store.caught[nx]||(Store.seen&&Store.seen[nx]));drawMon(ctx,d,rx+62,236,1.5,{still:true,sh:m.shiny});
   ctx.fillStyle='#f2c14e';const ax=rx+112;for(let k=0;k<3;k++){ctx.globalAlpha=.35+.65*((Math.sin(t*4-k)+1)/2);ctx.beginPath();ctx.moveTo(ax+k*12,206);ctx.lineTo(ax+k*12+8,214);ctx.lineTo(ax+k*12,222);ctx.fill()}ctx.globalAlpha=1;
   if(nx){if(known)drawMon(ctx,sp(nx),rx+190,236,1.5,{still:true,sh:m.shiny});else silMon(sp(nx),rx+190,236,1.5)}
   goldTxt(nx?(known?sp(nx).name:'Forme inconnue'):'Évolution',rx+250,182,19,'left');ctx.textAlign='left';

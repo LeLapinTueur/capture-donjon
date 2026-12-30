@@ -491,6 +491,14 @@ Une salle sur les couches où la pension apparaissait (35 %), verrouillée au pa
 ## Texte des boss
 Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, même s'il n'est pas fini d'écrire. La première demi-seconde et les touches gardées enfoncées sont ignorées, pour ne pas le rater en entrant dans la salle.
 
+## Génération 2 (jeu/gen2.js, data/gen2.js, tests/test_gen2.py) : mode test seulement
+- 105 créatures, n° 159 à 263, dans une table à part (`G2`) : aucun tirage au sort, compteur ou page du bestiaire ne les voit. En partie normale, elles n'existent pas.
+- Mode test (² ou F9), onglet « Gén. 2 » : choisir une créature, puis « Rejoint l'équipe », « Remplace la jouée », « Sauvage ici » ou « Ennemi ici ».
+- Mêmes règles que les autres : statistiques selon le type et la rareté, capacités, passifs et tirs de leurs types, évolutions (Nv 7 et 16 pour trois formes, Nv 9 à 11 pour deux), chromatiques. Une attaque et un K.O. animés par famille (`G2STY`).
+- Les 12 nouvelles évolutions de la génération 1 (`G2EV`) n'ont lieu qu'en mode test : Nv 20 après une deuxième forme, Nv 16 sinon.
+- Dessins dans `outils/lot17.py` à `lot27.py` ; `outils/gen2_vers_jeu.py` refait data/gen2.js. Changer l'ordre des familles change les numéros : à ne plus faire une fois la route ouverte.
+- Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
+
 ## Confort (jeu/confort.js, tests/test_confort.py)
 - **Récompenses au choix** (objets de boss, breloques de l'arène) : des socles vides dans un cercle de lumière. Les objets n'apparaissent qu'au bout de 1,2 s, et seulement quand la créature est loin de tous les socles (96 px) ; trop près, le cercle est rouge et dit « Écarte-toi ».
 - **Équipe pleine** : choisir une créature à relâcher ouvre une confirmation (qui part, qui prend sa place, breloque rendue au sac, avertissement si elle est chromatique). « Non » est choisi d'avance ; Échap ou un clic à côté : revenir.

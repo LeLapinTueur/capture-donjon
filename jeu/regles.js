@@ -76,14 +76,16 @@ const EVO={};for(let i=1;i<=151;i++)EVO[i]={stage:1,root:i,len:1};
 for(const x of LINES.split(',')){const[a,b]=x.split('-').map(Number);for(let i=a;i<=b;i++)EVO[i]={stage:i-a+1,root:a,len:b-a+1}}
 EVO[133]={stage:1,root:133,len:2};for(const i of[134,135,136])EVO[i]={stage:2,root:133,len:2};
 const STARTL=[1,2,4,5,7,8];
-function evoNext(id,m){const e=EVO[id];if(!e||e.stage>=e.len)return null;if(id===133){const h=m&&m.held,map={t_eau:134,t_elec:135,t_feu:136};return map[h]||[134,135,136][Math.floor(Math.random()*3)]}const n=EVO[id+1];return n&&n.root===e.root?id+1:null}
-function evoLevel(id){const e=EVO[id];if(!e||e.stage>=e.len)return null;if(id===133)return 10;const off=STARTL.includes(id)?0:(id*37)%3;return e.len===3?(e.stage===1?7:16)+off:9+off}
+function evoNext(id,m){if(g2Evo(id))return g2Evo(id);const e=EVO[id];if(!e||e.stage>=e.len)return null;if(id===133){const h=m&&m.held,map={t_eau:134,t_elec:135,t_feu:136};return map[h]||[134,135,136][Math.floor(Math.random()*3)]}const n=EVO[id+1];return n&&n.root===e.root?id+1:null}
+/* évolutions nouvelles de créatures de la génération 1 : en mode test seulement, pour l'instant */
+const G2EV={},g2Evo=id=>typeof G!=='undefined'&&G&&G.test&&G2EV[id]||0;
+function evoLevel(id){if(g2Evo(id))return EVO[id].len===2?20:16;const e=EVO[id];if(!e||e.stage>=e.len)return null;if(id===133)return 10;const off=STARTL.includes(id)||id>=159&&id<=167?0:(id*37)%3;return e.len===3?(e.stage===1?7:16)+off:9+off}
 const canEvo=m=>{const L=evoLevel(m.id);return L!=null&&m.lvl>=L&&!m.evoHold&&!m.ko};
 function evoQueue(){if(!G.team)return;G.evoQ=G.team.filter(canEvo);if(G.evoQ.length&&G.mode==='play')startEvo()}
 function startEvo(){const m=G.evoQ.shift();if(!m)return;const to=evoNext(m.id,m);if(!to)return;G.evo={m,from:m.id,to,t0:performance.now(),ph:'anim'};G.mode='evolve';for(const k in keys)keys[k]=false;mouse.down=false;markSeen(to);jingle('level')}
 function finishEvo(cancel){const E2=G.evo;if(!E2)return;const m=E2.m;if(cancel){m.evoHold=true;E2.ph='cancel';E2.t1=performance.now();return}
  const s0=sp(E2.from).st,s1=sp(E2.to).st,dh=s1.hp-s0.hp+1;E2.gain=[['Force',s1.dmg/s0.dmg-1,1],['PV max',dh,0],['Cadence',s0.rate/s1.rate-1,1],['Vitesse',s1.spd/s0.spd-1,1]].filter(x=>Math.abs(x[1])>=.01);m.id=E2.to;m.max=Math.max(1,m.max+dh);m.hp=Math.min(m.max,m.hp+Math.max(1,dh));refreshOffer(m);
- if(!Store.caught[E2.to]){Store.caught[E2.to]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(E2.to);updCount()}}
+ if(!Store.caught[E2.to]&&!G.test&&E2.to<=DEXN){Store.caught[E2.to]=true;Store.saveProgress();if(typeof updateCard==='function'){updateCard(E2.to);updCount()}}
  shinyLog();
  E2.ph='done';E2.t1=performance.now();jingle('capture');burst(P.x,P.y,'#ffffff',30,200)}
 /* inscrit au bestiaire les chromatiques de l'équipe (évolution, échange, œuf, parties d'avant) */
@@ -159,16 +161,18 @@ const SPEED=1.2,RATE=.95; /* SPEED : déplacement et vitesse des projectiles ; R
 function statsOf(d){const r=mulberry(d.id*977+13),tb=TD[d.type],ti=TIERS[d.tier];return{hp:Math.max(tb.hp<=-4?3:4,ti.hp+tb.hp+Math.floor(r()*3)),spd:(185+tb.spd+r()*40)*SPEED,dmg:tb.dmg*(.88+r()*.24)*ti.m,rate:tb.rate/RATE,shot:tb.shot,ss:tb.ss*SPEED,range:tb.range/SPEED}}
 const Store={custom:{},caught:{},slots:{1:{},2:{},3:{}},seenSlots:{1:{},2:{},3:{}},seen:{},shinySlots:{1:{},2:{},3:{}},shiny:{},runs:{1:null,2:null,3:null},slot:1,col:null,owner:false,creator:false};Store.caught=Store.slots[1];Store.seen=Store.seenSlots[1];Store.shiny=Store.shinySlots[1];
 const revealed=id=>Store.creator||!!Store.caught[id],seenMon=id=>revealed(id)||!!Store.seen[id];
-function markSeen(id){if(!id||Store.seen[id]||Store.caught[id])return;Store.seen[id]=true;Store.seenDirty=true;if(typeof updateCard==='function')updateCard(id);if(typeof updCount==='function')updCount()}
+function markSeen(id){if(!id||id>DEXN||Store.seen[id]||Store.caught[id])return;Store.seen[id]=true;Store.seenDirty=true;if(typeof updateCard==='function')updateCard(id);if(typeof updCount==='function')updCount()}
 setInterval(()=>{if(Store.seenDirty){Store.seenDirty=false;Store.saveProgress()}},4000);
 /* chaque évolution se sent : au moins +20 % de Force (et de dégâts par seconde si la cadence change) et +2 PV de base
    par rapport au stade d'avant ; une espèce qui gagne déjà plus garde ses stats */
-const EVO_DMG=1.2,EVO_HP=2,evoPrev=id=>{const e=EVO[id];return e&&e.stage>1?(e.root===133?133:id-1):0};
-function evoBoost(id,st){const p=evoPrev(id),a=p&&DEX[p-1]&&DEX[p-1].st;if(!a)return st;return{...st,hp:Math.max(st.hp,a.hp+EVO_HP),dmg:Math.max(st.dmg,a.dmg*EVO_DMG,a.dmg/a.rate*EVO_DMG*st.rate)}}
+const EVO_DMG=1.2,EVO_HP=2,evoPrev=id=>{const e=EVO[id];return e&&e.stage>1?e.prev||(e.root===133?133:id-1):0};
+function evoBoost(id,st){const p=evoPrev(id),a=p&&sp(p)&&sp(p).st;if(!a)return st;return{...st,hp:Math.max(st.hp,a.hp+EVO_HP),dmg:Math.max(st.dmg,a.dmg*EVO_DMG,a.dmg/a.rate*EVO_DMG*st.rate)}}
 /* une créature sans évolution gagne à la place 1 point de stats en plus tous les 3 niveaux */
 const SOLO_LV=3,isSolo=id=>!!EVO[id]&&EVO[id].len===1,soloPts=(id,lvl)=>isSolo(id)?Math.floor(lvl/SOLO_LV):0;
 function rebuild(){DEX=BASE.map(b=>{const c=Store.custom[b.id];const d=c?{...b,...c,look:{...b.look,...(c.look||{})}}:{...b,look:{...b.look}};d.id=b.id;if(b.tier==='fusion'||b.tier==='unique')d.tier=b.tier;if(FAB.includes(b.id)&&d.tier==='legend')d.tier='fabuleux';d.st=statsOf(d);return d});for(const d of DEX)d.st=evoBoost(d.id,d.st)}
-const sp=id=>DEX[id-1];
+/* génération 2 (n° 159 et plus) : table à part, jamais parcourue par les tirages au sort (jeu/gen2.js) */
+const G2={},okMon=id=>Number.isInteger(+id)&&(+id>=1&&+id<=DEXN||!!G2[+id]);
+const sp=id=>DEX[id-1]||G2[id];
 const spriteCache=new Map();
 const spriteCC=new Map();function spriteC(d){const b=sprite(d);let e=spriteCC.get(d.id);if(!e||e.b!==b||e.k!==b.dataset?.k){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';g.fillStyle='rgba(70,10,100,.42)';g.fillRect(0,0,32,32);e={b,c};spriteCC.set(d.id,e)}return e.c}
 function sprite(d){const key=d.pix.pal.join('')+d.pix.d;let e=spriteCache.get(d.id);if(!e||e.k!==key){const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');for(let i=0;i<1024;i++){const ch=d.pix.d[i];if(ch==='.')continue;g.fillStyle=d.pix.pal[parseInt(ch,16)];g.fillRect(i%32,i/32|0,1,1)}e={k:key,c};spriteCache.set(d.id,e)}return e.c}
