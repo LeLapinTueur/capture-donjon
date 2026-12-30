@@ -5,7 +5,7 @@
    · Racines : elles sortent là où tu marches, l'une après l'autre. · Haie : un mur de racines avec un seul passage traverse
      la salle. · Feuilles : deux spirales qui tournent.
    · En colère : terrier plus rapide, il laisse des racines derrière lui, haies plus serrées. */
-GTD.racinoire={id:'racinoire',n:'Racinoire',sub:'Le gardien enraciné',ty:'plante',acc:'#7ad15a',eb:'#7ad15a',rows:{repos:0,terre:1,racines:2,coeur:3},poses:{haie:'racines',feuilles:'racines',surgit:'terre'},roar:'racines',weak:'coeur',weakT:4.8,weakMsg:'Déterré ! Vise le cœur !',count:'Déterré',hpK:50,intro:'lueur',fast:['terre'],noRage:['terre','surgit'],port:[16,2,48,38],
+GTD.racinoire={id:'racinoire',tys:['plante','spectre'],n:'Racinoire',sub:'Le gardien enraciné',ty:'plante',acc:'#7ad15a',eb:'#7ad15a',rows:{repos:0,terre:1,racines:2,coeur:3},poses:{haie:'racines',feuilles:'racines',surgit:'terre'},roar:'racines',weak:'coeur',weakT:4.8,weakMsg:'Déterré ! Vise le cœur !',count:'Déterré',hpK:50,intro:'lueur',fast:['terre'],noRage:['terre','surgit'],port:[16,2,48,38],
  win:'Ses racines se détendent. Il s\'endort, le cœur léger.',lose:'Racinoire t\'a planté là…',
  init(F){F.pou=[];F.haies=[];F.n=0;F.need=F.dps*1.5;F.fill=0},clear(F){F.pou=[];F.haies=[];F.gone=false},onRage(F){F.haies=[]},
  next(F){if(F.n>=2){F.n=0;return'terre'}F.n++;return pick(['racines','haie','feuilles'].filter(k=>k!==F.last))},

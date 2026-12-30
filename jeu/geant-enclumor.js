@@ -6,7 +6,7 @@
      au nez. Deux brûlants dans la même aspiration : SONNÉ (affaibli).
    · Repousse : yeux rouges, il renvoie la ferraille froide et des ondes de choc avec deux ouvertures.
    · Coup de groin : trois fissures partent vers toi. · En colère : ondes plus rapides, un tas de plus. */
-GTD.enclumor={id:'enclumor',n:'Enclumor',sub:'L\'enclume qui marche',ty:'acier',acc:'#98a2b6',eb:'#aab6cc',rows:{repos:0,attire:1,repousse:2,sonne:3},poses:{forge:'repos',groin:'repos'},roar:'repousse',weak:'sonne',weakT:4.8,weakMsg:'Sonné ! Frappe !',count:'Sonné',hpK:50,intro:'chute',fast:['attire','repousse'],noRage:['attire'],port:[14,6,52,41],
+GTD.enclumor={id:'enclumor',tys:['acier'],n:'Enclumor',sub:'L\'enclume qui marche',ty:'acier',acc:'#98a2b6',eb:'#aab6cc',rows:{repos:0,attire:1,repousse:2,sonne:3},poses:{forge:'repos',groin:'repos'},roar:'repousse',weak:'sonne',weakT:4.8,weakMsg:'Sonné ! Frappe !',count:'Sonné',hpK:50,intro:'chute',fast:['attire','repousse'],noRage:['attire'],port:[14,6,52,41],
  win:'Sa chaudière s\'éteint. La forêt redevient silencieuse.',lose:'Enclumor t\'a aplati…',
  init(F){F.heat=F.dps*.85;F.fall=[];F.rings=[];F.cold=0;F.cyc=0;F.boom=0},
  clear(F){F.fall=[];F.rings=[]},onRage(F){F.rings=[]},

@@ -4,7 +4,7 @@
      sortir du cercle, où que tu sois. Deux morsures ratées : ENSABLÉ (affaibli). · Nage : sa bosse traverse la salle et projette du sable des deux côtés.
    · Tempête : le vent te pousse, des rangées de sable traversent la salle avec des passages. · Geysers : zones au sol.
    · En colère : ses morsures sont plus vives, le vent plus fort. */
-GTD.sablombre={id:'sablombre',n:'Sablombre',sub:'La gueule du désert',ty:'sol',acc:'#e4b056',eb:'#e4b056',rows:{repos:0,tourbillon:1,plonge:2,ensable:3},poses:{nage:'plonge',tempete:'tourbillon',geysers:'repos'},roar:'tourbillon',weak:'ensable',weakT:4.8,weakMsg:'Ensablé ! Frappe !',count:'Ensablé',hpK:46,intro:'chute',fast:['tourbillon','tempete'],noRage:['tourbillon','nage'],port:[14,6,52,41],
+GTD.sablombre={id:'sablombre',tys:['sol','dragon'],n:'Sablombre',sub:'La gueule du désert',ty:'sol',acc:'#e4b056',eb:'#e4b056',rows:{repos:0,tourbillon:1,plonge:2,ensable:3},poses:{nage:'plonge',tempete:'tourbillon',geysers:'repos'},roar:'tourbillon',weak:'ensable',weakT:4.8,weakMsg:'Ensablé ! Frappe !',count:'Ensablé',hpK:46,intro:'chute',fast:['tourbillon','tempete'],noRage:['tourbillon','nage'],port:[14,6,52,41],
  win:'Le sable retombe. On entend enfin le silence.',lose:'Sablombre t\'a englouti…',
  init(F){F.n=0;F.bt=null;F.pl=0;F.wind=0;F.grains=[]},clear(F){F.bt=null;F.wind=0},onRage(F){F.wind=0},
  next(F){if(F.n>=2){F.n=0;return'tourbillon'}F.n++;return pick(['nage','tempete','geysers'].filter(k=>k!==F.last))},

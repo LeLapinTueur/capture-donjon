@@ -53,6 +53,7 @@ with sync_playwright() as p:
     def start(i,sid=4):
         ev(f"T.newGame({sid});G.mode='play';G.intro=null;gtEnter('{i}');G.god=true");w(2700);shot(i+'_intro');w(1900)
         check(ev("G.geant.ph")=='fight',f'{i} : entrée');ev("window.EE=G.geant.e;window.GG=G.geant;window.HT=(o,d)=>hit(o,{dmg:d,type:'normal',vx:0,vy:0,hit:new Set()},false);0")
+    start('enclumor');r=ev("(()=>{const h=ty=>{const a=EE.hp;gtGo('repos');GG.cd=9;hit(EE,{dmg:4,type:ty,vx:0,vy:0,hit:new Set()},false);return +(a-EE.hp).toFixed(3)};return[h('normal'),h('feu'),h('psy'),h('poison'),Object.values(GTD).every(D=>D.tys&&D.tys.length&&D.tys.every(k=>TD[k])&&EFF)]})()");n=ev("gtEff('normal')");check(abs(r[1]/r[2]-2)<.02 and r[3]>0 and abs(r[3]-r[2])<.01 and r[4],f'types : bon ×1,5, mauvais ×0,75, jamais zéro {r}');shot('types')
     check(ev("Object.keys(GTD).every(k=>TD[GTD[k].ty]&&GTI[k]&&Object.values(GTD[k].rows).length===4)"),'fiches complètes')
     # Enclumor
     start('enclumor');ev("G.eb=[];gtGo('forge')");w(900);shot('enc_forge');w(1000);n=ev("gtObjs('tas').length");check(n>=3,f'forge : {n} tas de ferraille')

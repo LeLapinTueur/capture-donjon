@@ -5,7 +5,7 @@
    · Coup de queue : le sol craque autour de lui, puis plus loin.
    · Étreinte : un anneau de vertèbres se referme sur toi en tournant. Une seule est FÊLÉE (elle brille) : la casser à temps
      brise l'anneau et l'assomme (affaibli). Sinon l'anneau se referme et éclate. En colère : deux vertèbres fêlées. */
-GTD.anneloss={id:'anneloss',n:'Anneloss',sub:'Le serpent sans fin',ty:'dragon',acc:'#c8b48a',eb:'#e6d8b8',rows:{repos:0,serre:1,crache:2,brise:3},poses:{os:'crache',files:'repos',queue:'repos'},roar:'crache',weak:'brise',weakT:4.8,weakMsg:'Brisé ! Frappe !',count:'Brisé',hpK:50,intro:'chute',fast:['serre'],noRage:['serre'],port:[16,0,48,38],
+GTD.anneloss={id:'anneloss',tys:['dragon','roche'],n:'Anneloss',sub:'Le serpent sans fin',ty:'dragon',acc:'#c8b48a',eb:'#e6d8b8',rows:{repos:0,serre:1,crache:2,brise:3},poses:{os:'crache',files:'repos',queue:'repos'},roar:'crache',weak:'brise',weakT:4.8,weakMsg:'Brisé ! Frappe !',count:'Brisé',hpK:50,intro:'chute',fast:['serre'],noRage:['serre'],port:[16,0,48,38],
  win:'Ses os s\'éparpillent. Le serpent a enfin trouvé sa fin.',lose:'Anneloss t\'a refermé dans ses anneaux…',
  init(F){F.files=[];F.an=null;F.n=0},clear(F){F.files=[];F.an=null},onRage(F){F.files=[]},
  next(F){if(F.n>=2){F.n=0;return'serre'}F.n++;return pick(['os','files','queue'].filter(k=>k!==F.last))},

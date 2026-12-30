@@ -5,7 +5,7 @@
      Chaque coup envoie un anneau de notes avec deux passages.
    · Foudre : des éclairs tombent en rangs serrés qui avancent. · Chant : deux rubans de notes qui ondulent.
    · En colère : rythme plus rapide, foudre sur toi en plus. */
-GTD.carillonde={id:'carillonde',n:'Carillonde',sub:'La cloche de l\'orage',ty:'elec',fem:true,acc:'#f2c14e',eb:'#ffe066',rows:{repos:0,sonne:1,vibre:2,felee:3},poses:{carillon:'repos',foudre:'vibre',chant:'vibre'},roar:'sonne',weak:'felee',weakT:4.8,weakMsg:'Fêlée ! Frappe !',count:'Fêlée',hpK:46,intro:'vol',hover:12,fast:['vibre','foudre','chant'],noRage:['carillon'],port:[14,2,52,41],
+GTD.carillonde={id:'carillonde',tys:['elec','acier'],n:'Carillonde',sub:'La cloche de l\'orage',ty:'elec',fem:true,acc:'#f2c14e',eb:'#ffe066',rows:{repos:0,sonne:1,vibre:2,felee:3},poses:{carillon:'repos',foudre:'vibre',chant:'vibre'},roar:'sonne',weak:'felee',weakT:4.8,weakMsg:'Fêlée ! Frappe !',count:'Fêlée',hpK:46,intro:'vol',hover:12,fast:['vibre','foudre','chant'],noRage:['carillon'],port:[14,2,52,41],
  win:'Une dernière note, très douce, puis l\'orage s\'éloigne.',lose:'Carillonde a sonné ton heure…',
  init(F){F.res=0;F.need=F.dps*1.25;F.n=0;F.beat=0;F.ring=0},wake(F){F.res=0},
  next(F){if(F.n>=2){F.n=0;return'carillon'}F.n++;return F.last==='foudre'?'chant':F.last==='chant'?'foudre':pick(['foudre','chant'])},

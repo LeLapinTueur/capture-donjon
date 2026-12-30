@@ -5,7 +5,7 @@
    · Reflets : elle disparaît et revient avec deux copies. Seule la vraie a une ombre. Une copie frappée éclate en morceaux
      de verre ; la vraie, assez touchée, se FÊLE (affaiblie). Trop tard : les copies tirent toutes ensemble.
    · En colère : trois copies, un rayon qui rebondit deux fois. */
-GTD.miroitelle={id:'miroitelle',n:'Miroitelle',sub:'La reine des reflets',ty:'psy',fem:true,acc:'#f08ac8',eb:'#ffaede',rows:{repos:0,reflets:1,eclat:2,fele:3},poses:{rayon:'repos',plumes:'repos',renvoi:'eclat',cache:'repos'},roar:'eclat',weak:'fele',weakT:4.8,weakMsg:'Fêlée ! Frappe !',count:'Fêlée',hpK:52,intro:'lueur',hover:6,fast:['eclat','renvoi'],noRage:['reflets','cache'],port:[16,8,48,38],
+GTD.miroitelle={id:'miroitelle',tys:['fee','psy'],n:'Miroitelle',sub:'La reine des reflets',ty:'psy',fem:true,acc:'#f08ac8',eb:'#ffaede',rows:{repos:0,reflets:1,eclat:2,fele:3},poses:{rayon:'repos',plumes:'repos',renvoi:'eclat',cache:'repos'},roar:'eclat',weak:'fele',weakT:4.8,weakMsg:'Fêlée ! Frappe !',count:'Fêlée',hpK:52,intro:'lueur',hover:6,fast:['eclat','renvoi'],noRage:['reflets','cache'],port:[16,8,48,38],
  win:'Ses miroirs ne montrent plus que les étoiles.',lose:'Tu es resté dans le miroir…',
  init(F){F.beams=[];F.seen=0;F.n=0},clear(F){F.beams=[];F.gone=false},onRage(F){F.beams=[];for(const o of gtObjs('reflet'))gtDel(o)},
  next(F){if(F.n>=(F.last==='reflets'?3:2)){F.n=0;return'cache'}F.n++;return pick(['plumes','rayon','renvoi'].filter(k=>k!==F.last))},

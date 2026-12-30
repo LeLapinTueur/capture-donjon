@@ -5,7 +5,7 @@
      que ses trajets se croisent. Toucher un fil fait mal ; un fil tient 13 s.
    · Ciseaux : une grande croix se dessine sur toi, puis se referme. · Bobines : elles roulent et rebondissent sur les bords.
    · En colère : quatre aiguilles de suite, plus vite, quatre coups de ciseaux. */
-GTD.tisseruine={id:'tisseruine',n:'Tisseruine',sub:'La couturière des ruines',ty:'insecte',fem:true,acc:'#b88ed0',eb:'#ffd9f0',rows:{repos:0,tisse:1,coupe:2,nouee:3},poses:{aiguille:'tisse',ciseaux:'coupe',bobines:'repos'},roar:'coupe',weak:'nouee',weakT:5,weakMsg:'Emmêlée ! Frappe !',count:'Emmêlée',hpK:43,intro:'chute',fast:['coupe','ciseaux'],noRage:['aiguille'],port:[14,8,52,41],
+GTD.tisseruine={id:'tisseruine',tys:['insecte','tenebres'],n:'Tisseruine',sub:'La couturière des ruines',ty:'insecte',fem:true,acc:'#b88ed0',eb:'#ffd9f0',rows:{repos:0,tisse:1,coupe:2,nouee:3},poses:{aiguille:'tisse',ciseaux:'coupe',bobines:'repos'},roar:'coupe',weak:'nouee',weakT:5,weakMsg:'Emmêlée ! Frappe !',count:'Emmêlée',hpK:43,intro:'chute',fast:['coupe','ciseaux'],noRage:['aiguille'],port:[14,8,52,41],
  win:'Son manteau se découd. Elle repart, plus légère.',lose:'Tisseruine t\'a cousu dans son manteau…',
  init(F){F.fils=[];F.cis=[];F.bob=[];F.wr=0;F.n=0},clear(F){F.fils=[];F.cis=[];F.bob=[];F.nd=null},onRage(F){F.cis=[];F.bob=[]},wake(F){F.wr=0},
  next(F){if(F.last!=='aiguille'){F.nb=F.rage?4:3;return'aiguille'}F.n++;return F.n%2?'ciseaux':'bobines'},

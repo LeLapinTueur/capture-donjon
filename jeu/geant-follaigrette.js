@@ -5,7 +5,7 @@
    · Feux : chaque feu allumé lance sa volée. · Souffle : un cône annoncé, puis un jet de flammes qui balaie.
    · Piqué : un couloir s'allume, elle le traverse et laisse des flammes au sol.
    · En colère : cinq feux, qui tournent autour de la salle. */
-GTD.follaigrette={id:'follaigrette',n:'Follaigrette',sub:'La flamme qui veille',ty:'spectre',fem:true,acc:'#3ac8e8',eb:'#4ad8f0',rows:{repos:0,feux:1,souffle:2,eteint:3},poses:{pique:'feux'},roar:'feux',weak:'eteint',weakT:6,weakMsg:'Éteinte ! Frappe !',count:'Éteinte',hpK:35,intro:'vol',hover:15,fast:['feux','pique'],noRage:['pique'],port:[18,0,44,34],
+GTD.follaigrette={id:'follaigrette',tys:['spectre','feu'],n:'Follaigrette',sub:'La flamme qui veille',ty:'spectre',fem:true,acc:'#3ac8e8',eb:'#4ad8f0',rows:{repos:0,feux:1,souffle:2,eteint:3},poses:{pique:'feux'},roar:'feux',weak:'eteint',weakT:6,weakMsg:'Éteinte ! Frappe !',count:'Éteinte',hpK:35,intro:'vol',hover:15,fast:['feux','pique'],noRage:['pique'],port:[18,0,44,34],
  win:'La dernière flamme s\'envole, tout doucement.',lose:'Follaigrette veille sur toi, maintenant…',
  init(F,e){F.flam=[];F.a0=0;this.relight(F,e)},clear(F){F.flam=[]},onRage(F,e){F.flam=[];for(const o of gtObjs('feu'))gtDel(o);this.relight(F,e)},wake(F,e){this.relight(F,e);gtSay(e,'Elle rallume ses feux','#c8fbff')},
  pos(F,i,n){const a=F.a0+Math.PI/4+i*2*Math.PI/n,rx=Math.min(430,(IX1-IX0)*.38),ry=(IY1-IY0)*.36;return[clamp(CX+Math.cos(a)*rx*(F.rage?.92:1.15),IX0+60,IX1-60),clamp(CY+Math.sin(a)*ry*(F.rage?.95:1.15),IY0+60,IY1-60)]},

@@ -5,7 +5,7 @@
      des débris traversent la salle et tu es attiré. Assez nourri : GAVÉ (affaibli). Sinon il recrache.
    · Crache : éventails de gouttes, d'autant plus nombreux qu'il a mangé. · Pluie d'encre : zones annoncées au sol.
    · En colère : deux bonds de suite, il recrache en spirale. */
-GTD.gloutombre={id:'gloutombre',n:'Gloutombre',sub:'Le crapaud qui avala la nuit',ty:'tenebres',acc:'#8678c8',eb:'#8a5ae0',rows:{repos:0,avale:1,crache:2,gave:3},poses:{pluie:'crache'},roar:'avale',weak:'gave',weakT:4.5,weakMsg:'Gavé ! Frappe !',count:'Gavé',hpK:52,intro:'chute',fast:['avale'],noRage:['avale'],port:[12,0,56,44],
+GTD.gloutombre={id:'gloutombre',tys:['tenebres'],n:'Gloutombre',sub:'Le crapaud qui avala la nuit',ty:'tenebres',acc:'#8678c8',eb:'#8a5ae0',rows:{repos:0,avale:1,crache:2,gave:3},poses:{pluie:'crache'},roar:'avale',weak:'gave',weakT:4.5,weakMsg:'Gavé ! Frappe !',count:'Gavé',hpK:52,intro:'chute',fast:['avale'],noRage:['avale'],port:[12,0,56,44],
  win:'La nuit s\'échappe de son ventre et remonte vers le ciel.',lose:'Gloutombre t\'a avalé…',
  init(F){F.need=F.dps*2.3;F.fill=0},
  next(F){const L=F.last==='avale'?['saut','pluie']:F.n%3===2?['avale']:['saut','pluie','avale'].filter(k=>k!==F.last),k=pick(L);F.n=k==='avale'?0:F.n+1;if(k==='saut')F.jumps=F.rage?2:1;if(k==='avale'){F.fill=0;F.deb=.2;cryGt(.8)}return k},

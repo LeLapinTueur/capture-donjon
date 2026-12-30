@@ -5,7 +5,7 @@
      SONNÉ (affaibli). S'il ne touche que le bord, des éclats jaillissent. À toi de placer un bloc entre vous.
    · Avalanche : des boules de neige dévalent la salle, colonnes annoncées. · Souffle : éventails de givre.
    · En colère : deux ou trois charges de suite, boules plus nombreuses. */
-GTD.givrecorne={id:'givrecorne',n:'Givrecorne',sub:'L\'hiver qui charge',ty:'glace',acc:'#6ec4f0',eb:'#aeeaff',rows:{repos:0,gratte:1,charge:2,sonne:3},poses:{givre:'gratte',avalanche:'gratte',souffle:'gratte'},roar:'gratte',weak:'sonne',weakT:5,weakMsg:'Corne brisée ! Frappe !',count:'Corne brisée',hpK:66,intro:'chute',fast:['charge'],noRage:['charge'],port:[16,2,48,38],
+GTD.givrecorne={id:'givrecorne',tys:['glace','combat'],n:'Givrecorne',sub:'L\'hiver qui charge',ty:'glace',acc:'#6ec4f0',eb:'#aeeaff',rows:{repos:0,gratte:1,charge:2,sonne:3},poses:{givre:'gratte',avalanche:'gratte',souffle:'gratte'},roar:'gratte',weak:'sonne',weakT:5,weakMsg:'Corne brisée ! Frappe !',count:'Corne brisée',hpK:66,intro:'chute',fast:['charge'],noRage:['charge'],port:[16,2,48,38],
  win:'La neige fond. Une première fleur perce le sol.',lose:'Givrecorne t\'a figé sur place…',
  init(F){F.fall=[];F.boul=[];F.miss=0},clear(F){F.fall=[];F.boul=[]},onRage(F){F.boul=[]},
  next(F){const n=gtObjs('glace').length;if(n<2&&F.last!=='givre')return'givre';const L=['avalanche','souffle'].filter(k=>k!==F.last);if(F.last!=='charge'&&n>0){F.nb=F.rage?3:2;return'charge'}return pick(L)},

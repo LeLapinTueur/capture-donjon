@@ -7,6 +7,7 @@
      weak (état « affaibli »), weakT (durée), weakMsg, hpK (PV = force de l'équipe × hpK), intro ('chute' | 'lueur' | 'vol'), hover,
      init(F,e), next(F) → nom de l'attaque suivante, ai{état(F,e,dt)}, hit(F,e,b) → multiplicateur ou null si le coup est absorbé,
      objHit(F,o,b), objDraw(o,t), under(F,e,t), over(F,e,t), step(F,e,dt), note(F), bar(F), lights(F), win, lose, port.
+   tys = types de la famille : bon type ×1,5, mauvais type (même « sans effet ») ×0,75, jamais zéro (gtEff).
    Hors « affaibli », dégâts ×0,75 ; affaibli, ×2. Sous la moitié des PV : colère. */
 const GTD={};
 let GTB=null,gtHurt=false;const GTFL=12,gtOn=()=>!!(G&&G.geant&&(G.floor===GTFL||gtHurt));
@@ -32,9 +33,12 @@ function closeLate(){G.msgs=[];G.texts=[]}
 function gtLeave(){const B=GTB;GTB=null;G.geant=null;if(!B){G={mode:'home',msel:0};return}G.floor=B.floor;G.rooms=B.rooms;G.roomsFloor=B.roomsFloor;G.cur=B.cur;G.trap=B.trap;for(const[m,hp,ko]of B.hp){m.hp=Math.min(m.max,hp);m.ko=ko}G.act=B.act;
  G.pb=[];G.eb=[];G.strikes=[];G.haz=[];G.fxr=[];setGeo(R());P.x=B.x;P.y=B.y;P.dash=null;for(const f of G.team){f.fx=P.x;f.fy=P.y}P.trail=[];P.inv=1.5;updCam(true);resumePlay()}
 /* ---- dégâts ---- */
+const gtEff=ty=>{if(!ty||!EFF[ty])return 1;const e=effOn(ty,{type:gtD().tys[0],type2:gtD().tys[1]});return e>1?1.5:e<1?.75:1};
+/* le jeu l'écrit, sans noyer l'écran : au changement, puis toutes les 4 s */
+function gtEffSay(k,x,y){const F=G.geant,n=performance.now();if(k===1||(F.efK===k&&n-F.efT<4000))return;F.efK=k;F.efT=n;txt(x,y-96,k>1?'Très efficace !':'Peu efficace…',k>1?'#7ad15a':'#b3a6c6')}
 {const o=hit;hit=function(t,b,w){if(!t||t.kind!=='geant'||!gtOn())return o(t,b,w);const F=G.geant,x=t.x,y=t.y;if(F.ph!=='fight'||F.st==='saut'&&F.air){if(b)b.l=0;return}
   const D=gtD(),g=F.st===D.weak,m=D.hit?D.hit(F,t,b,g):g?2:.75;if(m===null)return;
-  const d=b.dmg;b.dmg=d*m;try{o(t,b,w)}finally{b.dmg=d;t.x=x;t.y=y}t.para=t.frz=t.slow=0;if(g&&Math.random()<.35)burst(b.x??t.x,b.y??t.y,'#c8fbff',4,110)}}
+  const d=b.dmg,k=b.own===false?1:gtEff(b.type);b.dmg=d*m*k;gtEffSay(k,x,y);try{o(t,b,w)}finally{b.dmg=d;t.x=x;t.y=y}t.para=t.frz=t.slow=0;if(g&&Math.random()<.35)burst(b.x??t.x,b.y??t.y,'#c8fbff',4,110)}}
 /* objets du combat (ferraille, feux follets, reflets) : de vraies cibles, rangées avec les ennemis */
 {const o=hit;hit=function(t,b,w){if(!t||t.kind!=='gtobj')return o(t,b,w);if(!gtOn())return;b.l=0;b.imp=1;t.flash=.1;if(G.geant.ph==='fight')gtD().objHit(G.geant,t,b)}}
 const gtObj=(sub,x,y,rr,q)=>{const o={kind:'gtobj',sub,x,y,r:rr,hp:1,max:1,lvl:1,t:0,flash:0,slow:0,para:0,t1:null,...q};R().enemies.push(o);return o},gtObjs=sub=>R().enemies.filter(o=>o.kind==='gtobj'&&!o.gone&&(!sub||o.sub===sub)),gtDel=o=>{o.gone=true;o.hp=0;R().enemies=R().enemies.filter(q=>q!==o)};
@@ -96,10 +100,10 @@ function gtFx(t){const F=G.geant,e=F.e,D=gtD();if(D.over&&F.ph==='fight')D.over(
 /* bandeau : PV, et appétit pendant qu'il avale */
 {const o=drawHUD;drawHUD=function(){o();if(gtOn()&&G.mode!=='geant')try{gtHud()}catch(e){logErr('boss géantH',e)}}}
 function gtHud(){const F=G.geant,e=F.e,D=gtD(),N=[D.n,D.sub],wk=F.st===D.weak,t=performance.now()/1000;
- if(F.ph==='intro'){if(F.t<2.1)return;const a=clamp(Math.min((F.t-2.1)/.25,(4.3-F.t)/.3),0,1),y=H*.66;ctx.save();ctx.globalAlpha=a*.82;ctx.fillStyle='#120d20';ctx.fillRect(0,y-46,W,92);ctx.fillStyle=D.acc;ctx.fillRect(0,y-46,W,3);ctx.fillRect(0,y+43,W,3);ctx.globalAlpha=a;goldTxt(N[0],SCX,y+4,40,'center','#fff4e0');ctx.font=F_(16);ctx.textAlign='center';ctx.fillStyle='#cdc4fa';ctx.fillText(N[1],SCX,y+30);ctx.restore();return}
+ if(F.ph==='intro'){if(F.t<2.1)return;const a=clamp(Math.min((F.t-2.1)/.25,(4.3-F.t)/.3),0,1),y=H*.66;ctx.save();ctx.globalAlpha=a*.82;ctx.fillStyle='#120d20';ctx.fillRect(0,y-46,W,92);ctx.fillStyle=D.acc;ctx.fillRect(0,y-46,W,3);ctx.fillRect(0,y+43,W,3);ctx.globalAlpha=a;goldTxt(N[0],SCX,y+4,40,'center','#fff4e0');ctx.font=F_(16);ctx.textAlign='center';ctx.fillStyle='#cdc4fa';ctx.fillText(N[1],SCX,y+30);ctx.font=F_(13);{const w=D.tys.map(k=>ctx.measureText(TD[k].n).width+14);let bx=SCX-(w.reduce((a,b)=>a+b,0)+(w.length-1)*8)/2;for(const k of D.tys)bx+=badge(bx,y+66,k,true,13)+8}ctx.restore();return}
  if(F.ph!=='fight')return;const x=BAN.x,y=banY(),bw=BAN.w,bh=BAN.h,acc=wk?'#7ae0f0':F.rage?'#ff5040':D.acc,S=GTI[F.id];foePlate(x,y,bw,bh,acc,517);
  portraitMedal(x+34,y+bh/2,22,acc,()=>{ctx.imageSmoothingEnabled=false;ctx.drawImage(S.im,...D.port,x+8,y+bh/2-20,54,42)},{pulse:wk});
- const lx=x+68,tw=bw-88;goldTxt(N[0],lx,y+20,16,'left','#fff4e0');ctx.textAlign='right';ctx.font=FF(12.5,400);const nt=wk?'dégâts doublés !':(D.note&&D.note(F))||(F.rage?'en colère':'');ctx.fillStyle=wk?'#c8fbff':D.note&&D.note(F)?'#ffd98a':'#ff9a86';ctx.fillText(nt,lx+tw,y+19.5);
+ const lx=x+68,tw=bw-88;goldTxt(N[0],lx,y+20,16,'left','#fff4e0');ctx.font=FF(16);{let bx=lx+ctx.measureText(N[0]).width+12;for(const k of D.tys)bx+=badge(bx,y+19,k,true,11)+5}ctx.textAlign='right';ctx.font=FF(12.5,400);const nt=wk?'dégâts doublés !':(D.note&&D.note(F))||(F.rage?'en colère':'');ctx.fillStyle=wk?'#c8fbff':D.note&&D.note(F)?'#ffd98a':'#ff9a86';ctx.fillText(nt,lx+tw,y+19.5);
  ornBar(lx+6,y+31,tw-12,11,clamp(e.hp/e.max,0,1),wk?'#3a9ac0':'#6a4ab8',wk?'#c8fbff':'#b79cff');
  if(D.edge)for(const[ox,oy]of D.edge(F)){const sx=ox-CAM.x,sy=oy-CAM.y,X=clamp(sx,26,W-26),Y=clamp(sy,TOP+58,H-90);if(Math.abs(X-sx)+Math.abs(Y-sy)>30){gtFlame(X,Y,2.6,t,false,false);const a=Math.atan2(sy-Y,sx-X);ctx.fillStyle='#c8fbff';for(let k=0;k<3;k++)ctx.fillRect(GR(X+Math.cos(a)*(18+k*4))-(2-k)*1.5,GR(Y+Math.sin(a)*(18+k*4))-(2-k)*1.5,(3-k)*3,(3-k)*3)}}
  const br=D.bar&&!wk&&D.bar(F);if(br){const q=clamp(br.q,0,1),X=SCX-105,Y=y-24;ctx.fillStyle='#120d20';ctx.fillRect(X-6,Y-6,222,21);ctx.fillStyle='#8a5a2a';ctx.fillRect(X-3,Y-3,216,15);ctx.fillStyle='#2a1c30';ctx.fillRect(X,Y,210,9);ctx.fillStyle=q>.75?'#fff0a8':'#f2c14e';ctx.fillRect(X,Y,GR(210*q),9);ctx.font=F_(12);ctx.textAlign='center';ctx.fillStyle='#ffe8b8';ctx.strokeStyle='#120d20';ctx.lineWidth=4;ctx.strokeText(br.l,SCX,Y-11);ctx.fillText(br.l,SCX,Y-11)}}
