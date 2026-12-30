@@ -8,7 +8,10 @@ BIOMES.foret={n:'Forêt de nuit',floor:'#273654',wall:'#0b1220',line:'rgba(160,2
    'route2:' : le Cœur de la forêt (couche 2 de la route), même lieu plus corrompu : terre violette, champignons mauves géants,
    cristaux noirs qui percent le sol, cercle de vieilles dalles, toiles, camp déchiré. */
 const FORS={};let FORMODE='geant';
-function foretMake(){const key=worldW()+'x'+worldH()+FORMODE;if(FORS[key])return FORS[key];const RTM=FORMODE!=='geant',V2=FORMODE.startsWith('route2'),DO=RTM?FORMODE.split(':')[1]:'hb',big=COLS>20,has=c=>DO.includes(c);
+/* cristaux noirs qui percent le sol, dessinés par px(x, y, couleur, largeur, hauteur) */
+function foretCryst(px,x,y,s){for(let j=-2;j<4;j++)px(x-9*s+Math.abs(j),y+1+j,'rgba(5,6,16,.6)',Math.round(18*s)-2*Math.abs(j),1);for(const[dx,q,H,le]of[[-5,2.6,11,-.22],[5,2.8,14,.2],[0,4,20,.03]].map(z=>[z[0]*s,z[1]*s,z[2]*s,z[3]]))for(let j=0;j<=H;j++){const u=j/H,w=u<.18?q*(.6+u*2.2):u>.55?q*(1-(u-.55)/.45):q,l=Math.round(x+dx+j*le-w),n=Math.round(w*2);if(n<1)continue;px(l-1,y+2-j,'#07050f',n+3,1);for(let i=0;i<=n;i++){const v=i/n;px(l+i,y+2-j,v<.26?'#6a4a9c':v<.36?'#c9a0ff':v<.7?'#241738':'#130c20')}}
+ for(let k=0;k<5;k++){const a=k*1.3+.4;for(let i=0;i<5+k%3*2;i++)px(x+Math.cos(a)*(8*s+i),y+3+Math.sin(a)*(3+i*.5),i%3===1?'#a45ce0':'#4c2c6c')}}
+function foretMake(){const key=worldW()+'x'+worldH()+FORMODE;if(FORS[key])return FORS[key];if(FORMODE.startsWith('forge'))return forgeMake(key);/* forge.js */const RTM=FORMODE!=='geant',V2=FORMODE.startsWith('route2'),DO=RTM?FORMODE.split(':')[1]:'hb',big=COLS>20,has=c=>DO.includes(c);
 const ww=worldW(),wh=worldH(),LW=Math.ceil(ww/3),LH=Math.ceil(wh/3),X0=IX0/3,Y0=Math.round(IY0/3),X1=IX1/3,Y1=Math.round(IY1/3),MX=Math.round(CX/3),MY=Math.round(CY/3);
 const rn=mulberry(77),BA=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
 const cv0=document.createElement('canvas');cv0.width=LW;cv0.height=LH;const g=cv0.getContext('2d');
@@ -64,8 +67,7 @@ const stump=(x,y)=>{for(let j=-2;j<4;j++)px(x-11+Math.abs(j),y+4+j,'rgba(5,8,18,
 if(!big){mush(X0+20,Y0+34,1.6);mush(X0+31,Y0+38,1);mush(X1-24,Y1-18,1.7);mush(X1-37,Y1-13,1)}else if(!V2){stump(X0+75,Y0+58);stump(X1-78,Y1-52);
 mush(X0+22,Y0+40,1.9);mush(X0+34,Y0+45,1.1);mush(X1-28,Y0+38,2.3);mush(X1-44,Y0+43,1.2);mush(X1-24,Y1-26,1.8);mush(X0+150,Y0+20,1.2);mush(X0+142,Y0+24,.8);mush(X1-140,Y1-14,1.3);mush(X1-130,Y1-11,.9);mush(X0+16,Y1-76,1.2)}
 /* cristaux noirs qui percent le sol : [x, pied, demi-largeur, hauteur] pour chaque pointe */
-const CRY=[];const cryst=(x,y,s)=>{CRY.push([x,y,s]);for(let j=-2;j<4;j++)px(x-9*s+Math.abs(j),y+1+j,'rgba(5,6,16,.6)',Math.round(18*s)-2*Math.abs(j),1);for(const[dx,q,H,le]of[[-5,2.6,11,-.22],[5,2.8,14,.2],[0,4,20,.03]].map(z=>[z[0]*s,z[1]*s,z[2]*s,z[3]]))for(let j=0;j<=H;j++){const u=j/H,w=u<.18?q*(.6+u*2.2):u>.55?q*(1-(u-.55)/.45):q,l=Math.round(x+dx+j*le-w),n=Math.round(w*2);if(n<1)continue;px(l-1,y+2-j,'#07050f',n+3,1);for(let i=0;i<=n;i++){const v=i/n;px(l+i,y+2-j,v<.26?'#6a4a9c':v<.36?'#c9a0ff':v<.7?'#241738':'#130c20')}}
- for(let k=0;k<5;k++){const a=k*1.3+.4;for(let i=0;i<5+k%3*2;i++)px(x+Math.cos(a)*(8*s+i),y+3+Math.sin(a)*(3+i*.5),i%3===1?'#a45ce0':'#4c2c6c')}};
+const CRY=[];const cryst=(x,y,s)=>{CRY.push([x,y,s]);foretCryst(px,x,y,s)};
 /* toile tendue dans un coin */
 const web=(x,y,sx,sy,n)=>{for(let k=0;k<=4;k++){const a=k/4*1.571;for(let i=2;i<n;i++)px(x+sx*Math.cos(a)*i,y+sy*Math.sin(a)*i,i%3?'rgba(190,190,235,.34)':'rgba(225,220,255,.6)')}for(let q=6;q<n;q+=6)for(let u=0;u<=30;u++){const a=u/30*1.571,b=q-Math.sin(u/30*4*3.1416)**2*2;px(x+sx*Math.cos(a)*b,y+sy*Math.sin(a)*b,'rgba(200,196,240,.36)')}for(let k=0;k<4;k++)px(x+sx*(5+k*n*.17),y+sy*(n*.62-k*n*.13),'#e8e4ff')};
 if(V2)for(const[x,y,a,b]of[[X0,Y0,1,1],[X1-1,Y0,-1,1],[X1-1,Y1-1,-1,-1]])web(x,y,a,b,big?34:20);
@@ -99,4 +101,5 @@ function foretDark(ligs,t){const f=foretMake(),{LW,LH,base,top,im,BA}=f;if(!(t-f
   for(const[a,b,q,s]of ligs){const x0=Math.max(0,Math.floor(a-q)),x1=Math.min(LW,Math.ceil(a+q)),y0=Math.max(0,Math.floor(b-q)),y1=Math.min(LH,Math.ceil(b+q));for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const dx=(x-a)/q,dy=(y-b)*1.12/q,d=dx*dx+dy*dy;if(d<1)L[y*LW+x]+=s*(1-d)}}
   const D=im.data;for(let y=0,i=0;y<LH;y++)for(let x=0;x<LW;x++,i++){const v=top[i]*(1-Math.min(1,L[i]));D[i*4+3]=Math.max(0,Math.round((v+(BA[y&3][x&3]/16-.5)*.07)*9)/9)*255}f.dg.putImageData(im,0,0)}
  ctx.imageSmoothingEnabled=false;ctx.drawImage(f.dk,0,0,LW*3,LH*3);ctx.save();ctx.globalCompositeOperation='lighter';ctx.drawImage(f.hc,0,0);
- for(const q of f.FL){const a=q[2]*(.55+.45*Math.sin(t*1.7+q[3])),x=q[0]+Math.sin(t*.5+q[3])*22,y=q[1]+Math.cos(t*.37+q[3]*2)*14,X=Math.round(x/3)*3,Y=Math.round(y/3)*3;ctx.fillStyle=f.V2?`rgba(90,200,210,${.06+.08*a})`:`rgba(190,255,150,${.10+.12*a})`;ctx.fillRect(X-6,Y-3,15,9);ctx.fillRect(X-3,Y-6,9,15);ctx.fillStyle=f.V2?(a>.4?'#8fe0dc':'#4a8c98'):a>.4?'#e8ffb0':'#9ad07a';ctx.fillRect(X,Y,3,3)}ctx.restore()}
+ const C=f.flc||(f.V2?['90,200,210','#8fe0dc','#4a8c98']:['190,255,150','#e8ffb0','#9ad07a']),dim=f.V2||f.rise?.06:.1;
+ for(const q of f.FL){const a=q[2]*(.55+.45*Math.sin(t*1.7+q[3])),x=q[0]+Math.sin(t*.5+q[3])*22,y=f.rise?f.ry+(((q[1]-f.ry-t*(14+q[2]*26))%f.rise)+f.rise)%f.rise:q[1]+Math.cos(t*.37+q[3]*2)*14,X=Math.round(x/3)*3,Y=Math.round(y/3)*3;ctx.fillStyle=`rgba(${C[0]},${dim+dim*1.2*a})`;ctx.fillRect(X-6,Y-3,15,9);ctx.fillRect(X-3,Y-6,9,15);ctx.fillStyle=a>.4?C[1]:C[2];ctx.fillRect(X,Y,3,3)}ctx.restore()}

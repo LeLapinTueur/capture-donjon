@@ -512,12 +512,20 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Ennemis cerclés de clair** sur toute la route, pour se détacher du sol sombre.
 
 ## Route 2, deuxième couche : le Cœur de la forêt (fiche `RTL[1]` de jeu/route2.js, décor `route2:` de jeu/foret.js) : mode test seulement
-- On y arrive par la porte du haut de la Forêt de nuit (`rtNext`), même sans faire la vague bonus. L'équipe, ses blessures et le sac suivent ; mêmes effets qu'un changement de couche ordinaire. Le chemin se referme derrière. On peut aussi y aller directement : mode test, onglet « Boss », « ▶ Route 2 · 2 ».
+- On y arrive par la porte du haut de la Forêt de nuit (`rtNext`) ; on en sort par un gouffre, vers la Forge, même sans faire la vague bonus. L'équipe, ses blessures et le sac suivent ; mêmes effets qu'un changement de couche ordinaire. Le chemin se referme derrière. On peut aussi y aller directement : mode test, onglet « Boss », « ▶ Route 2 · 2 ».
 - **Décor** : la même forêt, plus corrompue. Terre violette, champignons mauves géants, cristaux noirs qui percent le sol, cercle de dalles autour du cristal, toiles, camp déchiré. Lucioles bleu-vert, pour ne pas les confondre avec des tirs.
 - **Salles** : boutique à droite, breloque à gauche, CT derrière la breloque (grille, un Passe-partout).
 - **Vagues** : 7 ennemis (1 à 3), 9 (4 à 6), 10 ensuite, soit 88 ; types Ténèbres, Spectre ou Psy ; formes évoluées dès la vague 4. ×0,35 d'expérience, 29 % du butin.
 - Mesuré par un robot qui n'achète rien et ne capture rien, équipe de 3 arrivée au Nv 7 ou 8 : 5 défaites sur 12 avant la fin des vagues (0 à la première couche). Starter seul : il ne tient pas. À juger par l'auteur.
 - Ajouter une couche : une fiche dans `RTL` (nom, décor, types, ennemis, plan des salles) et son décor dans foret.js.
+
+## Route 2, troisième couche : la Forge abandonnée (fiche `RTL[2]` de jeu/route2.js, décor jeu/forge.js) : mode test seulement
+- **On y descend** : à la fin du Cœur de la forêt, il n'y a pas de porte en haut. Le géant vaincu, le sol s'effondre et un gouffre s'ouvre (`out:'trou'`) ; on marche dedans et on glisse (écran de descente du jeu ordinaire). Pendant la vague bonus, des ronces le ferment.
+- **Décor** : dalles et plaques de fer, fours presque éteints, rigoles de métal vers la fosse de coulée où est planté le cristal, enclumes, charbon, wagonnet de Cupules noircies, chaînes, étincelles. Portes de fer rivetées, fermées par un rideau d'acier.
+- **Salles** : boutique en bas, breloque à droite, CT à gauche (grille, un Passe-partout), sortie en haut.
+- **Vagues** : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite, soit 82, plus solides que dans la forêt ; types Acier, Électrik ou Combat ; formes évoluées dès la vague 4. ×0,4 d'expérience, 34 % du butin.
+- **Boucliers d'Acier** (toute la route) : une seule espèce à bouclier par vague, une créature par groupe au plus. Sans cette règle, dix boucliers avançant ensemble faisaient un mur imperçable (vu au robot).
+- Mesuré par un robot, équipe de 3 en forme au Nv 10, sans boutique, 7 minutes au plus : 8 défaites sur 36 (couche 1 au Nv 5 : 0 ; couche 2 au Nv 8 : 6 à 12 selon la série). À juger par l'auteur.
 
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.

@@ -1,8 +1,9 @@
 /* Capture Donjon — jeu/route2.js */
-/* ================= la route 2 : la Forêt de nuit, puis le Cœur de la forêt (mode test, onglet « Boss ») =================
+/* ================= la route 2 : la Forêt de nuit, le Cœur de la forêt, puis la Forge abandonnée (mode test, onglet « Boss ») =================
    Actif quand G.rt existe et G.floor===G.rt.fl (la couche remplace une couche ordinaire de même difficulté).
    Une fiche RTL par couche : nom, types des ennemis, ennemis par vague (vagues 1-3, 4-6, 7-9, 10), vague des formes évoluées, plan des salles.
-   On avance d'une couche à l'autre par la porte du haut (rtNext) : l'équipe et ses PV suivent, tout le reste est neuf ;
+   out:'trou' : pas de porte en haut, le sol s'ouvre et on descend (changement de décor) ; chute:true : on arrive d'en haut.
+   On passe d'une couche à l'autre par la porte du haut ou le gouffre (rtNext) : l'équipe et ses PV suivent, tout le reste est neuf ;
    les géants sont tirés au départ (G.rt.bosses), jamais deux fois le même.
    · Grande salle centrale (25×15), un cristal noir au milieu ; petites salles : boutique, breloque,
      CT derrière une grille (Passe-partout) ; leur place dépend de la couche. En haut, la porte vers la suite, fermée jusqu'au boss.
@@ -14,14 +15,15 @@
    · Défaite seulement si toute l'équipe est K.O. Boss, créature bonus, breloque et CT sont tirés à l'arrivée dans la couche.
    Rien n'est enregistré : la partie en cours est mise de côté (RTB) et revient telle quelle à la sortie. */
 const RTL=[
- {n:'Forêt de nuit',v:'route:',ty:['tenebres','insecte','plante'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
- {n:'Cœur de la forêt',v:'route2:',ty:['tenebres','spectre','psy'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}}];
+ {n:'Forêt de nuit',v:'route:',bio:'foret',ty:['tenebres','insecte','plante'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
+ {n:'Cœur de la forêt',v:'route2:',bio:'foret',out:'trou',ty:['tenebres','spectre','psy'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}},
+ {n:'Forge abandonnée',v:'forge:',bio:'forge',chute:true,ty:['acier','elec','combat'],nb:[6,8,10,10],ev:4,xp:.4,loot:.34,plan:{'0,1':'shop','1,0':'charm','-1,0':'ct'}}];
 const RTW=10,RTG2=3.5,RTAV=1.1,RTC=15,RTMX=20,RTP=[3,6,9],RTBN=12;const rtL=()=>RTL[G.rt.i];
 let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=()=>rtOn()&&G.rooms&&R().type==='vague';
-{const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?'foret':o(f)}}
+{const o=biomeOf;biomeOf=function(f){return rtOn()&&f===G.rt.fl?rtL().bio:o(f)}}
 /* ---- entrer, recommencer, sortir ---- */
 /* par = 'passage' : arrivée au début de la couche 1, souvent seul au Nv 1. Difficulté de la couche 1 au lieu de la 2 */
-/* vagues qui grossissent : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite à la première couche ; 7, 9 puis 10 à la deuxième ; demandé par l'auteur après essai (3 à 6 : « bien trop peu ») */
+/* vagues qui grossissent : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite à la première couche ; 7, 9 puis 10 à la deuxième ; 6, 8 puis 10 à la troisième, dont les ennemis sont plus solides ; demandé par l'auteur après essai (3 à 6 : « bien trop peu ») */
 const rtNb=w=>rtL().nb[Math.min(3,Math.floor((w-1)/3))];
 function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
  if(lv>1)for(const m of G.team)while(m.lvl<lv){levelUp(m);m.xp=0}
@@ -31,11 +33,15 @@ function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSO
  G.leg=null;G.geant=null;G.rt={help,lv,par,de,bosses,T:0,kills:0,hits0:G.bossHits||0};rtLayer(de);G.floor=G.rt.fl;genFloor();rtArrive()}
 /* tirages de la couche i, faits à l'arrivée */
 function rtLayer(i){const L=RTL[i],F=G.rt,pool=G2N.filter(k=>EVO[k].len>1&&L.ty.some(t=>hasT(sp(k),t))&&sp(k).stage<=2&&k>=168);
- Object.assign(F,{i,fl:(F.par?1:2)+i,ph:'attente',w:0,t:0,wt:0,next:0,q:[],cd:1,ck:0,off:0,warn:0,exit:false,ban:0,brk:0,boss:F.bosses[i],bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()})}
+ Object.assign(F,{i,fl:(F.par?1:2)+i,ph:'attente',w:0,t:0,wt:0,next:0,q:[],cd:1,ck:0,off:0,warn:0,exit:false,bord:0,ban:0,brk:0,boss:F.bosses[i],bonus:pick(pool),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()})}
 function rtArrive(){const F=G.rt,L=rtL();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}G.pb=[];G.eb=[];updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;F.in=performance.now();
- msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg(F.i?'Le chemin s\'est refermé derrière toi. Le cristal noir t\'attend':'Frappe le cristal noir pour réveiller la première vague')}
+ msg(`Route 2 · ${L.n} : dix vagues, puis un géant`);msg(L.chute?'Loin au-dessus, le gouffre se referme. Ici, les fours couvent encore':F.i?'Le chemin s\'est refermé derrière toi. Le cristal noir t\'attend':'Frappe le cristal noir pour réveiller la première vague')}
 /* avancer : même règles qu'entre deux couches ordinaires (nextFloor), l'équipe garde ses blessures */
 function rtNext(){rtLayer(G.rt.i+1);G.geant=null;nextFloor();rtArrive()}
+/* descendre : le puits qui défile du jeu ordinaire (descente.js) ; la couche change pendant la chute */
+const RTT={get x(){return CX},get y(){return IY0+100}};
+function rtFall(){const T=RTT;G.trap={x:T.x,y:T.y,side:0};startDescend();G.trap=null;if(G.desc)G.desc.rt=true}
+{const o=nextFloor;nextFloor=function(){const d=G.desc;if(!d||!d.rt||d.fait)return o();d.fait=true;rtNext();G.rt.in=0}}
 function rtRestore(){const c=RTB;RTB=null;const s=c&&sanitizeRun(JSON.parse(c));if(!s){G={mode:'home',msel:0};return false}newGame(null,s);Store.runs[Store.slot]=JSON.parse(c);G.intro=null;resumePlay();return true}
 function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now();G.mode='rtfin';for(const k in keys)keys[k]=false;mouse.down=false;if(win)jingle('victoire')}
 /* rien n'est enregistré ni effacé pendant la route */
@@ -47,22 +53,27 @@ function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now
 {const o=initRoom;initRoom=function(r){if(!rtOn()||gtOn())return o(r);const F=G.rt;
  if(r.type==='shop'){o(r);r.grid=new Array(COLS*ROWS).fill(0);connected(r);return}
  r.init=true;r.enemies=[];r.pick=[];r.items=[];r.grass=[];r.fires=[];r.gift=null;r.grid=new Array(COLS*ROWS).fill(0);rtMode(r);
- if(r.type==='vague')for(const i of foretMake().cells)if(i>=0&&i<r.grid.length)r.grid[i]=1;connected(r);
+ for(const i of foretMake().cells)if(i>=0&&i<r.grid.length)r.grid[i]=1;connected(r);
  if(r.rk==='charm'&&F.charm){r.pick.push({x:CX,y:CY,k:'charm',id:F.charm,ped:true});msg('Une breloque repose sur un piédestal')}
  if(r.rk==='ct'&&F.ct){r.pick.push({x:CX,y:CY,k:'ct',id:F.ct,ped:true});msg('Une CT repose sur un piédestal')}}}
 /* ouvertures de la salle affichée */
 const RTS=[['h',0,-1],['b',0,1],['g',-1,0],['d',1,0]],rtSides=r=>RTS.map(([s,a,b])=>[s,G.rooms[(r.gx+a)+','+(r.gy+b)]]).filter(x=>x[1]);
-function rtMode(r){FORMODE=rtL().v+(r.type==='vague'?'hbgd':rtSides(r).map(x=>x[0]).join(''))}
+/* côtés ouverts de la grande salle : petites salles, porte du haut (sauf gouffre), chemin d'arrivée (sauf chute) */
+const rtOuv=()=>{const L=rtL(),p=L.plan;return(L.out?'':'h')+(p['0,1']||!L.chute?'b':'')+(p['-1,0']?'g':'')+(p['1,0']?'d':'')};
+function rtMode(r){FORMODE=rtL().v+(r.type==='vague'?rtOuv():rtSides(r).map(x=>x[0]).join(''))}
 const RTD={h:['#7af0e0','#1c4a4c'],shop:['#6fdca0','#1c4a34'],charm:['#ffd84a','#5a3c1a'],ct:['#9be7ff','#1c3a5a'],ret:['#c8c0e8','#2c2448'],no:['#a45ce0','#2c1744']};
 function rtDoors(r){const f=foretMake(),V=r.type==='vague',shut=!r.cleared&&!dazeOut(r,true),L=rtSides(r).map(([s,n])=>[s,n.type==='vague'||(n.rk==='charm'&&r.rk==='ct')?RTD.ret:RTD[n.rk||n.type],shut?'ronces':n.locked?'grille':'']);
- if(V){L.push(['h',RTD.h,!G.rt.exit||shut?'ronces':'']);if(!L.some(x=>x[0]==='b'))L.push(['b',RTD.no,'ronces'])/* le chemin d'où l'on vient */}
+ if(V){const O=rtOuv();if(O.includes('h'))L.push(['h',RTD.h,!G.rt.exit||shut?'ronces':'']);if(O.includes('b')&&!L.some(x=>x[0]==='b'))L.push(['b',RTD.no,'ronces'])/* le chemin d'où l'on vient */}
  const key=L.map(x=>x[0]+x[2]+x[1][0]).join();if(f.dk0===key)return;f.dk0=key;for(const[s,c,k]of L)f.doorAt(s,k==='ronces'?RTD.no:c,k)}
 /* ---- vagues ---- */
 /* deux espèces par vague, d'un même type ; formes évoluées à partir de la vague ev de la fiche */
-function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2N.filter(i=>i>=168&&EVO[i].len>1&&hasT(sp(i),t)),st=x=>all.filter(i=>sp(i).stage===x);const a=pick(st(1)),b=pick(w>=L.ev?st(2):st(1));return[a,b||a]}
+function rtSpecies(w){const L=RTL[G.rt.i],t=L.ty[(w+G.rt.ck)%L.ty.length],all=G2N.filter(i=>i>=168&&EVO[i].len>1&&hasT(sp(i),t)),st=x=>all.filter(i=>sp(i).stage===x);const a=pick(st(1)),b=pick(w>=L.ev?st(2):st(1))||a;return rtMix(a,b,w)}
+/* boucliers d'Acier : en groupe ils font un mur imperçable. Une seule espèce à bouclier par vague, en second, une créature sur trois ou quatre (rtGroup) */
+const rtAc=i=>hasT(sp(i),'acier');
+function rtMix(a,b,w){if(rtAc(a)&&rtAc(b)){const L=rtL(),l=G2N.filter(i=>i>=168&&EVO[i].len>1&&!rtAc(i)&&sp(i).stage===(w>=L.ev?2:1)&&L.ty.some(t=>hasT(sp(i),t)));a=pick(l)}return rtAc(a)?[b,a]:[a,b]}
 function rtGroup(ids,n,side,t,w){const r=R(),lx=IX1-IX0,ly=IY1-IY0,near=(x,y)=>side===0?x<IX0+lx*.34:side===1?x>IX1-lx*.34:side===2?y<IY0+ly*.36:y>IY1-ly*.36;
  for(let k=0;k<n;k++){let c=null;for(const d of[230,170,120]){c=freeCell(r,(x,y)=>near(x,y)&&dist(x,y,P.x,P.y)>d&&dist(x,y,CX,CY)>90);if(near(...c)&&dist(c[0],c[1],P.x,P.y)>110)break}const L=rollLvl();
-  G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:ids[k%2&&Math.random()<.8?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0&&t===0})}}
+  G.rt.q.push({x:c[0]+rnd(-9,9),y:c[1]+rnd(-9,9),id:ids[(rtAc(ids[1])?k%3===2:k%2&&Math.random()<.8)?1:0],l:Math.max(1,L.l+(w>7?1:0)),el:!!L.elite&&w>3,t:t+k*.12,on:false,champ:w===RTW&&k===0&&t===0})}}
 function rtWave(){const F=G.rt,L=RTL[F.i];F.w++;F.ph='vague';F.wt=0;F.next=0;R().cleared=false;const ids=rtSpecies(F.w),s=ri(0,3),d=pick([1,3]);/* groupes de 3 ou 4, chacun d'un autre côté */const nb=rtNb(F.w),ng=Math.ceil(nb/4);for(let g=0,left=nb;g<ng;g++){const c=Math.ceil(left/(ng-g));rtGroup(ids,c,(s+g*d)%4,g*RTG2,F.w);left-=c}
  F.ban=performance.now();atkSnd('rumble',null,null,.6);G.shake=Math.max(G.shake||0,.12)}
 const rtAlive=()=>R().enemies.filter(e=>e.hp>0&&!e.dead).length;
@@ -70,8 +81,8 @@ function rtQueue(dt){const F=G.rt,r=R();for(const q of F.q){q.t-=dt;if(!q.on&&q.
     const e=mkMonEnemy(q.id,q.x,q.y,q.l,q.el);e.wv=1;if(q.champ)makeChampion(e,pick(['rapide','colosse','explosif']));r.enemies.push(e);burst(q.x,q.y,'#a45ce0',14,140);atkSnd('blip',q.x,q.y)}}}F.q=F.q.filter(q=>!q.dead)}
 function rtPause(){const F=G.rt,r=R();F.ph='pause';F.cd=1.3;clearRoom(r);G.eb=[];for(let i=0;i<3;i++)addPick(r,CX-46+i*46,CY+86,'coin');addPick(r,CX,CY+120,'heart');jingle('level');msg(F.w>=RTW?'Les dix vagues sont passées… Quelque chose d\'énorme approche. Prépare-toi, puis frappe le cristal':`Pause : portes ouvertes. Frappe le cristal pour la vague ${F.w+1}`)}
 function rtBoss(){const F=G.rt,r=R();F.ph='boss';r.cleared=false;F.brk=performance.now();burst(CX,CY-20,'#a45ce0',40,300);burst(CX,CY-20,'#1a0f30',30,240);atkSnd('thud');G.shake=.5;G.pb=[];G.eb=[];G.geant={id:F.boss,ph:'intro',t:0};gtFoe(F.boss)}
-function rtBossDone(){const F=G.rt,r=R();G.geant=null;r.enemies=[];G.noFire=false;G.eb=[];G.strikes=[];G.haz=[];F.exit=true;F.ph='bonus?';F.cd=1;clearRoom(r);gainXp(26,lvlRef()+3,CX,CY);addPick(r,CX-70,CY+90,'coin5');addPick(r,CX+70,CY+90,'superball');addPick(r,CX-24,CY+110,'heart');addPick(r,CX+24,CY+110,'heart');msg('La porte du haut s\'ouvre vers la suite');msg('Un éclat du cristal bat encore : une vague bonus, si tu veux')}
-function rtBonus(){const F=G.rt;F.ph='bonus';F.warn=0;R().cleared=false;F.brk=performance.now();burst(CX,CY-14,'#7af0e0',26,220);const ids=[F.bonus,pick(rtSpecies(9))],s=ri(0,3);for(let g=0;g<3;g++)rtGroup(ids,RTBN/3,(s+g)%4,g*RTG2,9);F.ban=performance.now();G.shake=.3;atkSnd('rumble')}
+function rtBossDone(){const F=G.rt,r=R();G.geant=null;r.enemies=[];G.noFire=false;G.eb=[];G.strikes=[];G.haz=[];F.exit=true;F.ph='bonus?';F.cd=1;clearRoom(r);gainXp(26,lvlRef()+3,CX,CY);addPick(r,CX-70,CY+90,'coin5');addPick(r,CX+70,CY+90,'superball');addPick(r,CX-24,CY+110,'heart');addPick(r,CX+24,CY+110,'heart');if(rtL().out){for(let k=0;k<4;k++)burst(RTT.x+rnd(-50,50),RTT.y+rnd(-20,20),k%2?'#6c68a0':'#ff9a4a',14,200);atkSnd('thud');G.shake=.5}msg(rtL().out?'Le sol s\'effondre : une lueur de braise monte du gouffre':'La porte du haut s\'ouvre vers la suite');msg('Un éclat du cristal bat encore : une vague bonus, si tu veux')}
+function rtBonus(){const F=G.rt;F.ph='bonus';F.warn=0;R().cleared=false;F.brk=performance.now();burst(CX,CY-14,'#7af0e0',26,220);const ids=rtMix(F.bonus,rtSpecies(9)[0],9),s=ri(0,3);for(let g=0;g<3;g++)rtGroup(ids,RTBN/3,(s+g)%4,g*RTG2,9);F.ban=performance.now();G.shake=.3;atkSnd('rumble')}
 /* cristal : on le frappe d'un tir ou en le touchant ; la vague bonus demande de le toucher deux fois */
 function rtCrystal(dt){const F=G.rt,B=F.ph==='bonus?',rad=B?30:42;if(!['attente','pause','bonus?'].includes(F.ph))return;const near=dist(P.x,P.y,CX,CY)<rad+P.r+3;pushOut(CX,CY,rad+P.r-4);F.cd=Math.max(0,F.cd-dt);if(!near)F.off=1;let h=near&&F.off;
  for(const b of G.pb||[])if(b.l>0&&dist(b.x,b.y,CX,CY-14)<(B?20:32)){b.l=0;burst(b.x,b.y,'#c9a0ff',5,90);if(!B)h=true}
@@ -80,7 +91,8 @@ function rtCrystal(dt){const F=G.rt,B=F.ph==='bonus?',rad=B?30:42;if(!['attente'
 function rtUpd(dt){const F=G.rt,r=R();if(!rtMain())return;F.T+=dt;rtQueue(dt);rtCrystal(dt);
  if(F.ph==='vague'){F.wt+=dt;const n=rtAlive(),q=F.q.length,stop=RTP.includes(F.w)||F.w>=RTW;if(!n&&!q){if(stop)rtPause();else{F.next+=dt;if(F.next>1.1)rtWave()}}else{F.next=0;if(!stop&&F.wt>=RTC&&n+q+rtNb(F.w+1)<=RTMX)rtWave()}}
  else if(F.ph==='bonus'){if(!rtAlive()&&!F.q.length){F.ph='capture';r.wsh=F.bonusSh;r.encSeen=false;spawnWild(r,F.bonus);if(r.wild){r.wild.x=CX;r.wild.y=CY}openEncounter(r,'wild')}}
- else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg('La porte du haut mène plus loin')}
+ else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg(rtL().out?'Le gouffre mène plus bas':'La porte du haut mène plus loin')}
+ if(rtL().out){const on=Math.hypot((P.x-RTT.x)/60,(P.y-RTT.y)/32)<1;if(!on)F.bord=1;if(F.exit&&r.cleared&&on&&F.bord&&!G.enc)rtFall();return}
  if(F.exit&&r.cleared&&Math.abs(P.x-CX)<34&&P.y<=IY0+P.r+4&&P.y<IY0+P.r+1){if(F.i+1<RTL.length)rtNext();else rtEnd(true)}}
 {const o=update;update=function(dt){o(dt);if(!rtOn()||G.mode!=='play')return;try{rtUpd(dt)}catch(e){logErr('route 2',e)}}}
 /* beaucoup d'ennemis : moitié moins d'expérience et de butin chacun, pour gagner autant que dans une couche ordinaire */
@@ -98,19 +110,26 @@ function drawRtCrystal(t){const F=G.rt,B=F.ph==='bonus?';if(!['attente','pause',
  if(wait&&!B){const yy=GR(y-18-6*pu);ctx.fillStyle='#120d20';ctx.fillRect(GR(CX)-9,yy-3,21,15);ctx.fillStyle='#f2c14e';for(let k=0;k<3;k++)ctx.fillRect(GR(CX)-6+k*3,yy+k*3,15-k*6,3)}
  if(B){/* silhouette et types de la créature à gagner */const d=sp(F.bonus),s=animSprite(d,'front',0,false),k='sil'+d.id;let q=RTCV[k];if(!q){q=document.createElement('canvas');q.width=q.height=32;const h=q.getContext('2d');h.drawImage(s,0,0);h.globalCompositeOperation='source-atop';h.fillStyle='#0b0814';h.fillRect(0,0,32,32);RTCV[k]=q}
   ctx.save();ctx.imageSmoothingEnabled=false;const X=GR(CX-48),Y=GR(CY-190+Math.sin(t*2)*4);for(const[a,b]of[[-3,0],[3,0],[0,-3],[0,3]]){ctx.save();ctx.filter='brightness(0) invert(1)';ctx.globalAlpha=.55+.3*pu;ctx.drawImage(q,X+a,Y+b,96,96);ctx.restore()}ctx.drawImage(q,X,Y,96,96);ctx.restore();ctx.font=F_(12);const ts=[d.type,d.type2].filter(Boolean),ws=ts.map(z=>ctx.measureText(TD[z].n).width+14);let bx=CX-(ws.reduce((a,b)=>a+b,0)+(ts.length-1)*6)/2;for(const z of ts)bx+=badge(bx,Y+112,z,true,12)+6;ctx.textAlign='center';ctx.font=F_(14);ctx.lineWidth=4;ctx.strokeStyle='#120d20';ctx.strokeText('Vague bonus',CX,Y-6);ctx.fillStyle='#7af0e0';ctx.fillText('Vague bonus',CX,Y-6)}}
+/* gouffre : dalles effondrées, parois qui s'enfoncent, braises au fond ; ronces en travers pendant la vague bonus */
+let rtTrouC=null;function rtTrouCv(){if(rtTrouC)return rtTrouC;const w=66,h=42,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),R0=mulberry(31),B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]],bo=[...Array(24)].map(()=>R0()*.2),q=(x,y)=>{const a=((Math.atan2(y-20,x-33)/6.283*24)%24+24)%24,i=Math.floor(a);return Math.hypot((x-33)/27,(y-20)/14)-bo[i]*(1-a+i)-bo[(i+1)%24]*(a-i)+.08};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=q(x,y),d=B[y&3][x&3]/16;let k=null;if(v<1){const u=(y-6)/28,p=q(x,y+7);k=p>=1||y<13&&q(x,y-6)>=1?((x+Math.floor(y/3)*5)%7===0?'#14102a':y%4===0?'#4a4676':'#35315c'):u+d*.25>1.02?'#c2521e':u+d*.3>.93?'#5e2616':u+d*.4>.82?'#24101a':u+d*.4>.6?'#120a14':'#05040a';if(q(x,y-6)>=1)k=(x+Math.floor(y/3)*5)%7===0?'#14102a':y%3===0?'#4a4676':'#2c2850';}else if(v<1.1)k=q(x,y-1)<1.0||q(x-1,y)<1?'#6c68a0':'#8a86c0';else if(v<1.17)k='#0f0c1e';if(k){g.fillStyle=k;g.fillRect(x,y,1,1)}}
+ for(let k=0;k<13;k++){const a=R0()*6.283,x=33+Math.cos(a)*30,y=20+Math.sin(a)*17,s=2+Math.floor(R0()*3);g.fillStyle='#0f0c1e';g.fillRect(x-1,y-1,s+2,s+1);g.fillStyle='#4a4676';g.fillRect(x,y,s,s-1);g.fillStyle='#6c68a0';g.fillRect(x,y,s,1)}return rtTrouC=c}
+function drawRtTrou(t,lock){const c=rtTrouCv(),X=GR(RTT.x),Y=GR(RTT.y),x=X-99,y=Y-60;ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(c,x,y,198,126);
+ if(lock)for(let k=0;k<4;k++)for(let i=-24;i<=24;i++){const yy=GR(Y-24+k*15+Math.sin(i/3+k*2)*6);ctx.fillStyle='#120c1e';ctx.fillRect(X+i*3,yy,3,6);ctx.fillStyle=(i+k*3)%5===0?'#a45ce0':'#4c2c6c';ctx.fillRect(X+i*3,yy,3,3)}
+ else{ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(X,Y+6,4,X,Y,130);g.addColorStop(0,`rgba(255,130,50,${.16+.06*Math.sin(t*3)})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(X-130,Y-130,260,260);for(let k=0;k<7;k++){const q=(t*.3+k/7)%1;ctx.globalAlpha=Math.sin(q*3.14);ctx.fillStyle=k%2?'#ffb060':'#ff7a30';ctx.fillRect(GR(X+Math.sin(k*2.4+t)*40),GR(Y+15-q*110),3,3)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';const b=GR(Y-18+Math.sin(t*4)*5);ctx.fillStyle='#120d20';ctx.fillRect(X-12,b-3,27,18);ctx.fillStyle='#7af0e0';for(let k=0;k<4;k++)ctx.fillRect(X-9+k*3,b+k*3,21-k*6,3)}ctx.restore()}
 /* arrivées annoncées : cercle de ronces qui se referme */
 function drawRtTele(t){for(const q of G.rt.q){if(!q.on)continue;const p=clamp(1-q.a/RTAV,0,1);ctx.fillStyle=`rgba(164,92,224,${.12+.2*p})`;ctx.beginPath();ctx.ellipse(q.x,q.y+8,30,17,0,0,7);ctx.fill();for(let k=0;k<12;k++){const a=k/12*6.283+t*1.5,R1=34-14*p;ctx.fillStyle=k%3?'#a45ce0':'#e0b0ff';ctx.fillRect(GR(q.x+Math.cos(a)*R1)-3,GR(q.y+8+Math.sin(a)*R1*.56)-3,6,6)}}}
-{const o=drawRoom;drawRoom=function(r){if(!rtOn()){o(r);return}rtMode(r);rtDoors(r);const t=performance.now()/1000;ctx.fillStyle='#070a14';ctx.fillRect(-200,0,worldW()+400,worldH()+200);foretRoom();if(r.type!=='vague')return;drawRtCrystal(t);drawRtTele(t);
+{const o=drawRoom;drawRoom=function(r){if(!rtOn()){o(r);return}rtMode(r);rtDoors(r);const t=performance.now()/1000;ctx.fillStyle='#070a14';ctx.fillRect(-200,0,worldW()+400,worldH()+200);foretRoom();if(r.type!=='vague')return;if(rtL().out&&G.rt.exit){drawRtTrou(t,!r.cleared);drawRtCrystal(t);drawRtTele(t);return}drawRtCrystal(t);drawRtTele(t);
  if(G.rt.exit&&r.cleared){const y=GR(IY0+34+Math.sin(t*4)*5);ctx.fillStyle='#7af0e0';for(let k=0;k<3;k++)ctx.fillRect(GR(CX)-3-k*3,y+k*3,9+k*6,3)}}}
-{const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,28,.95]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
+{const o=drawAmbiance;drawAmbiance=function(r,t){if(!rtOn()||gtOn()){o(r,t);return}const F=G.rt,L=[[P.x/3,P.y/3,r.type==='vague'?74:90,1]];if(r.type==='shop')L.push([CX/3,CY/3-20,120,1]);else if(r.type!=='vague')L.push([CX/3,CY/3,56,1]);else{if(['attente','pause','vague','bonus?'].includes(F.ph))L.push([CX/3,CY/3-6,46,.7]);if(F.exit&&rtL().out)L.push([RTT.x/3,RTT.y/3,40,1]);for(const e of r.enemies)if(e.hp>0)L.push([e.x/3,e.y/3,28,.95]);for(const q of F.q)if(q.on)L.push([q.x/3,q.y/3,18,.6]);if(r.wild)L.push([r.wild.x/3,r.wild.y/3,44,1])}foretDark(L,t)}}
 /* ennemis cerclés de clair : ils se détachent du sol sombre (ombre portée nette dans quatre directions, sans flou) */
 let rtLis=false;{const o=drawEnemy;drawEnemy=function(e){rtLis=rtOn()&&e.kind==='mon'&&(e.ghost>0?1:4);try{o(e)}finally{rtLis=false}}}
-{const o=drawMon;drawMon=function(c,...a){if(rtLis&&c===ctx){const k=Math.max(1,Math.round(2*ctx.getTransform().a));ctx.save();ctx.shadowColor=G.rt.i?'#ff9ad8':'#d8c0ff';ctx.shadowBlur=0;for(const[x,y]of[[k,0],[-k,0],[0,k],[0,-k]].slice(0,rtLis)){/* fantôme insaisissable : un seul passage, il reste pâle */ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;o(c,...a)}ctx.restore()}return o(c,...a)}}
+{const o=drawMon;drawMon=function(c,...a){if(rtLis&&c===ctx){const k=Math.max(1,Math.round(2*ctx.getTransform().a));ctx.save();ctx.shadowColor=['#d8c0ff','#ff9ad8','#ffd0a0'][G.rt.i];ctx.shadowBlur=0;for(const[x,y]of[[k,0],[-k,0],[0,k],[0,-k]].slice(0,rtLis)){/* fantôme insaisissable : un seul passage, il reste pâle */ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;o(c,...a)}ctx.restore()}return o(c,...a)}}
 /* carte : toutes les salles visibles dès l'arrivée, chacune avec son dessin (cristal, boutique, breloque, CT) ; flèche quand la sortie est ouverte */
 MAPC.vague='#4a3470';
 {const o=roomIcon;roomIcon=function(r,x,y,s,big){if(!rtOn()||r.type==='shop'){o(r,x,y,s,big);return}const F=G.rt;ctx.save();ctx.translate(x,y);s*=big?1.2:1.4;ctx.scale(s,s);const f=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h)};
  if(r.type==='vague'){if(['attente','pause','vague','bonus?'].includes(F.ph)){f('#120d20',-4,-7,8,13);f('#6a4a9c',-3,-4,6,9);f('#c9a0ff',-1,-6,2,11);f('#ffffff',-1,-4,1,3)}else if(F.ph==='boss'){f('#e8dcc8',-4,-5,8,7);f('#e8dcc8',-2,2,4,3);f('#c0303a',-3,-3,2,2);f('#c0303a',1,-3,2,2)}
-  if(F.exit){const b=Math.sin(performance.now()/250)>0?1:0;f('#7af0e0',-1,-13-b,2,5);f('#7af0e0',-3,-12-b,6,1)}}
+  if(F.exit){const b=Math.sin(performance.now()/250)>0?1:0;if(rtL().out){f('#7af0e0',-1,8+b,2,5);f('#7af0e0',-3,11+b,6,1)}else{f('#7af0e0',-1,-13-b,2,5);f('#7af0e0',-3,-12-b,6,1)}}}
  else if(r.rk==='ct'){f('#120d20',-6,-6,12,12);f('#9be7ff',-5,-5,10,10);f('#2a5a7a',-2,-2,4,4);f('#eaffff',-4,-4,3,1);if(r.locked){f('#120d20',1,0,8,8);f('#f2c14e',2,3,6,4);f('#f2c14e',3,1,1,2);f('#f2c14e',6,1,1,2);f('#f2c14e',3,1,4,1)}}
  else{f('#120d20',-5,-5,10,11);f('#ffd84a',-4,-4,8,2);f('#ffd84a',-4,-2,2,4);f('#ffd84a',2,-2,2,4);f('#ff7ad8',-2,1,4,4);f('#ffffff',-1,2,1,1)}ctx.restore()}}
 {const o=drawKeysHud;drawKeysHud=function(t){if(!rtOn())o(t)}}
@@ -119,7 +138,7 @@ MAPC.vague='#4a3470';
 function rtHud(){const F=G.rt,r=R(),t=performance.now()/1000,L=RTL[F.i];if(r.wild)return;
  if(F.ph==='vague'||F.ph==='bonus')for(const e of r.enemies){if(!(e.hp>0))continue;const sx=e.x-CAM.x,sy=e.y-CAM.y;if(sx>10&&sx<W-10&&sy>TOP+6&&sy<H-10)continue;const X=clamp(sx,24,W-24),Y=clamp(sy,TOP+24,H-86),a=Math.atan2(sy-Y,sx-X);ctx.save();ctx.translate(X,Y);ctx.rotate(a);ctx.fillStyle='#120d20';ctx.beginPath();ctx.moveTo(14,0);ctx.lineTo(-9,-12);ctx.lineTo(-9,12);ctx.fill();ctx.fillStyle=e.elite||e.champ?'#ffd84a':'#ff7ad8';ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-6,-7);ctx.lineTo(-6,7);ctx.fill();ctx.restore()}
  const x=BAN.x,y=banY(),bw=BAN.w,bh=BAN.h,B=F.ph==='bonus',wv=F.ph==='vague',acc=B?'#7af0e0':wv?'#a45ce0':F.ph==='bonus?'||F.ph==='fini'?'#7af0e0':'#f2c14e',lx=x+22,tw=bw-44;foePlate(x,y,bw,bh,acc,523);
- const ti=B?'Vague bonus':wv?`Vague ${F.w} / ${RTW}`:F.ph==='attente'?L.n:F.ph==='pause'?(F.w>=RTW?'Le cristal se fend…':`Pause · ${F.w} vagues sur ${RTW}`):'La porte du haut est ouverte';goldTxt(ti,lx,y+20,16,'left','#fff4e0');
+ const ti=B?'Vague bonus':wv?`Vague ${F.w} / ${RTW}`:F.ph==='attente'?L.n:F.ph==='pause'?(F.w>=RTW?'Le cristal se fend…':`Pause · ${F.w} vagues sur ${RTW}`):L.out?'Le gouffre est ouvert':'La porte du haut est ouverte';goldTxt(ti,lx,y+20,16,'left','#fff4e0');
  const n=rtAlive()+F.q.length,rt=wv||B?`${n} ennemi${n>1?'s':''}`:F.ph==='bonus?'?'ou touche l\'éclat : vague bonus':F.ph==='fini'?'':'frappe le cristal';ctx.textAlign='right';ctx.font=FF(12.5,400);ctx.fillStyle='#cdc4fa';ctx.fillText(rt,lx+tw,y+19.5);
  const stop=RTP.includes(F.w)||F.w>=RTW;if(wv&&!stop){const q=clamp(1-F.wt/RTC,0,1);ornBar(lx,y+31,tw,11,q,q<.25?'#b03a4a':'#6a4ab8',q<.25?'#ff8a8a':'#b79cff')}else ornBar(lx,y+31,tw,11,(wv?F.w-1:F.w)/RTW,'#8a6a2a','#f2c14e');
  const u=F.ban?(performance.now()-F.ban)/1000:9;if(u<1.6&&(wv||B)){const a=clamp(Math.min(u/.2,(1.6-u)/.4),0,1);ctx.save();ctx.globalAlpha=a;goldTxt(B?'Vague bonus !':F.w===RTW?'Dernière vague !':`Vague ${F.w}`,SCX,TOP+92-10*(1-a),34,'center','#fff4e0');ctx.restore()}}
@@ -129,7 +148,7 @@ function rtIntro(){const F=G.rt,u=(performance.now()-F.in)/1000;if(u>2.6){F.in=0
 let rtSel=0;
 function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de);return}}
 function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de)}}
-function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'La forêt est derrière toi':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'La troisième couche de la route n\'est pas encore construite.':F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w} · ${rtL().n}`,SCX,268);
+function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'Plus loin dans la forge…':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'La suite de la route n\'est pas encore construite.':F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w} · ${rtL().n}`,SCX,268);
  ctx.fillStyle='#b3a6c6';ctx.font=F_(15);ctx.fillText(`Temps : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s   ·   Ennemis vaincus : ${F.kills}   ·   Coups reçus : ${n}`,SCX,308);ctx.fillStyle='#8a7da0';ctx.font=F_(13);ctx.fillText('Partie d\'essai : rien n\'est compté, ta partie reprend où tu l\'avais laissée.',SCX,346);
  ['Recommencer','Retour au donjon'].forEach((l,i)=>{const b=GTR(i),on=inR(mouse,b)||(!TC.on&&rtSel===i&&!inR(mouse,GTR(1-i)));woodBtn(b.x,b.y,b.w,b.h,on,false,t);ctx.font=F_(18);ctx.textAlign='center';ctx.fillStyle=on?'#fff4e0':'#f0dcc0';ctx.fillText(l,b.x+b.w/2,b.y+34)})}
 {const o=draw;draw=function(){if(rtOn()&&G.mode==='over')rtEnd(false);o();if(rtOn()&&G.mode==='play'&&G.rt.in)rtIntro();if(G.mode==='rtfin'&&G.rt)rtPanel()}}

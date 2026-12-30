@@ -51,12 +51,12 @@ function drawDescend(){const d=G.desc;if(!d)return;const t=d.t,ease=q=>q*q*(3-2*
  {const fy=210+Math.sin(t*3)*8;ctx.save();ctx.translate(SCX,fy);ctx.rotate(Math.sin(t*2.4)*.25);drawMon(ctx,sp(d.id),0,0,2.2*SPR_K/1.2,{sh:d.sh,dir:'front',hurt:false});ctx.restore();
   for(let k=0;k<5;k++){const ph=(t*1.8+k*.2)%1;ctx.globalAlpha=.6*(1-ph);moR(momps(SCX-30+k*15),momps(fy+30+ph*60),MOMP,MOMP,'#d8cde8')}ctx.globalAlpha=1}
  ctx.globalAlpha=a;ctx.textAlign='center';
- ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':'Tu descends l\'escalier…',SCX,310);
- ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(fin?'COUCHE FINALE':`COUCHE ${d.to}`,SCX,344);
+ ctx.fillStyle='#8a7da0';ctx.font=F(15,600);ctx.fillText(fin?'Tout au fond du donjon…':d.rt?'Tu te laisses glisser dans le gouffre…':'Tu descends l\'escalier…',SCX,310);
+ ctx.fillStyle=acc;ctx.font=F(16,700);ctx.fillText(d.rt?`ROUTE 2 · COUCHE ${G.rt.i+1}`:fin?'COUCHE FINALE':`COUCHE ${d.to}`,SCX,344);
  goldTxt(fin?'La Grande Porte':coucheNom(d.to),SCX,388,38,'center');
  ctx.fillStyle='#b3a6c6';ctx.font=F(14);const nk=(G.keys||[]).length;ctx.fillText(fin?`${nk} clé${nk>1?'s':''} sur 8 · la Team Croquette t'attend derrière`:biomeOf(d.from)!==biomeOf(d.to)?'Un nouveau décor : les créatures du coin changent':'Le même décor, mais des créatures plus coriaces',SCX,420);
- /* jauge de profondeur en gemmes */
- {const y0=486,x0=SCX-204,w=408,cur=d.from+ease(Math.min(1,q*1.6))*(d.to-d.from);moR(x0,y0-MOMP,w,MOMP*2,'#2a2138');moR(x0,y0-MOMP,momps(w*(cur-1)/(DESC_MAX-1)),MOMP*2,acc);
+ /* jauge de profondeur en gemmes (pas sur la route 2) */
+ if(!d.rt){const y0=486,x0=SCX-204,w=408,cur=d.from+ease(Math.min(1,q*1.6))*(d.to-d.from);moR(x0,y0-MOMP,w,MOMP*2,'#2a2138');moR(x0,y0-MOMP,momps(w*(cur-1)/(DESC_MAX-1)),MOMP*2,acc);
   for(let f=1;f<=DESC_MAX;f++){const x=x0+w*(f-1)/(DESC_MAX-1),done=f<=d.from,dest=f===d.to,col=dest?acc:done?'#8a7da0':'#2a2138';pxDiamond(x,y0,col,dest&&Math.sin(t*6)>0);if(dest){pxDiamond(x,y0-1,col,true)}
    ctx.fillStyle=dest?'#fff':'#6d6380';ctx.font=F(11,700);ctx.fillText(f===DESC_MAX?'★':f,x,y0+24)}}
  ctx.globalAlpha=1;ctx.fillStyle='#6d6380';ctx.font=F(12,600);ctx.fillText('Espace / Entrée : passer',SCX,H-18)}
