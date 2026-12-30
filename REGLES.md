@@ -554,11 +554,21 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Mesuré par un robot, équipe de 3 en forme au Nv 16, sans boutique, 7 minutes au plus : 11 défaites sur 36.
 
 ## Route 2, septième couche : le Seuil de la source (fiche `RTL[6]` de jeu/route2.js, décor jeu/seuil.js) : mode test seulement
-- On y tombe par le gouffre du Grand Ossuaire ; on en sort par la porte du haut (vers la dernière couche, le dresseur perdu, pas encore construite : fin provisoire).
+- On y tombe par le gouffre du Grand Ossuaire ; on en sort par la porte du haut (vers la Source).
 - **Décor** : une île de dalles grises qui flotte dans le vide ; la source aspire les couleurs. Des restes des couches traversées se dissolvent (champignon, enclume, os et œuf, tente du dresseur, son carnet aux pages envolées), avec un peu de leur couleur autour. Dalle gravée au centre, cristaux noirs partout. Dans le vide, des îlots montent et descendent (`anim`).
 - **Salles** : boutique à droite, breloque en bas, CT à gauche (grille, un Passe-partout).
 - **Vagues** : 8 ennemis (1 à 3), 10 ensuite, soit 94 ; types Fée, Ténèbres ou Psy ; invités de la génération 1 Spectre, Fée ou Psy ; formes évoluées dès la vague 3. ×0,35 d'expérience, 32 % du butin.
 - Mesuré par un robot, équipe de 3 en forme au Nv 18, sans boutique, 7 minutes au plus : 12 défaites sur 36.
+
+## Route 2, huitième et dernière couche : la Source, le dresseur perdu (jeu/perdu.js, images jeu/perdu-dessin.js, décor `source:` et `sourcelib:` de jeu/seuil.js, tests/test_perdu.py) : mode test seulement
+- Équipe et déroulé validés par l'auteur. Pas de vagues : une grande salle presque vide, un puits dont on ne voit jamais le fond, une boutique à gauche. Le dresseur tourne le dos ; rien ne commence tant qu'on ne va pas lui parler.
+- **Ses quatre créatures**, une par une, toujours les mêmes : Grimoth, Molosiècle, Dracolys, Huissombre. PV à la mesure de l'équipe du joueur. Pendant ce temps, il lance des Cupules noires (cercle au sol, puis étoile de tirs).
+- **Répit** : portes ouvertes, trois cœurs, boutique. On revient lui parler quand on est prêt.
+- **Lui, seul** (moteur des géants, Ténèbres / Psy) : Cupules, lignes de cristaux qui percent le sol, et l'Oubli : tout devient gris sauf deux ou trois cercles de couleur, il faut être dedans. Après l'Oubli il tombe à genoux : dégâts doublés. En colère sous la moitié des PV : les souvenirs de ses créatures traversent la salle.
+- **On ne l'achève pas** : à zéro PV il est à genoux, on le touche, les cristaux tombent, les couleurs reviennent, ses créatures le rejoignent. Il ne dit qu'une phrase sur la source : elle ne prend rien de force, elle attend qu'on oublie.
+- **Dernière image** : le puits, une ombre qui glisse, « Tout en bas, quelque chose a bougé. » La source n'est jamais montrée.
+- La couche garde les règles de la couche 8 (la couche 9 du jeu ordinaire a les siennes). `GTD.perdu` est non énumérable : jamais tiré parmi les géants, absent du menu.
+- Mesuré par un robot, équipe de 3 en forme au Nv 16 ou 20, sans boutique : 18 victoires sur 24, en 3 à 5 minutes.
 
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.

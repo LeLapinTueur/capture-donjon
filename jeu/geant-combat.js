@@ -86,7 +86,7 @@ function gtResult(win){const F=G.geant;F.win=win;F.res=performance.now();G.mode=
 {const o=drawEnemy;drawEnemy=function(e){if(e.kind==='gtobj'){if(gtOn())gtD().objDraw(e,performance.now()/1000,G.geant);return}if(e.kind!=='geant'){o(e);return}gtDraw(e)}}
 const GR=v=>Math.round(v/3)*3;
 /* ombre, en paliers de 3 px */
-function gtShade(x,y,k,a){ctx.fillStyle=`rgba(3,4,14,${(.2+.35*k)*a})`;const rx=54+48*k,ry=12+10*k;for(let j=-Math.floor(ry/3);j<=ry/3;j++){const w=GR(rx*Math.sqrt(Math.max(0,1-(j*3/ry)**2)));ctx.fillRect(GR(x)-w,GR(y)+j*3,2*w,3)}}
+function gtShade(x,y,k,a){ctx.fillStyle=`rgba(3,4,14,${(.2+.35*k)*a})`;const om=(G.geant&&gtD().om)||1/* petit boss : petite ombre */,rx=(54+48*k)*om,ry=(12+10*k)*(om<1?.6:1);for(let j=-Math.floor(ry/3);j<=ry/3;j++){const w=GR(rx*Math.sqrt(Math.max(0,1-(j*3/ry)**2)));ctx.fillRect(GR(x)-w,GR(y)+j*3,2*w,3)}}
 function gtSprite(id,pose,x,y,q){const S=GTI[id],D=GTD[id];if(!S||!S.im.complete||!S.im.naturalWidth)return 0;const f=q.f,row=D.rows[pose]||0,sq=q.sq||0,w=GR(240*(1+sq)),h=GR(216*(1-sq)),X=GR(x-w/2),Y=GR(y+102-h);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.globalAlpha=q.a;ctx.drawImage(S.im,f*GTW,row*GTH,GTW,GTH,X,Y,w,h);const wt=q.wh>0&&gtWhite(id);if(wt){ctx.globalAlpha=q.a*q.wh;ctx.drawImage(wt,f*GTW,row*GTH,GTW,GTH,X,Y,w,h)}ctx.restore();return Y}
 function gtDraw(e){const F=G.geant,D=gtD(),t=performance.now()/1000;if(D.under&&F.ph==='fight')D.under(F,e,t);if(F.gone)return;const k=1-Math.min(1,F.z/420),fade=(F.ph==='mort'?clamp((3.4-F.t)/.7,0,1):1)*(F.al??1),wk=F.st===D.weak;if(fade<=0)return;
