@@ -32,9 +32,9 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='evolve'){evoKey(false);return}
  if(G.mode==='rules'){guideClick(p);return}if(G.mode==='erase'){eraseClick(p);return}if(G.mode==='stats'){statBack();return}if(G.mode==='saves'){savClick(p);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
  if(G.mode==='title'){titleClick(p);return}
- if(G.mode==='release'){for(let i=0;i<5;i++)if(inR(p,RC(i)))release(i);return}
+ if(G.mode==='release'){relClick(p);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}
-  if(G.menuTab==='inv'){invDown(p);return}
+  if(G.menuTab==='inv'){invDown(p);return}if(abSwapClick(p))return;
   if(G.menuTab==='stats'&&G.team[G.menuSel]&&pouvN(G.team[G.menuSel])&&inR(p,PVB)){G.menuTab='pouv';uiSnd('ok');return}
   G.team.forEach((m,i)=>{if(inR(p,MT(i))){G.menuSel=i;G.pendCard=null;G.pendCT=null;teamGrab(p,i)}});
   if(G.menuTab==='up'){for(let i=0;i<3;i++)if(inR(p,OC(i)))chooseCard(i);for(let k=0;k<2;k++)if(inR(p,SL(k)))placeSlot(k);if(inR(p,SKIP))skipOffer();for(let i=0;i<UPS.length;i++)if(inR(p,UR(i)))spend(i)}return}
@@ -72,7 +72,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(e.code==='KeyR'&&G.mode!=='ach'){askNew();return}
  if(e.code==='KeyB'&&G.mode==='play'){placeBomb();return}
  if(e.code==='KeyF'&&G.mode==='play'){openMenu();return}
- if(G.mode==='release'){if(n>=1&&n<=5)release(n-1);return}
+ if(G.mode==='release'){e.preventDefault();relKey(e,n);return}
  if(G.mode==='ach'){e.preventDefault();achKey(e);return}
  if(G.mode==='encounter'){if(['Space','Enter','NumpadEnter','Escape'].includes(e.code))closeEncounter();e.preventDefault();return}
  if(G.mode==='descend'){if(e.code==='Space'||e.code==='Enter'||e.code==='Escape')skipDescend();return}
@@ -80,6 +80,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
   if(e.code==='Escape'&&G.pendCT!=null){G.pendCT=null;G.pendCTm=null}else if(e.code==='Escape'&&G.pendCard!=null)G.pendCard=null;else if(e.code==='Escape'&&G.invSel)G.invSel=null;else if(e.code==='KeyF'||e.code==='Escape')closeMenu();
   else if(e.code==='Tab'){const i=MTABS.findIndex(t=>t[0]===G.menuTab);G.menuTab=MTABS[(i+1)%MTABS.length][0];clr()}
   else if(teamKey(e)){}
+  else if(e.code==='KeyV')swapAb(G.team[G.menuSel]);
   else if(e.code==='ArrowLeft'){G.menuSel=(G.menuSel+G.team.length-1)%G.team.length;G.pendCard=null}else if(e.code==='ArrowRight'){G.menuSel=(G.menuSel+1)%G.team.length;G.pendCard=null}
   else if(G.menuTab==='pouv'&&(e.code==='ArrowUp'||e.code==='ArrowDown'))pouvScroll(e.code==='ArrowUp'?-70:70);
   else if(G.menuTab==='inv')invKey(e.code);
@@ -89,6 +90,7 @@ if(G.mode==='evolve'){e.preventDefault();evoKey(e.code==='Escape');return}
  if(e.code==='Space')toggleHold();
  else if(G.hold&&ARROW[e.code]){const[dx,dy]=ARROW[e.code];throwBall(dx,dy);G.noFire=true}
  else if(e.code==='KeyX')swapNext();
+ else if(e.code==='KeyV')swapAb(act());
  else if(e.code==='KeyQ')useAbility(0);
  else if(e.code==='KeyE')useAbility(1);
  else if(e.code==='KeyC')G.sel=BK[(BK.indexOf(G.sel)+1)%3];

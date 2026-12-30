@@ -287,7 +287,7 @@ function update(dt){setGeo(R());updCam();if(typeof slideOn==="function"&&slideOn
   else if(b.t>.85||b.x<IX0||b.x>IX1||b.y<IY0||b.y>IY1||isRock(r,b.x,b.y)){b.dead=true;burst(b.x,b.y,'#ddd',8,90);if(!recupBall(b.k,b.x,b.y))msg('Raté ! La cupule est perdue')}}
  G.proj=G.proj.filter(b=>!b.dead);
  {const mg=PS().magnet;if(mg)for(const p of r.pick)if(p.k!=='charm'&&p.k!=='tir'&&p.k!=='key'&&p.k!=='rel'&&!p.ped&&p.k!=='chest'&&p.k!=='vit'&&p.k!=='candy'){const d=dist(p.x,p.y,P.x,P.y);if(d<200&&d>1&&!(p.k==='heart'&&act().hp>=act().max)){p.x+=(P.x-p.x)/d*260*dt;p.y+=(P.y-p.y)/d*260*dt}}}
- for(const p of r.pick){if(dist(p.x,p.y,P.x,P.y)>=P.r+12)continue;if(PICK_KNOW[p.k])know('i:'+PICK_KNOW[p.k]);
+ for(const p of r.pick){if(p.wait||dist(p.x,p.y,P.x,P.y)>=P.r+12)continue;if(PICK_KNOW[p.k])know('i:'+PICK_KNOW[p.k]);
   if(p.k==='coin'){G.coins++;txt(p.x,p.y,'+1','#ffd84a');pickSnd('coin')}else if(p.k==='coin5'){G.coins+=5;txt(p.x,p.y,'+5','#ffd84a');pickSnd('coin5')}
   else if(p.k==='charm'){gainCharm(p.id,p.x,p.y);if(p.grp)for(const q of r.pick)if(q!==p&&q.grp===p.grp){q.dead=true;burst(q.x,q.y,'#9a90a8',10,90)}}
   else if(p.k==='key'){gainKey(p.id,p.x,p.y)}

@@ -86,8 +86,8 @@ function tcOn(v){if(TC.on===v)return;TC.on=v;tcFree();if(!v)keys.Tab=false;tcLay
 const tcScroll=()=>G.mode==='rules'||(G.mode==='menu'&&G.menuTab==='pouv');
 /* liste du sac : glisser défile, un appui bref choisit l'objet, un appui long (0,26 s) l'attrape pour le porter sur une créature */
 const tcList=c=>G.mode==='menu'&&G.menuTab==='inv'&&c.x>INV_BAG.x&&c.x<INV_BAG.x+INV_BAG.w&&c.y>INV_LY&&c.y<INV_LY+INV_LH;
-/* au doigt, acheter et relâcher demandent deux touchers : le premier choisit, le second confirme */
-function tcArm(c){let k=-1;if(G.mode==='trade'&&G.trade&&!G.trade.pick){const n=stallItems(G.trade.r,G.trade.i);k=n.findIndex((it,i)=>!it.dead&&inR(c,TL(i)));if(k>=0)G.trade.sel=k}else if(G.mode==='release')for(let i=0;i<=G.team.length;i++)if(inR(c,RC(i)))k=i;
+/* au doigt, acheter demande deux touchers : le premier choisit, le second confirme */
+function tcArm(c){let k=-1;if(G.mode==='trade'&&G.trade&&!G.trade.pick){const n=stallItems(G.trade.r,G.trade.i);k=n.findIndex((it,i)=>!it.dead&&inR(c,TL(i)));if(k>=0)G.trade.sel=k}
  if(k<0){TC.arm=null;return false}if(TC.arm===k){TC.arm=null;return false}TC.arm=k;try{uiSnd('move')}catch(_){}return true}
 let tcTap=null;
 tcCab.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){if(TC.on&&e.isTrusted)tcOn(false);return}tcOn(true);e.preventDefault();const p=tcLoc(e),bt=e.target.closest&&e.target.closest('.tcb');
@@ -126,7 +126,7 @@ function tcTick(){if(G.mode!==TC.mode){TC.mode=G.mode;TC.modeAt=performance.now(
  const mp=!!keys.Tab;for(const k of['pause','carte'])vis(k,pl);for(const k of['a','e','cup','bomb','sac'])vis(k,pl&&!mp);vis('swap',pl&&!mp&&G.team.filter(m=>!m.ko).length>1);vis('type',pl&&!mp&&BK.filter(k=>G.balls[k]>0).length>1);
  vis('back',!pl&&!ov&&!TC_NOBACK.includes(G.mode));const mn=!pl&&!ov&&(!!MENUS[G.mode]||G.mode==='title');vis('full',mn);vis('rot',mn&&innerHeight>innerWidth);
  TC.sL.classList.toggle('v',pl&&!mp);TC.sA.classList.toggle('v',pl&&!mp);TC.hint.classList.toggle('v',TC.g.port&&!pl&&!ov);if(TC.g.port&&!pl)TC.hint.textContent='Tourne ton téléphone pour voir plus grand. S\'il ne tourne pas, touche ↻ en haut.';
- if(G.mode==='release'&&TC.arm!=null){const c=RC(TC.arm);ctx.save();ctx.strokeStyle='#ff5040';ctx.lineWidth=4;ctx.strokeRect(c.x-3,c.y-3,c.w+6,c.h+6);ctx.restore()}
+/* relâcher : voir la confirmation de confort.js */
  if(!pl)return;const r=R(),w=r&&r.wild;
  if(G.hold&&TC.A&&TC.A.thr){/* pointillés de visée */const x=P.x-CAM.x,y=P.y-CAM.y;for(let i=2;i<9;i++){ctx.fillStyle=i%2?'#fff':'#ff7a5a';ctx.fillRect(Math.round((x+P.ax*i*24)/3)*3-3,Math.round((y+P.ay*i*24)/3)*3-3,6,6)}}
  TC.b.cup.classList.toggle('hot',!!w);TC.b.cup.classList.toggle('d',!w);TC.b.bomb.classList.toggle('d',!(G.bombs>0));TC.sA.classList.toggle('thr',!!G.hold);

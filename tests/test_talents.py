@@ -32,7 +32,7 @@ with sync_playwright() as p:
     r=ev("(()=>{const m=neuf(1),r0=mst(m),d=s=>s.ss*s.range;G.rel=['longue'];const a=mst(m);G.rel=['enclume'];const e=mst(m);G.rel=['ressort'];const s=mst(m);return[Math.abs(d(a)/d(r0)-1.3)<.01||d(a)>=759,near(d(e),d(r0)),near(d(s),d(r0)*.9),near(s.ss,r0.ss*1.35)]})()");check(all(r),f'portée et vitesse des tirs sont bien séparées {r}')
     # boss
     r=ev("""(()=>{neuf(1);G.floor=2;nextFloor();const r=Object.values(G.rooms).find(r=>r.type==='boss');const pre=r.rel3&&r.rel3.join();enter(r.gx+','+r.gy,null);G.talk=null;G.mode='play';r.boss.ph='trainer';P.x=CX;P.y=CY-104;P.inv=99;bossEnd(r,true);const L=r.pick.filter(p=>p.k==='rel');const ids=L.map(p=>p.id).join(),tir=r.pick.some(p=>p.k==='tir');
-      for(let i=0;i<20;i++)update(1/60);const tot=G.rel.length;P.y=CY+60;for(let i=0;i<5;i++)update(1/60);const x=L[0].x;P.x=x;P.y=L[0].y;for(let i=0;i<5;i++)update(1/60);return[pre===ids,L.length,tir,tot,G.rel.join()===L[0].id,r.pick.filter(p=>p.k==='rel').length]})()""")
+      for(let i=0;i<20;i++)update(1/60);const tot=G.rel.length;P.y=CY+60;for(let i=0;i<90;i++)update(1/60);const x=L[0].x;P.x=x;P.y=L[0].y;for(let i=0;i<5;i++)update(1/60);return[pre===ids,L.length,tir,tot,G.rel.join()===L[0].id,r.pick.filter(p=>p.k==='rel').length]})()""")
     check(r==[True,3,False,0,True,0],f'boss : trois objets tirés d’avance, plus de tir offert, pas de prise par accident, un seul gardé {r}')
     r=ev("(()=>{neuf(1);G.rel=Object.keys(RELS).filter(k=>k!=='griffe');const a=relRoll().length;G.rel=Object.keys(RELS);const r={pick:[]};relDrop(r);return[a,r.pick.length]})()");check(r==[1,0],f'un objet déjà pris ne revient pas {r}')
     # trésor

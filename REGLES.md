@@ -491,6 +491,11 @@ Une salle sur les couches où la pension apparaissait (35 %), verrouillée au pa
 ## Texte des boss
 Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, même s'il n'est pas fini d'écrire. La première demi-seconde et les touches gardées enfoncées sont ignorées, pour ne pas le rater en entrant dans la salle.
 
+## Confort (jeu/confort.js, tests/test_confort.py)
+- **Récompenses au choix** (objets de boss, breloques de l'arène) : des socles vides dans un cercle de lumière. Les objets n'apparaissent qu'au bout de 1,2 s, et seulement quand la créature est loin de tous les socles (96 px) ; trop près, le cercle est rouge et dit « Écarte-toi ».
+- **Équipe pleine** : choisir une créature à relâcher ouvre une confirmation (qui part, qui prend sa place, breloque rendue au sac, avertissement si elle est chromatique). « Non » est choisi d'avance ; Échap ou un clic à côté : revenir.
+- **Inverser A et E** : touche V en jeu ou dans la fiche, ou bouton « A ⇄ E » (onglets Fiche et Pouvoirs). Chaque capacité garde sa recharge. Il en faut deux.
+
 ## Économie : or et Cupules
 Règle : de quoi s'offrir **à peine une breloque par couche** (18 + 2 × couche pièces), et 2 ou 3 Cupules. Les prix de la boutique n'ont pas bougé.
 - Ennemi (`lootP`, jeu/couches.js) : une pièce 80 % du temps et une Cupule 13 % en couche 1 (peu d'ennemis) ; ensuite 40 % et 4 % en couche 2, jusqu'à 20 % et 1 % en couche 8. Les chances baissent car il y a de plus en plus d'ennemis. Élite ou champion : 2 pièces, Cupule 14 % ou 12 %. Garde de prison ou créature sauvage vaincue : 1.
@@ -616,5 +621,5 @@ Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus 
 - **Plein écran** : Options, et bouton en haut à droite des menus (aussi sur ordinateur). Sur Android, l'écran passe en paysage. L'iPhone ne le permet pas aux sites : une aide explique l'icône sur l'écran d'accueil.
 - Les textes qui citent des touches sont remplacés à l'affichage (`TCT`) ; la page « Commandes » du Guide a sa version tactile (`GTOUCH`).
 - **Textes** : sur téléphone (image de moins de 800 px de large), les textes de moins de 20 px grossissent (`TZK`, `TZ` dans jeu/regles.js). Ceux qui déborderaient de leur cadre sont réduits juste ce qu'il faut (`tcFit`, `TCW`, `TCR`). Tablette et ordinateur : tailles d'origine.
-- **Deux touchers** pour acheter chez un marchand et pour relâcher une créature : le premier choisit, le second confirme.
+- **Deux touchers** pour acheter chez un marchand : le premier choisit, le second confirme. Relâcher une créature ouvre une confirmation.
 - Toucher une breloque en bas de l'écran pendant le jeu affiche son effet 4 s.

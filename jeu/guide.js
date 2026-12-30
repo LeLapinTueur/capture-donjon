@@ -6,7 +6,7 @@
    avec confirmation dans le jeu. */
 const GTABS=['Commandes','Le jeu','Types','Corrompus'],GP={x:40,y:122,w:W-80,h:H-122-46};
 const GKEYS=[[['Z','Q','S','D'],'Se déplacer (ou W A S D)'],[['↑','←','↓','→'],'Tirer (ou clic gauche vers la souris)'],[['Espace'],'Prendre une Cupule en main, puis une flèche pour la lancer'],[['Clic droit'],'Lancer une Cupule directement vers la souris'],
- [['C'],'Changer de type de Cupule'],[['A','E'],'Capacités de la créature jouée'],[['X'],'Passer à la créature suivante'],[['1','2','3','4'],'Choisir la créature jouée'],
+ [['C'],'Changer de type de Cupule'],[['A','E'],'Capacités de la créature jouée'],[['V'],'Inverser les capacités A et E'],[['X'],'Passer à la créature suivante'],[['1','2','3','4'],'Choisir la créature jouée'],
  [['B'],'Poser une Baie Boum'],[['F'],'Fiche : améliorations, pouvoirs, sac (pause)'],[['Tab'],'Onglet suivant dans la fiche'],[['Échap'],'Pause'],[['R'],'Nouvelle partie (avec confirmation)'],[['M'],'Couper ou remettre la musique']];
 /* même page sur téléphone et tablette (jeu/tactile.js) */
 const GTOUCH=[[['Pouce gauche'],'Se déplacer'],[['Pouce droit'],'Viser et tirer, tant que le doigt reste posé'],[['Cupule'],'La prendre en main, puis viser du pouce droit et relâcher'],[['Sorte'],'Changer de sorte de Cupule'],[['A','E'],'Capacités de la créature jouée'],[['Changer'],'Passer à la suivante (ou toucher son portrait)'],[['Baie Boum'],'La poser'],
