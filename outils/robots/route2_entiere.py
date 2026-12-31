@@ -28,7 +28,7 @@ with sync_playwright() as p:
          if(fin){if(['libre','libere','fond'].includes(F.ph)){F.win=1;break}if(F.ph==='souffle'){hearts();shop(S);F.off=1;F.cd=0;P.x=CX;P.y=PERY()+100}}
          else if(F.ph==='attente'||F.ph==='pause'){hearts();shop(S);F.cd=0;P.x=CX;P.y=CY+150;if(F.w>=RTW){F.tb=F.T;F.pvb=G.team.map(m=>m.ko?'x':Math.round(m.hp)+'/'+m.max).join(' ');rtBoss()}else rtWave()}
          else if(F.ph==='bonus?'){hearts();shop(S);const pv=G.team.reduce((s,m)=>s+(m.ko?0:m.hp/m.max),0)/G.team.length;if(pv>.45||G.team.length<3){rtBonus();P.x=CX;P.y=CY+150;S.bon++}else break}
-         else if(F.ph==='capture'){if(R().wild){if(Math.random()<.85){finishCap(R());S.cap++}else R().wild=null;free()}}
+         else if(F.ph==='capture'||F.ph==='commun'){if(R().wild){if(Math.random()<.85){finishCap(R());S.cap++}else R().wild=null;free()}}
          else if(F.ph==='fini')break;
          bot2();if(i%6===0)updCam(true);update(1/60);G.msgs=[];G.texts=[]}
         const F=G.rt,ko=G.team.every(m=>m.ko)||F.res||G.mode==='over'||G.mode==='rtfin';hearts();

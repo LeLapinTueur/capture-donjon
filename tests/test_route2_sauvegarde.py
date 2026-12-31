@@ -6,9 +6,9 @@ def check(c,m):
     global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and bool(c)
 AIDE="""()=>{window.LG=[];const o=logErr;logErr=(a,e)=>{LG.push(a+' '+(e&&e.stack||e).slice(0,300));o(a,e)};
  window.libre=()=>{if(G.mode==='evolve'){G.evo=null;G.evoQ=[];G.mode='play'}};window.pas=s=>{for(let i=0;i<s*60;i++){libre();if(G.mode!=='play')break;update(1/60)}};
- window.tue=()=>{for(const e of [...R().enemies])if(e.hp>0){e.hp=0;killEnemy(e)}R().enemies=[]};
+ window.tue=()=>{if(G.rt&&G.rt.ph==='commun'&&R().wild){window.VUC=[G.rt.w,R().wild.id===G.rt.com,sp(R().wild.id).tier,sp(R().wild.id).stage,R().enemies.filter(e=>e.hp>0).length,R().cleared,dist(R().wild.x,R().wild.y,CX,CY)>100,G.mode];G.enc=null;G.mode='play';R().wild=null}for(const e of [...R().enemies])if(e.hp>0){e.hp=0;killEnemy(e)}R().enemies=[]};
  window.frappe=()=>{P.x=CX;P.y=CY+190;pas(1.6);const F=G.rt;F.off=1;F.cd=0;P.x=CX;P.y=CY+44;pas(.1);P.y=CY+190};
- window.vagues=()=>{G.team.forEach(m=>m.evoHold=true);frappe();for(let i=0;i<4000&&G.rt.ph==='vague';i++){pas(.25);tue()}};
+ window.vagues=()=>{G.team.forEach(m=>m.evoHold=true);frappe();for(let i=0;i<4000&&['vague','commun'].includes(G.rt.ph);i++){pas(.25);tue()}pas(1)};
  window.eq=()=>G.team.map(m=>[m.id,m.lvl,m.xp,m.hp,m.max,m.ko,m.held||null]);
  window.etat=()=>JSON.stringify({i:G.rt.i,ph:G.rt.ph,w:G.rt.w,exit:G.rt.exit,bosses:G.rt.bosses,bonus:G.rt.bonus,sh:G.rt.bonusSh,charm:G.rt.charm,ct:G.rt.ct,k:G.rt.kills,floor:G.floor,eq:eq(),coins:G.coins,balls:G.balls,pk:G.pkeys,ch:G.charms,vis:Object.keys(G.rooms).sort().map(k=>[k,!!G.rooms[k].visited,!!G.rooms[k].locked]),pick:(G.rooms['0,0'].pick||[]).filter(p=>!p.dead).map(p=>p.k).sort()})}"""
 with sync_playwright() as p:

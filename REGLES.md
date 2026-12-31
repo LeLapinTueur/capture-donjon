@@ -499,6 +499,10 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Dessins dans `outils/lot17.py` à `lot27.py` ; `outils/gen2_vers_jeu.py` refait data/gen2.js. Changer l'ordre des familles change les numéros : à ne plus faire une fois la route ouverte.
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
+### Créature commune de la première couche (tests/test_route2_commun.py)
+- Demandé par l'auteur : à la couche 1, après la vague 3, une créature commune de la génération 2 (types de la forêt) apparaît seule dans la salle, avec un cœur au sol. On la capture comme les autres ; capturée, partie ou K.O., la pause vient ensuite. Tirée à l'arrivée dans la couche et enregistrée ; une seule fois.
+- Fermer le jeu pendant la capture ramène au dernier moment calme, comme en plein combat.
+
 ### Créatures rares et machine de fusion sur la route 2 (tests/test_route2_rares.py)
 - **Créatures rares** : les 12 sans évolution et les 12 nouvelles évolutions de la génération 1. Une vague bonus sur 4 en propose une (nom doré « créature rare »), selon les types de la couche, d'abord celles qui manquent au bestiaire ; les évolutions seulement dès la 2e couche. Elle vient seule, à la fin : les ennemis de la vague sont ordinaires. Tirée à l'arrivée dans la couche.
 - **Bisonceau et Basaltaure** rejoignent les vagues et le bonus de la Forge abandonnée (`plus` dans RTL).

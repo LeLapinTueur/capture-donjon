@@ -12,7 +12,7 @@ with sync_playwright() as p:
         w(120)
         if SH:pg.locator('#game').screenshot(path=f'/tmp/r2_{n}.png')
     ev("""()=>{window.ACHV_OFF=true;window.LG=[];const o=logErr;logErr=(a,e)=>{LG.push(a+' '+(e&&e.message||e));o(a,e)};T.newGame(4);G.mode='play';G.intro=null;saveRun();window.K0=[G.floor,G.cur,act().lvl,G.team.length,act().hp];window.S0=JSON.stringify(Store.runs[Store.slot]);
-     window.pas=s=>{for(let i=0;i<s*60;i++){if(G.mode!=='play')break;update(1/60)}};window.tue=()=>{for(const e of[...R().enemies])if(!e.dead)killEnemy(e);R().enemies=R().enemies.filter(e=>!e.dead)};window.frappe=()=>{P.x=CX;P.y=CY+150;pas(1.5);P.y=CY+44;pas(.05)}}""")
+     window.pas=s=>{for(let i=0;i<s*60;i++){if(G.mode!=='play')break;update(1/60)}};window.tue=()=>{if(G.rt&&G.rt.ph==='commun'&&R().wild){window.VUC=[G.rt.w,R().wild.id===G.rt.com,sp(R().wild.id).tier,sp(R().wild.id).stage,R().enemies.filter(e=>e.hp>0).length,R().cleared,dist(R().wild.x,R().wild.y,CX,CY)>100,G.mode];G.enc=null;G.mode='play';R().wild=null}for(const e of[...R().enemies])if(!e.dead)killEnemy(e);R().enemies=R().enemies.filter(e=>!e.dead)};window.frappe=()=>{P.x=CX;P.y=CY+150;pas(1.5);P.y=CY+44;pas(.05)}}""")
     pg.keyboard.press('F9');w(80);ev("tstTab=TST_TABS.indexOf('Boss');for(const l of['Montée au Nv 5','▶ Route 2 · 1'])(b=>tstClick({x:b.x+5,y:b.y+5}))(tstFind(l))");shot('menu');pg.keyboard.press('Escape');w(300)
     r=ev("[rtOn(),R().type,R().sz,G.team.length,G.team.every(m=>m.lvl===5),coucheNom(G.floor),biomeOf(G.floor),R().cleared,Object.keys(G.rooms).length,G.rt.ph]");check(r==[True,'vague','big',3,True,'Forêt de nuit','foret',True,4,'attente'],f'la route commence {r}');shot('debut')
     r=ev("""()=>{const L=[],o=roomIcon,m=drawMinimap;const vu=()=>{L.length=0;roomIcon=(r,...a)=>{L.push(r.rk||r.type);o(r,...a)};draw();roomIcon=o;return[...new Set(L)].sort().join()};window.VU=vu;return vu()}""");ev("enter('-1,0',[-1,0])");w(1200);r=[r,ev('VU()')];ev("enter('0,0',[1,0])");w(1200);check(r==['charm,ct,shop,vague']*2,f'mini-carte : les quatre salles, dès l’arrivée et depuis la boutique {r}')
@@ -27,6 +27,7 @@ with sync_playwright() as p:
     r=ev("()=>{pas(8);const a=G.rt.w;pas(3);return[a,G.rt.w,G.rt.q.length+rtAlive()]}");check(r[0]==1 and r[1]==2 and 9<=r[2]<=12,f'pas finie en 15 s : la vague 2 arrive quand même {r}')
     r=ev("()=>{let mx=0;for(let i=0;i<40;i++){pas(1);mx=Math.max(mx,rtAlive()+G.rt.q.length)}return[G.rt.w,mx]}");check(r[0]<=3 and r[1]<=20,f'jamais plus de 20 à la fois {r}');shot('foule')
     r=ev("""()=>{const P0=[];let n=0;for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}P0.push(G.rt.w,G.rt.ph,R().cleared);return P0}""");check(r==[3,'pause',True],f'pause après la vague 3, portes ouvertes {r}');w(200);shot('pause')
+    r=ev('VUC');check(r[:4]==[3,True,'commun',1] and r[4]==0 and not r[5] and r[6] and r[7]=='encounter',f'avant la pause : une créature commune, seule, à capturer {r}')
     r=ev("""()=>{const L=[];for(let k=0;k<3;k++){G.mode='play';G.evoQ=[];frappe();for(let i=0;i<4000&&G.rt.ph!=='pause';i++){pas(.25);tue()}L.push(G.rt.w)}return L}""");check(r==[6,9,10],f'pauses après 6, 9 et 10 {r}')
     r=ev("[G.team.map(m=>m.lvl),G.coins,G.rt.kills,R().pick.filter(p=>p.k==='coin').length]");print('     ',r);check(r[2]==82,'quatre-vingt-deux ennemis')
     # boss
