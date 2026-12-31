@@ -500,7 +500,7 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
 ## Route 2, première couche : la Forêt de nuit (jeu/route2.js, tests/test_route2.py) : mode test seulement
-- Mode test, onglet « Boss », « ▶ Route 2 · 1 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. Rien n'est enregistré, la partie revient telle quelle.
+- Mode test, onglet « Boss », « ▶ Route 2 · 1 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. La partie est enregistrée aux moments calmes (voir « Sauvegarde pendant la route 2 »).
 - **Salles** : grande salle centrale avec un cristal noir ; boutique à gauche, breloque à droite, CT en bas derrière une grille (un Passe-partout), porte de sortie en haut.
 - **Carte** : toutes les salles sont visibles dès l'arrivée sur la mini-carte et sur Tab, même pendant les vagues et le boss (demandé par l'auteur, vaut pour toutes les couches de la route). Un dessin par salle : cristal (crâne pendant le boss), pièce, breloque, disque de CT avec son cadenas ; une flèche en haut quand la sortie est ouverte.
 - **Vagues** : on frappe le cristal. 10 vagues : 6 ennemis (vagues 1 à 3), 8 (4 à 6), 10 ensuite, soit 82 en tout ; doublé après l'essai de l'auteur (« bien trop peu ») (deux espèces, types Ténèbres, Insecte ou Plante ; formes évoluées dès la vague 5 ; un champion à la vague 10), en groupes de 3 ou 4 toutes les 3,5 s, chacun d'un autre côté, annoncés au sol 1,1 s avant. Vague vidée : la suivante part. Pas finie en 15 s : la suivante arrive quand même, sans dépasser 20 ennemis.
@@ -569,6 +569,13 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Dernière image** : le puits, une ombre qui glisse, « Tout en bas, quelque chose a bougé. » La source n'est jamais montrée.
 - La couche garde les règles de la couche 8 (la couche 9 du jeu ordinaire a les siennes). `GTD.perdu` est non énumérable : jamais tiré parmi les géants, absent du menu.
 - Mesuré par un robot, équipe de 3 en forme au Nv 16 ou 20, sans boutique : 18 victoires sur 24, en 3 à 5 minutes.
+
+## Sauvegarde pendant la route 2 (jeu/route2-sauvegarde.js, tests/test_route2_sauvegarde.py)
+- Demandé et validé par l'auteur. Enregistrée dans les moments calmes : arrivée dans une couche, pauses (vagues 3, 6, 9, 10), après le géant, après la vague bonus, et chez le dresseur perdu avant la première parole et pendant le répit. Jamais en plein combat : on reprend au dernier moment calme.
+- **Anti-rechargement** : géants, créature bonus (et chromatique ou non), breloque, CT, étals et paniers sont déjà tirés et gardés.
+- La partie normale est gardée à côté (`rtb`). Elle reprend sa place à la fin, à la défaite (tout de suite, même si on ferme sur l'écran de défaite) ou avec **« Quitter la route 2 »** (menu Pause, à la place de Succès, deux validations).
+- Sauvegarde de route illisible : la partie normale est rendue.
+- **Corrigé pour tout le jeu** : reprendre une partie après avoir visité une grande salle retirait toute la couche au sort (tests/test_reprise_grande_salle.py).
 
 ## Passage vers la route 2 (jeu/passage.js, tests/test_passage.py)
 - **Décidé par l'auteur** : dans la salle de départ de la couche 1, une fois les trois oiseaux légendaires capturés (cumulés sur la sauvegarde). On ne peut le prendre qu'au tout début : quitter la salle le referme (ronces) pour toute la partie.

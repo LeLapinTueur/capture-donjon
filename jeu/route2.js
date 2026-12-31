@@ -14,7 +14,7 @@
    · Puis le cristal se brise : un boss géant (geant-combat.js). Vaincu, la porte s'ouvre.
    · Vague bonus facultative : on voit la silhouette et les types avant ; réussie, la créature sauvage vient se faire capturer.
    · Défaite seulement si toute l'équipe est K.O. Boss, créature bonus, breloque et CT sont tirés à l'arrivée dans la couche.
-   Rien n'est enregistré : la partie en cours est mise de côté (RTB) et revient telle quelle à la sortie. */
+   La partie normale est mise de côté (RTB) et revient telle quelle à la sortie. Sauvegarde pendant la route : route2-sauvegarde.js. */
 const RTL=[
  {n:'Forêt de nuit',v:'route:',bio:'foret',ty:['tenebres','insecte','plante'],inv:['insecte','plante','poison'],nb:[6,8,10,10],ev:5,xp:.37,loot:.29,plan:{'-1,0':'shop','1,0':'charm','0,1':'ct'}},
  {n:'Cœur de la forêt',v:'route2:',bio:'foret',out:'trou',ty:['tenebres','spectre','psy'],inv:['spectre','psy','fee'],nb:[7,9,10,10],ev:4,xp:.35,loot:.29,plan:{'1,0':'shop','-1,0':'charm','-2,0':'ct'}},
@@ -50,8 +50,9 @@ function rtFall(){if(G.rt.i+1>=RTL.length){rtEnd(true);return}const T=RTT;G.trap
 {const o=nextFloor;nextFloor=function(){const d=G.desc;if(!d||!d.rt||d.fait)return o();d.fait=true;rtNext();G.rt.in=0}}
 function rtRestore(){const c=RTB;RTB=null;const s=c&&sanitizeRun(JSON.parse(c));if(!s){G={mode:'home',msel:0};return false}newGame(null,s);Store.runs[Store.slot]=JSON.parse(c);G.intro=null;resumePlay();return true}
 function rtEnd(win){const F=G.rt;if(F.res)return;F.win=win;F.res=performance.now();G.mode='rtfin';for(const k in keys)keys[k]=false;mouse.down=false;if(win)jingle('victoire')}
-/* rien n'est enregistré ni effacé pendant la route */
-{const o=saveRun;saveRun=function(){if(rtOn())return;o()}}
+/* rien n'est effacé pendant la route, et on n'écrit que par route2-sauvegarde.js */
+let rtEcrit=false;
+{const o=saveRun;saveRun=function(){if(rtOn()&&!rtEcrit)return;o()}}
 {const o=clearRun;clearRun=function(){if(rtOn())return;o()}}
 {const o=tstFloor;tstFloor=function(f){if(G.rt)G.rt=null;o(f)}}
 /* ---- plan et salles ---- */
