@@ -5,7 +5,7 @@ ok=True
 def check(c,m):
     global ok;print(('OK   ' if c else 'ÉCHEC ')+m);ok=ok and c
 SHOT="((x,y,vx,vy,ty)=>G.pb.push({x,y,vx,vy,l:2,dmg:1,type:ty||'glace',own:true,r:5,hit:new Set(),bounce:0}))"
-PREP="window.ACHV_OFF=true;T.newGame(1);G.mode='play';G.god=true;G.floor=3;nextFloor();G.mode='play';{const r=Object.values(G.rooms).find(r=>r.casc);r.init=true;r.enemies=[];r.pick=[];r.items=[];r.cleared=true;r.grid=new Array(COLS*ROWS).fill(0);enter(r.gx+','+r.gy,null);G.mode='play';G.enterT=0;const d=r.casc;const [wx,wy]=cascWall(r);P.x=wx-d[0]*120;P.y=wy-d[1]*120}"
+PREP="window.ACHV_OFF=true;T.newGame(1);G.mode='play';G.god=true;G.floor=3;nextFloor();G.mode='play';{const r=Object.values(G.rooms).find(r=>r.casc);delete r.sz;r.init=true;r.enemies=[];r.pick=[];r.items=[];r.cleared=true;r.grid=new Array(COLS*ROWS).fill(0);enter(r.gx+','+r.gy,null);G.mode='play';G.enterT=0;const d=r.casc;const [wx,wy]=cascWall(r);P.x=wx-d[0]*120;P.y=wy-d[1]*120}"
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1000,'height':800})
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))

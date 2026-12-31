@@ -34,7 +34,7 @@
            - Succès proposés (rien de décidé) : Nouvelle route (entrer), Au bout de la route (libérer le dresseur), un succès par décor (forêt, forge, cimetière), Tueur de géants (5 différents) et Les dix géants, Gourmand (5 vagues bonus sur une même route), Sans une égratignure (un géant sans être touché), Loin du bord (le dresseur seul sans rater un cercle de couleur), bestiaire génération 2 à 35, 70 et 105.
            - Statistiques proposées : routes commencées et finies, couche la plus profonde, vagues passées, géants vaincus (par géant), vagues bonus réussies, meilleur temps.
            - ✅ Bestiaire : onglet Génération 2 (105 fiches), compteur séparé des 151.
-           - **À décider : 26 créatures ne peuvent pas être obtenues sur la route** : les 12 sans évolution, Bisonceau et Basaltaure (aucune couche Roche ou Feu), et les 12 nouvelles évolutions de la génération 1 (sauf en arrivant avec Kabayne). Proposé : une vague bonus sur quatre offre une de ces créatures rares, choisie selon les types de la couche, tirée d'avance ; Bisonceau rejoint la Forge.
+           - ✅ Créatures rares : une vague bonus sur quatre ; Bisonceau dans la Forge. ✅ Machine de fusion à la 5e couche (demandé par l'auteur). ✅ Trois starters avec leurs six succès ; pouvoirs choisis par Claude, avis attendu : Tir clou, Double d'ombre, Moulinet.
            - Confirmé par l'auteur : « états » voulait dire statistiques. Ordre : bestiaire, starters, succès, statistiques.
       2. **Forge abandonnée** (4-5) : enclumes, chaînes, fours presque éteints ; gris acier et orange braise ; Acier, Électrik, Combat ; Cupules noircies.
       3. **Cimetière des dragons** (6-7) : os géants, œufs brisés, sable ; ivoire et rouge sombre ; Dragon, Sol, Glace ; ses créatures abandonnées.

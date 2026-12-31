@@ -499,6 +499,11 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Dessins dans `outils/lot17.py` à `lot27.py` ; `outils/gen2_vers_jeu.py` refait data/gen2.js. Changer l'ordre des familles change les numéros : à ne plus faire une fois la route ouverte.
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
+### Créatures rares et machine de fusion sur la route 2 (tests/test_route2_rares.py)
+- **Créatures rares** : les 12 sans évolution et les 12 nouvelles évolutions de la génération 1. Une vague bonus sur 4 en propose une (nom doré « créature rare »), selon les types de la couche, d'abord celles qui manquent au bestiaire ; les évolutions seulement dès la 2e couche. Elle vient seule, à la fin : les ennemis de la vague sont ordinaires. Tirée à l'arrivée dans la couche.
+- **Bisonceau et Basaltaure** rejoignent les vagues et le bonus de la Forge abandonnée (`plus` dans RTL).
+- **Machine de fusion** à la 5e couche (Cimetière des dragons), sous la salle de la breloque : toujours là, ouverte, une seule fusion, mêmes règles que sur la route 1. Tirage fait à l'arrivée dans la couche et enregistré (`F.fus`).
+
 ### Bestiaire de la génération 2 (jeu/bestiaire2.js, tests/test_bestiaire2.py)
 - Deux onglets dans le bestiaire : « Génération 1 » (les 151, fusions, Bigarou) et « Génération 2 » (105, compteur à part). Les succès et la jauge des 151 ne changent pas.
 - L'onglet se montre une fois les trois oiseaux capturés, dès qu'une créature de la génération 2 est connue, ou à la personne qui a créé le jeu. En pause sur la route 2, il s'ouvre directement.
@@ -675,7 +680,7 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 - Suivi d'une partie : `G.defi` (salles secrètes, boss sans coup, K.O.), gardé au rechargement. Test : tests/test_defis.py.
 
 ## Succès de victoire (jeu/victoires.js)
-76 succès en cinq rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (22), Légendaires (20).
+82 succès en cinq rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (28), Légendaires (20).
 
 - **Carnet des types** : 17 cases (tous les types sauf Ténèbres, qui n'a aucune créature). Gagner avec quatre créatures d'un même type allume la case, **même plusieurs fois la même espèce** ; un double type compte pour ses deux types. 1 case → Foulard de clan ; 5 → Totem ; 17 → **Bigarou**, le caméléon jouable.
 - Toutes les couleurs (8 types dans l'équipe) → Ruban multicolore ; Petits mais costauds (aucune évolution) → Caillou têtu ; Les trois amis (familles des 3 starters) → CT Triade ; Main de fer (aucun tir modifié) → Gant de fer ; Poches vides (aucun achat, bénédiction comprise) → Bon d'achat ; Contre-la-montre (moins de 45 min de jeu) → Sandales du vent ; Tous champions (une victoire avec chacun des 10 premiers personnages) → **Partie de légende** (les légendaires capturés rejoignent l'écran de choix). Une partie commencée avec un légendaire est **pour le plaisir** : aucun succès, aucun compteur de succès, aucune victoire comptée (Dame Brume comprise) ; les captures vont au bestiaire.
@@ -697,6 +702,13 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 | Kabayne | Tir verglas : traînée de glace qui ralentit |
 | Fua | Tir du dragon : tous les 10 tirs, un dragon traverse la salle |
 | Bigarou | Tir caméléon : prend le meilleur type contre la cible, −25 % de dégâts |
+| Clapet | Tir clou : chaque tir plante un clou ; au 5e, la foudre tombe (3,5 fois le tir, paralyse sauf les boss) |
+| Fossette | CT Double d'ombre : 8 s, prend l'ennemi à revers, tire et avale les tirs qui la touchent |
+| Pandouce | CT Moulinet : 3 s, frappe de près et renvoie les tirs ennemis |
+
+### Starters de la génération 2 (jeu/starters2.js, tests/test_starters2.py)
+- Un par oiseau capturé : Pétaix → Clapet, Oumoark → Fossette, Quazuix → Pandouce (seconde récompense du succès de capture ; acquis tout de suite si l'oiseau est déjà capturé). Jouables sur les deux routes.
+- Mêmes règles que les autres : deux succès en Aguerrie, chromatique introuvable ailleurs. « Tous champions » reste sur les 10 premiers personnages ; Ténèbres n'est pas dans le Carnet des types.
 
 ## Pouvoirs irisés (jeu/pouvoirs-starters.js)
 Capturer un légendaire chromatique débloque son second pouvoir en CT, en plus de la breloque ; le chromatique capturé connaît les deux. Une créature peut porter les deux.

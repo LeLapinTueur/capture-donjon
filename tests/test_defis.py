@@ -9,8 +9,8 @@ with sync_playwright() as p:
     errs=[];pg.on('pageerror',lambda e:errs.append(str(e.stack)[:400]))
     pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
     ev("""(()=>{window.requestAnimationFrame=()=>0;window.neuf=(d)=>{for(const k in Store.ach)delete Store.ach[k];for(const k of['bSec','bCln','secret','champ'])delete Store.stat[k];T.newGame(4);G.intro=null;G.mode='play';G.test=false;if(d)G.diff=d;return act()};window.a=()=>Object.keys(Store.ach).filter(k=>k!=='v2').sort().join()})();0""")
-    r=ev("[ACH.length,...ACH_TABS.map(([k])=>achTabList(k).length),STARTERS.join(),ACH.every(a=>unlockName(a.u)&&unlockName(a.u)!=='Tir : ?')]");check(r==[76,8,16,10,22,20,'1,4,7,133,74,92,25,66,124,147,158',True],f'76 succès, 11 personnages {r}')
-    check(ev("(()=>{neuf();return STARTERS.map((_,i)=>stLocked(i)).filter(x=>x).length})()")==8,'au départ, huit personnages verrouillés')
+    r=ev("[ACH.length,...ACH_TABS.map(([k])=>achTabList(k).length),STARTERS.join(),ACH.every(a=>unlockName(a.u)&&unlockName(a.u)!=='Tir : ?')]");check(r==[82,8,16,10,28,20,'1,4,7,133,74,92,25,66,124,147,158,162,159,165',True],f'82 succès, 14 personnages {r}')
+    check(ev("(()=>{neuf();return STARTERS.map((_,i)=>stLocked(i)).filter(x=>x).length})()")==11,'au départ, onze personnages verrouillés')
     # personnages
     r=ev("(()=>{neuf();const r=R();r.boss={ph:'trainer',final:true,name:'x',bk:'x'};G.rel=['griffe'];finalBye(r,{x:CX,y:CY});G.lab=null;const x=a();neuf('hard');finalBye(R(),{x:CX,y:CY});G.lab=null;return[x,a(),stLocked(3)]})()")
     check('final' in r[0].split(',') and 'finalhard' not in r[0] and 'mains' not in r[0] and 'finalhard' in r[1] and 'mains' in r[1] and r[2]==False,f'première victoire : Moa ; Aguerrie : Fua ; sans objet : Les mains vides {r}')
