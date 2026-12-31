@@ -504,6 +504,23 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - **Bisonceau et Basaltaure** rejoignent les vagues et le bonus de la Forge abandonnée (`plus` dans RTL).
 - **Machine de fusion** à la 5e couche (Cimetière des dragons), sous la salle de la breloque : toujours là, ouverte, une seule fusion, mêmes règles que sur la route 1. Tirage fait à l'arrivée dans la couche et enregistré (`F.fus`).
 
+### Succès de la route 2 (jeu/succes-route.js, tests/test_succes_route.py)
+| Succès | Condition | Récompense |
+|---|---|---|
+| Nouvelle route | entrer par le passage | Lanterne sourde : +15 % sur les ennemis à plus de la moitié de leurs PV |
+| Sous-bois / Dernière braise / Repos des dragons | géant des couches 2 / 4 / 6 | CT Nuée d'ombres (6 corbeaux) / CT Tourelle (8 s) / Tir d'os (reviennent quand on arrête de tirer, 45 %) |
+| Au bout de la route | libérer le dresseur | Cupule du dresseur : une Super Cupule par couche |
+| Tueur de géants / Les dix géants | 5 / 10 différents, cumulés | Dent de géant : boss +40 %, autres −10 % / Cœur de géant : tirs ×2, Force +30 %, plus gros, vitesse −10 % |
+| Sans une égratignure | un géant sans être touché | Verre intact : +30 % tant que pas touché dans la salle |
+| Gourmand | 5 vagues bonus sur une route | Éclat noir : +3 % par ennemi vaincu dans la salle, max +30 % |
+| Il se souvient | le dresseur seul, toujours dans la couleur | CT Souvenir : dernière capacité d'une autre créature de l'équipe |
+| Carnet entamé / bien rempli / Maître de la nuit | 35 / 70 / 105 | Carnet de route (+25 % XP, +10 % capture) / Tir des deux lunes (30 %) / Pacte de la nuit (une vague bonus sur deux est rare) |
+
+- Sur la route, Verre intact et Éclat noir repartent de zéro à chaque pause (la grande salle ne se quitte pas).
+- **Par le passage, la route est une vraie partie** : captures, temps, ennemis, succès comptent. Lancée depuis le mode test : rien. Les couches de la route ne valident pas Mi-chemin, Grandes profondeurs ni Roc inébranlable, et ne changent pas « Couche la plus profonde ».
+- Statistiques : deuxième page « Route 2 » (jeu/stats-route.js) ; compteurs r2run, r2win, r2lose, r2deep, r2wave, r2bon, r2best, gt:<géant>.
+- Mode test, onglet « Route 2 » : chaque récompense à essayer.
+
 ### Bestiaire de la génération 2 (jeu/bestiaire2.js, tests/test_bestiaire2.py)
 - Deux onglets dans le bestiaire : « Génération 1 » (les 151, fusions, Bigarou) et « Génération 2 » (105, compteur à part). Les succès et la jauge des 151 ne changent pas.
 - L'onglet se montre une fois les trois oiseaux capturés, dès qu'une créature de la génération 2 est connue, ou à la personne qui a créé le jeu. En pause sur la route 2, il s'ouvre directement.
@@ -680,7 +697,7 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 - Suivi d'une partie : `G.defi` (salles secrètes, boss sans coup, K.O.), gardé au rechargement. Test : tests/test_defis.py.
 
 ## Succès de victoire (jeu/victoires.js)
-82 succès en cinq rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (28), Légendaires (20).
+95 succès en six rubriques : Personnages (8), Donjon (16), Victoires (10), Starters (28), Légendaires (20), Route 2 (13).
 
 - **Carnet des types** : 17 cases (tous les types sauf Ténèbres, qui n'a aucune créature). Gagner avec quatre créatures d'un même type allume la case, **même plusieurs fois la même espèce** ; un double type compte pour ses deux types. 1 case → Foulard de clan ; 5 → Totem ; 17 → **Bigarou**, le caméléon jouable.
 - Toutes les couleurs (8 types dans l'équipe) → Ruban multicolore ; Petits mais costauds (aucune évolution) → Caillou têtu ; Les trois amis (familles des 3 starters) → CT Triade ; Main de fer (aucun tir modifié) → Gant de fer ; Poches vides (aucun achat, bénédiction comprise) → Bon d'achat ; Contre-la-montre (moins de 45 min de jeu) → Sandales du vent ; Tous champions (une victoire avec chacun des 10 premiers personnages) → **Partie de légende** (les légendaires capturés rejoignent l'écran de choix). Une partie commencée avec un légendaire est **pour le plaisir** : aucun succès, aucun compteur de succès, aucune victoire comptée (Dame Brume comprise) ; les captures vont au bestiaire.
@@ -702,7 +719,7 @@ Dix personnages : Feuillon, Braisou et Goutto dès le départ, puis sept à gagn
 | Kabayne | Tir verglas : traînée de glace qui ralentit |
 | Fua | Tir du dragon : tous les 10 tirs, un dragon traverse la salle |
 | Bigarou | Tir caméléon : prend le meilleur type contre la cible, −25 % de dégâts |
-| Clapet | Tir clou : chaque tir plante un clou ; au 5e, la foudre tombe (3,5 fois le tir, paralyse sauf les boss) |
+| Clapet | Tir clou : chaque tir plante un clou ; au 5e, la foudre tombe (2 fois le tir, paralyse sauf les boss) |
 | Fossette | CT Double d'ombre : 8 s, prend l'ennemi à revers, tire et avale les tirs qui la touchent |
 | Pandouce | CT Moulinet : 3 s, frappe de près et renvoie les tirs ennemis |
 

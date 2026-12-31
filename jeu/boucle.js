@@ -30,7 +30,7 @@ cv.addEventListener('mousedown',e=>{const p=pos(e);mouse.x=p.x;mouse.y=p.y;cv.fo
  if(G.mode==='geant'){gtClick(p);return}if(G.mode==='rtfin'){rtClick(p);return}
  if(G.mode==='talk'){advanceTalk();return}
  if(G.mode==='evolve'){evoKey(false);return}
- if(G.mode==='rules'){guideClick(p);return}if(G.mode==='erase'){eraseClick(p);return}if(G.mode==='stats'){statBack();return}if(G.mode==='saves'){savClick(p);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
+ if(G.mode==='rules'){guideClick(p);return}if(G.mode==='erase'){eraseClick(p);return}if(G.mode==='stats'){const i=stR2On()?[0,1].findIndex(k=>inR(p,STPG(k))):-1;if(i>=0)stPage(i);else statBack();return}if(G.mode==='saves'){savClick(p);return}if(G.mode==='quit'){G={mode:'home',msel:3};return}
  if(G.mode==='title'){titleClick(p);return}
  if(G.mode==='release'){relClick(p);return}
  if(G.mode==='menu'){for(let i=0;i<MTABS.length;i++)if(inR(p,TBR(i))){G.menuTab=MTABS[i][0];G.pendCard=null;G.pendCT=null;G.invSel=null;return}

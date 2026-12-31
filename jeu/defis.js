@@ -35,12 +35,12 @@ function achProg(id){const S=Store.stat||{},c=Store.caught||{},q=(l,n,m)=>`${l} 
  case'champ10':return q('Champions',S.champ||0,10);case'secret3':return q('Salles secrètes',S.secret||0,3);
  case'fus6':return q('Créatures de fusion',fusNb(c),6);case'legend':return q('Légendaires',[144,145,146,150].filter(i=>c[i]).length,4)}return''}
 /* ---- rubriques de l'écran des succès ---- */
-const ACH_TABS=[['perso','Personnages'],['donjon','Donjon'],['vict','Victoires'],['start','Starters'],['leg','Légendaires']];
+const ACH_TABS=[['perso','Personnages'],['donjon','Donjon'],['vict','Victoires'],['start','Starters'],['leg','Légendaires'],['route','Route 2']];
 const ACH_BASE=new Set(['couche5','couche8','dex40','champ10','secret3','nohit','prison','arene','oeuf','shiny','fus1','fus6','tal3','esprit5','legend']);
 /* a.cat : rubrique imposée (victoires.js) */
 const achCat=a=>a.cat||(a.id==='mains'?'vict':null)||(a.u.k==='starter'?'perso':ACH_BASE.has(a.id)?'donjon':'leg');
 const achTabList=c=>{const k=c||ACH_TABS[G.achTab||0][0];return ACH.map((a,i)=>i).filter(i=>achCat(ACH[i])===k)};
-const ATB=k=>({x:SCX-438+k*176,y:104,w:170,h:30});
+const ATB=k=>{const g=880/ACH_TABS.length;return{x:SCX-440+k*g,y:104,w:g-5,h:30}};
 function achSetTab(k){G.achTab=k;G.achSel=achTabList()[0];G.achZoom=null;try{uiSnd('move')}catch(_){}}
 function achStep(i,d){const L=achTabList();return L[(Math.max(0,L.indexOf(i))+d+L.length)%L.length]}
 function achDrawTabs(t){ACH_TABS.forEach(([k,n],i)=>{const c=ATB(i),on=i===(G.achTab||0),hv=inR(mouse,c),L=achTabList(k),g=L.filter(j=>Store.ach[ACH[j].id]).length;woodBtn(c.x,c.y,c.w,c.h,on||hv,false,t,8,620+i*13);ctx.textAlign='center';ctx.font=FF(14);ctx.fillStyle=on?'#ffe9a0':'#ecd9b8';ctx.fillText(`${n} · ${g} / ${L.length}`,c.x+c.w/2,c.y+20)})}

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/cdt/test.html');pg.wait_for_timeout(1000)
     ev("""(()=>{window.requestAnimationFrame=()=>0;window.neuf=(n=1)=>{T.newGame(16);G.intro=null;G.mode='play';G.team=[16,1,7,4].slice(0,n).map(i=>makeMon(i,8));G.team.forEach(m=>{m.pas=[];m.tal={};m.relHp=0;m.held=null});G.act=0;G.rel=[];return act()};
      window.near=(a,b)=>Math.abs(a-b)<1e-6})();0""")
-    check(ev("Object.keys(RELS).length===20&&Object.keys(RELS).every(k=>RELPX[k]&&RELPX[k].d.length===256)&&Object.keys(TALS).every(k=>{const id='K:'+k+(TALS[k].ty?':feu':TALS[k].st?':dmg':'');return cardGet(id)&&cardGet(id).desc})&&!cardGet('K:aff:zzz')&&!cardGet('K:toString')"),'vingt objets dessinés, treize talents')
+    check(ev("Object.keys(RELS).length===22&&Object.keys(RELS).every(k=>RELPX[k]&&RELPX[k].d.length===256)&&Object.keys(TALS).every(k=>{const id='K:'+k+(TALS[k].ty?':feu':TALS[k].st?':dmg':'');return cardGet(id)&&cardGet(id).desc})&&!cardGet('K:aff:zzz')&&!cardGet('K:toString')"),'vingt-deux objets dessinés, treize talents')
     # offres
     r=ev("""(()=>{let t=0,n=0,trois=0,tal=0,oth=0,dup=0;for(let i=0;i<3000;i++){if(i%50===0)neuf(i%100?3:1);const m=act(),o=makeOffer(m);n++;if(o.length===3)trois++;if(new Set(o).size<3)dup++;if(o.some(isTir))t++;if(o.some(isTal))tal++;if(G.team.length===1&&o.some(id=>isTal(id)&&TALS[id.split(':')[1]].oth))oth++}return[t/n,trois/n,tal/n,oth,dup]})()""")
     check(.08<r[0]<.18 and r[1]==1 and r[2]==1 and r[3]==0 and r[4]==0,f'niveaux : un tir une fois sur 8, toujours un talent, 3 cartes ; seule, pas de talent pour les autres {r}')
@@ -44,6 +44,6 @@ with sync_playwright() as p:
     # fusion et écrans
     r=ev("(()=>{neuf(1);const L=DEX.filter(d=>!isMythe(d)&&fusLast(d)),a=L.find(d=>d.type==='feu').id,b=L.find(d=>d.type==='elec').id;G.team=[makeMon(a,10),makeMon(b,10)];G.team[0].tal={mene:2};G.team[1].tal={mene:1,oeil:3};const r=R();r.fus={a:.1,b:.9,c:.1,d:.2,e:.9,used:false};fuse(r,0,1);return JSON.stringify(G.team[0].tal)})()");check('"mene":2' in r and '"oeil":3' in r,f'une fusion garde les talents des parents {r}')
     ev("(()=>{const m=neuf(3);for(const k in TALS)m.tal[k+(TALS[k].ty?':feu':'')]=2;delete m.tal.ent;m.pas=['T:feu:0','P:feu:0'];G.rel=Object.keys(RELS);openMenu();G.menuTab='stats';draw();G.menuTab='pouv';for(let i=0;i<12;i++){draw();pouvScroll(120)}G.menuTab='carac';draw();closeMenu();encyCats().filter(c=>c.k==='tal'||c.k==='rel').forEach(c=>c.list.forEach(e=>encyIcon(e)));tstTab=4;for(const[,l]of tstCols())if(l.length>8)throw new Error('trop de lignes');for(const[n,f]of tstCols()[2][1]){f();G.mode='test';draw();G.mode='play';draw()}})()")
-    check(ev("encyCats().filter(c=>c.k==='tal')[0].list.length===13&&encyCats().filter(c=>c.k==='rel')[0].list.length===20"),'encyclopédie : talents et objets de boss')
+    check(ev("encyCats().filter(c=>c.k==='tal')[0].list.length===13&&encyCats().filter(c=>c.k==='rel')[0].list.length===22"),'encyclopédie : talents et objets de boss')
     check(not errs,'aucune erreur '+str(errs[:3]));b.close()
 print('\nTALENTS :','OK' if ok else 'ÉCHEC');sys.exit(0 if ok else 1)

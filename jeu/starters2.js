@@ -26,7 +26,7 @@ PST.moul=(m,A,d)=>{G.fxs.moul={t:A.p.dur,d0:A.p.dur,r:A.p.r,d:d*A.p.m,cd:new Map
   if(F.t<=0)delete X.moul}}}
 /* tir clou */
 {const o=fire;fire=function(){if(!PS().tm.clou)return o();const old=new Set(G.pb);o();for(const b of G.pb)if(!old.has(b))b.clou=1}}
-{const o=shotFx;shotFx=function(b,t,w){o(b,t,w);if(!b.clou||!t||!(t.hp>0))return;t.clou=(t.clou||0)+1;t.clouT=6;if(t.clou<5)return;t.clou=0;const d=(b.d0||b.dmg)*3.5;G.fxs=G.fxs||{};G.fxs.foudre={t:.35,d0:.35,x:t.x,y:t.y};txt(t.x,t.y-t.r-22,'Foudre !','#ffe066');burst(t.x,t.y,'#ffe066',18,180);atkSnd('zap',t.x,t.y);G.shake=Math.max(G.shake||0,.1);abHit(t,d,'elec',psBig(t)?{}:{fx:'para',pc:.6})}}
+{const o=shotFx;shotFx=function(b,t,w){o(b,t,w);if(!b.clou||!t||!(t.hp>0))return;t.clou=(t.clou||0)+1;t.clouT=6;if(t.clou<5)return;t.clou=0;const d=(b.d0||b.dmg)*2;G.fxs=G.fxs||{};G.fxs.foudre={t:.35,d0:.35,x:t.x,y:t.y};txt(t.x,t.y-t.r-22,'Foudre !','#ffe066');burst(t.x,t.y,'#ffe066',18,180);atkSnd('zap',t.x,t.y);G.shake=Math.max(G.shake||0,.1);abHit(t,d,'elec',psBig(t)?{}:{fx:'para',pc:.6})}}
 {const o=psUpd;psUpd=function(dt){o(dt);const X=G.fxs;if(X&&X.foudre&&(X.foudre.t-=dt)<=0)delete X.foudre;const W=R().wild;for(const e of W?[...R().enemies,W]:R().enemies)if(e.clou&&(e.clouT-=dt)<=0)e.clou=0}}
 /* ---- dessin ---- */
 {const o=psDraw;psDraw=function(t){o(t);const X=G.fxs||{};let F;ctx.save();

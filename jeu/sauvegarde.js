@@ -17,7 +17,7 @@ function mergeSave(A,B){const O={slot:A.slot||B.slot||1,s:{},seen:{},sh:{},kn:{}
   const a=wa<w&&ta<=w?null:A,b=wb<w&&tb<=w?null:B,S=[a,b].filter(Boolean),nw=a&&b?(ta>tb?a:b):S[0];O.at[n]=Math.max(a?ta:0,b?tb:0);
   for(const k of['s','seen','sh','kn'])O[k][n]=[...new Set(S.flatMap(d=>L(g(d,k,n))))];
   O.ach[n]=[...new Set(S.flatMap(d=>savAch(g(d,'ach',n))))];O.runs[n]=nw?g(nw,'runs',n)||null:null;
-  const st={};for(const d of S){const q=g(d,'stat',n);if(q&&typeof q==='object')for(const k in q){const v=q[k];if(typeof v!=='number'||!Number.isFinite(v))continue;st[k]=st[k]==null?v:k==='best'?(st[k]>0&&v>0?Math.min(st[k],v):Math.max(st[k],v)):Math.max(st[k],v)}}O.stat[n]=st}
+  const st={};for(const d of S){const q=g(d,'stat',n);if(q&&typeof q==='object')for(const k in q){const v=q[k];if(typeof v!=='number'||!Number.isFinite(v))continue;st[k]=st[k]==null?v:/best$/.test(k)?(st[k]>0&&v>0?Math.min(st[k],v):Math.max(st[k],v)):Math.max(st[k],v)}}O.stat[n]=st}
  return O}
 {const o=Store.slotData;Store.slotData=function(){const d=o.call(this);for(const n of[1,2,3]){const s=savPart(d,n);if(SAV.sig[n]!=null&&s!==SAV.sig[n])SAV.at[n]=Date.now();SAV.sig[n]=s}d.at={...SAV.at};d.wiped={...SAV.wiped};if(SAV.uid)d.uid=SAV.uid;return d}
  const base=()=>{const d=o.call(Store);for(const n of[1,2,3])SAV.sig[n]=savPart(d,n)};

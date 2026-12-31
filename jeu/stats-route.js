@@ -1,0 +1,19 @@
+/* Capture Donjon — jeu/stats-route.js */
+/* ================= statistiques de la route 2 =================
+   Deuxième page de l'écran « Statistiques » : ← → ou les boutons du haut. Elle se montre avec l'onglet « Génération 2 » du bestiaire
+   ou dès la première route. Compteurs : succes-route.js. */
+const stR2On=()=>dex2On()||!!(Store.stat||{}).r2run,STPG=i=>({x:SCX-206+i*208,y:92,w:204,h:32});
+function drawStatsRoute(){const t=performance.now()/1000,S=Store.stat||{},n=k=>S[k]||0;homeBg(t);ctx.fillStyle='rgba(8,5,12,.76)';ctx.fillRect(0,0,W,H);msTrack('stats2');
+ const el=performance.now()-MS.t0,pop=(i,f)=>{const a=msEase((el-i*70)/320);if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-a)*18);f(msEase((el-i*70)/900));ctx.restore()};
+ menuTitle('Statistiques',58,30);
+ [['Routes commencées','r2run','#fff4e0'],['Routes terminées','r2win','#7ad15a'],['Défaites','r2lose','#ff8070'],['Meilleur temps',null,'#7af0e0']].forEach(([l,k,c],i)=>pop(i,q=>{const w=212,x=40+i*222.6,y=140;mPanel(x,y,w,84,null,c);fitGold(k?statNum(Math.round(n(k)*q)):n('r2best')?statTime(n('r2best')):'—',x+w/2,y+44,28,w-26,'center',c);ctx.font=FF(14);ctx.fillStyle='#b3a6c6';ctx.textAlign='center';ctx.fillText(l,x+w/2,y+67)}));
+ pop(4,()=>{const y=242,h=100,d=n('r2deep'),R=dex2Nb(Store.caught),L=ACH.filter(a=>a.cat==='route');mPanel(40,y,880,h,'Sur la route','#9be7ff');
+  [['Couche la plus loin',d?`${d} / ${RTL.length} · ${RTL[d-1].n}`:'—'],['Vagues passées',statNum(n('r2wave'))],['Vagues bonus réussies',statNum(n('r2bon'))],['Espèces capturées',`${R} / ${G2N.length}`],['Géants vaincus',statNum(Object.keys(GTD).reduce((a,k)=>a+n('gt:'+k),0))],['Succès de la route',`${L.filter(a=>Store.ach[a.id]).length} / ${L.length}`]].forEach(([l,v],i)=>{const c=i%2,x=66+c*430,yy=y+36+(i>>1)*24;if((i>>1)%2===0){ctx.fillStyle='rgba(255,255,255,.045)';ctx.fillRect(x-8,yy-17,412,23)}ctx.textAlign='left';ctx.font=FF(15);ctx.fillStyle='#d8cde8';ctx.fillText(l,x,yy);fitGold(v,x+396,yy,16,240,'right')})});
+ pop(5,()=>{const y=362,h=214,K=Object.keys(GTD),got=K.filter(k=>n('gt:'+k)>0).length;mPanel(40,y,880,h,`Géants · ${got} / ${K.length}`,'#e08a2e');
+  K.forEach((k,i)=>{const id=G2N.find(q=>sp(q).name===GTD[k].n),v=n('gt:'+k),x=40+88+(i%5)*170,yy=y+62+Math.floor(i/5)*94;ctx.fillStyle='#120d1a';ctx.fillRect(ups(x-72),ups(yy-33),66,66);ctx.strokeStyle=v?'#e08a2e':'#4a3e5e';ctx.lineWidth=3;ctx.strokeRect(ups(x-72)+1.5,ups(yy-33)+1.5,63,63);ctx.save();ctx.beginPath();ctx.rect(ups(x-72)+3,ups(yy-33)+3,60,60);ctx.clip();
+   if(v)drawMon(ctx,sp(id),x-39,yy+6,1.1,{still:true,noShadow:true,dir:'front'});else{ctx.globalAlpha*=.9;ctx.drawImage(encSil(sp(id)),x-39-50,yy+6-54,100,100)}ctx.restore();if(!v)goldTxt('?',x-39,yy+8,20,'center','#6d6380');
+   ctx.textAlign='left';let f=15;ctx.font=FF(f);const s=v?GTD[k].n:'???';while(ctx.measureText(s).width>86&&f>9)ctx.font=FF(--f);ctx.fillStyle=v?'#ffd8a0':'#8a7da0';ctx.fillText(s,x+4,yy-3);if(v)goldTxt('× '+v,x+4,yy+19,16,'left')})})}
+{const o=drawStats;drawStats=function(){const on=stR2On(),p=on&&G.stPg===1,kh=keyHints;if(p)drawStatsRoute();else if(on){const q=menuTitle;menuTitle=x=>q(x,58,30);keyHints=()=>{};try{o()}finally{menuTitle=q;keyHints=kh}}else o();if(!on)return;const t=performance.now()/1000;['Donjon','Route 2'].forEach((l,i)=>{const b=STPG(i),s=(G.stPg||0)===i,h=inR(mouse,b);woodBtn(b.x,b.y,b.w,b.h,s||h,false,t,8,410+i*9);ctx.font=FF(15);ctx.textAlign='center';ctx.fillStyle=s?'#ffe9a0':'#ecd9b8';ctx.fillText(l,b.x+b.w/2,b.y+21)});
+ keyHints(H-22,[['← →','page'],['Échap','retour']])}}
+function stPage(i){if((G.stPg||0)===i)return;G.stPg=i;try{uiSnd('tab')}catch(_){}}
+{const o=statKey;statKey=function(e){if(stR2On()&&['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){if(e.preventDefault)e.preventDefault();stPage((G.stPg||0)^1);return}o(e)}}

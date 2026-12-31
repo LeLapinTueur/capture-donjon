@@ -33,7 +33,7 @@ let RTB=null,rtKill=false;const rtOn=()=>!!(G&&G.rt&&G.floor===G.rt.fl),rtMain=(
 /* par = 'passage' : arrivée au début de la couche 1, souvent seul au Nv 1. Difficulté de la couche 1 au lieu de la 2 */
 /* vagues qui grossissent : 6 ennemis (1 à 3), 8 (4 à 6), 10 ensuite à la première couche ; 7, 9 puis 10 à la deuxième ; 6, 8 puis 10 à la troisième, dont les ennemis sont plus solides ; 8 puis 10 à la quatrième ; demandé par l'auteur après essai (3 à 6 : « bien trop peu ») */
 const rtNb=w=>rtL().nb[Math.min(3,Math.floor((w-1)/3))];
-function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
+function rtStart(help,lv=1,par=null,de=0){if(par!=='passage')G.test=true;/* par le passage : la partie garde son état, et la route compte (succes-route.js) */if(!RTB){saveRun();RTB=JSON.stringify(Store.runs[Store.slot])}
  if(lv>1)for(const m of G.team)while(m.lvl<lv){levelUp(m);m.xp=0}
  if(help)while(G.team.length<3){const own=new Set(G.team.map(m=>m.id)),l=G2N.filter(i=>sp(i).stage===1&&EVO[i].len>1&&!own.has(i));G.team.push(joinMon(pick(l),act().lvl))}
  for(const m of G.team){m.ko=false;m.hp=m.max}
@@ -42,8 +42,8 @@ function rtStart(help,lv=1,par=null,de=0){G.test=true;if(!RTB){saveRun();RTB=JSO
 /* tirages de la couche i, faits à l'arrivée */
 /* créatures rares : celles qu'aucune vague n'amène (sans évolution, et nouvelles évolutions de la génération 1, dès la 2e couche).
    Une vague bonus sur RTRP les propose, selon les types de la couche, d'abord celles qui manquent au bestiaire */
-const RTRP=4,rtRare=i=>!!G2[i]&&(EVO[i].len===1||!!EVO[i].prev),rtRares=k=>G2N.filter(i=>rtRare(i)&&(k>0||!EVO[i].prev)&&RTL[k].ty.some(t=>hasT(sp(i),t)));
-function rtBonusId(k){const L=RTL[k],r=rtRares(k);if(r.length&&Math.random()*RTRP<1){const n=r.filter(i=>!Store.caught[i]);return pick(n.length?n:r)}return pick(G2N.filter(i=>i>=168&&EVO[i].len>1&&!rtRare(i)&&(L.ty.some(t=>hasT(sp(i),t))||(L.plus||[]).includes(i))&&sp(i).stage<=2))}
+const RTRP=4,rtRareP=()=>(Store.ach||{}).g2_105?2:RTRP/* Pacte de la nuit */,rtRare=i=>!!G2[i]&&(EVO[i].len===1||!!EVO[i].prev),rtRares=k=>G2N.filter(i=>rtRare(i)&&(k>0||!EVO[i].prev)&&RTL[k].ty.some(t=>hasT(sp(i),t)));
+function rtBonusId(k){const L=RTL[k],r=rtRares(k);if(r.length&&Math.random()*rtRareP()<1){const n=r.filter(i=>!Store.caught[i]);return pick(n.length?n:r)}return pick(G2N.filter(i=>i>=168&&EVO[i].len>1&&!rtRare(i)&&(L.ty.some(t=>hasT(sp(i),t))||(L.plus||[]).includes(i))&&sp(i).stage<=2))}
 function rtLayer(i){for(const k in FORS)delete FORS[k];/* décors de la couche quittée : mémoire rendue */const L=RTL[i],F=G.rt;
  Object.assign(F,{i,fl:Math.min(8,(F.par?1:2)+i)/* la couche 9 du jeu ordinaire a ses propres règles */,ph:L.fin?'per0':'attente',enc0:0,k:0,cur:null,lib:0,cu:[],dit:0,dit3:0,boum:0,ecl:0,enc:0,w:0,t:0,wt:0,next:0,q:[],cd:1,ck:0,off:0,warn:0,exit:false,bord:0,ban:0,brk:0,boss:F.bosses[i],bonus:rtBonusId(i),fus:fusRoll({}),bonusSh:rollShiny(),charm:rollCharm(),ct:rollCT()})}
 function rtArrive(){const F=G.rt,L=rtL();enter('0,0',null);P.x=CX;P.y=IY1-120;for(const f of G.team){f.fx=P.x;f.fy=P.y}G.pb=[];G.eb=[];updCam(true);resumePlay();G.msgs=[];G.texts=[];G.enc=null;F.in=performance.now();
@@ -109,7 +109,7 @@ function rtCrystal(dt){const F=G.rt,B=F.ph==='bonus?',rad=B?30:42;if(!['attente'
 function rtUpd(dt){const F=G.rt,r=R();if(!rtMain())return;F.T+=dt;if(rtL().fin){perUpd(dt);return}rtQueue(dt);rtCrystal(dt);
  if(F.ph==='vague'){F.wt+=dt;const n=rtAlive(),q=F.q.length,stop=RTP.includes(F.w)||F.w>=RTW;if(!n&&!q){if(stop)rtPause();else{F.next+=dt;if(F.next>1.1)rtWave()}}else{F.next=0;if(!stop&&F.wt>=RTC&&n+q+rtNb(F.w+1)<=RTMX)rtWave()}}
  else if(F.ph==='bonus'){if(!rtAlive()&&!F.q.length){F.ph='capture';r.wsh=F.bonusSh;r.encSeen=false;spawnWild(r,F.bonus);if(r.wild){r.wild.x=CX;r.wild.y=CY}openEncounter(r,'wild')}}
- else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.ph='fini';msg(rtL().out?'Le gouffre mène plus bas':'La porte du haut mène plus loin')}
+ else if(F.ph==='capture'&&!r.wild){if(!r.cleared)clearRoom(r);F.bon=(F.bon||0)+1;rtBonFait(F.bon);F.ph='fini';msg(rtL().out?'Le gouffre mène plus bas':'La porte du haut mène plus loin')}
  if(rtL().out){const on=Math.hypot((P.x-RTT.x)/60,(P.y-RTT.y)/32)<1;if(!on)F.bord=1;if(F.exit&&r.cleared&&on&&F.bord&&!G.enc)rtFall();return}
  if(F.exit&&r.cleared&&Math.abs(P.x-CX)<34&&P.y<=IY0+P.r+4&&P.y<IY0+P.r+1){if(F.i+1<RTL.length)rtNext();else rtEnd(true)}}
 {const o=update;update=function(dt){o(dt);if(!rtOn()||G.mode!=='play')return;try{rtUpd(dt)}catch(e){logErr('route 2',e)}}}
@@ -168,7 +168,7 @@ let rtSel=0;
 function rtClick(p){if(performance.now()-G.rt.res<500)return;for(let i=0;i<2;i++)if(inR(p,GTR(i))){const{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de);return}}
 function rtKey(e){if(performance.now()-G.rt.res<500)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','Tab'].includes(e.code)){rtSel^=1;uiSnd('tab')}else if(['Enter','NumpadEnter','Space','Escape'].includes(e.code)){const i=e.code==='Escape'?1:rtSel,{help,lv,par,de}=G.rt;uiSnd('ok');if(rtRestore()&&!i)rtStart(help,lv,par,de)}}
 function rtPanel(){const F=G.rt,t=performance.now()/1000,s=Math.floor(F.T),n=(G.bossHits||0)-F.hits0;ctx.fillStyle='rgba(6,6,18,.7)';ctx.fillRect(0,0,W,H);frame(SCX-290,176,580,310,F.win?'#7af0e0':'#a45ce0',{r:16,lw:4});ctx.textAlign='center';goldTxt(F.win?'La route s\'arrête ici':'La nuit t\'a rattrapé',SCX,232,30,'center',F.win?'#fff4e0':'#cdc4fa');ctx.font=F_(16);ctx.fillStyle='#e8dff5';ctx.fillText(F.win?'Il remonte avec ses quatre créatures. La source, elle, attend toujours.':rtL().fin?(F.ph==='equipe'||F.ph==='seul'?'Le dresseur perdu a eu le dernier mot.':'Toute l\'équipe est K.O.'):F.w<=0?'Toute l\'équipe est K.O.':F.ph==='boss'?`${GTD[F.boss].n} a eu le dernier mot.`:F.ph==='bonus'?'La vague bonus était de trop.':`Toute l'équipe est K.O. à la vague ${F.w} · ${rtL().n}`,SCX,268);
- ctx.fillStyle='#b3a6c6';ctx.font=F_(15);ctx.fillText(`Temps : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s   ·   Ennemis vaincus : ${F.kills}   ·   Coups reçus : ${n}`,SCX,308);ctx.fillStyle='#8a7da0';ctx.font=F_(13);ctx.fillText('Partie d\'essai : rien n\'est compté, ta partie reprend où tu l\'avais laissée.',SCX,346);
+ ctx.fillStyle='#b3a6c6';ctx.font=F_(15);ctx.fillText(`Temps : ${Math.floor(s/60)} min ${String(s%60).padStart(2,'0')} s   ·   Ennemis vaincus : ${F.kills}   ·   Coups reçus : ${n}`,SCX,308);ctx.fillStyle='#8a7da0';ctx.font=F_(13);ctx.fillText(G.test?'Partie d\'essai : rien n\'est compté, ta partie reprend où tu l\'avais laissée.':'Ta partie dans le donjon reprend où tu l\'avais laissée.',SCX,346);
  ['Recommencer','Retour au donjon'].forEach((l,i)=>{const b=GTR(i),on=inR(mouse,b)||(!TC.on&&rtSel===i&&!inR(mouse,GTR(1-i)));woodBtn(b.x,b.y,b.w,b.h,on,false,t);ctx.font=F_(18);ctx.textAlign='center';ctx.fillStyle=on?'#fff4e0':'#f0dcc0';ctx.fillText(l,b.x+b.w/2,b.y+34)})}
 {const o=draw;draw=function(){if(rtOn()&&G.mode==='over')rtEnd(false);o();if(rtOn()&&G.mode==='play'&&G.rt.in)rtIntro();if(G.mode==='rtfin'&&G.rt)rtPanel()}}
 {const o=musicWant;musicWant=function(){if(!G.team||!rtOn()||gtOn()||['win','quit','title'].includes(G.mode))return o();SND.bpmK=1;const F=G.rt,r=R();SND.intense=false;if(G.mode==='rtfin')return F.win?'victoire':'defaite';if(r.type==='shop')return'shop';if(r.type==='fusion')return'fusion';if(r.wild)return'battle';if(F.ph==='vague'||F.ph==='bonus'){SND.bpmK=F.w>=8||F.ph==='bonus'?1.08:1;return'arene'}return'secret'}}
