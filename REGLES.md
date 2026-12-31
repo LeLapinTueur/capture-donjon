@@ -499,6 +499,12 @@ Une seule touche (n'importe laquelle, ZQSD compris) ou un clic passe le texte, m
 - Dessins dans `outils/lot17.py` à `lot27.py` ; `outils/gen2_vers_jeu.py` refait data/gen2.js. Changer l'ordre des familles change les numéros : à ne plus faire une fois la route ouverte.
 - Une évolution en mode test ne s'inscrit plus au bestiaire (corrigé en même temps).
 
+### Bestiaire de la génération 2 (jeu/bestiaire2.js, tests/test_bestiaire2.py)
+- Deux onglets dans le bestiaire : « Génération 1 » (les 151, fusions, Bigarou) et « Génération 2 » (105, compteur à part). Les succès et la jauge des 151 ne changent pas.
+- L'onglet se montre une fois les trois oiseaux capturés, dès qu'une créature de la génération 2 est connue, ou à la personne qui a créé le jeu. En pause sur la route 2, il s'ouvre directement.
+- Croisée : ennemi, sauvage, évolution, géant, créatures du dresseur perdu. Capturée : capture ou évolution. **Rien n'est noté en mode test** (ni rencontre ni capture, les deux générations).
+- Leur apparence ne se modifie pas. Les 12 nouvelles évolutions de la génération 1 se font sur la route 2 (et en mode test) ; la fiche de l'ancienne forme ne les montre qu'une fois rencontrées.
+
 ## Route 2, première couche : la Forêt de nuit (jeu/route2.js, tests/test_route2.py) : mode test seulement
 - Mode test, onglet « Boss », « ▶ Route 2 · 1 : Forêt de nuit » (avec ou sans deux renforts de la génération 2, au niveau choisi). Remplace la couche 2 : même difficulté, mêmes prix. La partie est enregistrée aux moments calmes (voir « Sauvegarde pendant la route 2 »).
 - **Salles** : grande salle centrale avec un cristal noir ; boutique à gauche, breloque à droite, CT en bas derrière une grille (un Passe-partout), porte de sortie en haut.

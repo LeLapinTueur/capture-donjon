@@ -33,7 +33,9 @@
            - Starters déjà validés : Pétaix → Clapet, Oumoark → Fossette, Quazuix → Pandouce ; chacun aurait ses deux succès en Aguerrie, comme les autres.
            - Succès proposés (rien de décidé) : Nouvelle route (entrer), Au bout de la route (libérer le dresseur), un succès par décor (forêt, forge, cimetière), Tueur de géants (5 différents) et Les dix géants, Gourmand (5 vagues bonus sur une même route), Sans une égratignure (un géant sans être touché), Loin du bord (le dresseur seul sans rater un cercle de couleur), bestiaire génération 2 à 35, 70 et 105.
            - Statistiques proposées : routes commencées et finies, couche la plus profonde, vagues passées, géants vaincus (par géant), vagues bonus réussies, meilleur temps.
-           - Bestiaire proposé : un onglet Génération 2 (105 fiches), compteur séparé des 151.
+           - ✅ Bestiaire : onglet Génération 2 (105 fiches), compteur séparé des 151.
+           - **À décider : 26 créatures ne peuvent pas être obtenues sur la route** : les 12 sans évolution, Bisonceau et Basaltaure (aucune couche Roche ou Feu), et les 12 nouvelles évolutions de la génération 1 (sauf en arrivant avec Kabayne). Proposé : une vague bonus sur quatre offre une de ces créatures rares, choisie selon les types de la couche, tirée d'avance ; Bisonceau rejoint la Forge.
+           - Confirmé par l'auteur : « états » voulait dire statistiques. Ordre : bestiaire, starters, succès, statistiques.
       2. **Forge abandonnée** (4-5) : enclumes, chaînes, fours presque éteints ; gris acier et orange braise ; Acier, Électrik, Combat ; Cupules noircies.
       3. **Cimetière des dragons** (6-7) : os géants, œufs brisés, sable ; ivoire et rouge sombre ; Dragon, Sol, Glace ; ses créatures abandonnées.
       4. **Seuil de la source** (8-9) : cristaux noirs, pierres qui flottent, couleurs qui s'effacent ; noir et violet ; Spectre, Ténèbres, Fée ; dernière salle presque nue pour le dresseur perdu.

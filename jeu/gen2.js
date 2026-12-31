@@ -1,7 +1,7 @@
 /* Capture Donjon — jeu/gen2.js */
 /* ================= génération 2 : 105 créatures (n° 159 à 263), accessibles seulement en mode test =================
    Elles vivent dans la table G2 (regles.js), pas dans DEX : aucun tirage au sort (rencontres, œufs, échanges, boss…), aucun
-   compteur ni aucune page du bestiaire ne les voit. sp(id), les capacités, les évolutions et la sauvegarde les connaissent.
+   compteur des 151 ne les voit ; leur page du bestiaire est à part (jeu/bestiaire2.js). sp(id), les capacités, les évolutions et la sauvegarde les connaissent.
    Dessins et familles : data/gen2.js, fabriqué par outils/gen2_vers_jeu.py. */
 /* une ligne par famille, dans l'ordre de G2FAM : effet d'attaque, deux couleurs, façon de tomber K.O. (voir FSTY, anim-px.js) */
 const G2STY=[
