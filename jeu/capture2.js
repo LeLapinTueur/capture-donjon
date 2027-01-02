@@ -9,9 +9,10 @@
    Caractères (fixés à la création de la couche pour les salles de capture) :
    Calme (comportement de base) · Fuyarde (garde ses distances, file quand on approche, attaque peu) ·
    Agressive (fonce sur toi, charge, puis s'essouffle un instant) · Timide (se cache en devenant presque
-   invisible et change de place ; un tir la débusque) · Grégaire (appelle 2 alliés au début et à mi-vie). */
+   invisible et change de place ; un tir la débusque) · Grégaire (appelle 2 alliés au début et à mi-vie).
+   Battre un accompagnant pendant une capture rend 15 s au chrono (demandé par l'auteur). */
 const PERS={calme:{n:'Calme',c:'#b3a6c6',d:'se promène tranquillement'},fuyarde:{n:'Fuyarde',c:'#9be7ff',d:'garde ses distances et file quand tu approches'},
- agressive:{n:'Agressive',c:'#ff8a6a',d:'fonce sur toi, puis s\'essouffle'},timide:{n:'Timide',c:'#c8a8ff',d:'se cache et change de place'},gregaire:{n:'Grégaire',c:'#7ad15a',d:'appelle des alliés à l\'aide'}};
+ agressive:{n:'Agressive',c:'#ff8a6a',d:'fonce sur toi, puis s\'essouffle'},timide:{n:'Timide',c:'#c8a8ff',d:'se cache et change de place'},gregaire:{n:'Grégaire',c:'#7ad15a',d:'appelle des alliés (+15 s chacun)'}};
 const DAZE_TRIES=3;
 function rollPers(d){const R0=Math.random();if(isMythe(d))return R0<.5?'agressive':'calme';return R0<.24?'calme':R0<.43?'fuyarde':R0<.62?'agressive':R0<.81?'timide':'gregaire'}
 function persOf(w){return PERS[w&&w.pers]||PERS.calme}
@@ -62,3 +63,7 @@ function wildFx(w,t){if(w.daze){const D=w.daze,n=5;for(let k=0;k<n;k++){const a=
   ctx.font=F(11,700);ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#0b0810';ctx.strokeText('ÉTOURDIE',w.x,w.y-54);ctx.fillStyle='#ffe066';ctx.fillText('ÉTOURDIE',w.x,w.y-54);return}
  if(w.hp/w.max<.25){for(let k=0;k<2;k++){const ph=(t*1.4+k*.5)%1,x=w.x+(k?16:-16)+(k?1:-1)*ph*6,y=w.y-24+ph*14;ctx.globalAlpha=1-ph;ctx.fillStyle='#9be7ff';ctx.fillRect(Math.round(x/3)*3,Math.round(y/3)*3,3,6);ctx.fillStyle='#e8f8ff';ctx.fillRect(Math.round(x/3)*3,Math.round(y/3)*3,3,3)}ctx.globalAlpha=1}
  if(w.tired>0){ctx.fillStyle='rgba(255,255,255,.6)';for(let k=0;k<3;k++){const ph=(t*2+k/3)%1;ctx.globalAlpha=1-ph;ctx.fillRect(Math.round((w.x+20+ph*10)/3)*3,Math.round((w.y-10-ph*12)/3)*3,3,3)}ctx.globalAlpha=1}}
+/* accompagnant vaincu : 15 s de plus pour capturer. Rien pour les légendaires ni une créature étourdie : leur temps n'est pas compté */
+const CAP_BONUS=15;
+{const o=killEnemy;killEnemy=function(e){const r=R(),w=r&&r.wild,was=!e||e.dead;o(e);if(was||!e.dead||!w||r.wild!==w||w.daze||w.leg||w.lup||w.croo||!(r.timer>0&&r.timer<1e6))return;
+ r.timer+=CAP_BONUS;G.capBon=performance.now();txt(e.x,e.y-e.r-26,`+${CAP_BONUS} s`,'#7af0e0');sfx('level')}}

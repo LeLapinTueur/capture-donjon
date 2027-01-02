@@ -206,7 +206,8 @@ Le carnet des décisions prises en cours de route, pour ne pas les perdre.
   - Fuyarde : va vers le point le plus loin de toi, file (petit bond) quand tu approches à moins de 120 px, attaque 35 % moins.
   - Agressive : te suit, charge toutes les 4 s puis reste essoufflée 1,2 s ; attaque 30 % plus.
   - Timide : toutes les 4 à 6 s, se cache 2,5 s (presque invisible) et change de place ; un tir la débusque.
-  - Grégaire : appelle 2 alliés au début du combat et 2 autres à mi-vie.
+  - Grégaire : appelle 2 alliés au début du combat et 2 autres à mi-vie (2 en tout à la fois au plus, à la couche 1).
+- **Accompagnant vaincu pendant une capture : +15 s au chrono** (`CAP_BONUS`, demandé par l'auteur) : « +15 s » au-dessus de lui et du sablier. Sans effet sur une créature étourdie ou légendaire, dont le temps n'est pas compté.
 - Le caractère est affiché dans la fenêtre de rencontre et sur le bandeau de la créature.
 
 ## Légendaires et fabuleux
